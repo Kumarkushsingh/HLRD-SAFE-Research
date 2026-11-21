@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hlrd-safe-research"
+version = "0.1.0"
+description = "Source-preserving offline research package for HLRD-SAFE"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "License not yet selected; all rights reserved unless separately stated." }
+authors = [{ name = "HLRD-SAFE Research" }]
+dependencies = []
+
+[project.scripts]
+hlrd-safe = "hlrd_safe.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
