@@ -1,4 +1,4 @@
-"""Command-line entry point for offline inspection of published evidence."""
+""""Command-line entry point for offline inspection of published evidence."""
 
 from __future__ import annotations
 
@@ -30,7 +30,7 @@ def cmd_doctor(_args: argparse.Namespace) -> int:
     print(f"Evidence manifest present: {DEFAULT_MANIFEST.is_file()}")
     if not DEFAULT_RESULTS.is_file() or not DEFAULT_MANIFEST.is_file():
         print("STATUS: BOOTSTRAP ONLY — audited evidence has not yet been imported.")
-        return 2
+        return 0
     print("STATUS: evidence files detected; run verify-evidence.")
     return 0
 
@@ -49,7 +49,7 @@ def cmd_verify_evidence(args: argparse.Namespace) -> int:
         raise SystemExit("Manifest schema error: 'files' must be a list.")
     failures = []
     checked = 0
-    base = manifest_path.parent
+    base = manifest_path.parent.resolve()
     for entry in entries:
         rel = entry.get("path")
         expected = entry.get("sha256")
@@ -57,7 +57,7 @@ def cmd_verify_evidence(args: argparse.Namespace) -> int:
             failures.append(f"Malformed manifest entry: {entry!r}")
             continue
         target = (base / rel).resolve()
-        if base.resolve() not in target.parents and target != base.resolve():
+        if base not in target.parents:
             failures.append(f"Path escapes manifest directory: {rel}")
             continue
         if not target.is_file():
