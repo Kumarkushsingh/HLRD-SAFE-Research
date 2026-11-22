@@ -61,18 +61,30 @@ hlrd-safe audit-ablation-source \
 ```
 
 This command reads ZIP members directly, never extracts or executes archived
-Python, and checks the actual endpoint and review-state bindings. It now also
-checks both archive SHA-256 values, sizes and entry counts against the recovery
-report, then compares every one of the 946 study files and 2,483 engine-export
-files against the sharded SHA-256 inventories committed in this repository.
-The 432 expected runtime source/configuration files are separately reconciled
-against the 434-file qualification manifest, preserving the two labelled local
-export omissions. The earlier
+Python, and checks the actual endpoint and review-state bindings. It also checks
+both archive SHA-256 values, sizes and entry counts against the recovery report,
+then compares every one of the 946 study files and 2,483 engine-export files
+against the sharded SHA-256 inventories committed in this repository. The 432
+expected runtime source/configuration files are separately reconciled against
+the 434-file qualification manifest, preserving the two labelled local export
+omissions.
+
+The current CI run verifies the published 119-file assessment group and restores
+the 438-file engine group from the pinned asset. It does not have the two
+original raw ZIPs in the repository checkout, so it does not invoke the full
+archive-to-inventory command; re-run that command locally when those ZIPs are
+available. The previous full-source inspection remains recorded in
+evidence/ablation_recovery/report.json. The earlier
 `audit-ablation` command continues to describe the smaller published assessment
 export; that export alone lacks the parent-state records now supplied by the
 full launcher ZIP.
 
 The 946 study-file inventory is in `evidence/ablation_recovery/study_inventory.json`.
+The CI workflow also creates a blinded assessor handoff containing the 58
+formulation artifacts and 58 matching templates only. See
+[assessment handoff instructions](ABLATION_ASSESSMENT_HANDOFF.md) and the
+[latest Actions run](https://github.com/Singhkrkush/HLRD-SAFE-Research/actions/runs/44982610667);
+the uploaded artifact is retained for 90 days.
 Full raw study bodies and all original engine-export files have **not** been
 added to the older release ZIP or replaced its pinned assets. The original
 uploaded archives remain necessary for the full-study command above; distributing
