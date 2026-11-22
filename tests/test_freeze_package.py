@@ -104,7 +104,7 @@ class EvidenceRightsAndCitationTests(unittest.TestCase):
         self.assertEqual(rights['status'], 'SOFTWARE_APPROVED_EVIDENCE_TERMS_PENDING')
         self.assertFalse(rights['provided_details']['public_evidence_distribution_approved'])
         policy = (ROOT / 'docs/EVIDENCE_RIGHTS.md').read_text(encoding='utf-8').lower()
-        self.assertIn('does not place every file', policy)
+        self.assertIn('place every file in the research repository', policy)
         self.assertIn('no separate evidence licence', policy)
         self.assertIn('hashes establish byte identity, not copyright ownership', policy)
 
