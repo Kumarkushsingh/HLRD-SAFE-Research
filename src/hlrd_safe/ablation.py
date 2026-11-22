@@ -109,6 +109,70 @@ def audit_records(files):
                 total_measured_tokens=None, provider_calls=0, solver_runs=0)
 
 
+
+def audit_assessment_summary(summary):
+    """Validate the published aggregate mathematical-assessment summary."""
+    expected = {
+        'A0': (21, 3, 3, 27),
+        'A1': (21, 3, 3, 0),
+        'A2': (27, 0, 0, 24),
+        'A2plus': (27, 0, 0, 25),
+        'A3': (27, 0, 0, 27),
+    }
+    def require(condition, message):
+        if not condition:
+            raise ValueError('ABLATION_ASSESSMENT_SUMMARY_' + message)
+
+    require(summary.get('assessment_status') == 'COMPLETE', 'NOT_COMPLETE')
+    require(summary.get('distinct_formulation_artifacts') == 58, 'ARTIFACT_COUNT')
+    require(summary.get('initial_candidates') == 27 and summary.get('branch_evaluations') == 135,
+            'PAIRED_DESIGN_COUNTS')
+    dispositions = summary.get('assessment_dispositions', {})
+    require(dispositions == {'valid': 52, 'invalid': 3, 'representation_unresolved': 3},
+            'DISPOSITION_COUNTS')
+    require(sum(dispositions.values()) == 58, 'DISPOSITION_TOTAL')
+    rows = {row.get('branch'): row for row in summary.get('branches', [])}
+    require(set(rows) == set(expected) and len(summary.get('branches', [])) == 5,
+            'BRANCH_COVERAGE')
+    for branch, (valid, invalid, unresolved, accepted) in expected.items():
+        row = rows[branch]
+        require(row.get('evaluations') == 27 and
+                row.get('mathematically_valid') == valid and
+                row.get('invalid') == invalid and
+                row.get('representation_unresolved') == unresolved and
+                row.get('operationally_accepted') == accepted,
+                'BRANCH_COUNTS:' + branch)
+    assessor = summary.get('assessor', {})
+    require(assessor.get('role') == 'author' and
+            assessor.get('same_person_as_A3_reviewer') is True and
+            assessor.get('independent_assessment') is False,
+            'ASSESSOR_INDEPENDENCE')
+    require(summary.get('solver_feasibility_evaluated') is False, 'SOLVER_SCOPE')
+    a3 = summary.get('A3_review', {})
+    require(a3.get('approval_only') == 24 and
+            a3.get('representation_only_revisions') == 3 and
+            a3.get('mathematical_content_changed_in_revisions') == 0 and
+            a3.get('unresolved_A2plus_cases_resolved') == 2,
+            'A3_REVIEW_COUNTS')
+    usage = summary.get('token_usage', {})
+    require(usage.get('usage_complete') is False and
+            usage.get('total_measured_tokens') is None,
+            'USAGE_SCOPE')
+    return {
+        'mathematical_adjudication': 'COMPLETE_58_AUTHOR_ASSESSMENTS',
+        'assessment_summary_status': 'PASS',
+        'assessment_summary_scope': 'AGGREGATE_COUNTS_ONLY_PER_ARTIFACT_VERDICT_LINKAGE_NOT_IMPORTED',
+        'distinct_formulation_artifacts_assessed': 58,
+        'assessor_independent': False,
+        'solver_feasibility_evaluated': False,
+        'branch_mathematical_counts': {
+            branch: {'valid': rows[branch]['mathematically_valid'],
+                     'invalid': rows[branch]['invalid'],
+                     'representation_unresolved': rows[branch]['representation_unresolved']}
+            for branch in expected
+        },
+    }
+
 def audit_ablation(root):
     doc = catalog(root)
     pack = root / safe_relative(doc['pack'])
@@ -129,4 +193,11 @@ def audit_ablation(root):
             files[path] = raw
     result = audit_records(files)
     result['verified_assessment_files'] = len(files)
+    # The archived 119-file assessment export is the historical blank-template
+    # handoff. Current completed outcomes are stored separately as an aggregate.
+    historical_status = result['mathematical_adjudication']
+    summary_path = root / 'results/published/ablation/mathematical_assessment_summary.json'
+    summary = json.loads(summary_path.read_text(encoding='utf-8'))
+    result.update(audit_assessment_summary(summary))
+    result['historical_export_mathematical_status'] = historical_status
     return result

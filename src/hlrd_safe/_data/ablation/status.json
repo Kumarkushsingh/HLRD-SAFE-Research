@@ -1,7 +1,10 @@
 {
-  "status": "BRANCHES_COMPLETE_AUDIT_PENDING",
-  "adjudication_pending_artifacts": 58,
-  "initials": 27,
+  "status": "MATHEMATICAL_ASSESSMENTS_COMPLETE",
+  "assessment_status": "COMPLETE",
+  "adjudication_pending_artifacts": 0,
+  "distinct_formulation_artifacts_assessed": 58,
+  "mathematical_adjudications": 58,
+  "initial_candidates": 27,
   "completed_branches": {
     "A0": 27,
     "A1": 27,
@@ -9,7 +12,47 @@
     "A2plus": 27,
     "A3": 27
   },
-  "evaluable_initials": 27,
+  "branch_evaluations": 135,
+  "branch_math_counts": {
+    "A0": {
+      "valid": 21,
+      "invalid": 3,
+      "representation_unresolved": 3
+    },
+    "A1": {
+      "valid": 21,
+      "invalid": 3,
+      "representation_unresolved": 3
+    },
+    "A2": {
+      "valid": 27,
+      "invalid": 0,
+      "representation_unresolved": 0
+    },
+    "A2plus": {
+      "valid": 27,
+      "invalid": 0,
+      "representation_unresolved": 0
+    },
+    "A3": {
+      "valid": 27,
+      "invalid": 0,
+      "representation_unresolved": 0
+    }
+  },
+  "branch_operational_acceptance": {
+    "A0": "27/27",
+    "A1": "0/27",
+    "A2": "24/27",
+    "A2plus": "25/27",
+    "A3": "27/27"
+  },
+  "assessor": {
+    "role": "author",
+    "same_person_as_A3_reviewer": true,
+    "independent": false
+  },
+  "solver_feasibility_evaluated": false,
   "usage_ledger": {
     "logical_call_envelopes": 101,
     "observed_provider_attempts": 102,
@@ -23,7 +66,7 @@
     "conservative_accounted_tokens": 1567617,
     "token_ceiling": 2100000
   },
-  "mathematical_adjudications": 0,
   "code_generation_runs": 0,
-  "solver_runs": 0
+  "solver_runs": 0,
+  "note": "All 58 formulation assessments are complete. Three REPRESENTATION_UNRESOLVED verdicts are completed assessment outcomes, not pending reviews. Assessment was performed by the author, who also conducted A3 review; it was not independent. Solver feasibility was not evaluated."
 }

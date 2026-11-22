@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from hlrd_safe.ablation import audit_records, BRANCHES
+from hlrd_safe.ablation import audit_records, audit_assessment_summary, BRANCHES
 
 
 def encoded(value):
@@ -143,3 +143,53 @@ class SourceCollectorTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'incomplete launcher'):
                 self.collector()(folder, out)
             self.assertFalse(out.exists())
+
+
+class CompletedAssessmentSummaryTests(unittest.TestCase):
+    @staticmethod
+    def summary():
+        branches = [
+            ('A0', 21, 3, 3, 27),
+            ('A1', 21, 3, 3, 0),
+            ('A2', 27, 0, 0, 24),
+            ('A2plus', 27, 0, 0, 25),
+            ('A3', 27, 0, 0, 27),
+        ]
+        return {
+            'assessment_status': 'COMPLETE',
+            'distinct_formulation_artifacts': 58,
+            'initial_candidates': 27,
+            'branch_evaluations': 135,
+            'assessment_dispositions': {'valid': 52, 'invalid': 3, 'representation_unresolved': 3},
+            'branches': [
+                {'branch': b, 'evaluations': 27, 'mathematically_valid': v,
+                 'invalid': i, 'representation_unresolved': u,
+                 'operationally_accepted': a}
+                for b, v, i, u, a in branches
+            ],
+            'assessor': {'role': 'author', 'same_person_as_A3_reviewer': True,
+                         'independent_assessment': False},
+            'solver_feasibility_evaluated': False,
+            'A3_review': {'approval_only': 24, 'representation_only_revisions': 3,
+                          'mathematical_content_changed_in_revisions': 0,
+                          'unresolved_A2plus_cases_resolved': 2},
+            'token_usage': {'usage_complete': False, 'total_measured_tokens': None},
+        }
+
+    def test_accepts_completed_assessment_counts_and_scope(self):
+        result = audit_assessment_summary(self.summary())
+        self.assertEqual(result['mathematical_adjudication'], 'COMPLETE_58_AUTHOR_ASSESSMENTS')
+        self.assertFalse(result['assessor_independent'])
+        self.assertFalse(result['solver_feasibility_evaluated'])
+
+    def test_rejects_pending_or_inconsistent_branch_counts(self):
+        summary = self.summary()
+        summary['branches'][2]['mathematically_valid'] = 26
+        with self.assertRaisesRegex(ValueError, 'BRANCH_COUNTS:A2'):
+            audit_assessment_summary(summary)
+
+    def test_rejects_false_independence_claim(self):
+        summary = self.summary()
+        summary['assessor']['independent_assessment'] = True
+        with self.assertRaisesRegex(ValueError, 'ASSESSOR_INDEPENDENCE'):
+            audit_assessment_summary(summary)
