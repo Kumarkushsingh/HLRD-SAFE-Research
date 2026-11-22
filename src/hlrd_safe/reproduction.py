@@ -44,7 +44,7 @@ def reproduce(destination):
         b'M1 reconciled includes three S4 replacements. M2 includes 30 carried results.\n'
         b'Ablation: branches.csv is the immutable pre-assessment export; adjudicated_branches.csv links completed author verdicts.\n'
         b'The 58 original sealed assessment JSON files and their archive provenance are included under ablation_adjudications/.\n'
-        b'ablation_status.json is the historical pre-adjudication snapshot; mathematical_assessment_summary.json is the completed assessment summary.\n'
+        b'ablation_status.json is the historical pre-adjudication snapshot; ablation_mathematical_assessment_summary.json is the completed assessment summary.\n'
         b'The assessments are not independent and do not evaluate solver feasibility.\n'
         b'Original numeric values are retained; this is descriptive regeneration, not fresh replication.\n'
     )
