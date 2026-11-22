@@ -18,9 +18,15 @@
         "institutional_confirmation_pending": true,
         "software_licence": "MIT",
         "licence_guidance_requested": false,
-        "evidence_terms": null,
+        "evidence_terms": "NO_SEPARATE_EVIDENCE_LICENCE_APPROVED_PENDING_RIGHTS_REVIEW; no public redistribution grant is made by the software MIT licence.",
         "ownership_status": "AUTHOR_CONFIRMED_IN_CHAT",
-        "ownership_confirmation": "Author confirmed that the software belongs to Kumar Kush Singh."
+        "ownership_confirmation": "Author confirmed that the software belongs to Kumar Kush Singh.",
+        "evidence_licence_or_terms": "No separate evidence licence or public redistribution terms have been approved. Maintain private access pending item-level rights review.",
+        "historical_and_third_party_rights_scope": "The MIT approval applies only to HLRD-SAFE software and associated material for which Kumar Kush Singh has the relevant rights. It does not blanket-license historical source archives, prompts, provider responses, generated artifacts, run records, usage receipts, assessment uploads, datasets, manuscript content, or third-party material. Preserve original notices and upstream terms; Gurobi remains separately licensed and is not redistributed.",
+        "evidence_rights_record": "docs/EVIDENCE_RIGHTS.md",
+        "repository_visibility": "PRIVATE",
+        "public_evidence_distribution_approved": false,
+        "rights_review_status": "DOCUMENTED_PENDING_AUTHOR_REVIEW"
       },
       "software_licence_decision": {
         "status": "APPROVED",
@@ -65,7 +71,21 @@
         "software_authors_in_order": [
           "Kumar Kush Singh"
         ],
-        "authorship_role_decision": "Kumar Kush Singh: paper author and sole software author. Rony Mitra: paper co-author; not listed as a software author."
+        "authorship_role_decision": "Kumar Kush Singh: paper author and sole software author. Rony Mitra: paper co-author; not listed as a software author.",
+        "software_title": "HLRD-SAFE Research",
+        "software_package_name": "hlrd-safe-research",
+        "software_version": "0.1.0",
+        "software_version_source": "pyproject.toml [project].version and CITATION.cff version",
+        "software_citation_file": "CITATION.cff",
+        "current_review_prerelease_tag": "v0.1.0-phase1-review",
+        "current_review_prerelease_visibility": "Private prerelease in the private repository; not the final release.",
+        "final_release_tag": null,
+        "final_release_date": null,
+        "software_doi": null,
+        "paper_citation_status": "Manuscript in preparation; no published paper DOI has been assigned.",
+        "paper_doi": null,
+        "paper_doi_status": "Not assigned",
+        "citation_metadata_status": "Prepared from the current repository metadata and the author-approved author lists; final release identifier/date and any DOI remain pending."
       }
     },
     {
