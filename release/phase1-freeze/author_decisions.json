@@ -19,7 +19,8 @@
         "software_licence": null,
         "licence_guidance_requested": true,
         "evidence_terms": null,
-        "ownership_status": "AUTHOR_REPORTED_NOT_INSTITUTIONALLY_CONFIRMED"
+        "ownership_status": "AUTHOR_CONFIRMED_IN_CHAT",
+        "ownership_confirmation": "Author confirmed that the software belongs to Kumar Kush Singh."
       }
     },
     {
