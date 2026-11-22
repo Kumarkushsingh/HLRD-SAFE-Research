@@ -62,7 +62,7 @@ def audit_adjudications(records, original_rows, completed_rows, formulation_hash
 
 
 def audit_adjudication_provenance(records, provenance, raw_files):
-    """Bind packaged raw JSON records to the uploaded ZIP and sealed payloads."""
+    """Bind packaged raw JSON records to recorded ZIP metadata and sealed payloads."""
     def require(ok, reason):
         if not ok:
             raise ValueError('ADJUDICATION_PROVENANCE_' + reason)
@@ -98,6 +98,7 @@ def audit_adjudication_provenance(records, provenance, raw_files):
         seen.add(key)
     require(seen == set(by_hash), 'FORMULATION_COVERAGE')
     return dict(original_assessment_archive=provenance['source_archive'],
-                original_assessment_archive_sha256=source_digest,
-                original_assessment_archive_crc='PASS',
+                original_assessment_archive_sha256_recorded=source_digest,
+                original_assessment_archive_crc_recorded='PASS',
+                original_assessment_archive_bytes_rechecked=False,
                 raw_assessment_records_verified=58)
