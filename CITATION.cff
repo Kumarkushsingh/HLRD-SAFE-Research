@@ -1,7 +1,9 @@
 cff-version: 1.2.0
-message: "Provisional software metadata. Replace with the approved paper citation before public release."
+message: "If you use this software, please cite it as follows."
 title: "HLRD-SAFE Research"
 type: software
+authors:
+  - family-names: Singh
+    given-names: Kumar Kush
 version: 0.1.0
-date-released: 2026-11-22
 abstract: "Source-preserving offline reproduction foundation for HLRD scientific experiments."

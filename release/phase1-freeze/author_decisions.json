@@ -34,8 +34,17 @@
     {
       "id": "citation",
       "topic": "Author and citation metadata",
-      "status": "PENDING_AUTHOR_DECISION",
-      "approved_value": null,
+      "status": "AUTHOR_LISTS_APPROVED_METADATA_PENDING",
+      "approved_value": {
+        "paper_authors_in_order": [
+          "Kumar Kush Singh",
+          "Rony Mitra"
+        ],
+        "software_authors_in_order": [
+          "Kumar Kush Singh"
+        ],
+        "note": "Kumar Kush Singh is listed as an author of both the research paper and the software. Rony Mitra is listed as a co-author of the research paper only."
+      },
       "required_fields": [
         "approved_author_list",
         "software_title",
@@ -52,7 +61,11 @@
         "paper_status": "Manuscript in preparation",
         "doi": null,
         "doi_status": "Not assigned yet",
-        "software_title_and_release_metadata": "Pending final software citation review"
+        "software_title_and_release_metadata": "Software author list confirmed; remaining citation/release metadata pending.",
+        "software_authors_in_order": [
+          "Kumar Kush Singh"
+        ],
+        "authorship_role_decision": "Kumar Kush Singh: paper author and sole software author. Rony Mitra: paper co-author; not listed as a software author."
       }
     },
     {
@@ -89,7 +102,7 @@
         "view": "reconciled",
         "validated_feasible": 51,
         "cases": 54,
-        "display_name": "M1 \u2014 LLM + Verification & Repair",
+        "display_name": "M1 — LLM + Verification & Repair",
         "historical_original": "Preserve for audit only; do not display as a second primary system",
         "approval_basis": "Explicit author request to show only final 51/54 and update GitHub. This is not final-freeze or merge approval."
       }

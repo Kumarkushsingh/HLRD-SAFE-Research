@@ -59,6 +59,7 @@ class AuthorMetadataTests(unittest.TestCase):
         self.assertIn('LICENSE', report['authorized_metadata_updates'])
         self.assertIn('pyproject.toml', report['authorized_metadata_updates'])
         self.assertIn('src/hlrd_safe/reproduction.py', report['authorized_metadata_updates'])
+        self.assertIn('CITATION.cff', report['authorized_metadata_updates'])
 
     def test_executable_source_override_refused(self):
         with self.assertRaisesRegex(ValueError, 'UNAUTHORIZED_BASELINE_UPDATE'):
@@ -80,3 +81,15 @@ class PrimaryReportingApprovalTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'UNAUTHORIZED_BASELINE_UPDATE'):
             module.apply_author_metadata([], [dict(path='results/published/M1/cases.jsonl',
                 reason='AUTHOR_APPROVED_PRIMARY_M1_REPORTING')], [])
+
+
+class SoftwareAuthorshipTests(unittest.TestCase):
+    def test_software_citation_lists_kumar_kush_singh_only(self):
+        citation = (ROOT / 'CITATION.cff').read_text(encoding='utf-8')
+        self.assertIn('family-names: Singh', citation)
+        self.assertIn('given-names: Kumar Kush', citation)
+        self.assertNotIn('Rony Mitra', citation)
+        decisions = json.loads((ROOT / 'release/phase1-freeze/author_decisions.json').read_text(encoding='utf-8'))
+        record = next(d for d in decisions['decisions'] if d['id'] == 'citation')
+        self.assertEqual(record['approved_value']['paper_authors_in_order'], ['Kumar Kush Singh', 'Rony Mitra'])
+        self.assertEqual(record['approved_value']['software_authors_in_order'], ['Kumar Kush Singh'])

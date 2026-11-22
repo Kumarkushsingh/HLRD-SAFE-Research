@@ -161,6 +161,17 @@
         "sha256": "552417ecb2a3746c41427790af14ae174cccef3214a731ee294e9aa59856f752",
         "git_blob_sha": "d08f6c640f43c9f4e6289a526355e51ac4f47ef6"
       }
+    },
+    {
+      "path": "CITATION.cff",
+      "reason": "AUTHOR_APPROVED_SOFTWARE_AUTHORSHIP",
+      "baseline_sha256": "48826ada17f6ce78d8a0a868b557bd7ea462a2602aed0cea6069c4368a00f7c8",
+      "replacement": {
+        "path": "CITATION.cff",
+        "size_bytes": 297,
+        "sha256": "e4ae7cd89bbcd610cf4ffcd652e708f517425aebcefce3a4c38d5cdd7696de12",
+        "git_blob_sha": "4c210aeeb24f7816fdcf3ac4ad02fe9de5d3ae31"
+      }
     }
   ]
 }
