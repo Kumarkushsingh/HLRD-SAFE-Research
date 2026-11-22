@@ -52,3 +52,39 @@ recovery](ABLATION_AUDIT.md)). All 58 formulation artifacts remain pending
 mathematical adjudication, and the usage ledger remains incomplete. The 434-file
 active engine is restorable from existing evidence objects; the original
 launcher and engine export are also distributed in the versioned release bundle.
+
+
+## Release-bundle CI qualification
+
+The published source-bundle verification is implemented and passed on commit
+`478e3b498e60987169b5e1d44205204ecb8ed113`. Both the push workflow
+[44987857860](https://github.com/Singhkrkush/HLRD-SAFE-Research/actions/runs/44987857860)
+and pull-request workflow
+[44987861597](https://github.com/Singhkrkush/HLRD-SAFE-Research/actions/runs/44987861597)
+completed successfully with all seven jobs passing. The portable package matrix
+covers Ubuntu/Python 3.10–3.13, Windows/Python 3.12 and macOS/Python 3.12;
+the suite contains 44 tests.
+
+The published-evidence job downloaded the pinned release bundle and checksum
+sidecar, verified the sidecar and outer ZIP, and checked all four embedded
+source archives against the committed recovery report (byte sizes, SHA-256,
+entry counts and CRC). It then passed the full read-only archive-to-inventory
+audit:
+
+- 535 sealed study records and 135 branch endpoints verified;
+- 54 A2 fork-parent states rederived from stored state;
+- 24 recorded approval-only cases and three representation-revision cases;
+- all 946 study files and 2,483 engine-export files matched the committed
+  sharded SHA-256 inventories;
+- all four source archives passed the metadata and CRC checks;
+- the 438-file active historical engine/test-support restoration passed.
+
+The same job materialized and uploaded a blinded assessment handoff containing
+58 distinct formulation artifacts, 58 matching blank templates and a README
+(117 files total). Artifact:
+[14740606882](https://github.com/Singhkrkush/HLRD-SAFE-Research/actions/runs/44987861597/artifacts/14740606882).
+
+This is a successful offline stored-byte and recorded-binding qualification.
+It did not execute historical source, make provider calls or run a solver.
+Mathematical adjudication of all 58 formulations remains pending; recorded
+operational approvals do not establish mathematical validity.
