@@ -8,7 +8,7 @@ from ..evidence import repository_root, verify_evidence, materialize
 from ..reproduction import reproduce
 from ..replay import replay_published
 from ..case_export import export_case, verify_case_export
-from ..ablation import audit_ablation
+from ..ablation import audit_ablation, audit_packaged_adjudications
 from ..ablation_source import audit_archives
 
 
@@ -67,7 +67,8 @@ def build_parser():
     )
     verify_export.add_argument("--archive", required=True)
 
-    ablation = sub.add_parser("audit-ablation", help="Check recorded paired-ablation evidence; no mathematical adjudication or execution.")
+    adjudication = sub.add_parser("audit-adjudications", help="Verify all packaged sealed assessments, branch links and source provenance.")
+    ablation = sub.add_parser("audit-ablation", help="Verify the historical handoff and completed paired-ablation assessments; no experiment or solver execution.")
     ablation.add_argument("--repository")
 
     source = sub.add_parser("audit-ablation-source", help="Verify recovered launcher/study and engine ZIPs without executing them.")
@@ -128,6 +129,8 @@ def main(argv=None):
             result = replay_published(repository_root(args.repository))
         elif args.command == "audit-ablation-source":
             result = audit_archives(args.launcher_archive, args.engine_archive, args.repository)
+        elif args.command == "audit-adjudications":
+            result = audit_packaged_adjudications(data_root().joinpath("ablation"))
         elif args.command == "audit-ablation":
             result = audit_ablation(repository_root(args.repository))
         elif args.command == "verify-evidence":
