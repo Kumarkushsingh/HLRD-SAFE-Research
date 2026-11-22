@@ -3,7 +3,7 @@ import json
 import platform
 import sys
 from .. import __version__
-from ..registry import load_results, policies
+from ..registry import load_results, policies, data_root
 from ..evidence import repository_root, verify_evidence, materialize
 from ..reproduction import reproduce
 from ..replay import replay_published
