@@ -53,6 +53,8 @@ class CompletedVerdictLinkTests(unittest.TestCase):
     def test_installed_package_audits_all_raw_records_and_provenance(self):
         result = audit_packaged_adjudications(data_root().joinpath('ablation'))
         self.assertEqual(result['raw_assessment_records_verified'], 58)
+        self.assertEqual(result['original_assessment_archive_crc_recorded'], 'PASS')
+        self.assertFalse(result['original_assessment_archive_bytes_rechecked'])
         self.assertEqual(result['mathematical_adjudication'], 'COMPLETE_58_AUTHOR_ASSESSMENTS')
         self.assertFalse(result['assessor_independent'])
         self.assertFalse(result['solver_feasibility_evaluated'])
