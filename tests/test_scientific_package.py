@@ -34,7 +34,8 @@ class ScientificPackageTests(unittest.TestCase):
     def test_deterministic_regeneration(self):
         with tempfile.TemporaryDirectory() as t:
             a=Path(t)/'a';b=Path(t)/'b';reproduce(a);reproduce(b)
-            self.assertEqual({p.name:p.read_bytes() for p in a.iterdir()},{p.name:p.read_bytes() for p in b.iterdir()})
+            snapshot = lambda root: {p.relative_to(root).as_posix(): p.read_bytes() for p in root.rglob('*') if p.is_file()}
+            self.assertEqual(snapshot(a), snapshot(b))
             self.assertNotIn(b'\r', (a / 'README.md').read_bytes())
             with self.assertRaisesRegex(ValueError,'DESTINATION_EXISTS'):reproduce(a)
 
@@ -55,6 +56,23 @@ class ScientificPackageTests(unittest.TestCase):
                         records = list(csv.DictReader(cases))
                     self.assertEqual(len(records), 54)
                     self.assertEqual(sum(row['validated_feasible'] == 'True' for row in records), feasible)
+    def test_regenerated_adjudication_bundle_preserves_raw_records_and_provenance(self):
+        import hashlib
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / 'results'
+            reproduce(output)
+            provenance = json.loads((output / 'ablation_adjudication_provenance.json').read_text(encoding='utf-8'))
+            records = list((output / 'ablation_adjudications').glob('*.json'))
+            self.assertEqual(len(records), 58)
+            self.assertEqual(len(provenance['records']), 58)
+            for row in provenance['records']:
+                name = row['path'].rsplit('/', 1)[-1]
+                raw = (output / 'ablation_adjudications' / name).read_bytes()
+                self.assertEqual(hashlib.sha256(raw).hexdigest(), row['sha256'])
+                item = json.loads(raw.decode('utf-8'))
+                self.assertEqual(item['sha256'], row['sealed_payload_sha256'])
+            self.assertIn(b'historical pre-adjudication snapshot', (output / 'README.md').read_bytes())
+
     def test_manifest_paths_reject_escape(self):
         for path in ('../escape','/tmp/x','C:/x','a\\b','a/../../b',''):
             with self.subTest(path=path),self.assertRaises(ValueError):safe_relative(path)
