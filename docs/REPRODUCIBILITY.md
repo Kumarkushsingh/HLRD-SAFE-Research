@@ -23,6 +23,10 @@ The installed wheel also contains all 58 original sealed assessment JSON files
 and the source-archive provenance. Run `hlrd-safe audit-adjudications` from
 any working directory to verify their seals, raw-file hashes, 135 branch links
 and aggregate counts without requiring the full historical evidence ZIP.
+This package-only command checks the recorded source-ZIP identity and CRC
+metadata; it does not reopen that original ZIP. The full `audit-ablation`
+command in a source checkout additionally verifies the pinned evidence asset
+and its archived assessment objects.
 
 For full stored evidence, install the matching published-evidence.zip asset in
 artifacts/. Run hlrd-safe replay-evidence --suite published; it verifies stored
