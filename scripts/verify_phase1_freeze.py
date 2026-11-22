@@ -53,12 +53,18 @@ def apply_author_metadata(rows, updates, decisions):
     seen = set()
     approval = next((d.get('software_licence_decision', {}) for d in decisions
                      if d['id'] == 'licence_and_rights'), {})
+    reporting = next((d.get('primary_m1_reporting_decision', {}) for d in decisions if d['id'] == 'final_freeze'), {})
+    report_paths = {'README.md', 'src/hlrd_safe/reproduction.py', 'tests/test_scientific_package.py', 'docs/REPRODUCIBILITY.md', 'results/published/README.md'}
     for update in updates:
         path = update['path']
-        if path not in {'LICENSE', 'pyproject.toml'} or path in seen or path not in expected:
+        reason = update['reason']
+        allowed = {'LICENSE', 'pyproject.toml'} if reason == 'AUTHOR_APPROVED_SOFTWARE_LICENCE' else report_paths if reason == 'AUTHOR_APPROVED_PRIMARY_M1_REPORTING' else set()
+        if path not in allowed or path in seen or path not in expected:
             raise ValueError('UNAUTHORIZED_BASELINE_UPDATE')
-        if update['reason'] != 'AUTHOR_APPROVED_SOFTWARE_LICENCE' or approval.get('status') != 'APPROVED' or approval.get('licence') != 'MIT' or not approval.get('rights_holder'):
+        if reason == 'AUTHOR_APPROVED_SOFTWARE_LICENCE' and (approval.get('status') != 'APPROVED' or approval.get('licence') != 'MIT' or not approval.get('rights_holder')):
             raise ValueError('SOFTWARE_LICENCE_APPROVAL_MISSING')
+        if reason == 'AUTHOR_APPROVED_PRIMARY_M1_REPORTING' and (reporting.get('status') != 'APPROVED' or reporting.get('system') != 'M1' or reporting.get('view') != 'reconciled' or reporting.get('validated_feasible') != 51):
+            raise ValueError('PRIMARY_M1_REPORTING_APPROVAL_MISSING')
         if update['baseline_sha256'] != expected[path]['sha256'] or update['replacement']['path'] != path:
             raise ValueError('BASELINE_UPDATE_BINDING_MISMATCH')
         expected[path] = update['replacement']

@@ -10,7 +10,8 @@ For a wheel-based review, run python -m pip install . from the checkout, then
 run hlrd-safe doctor and hlrd-safe reproduce-results from another directory.
 The installed package includes the data needed by both commands.
 
-The output contains four 54-case CSV views, a system summary, scenario summary,
+The main output contains three 54-case CSVs (M0, final M1 and M2), a three-system
+summary, scenario summary,
 descriptive SVG, the immutable pre-assessment ablation export, the separate
 adjudicated branch CSV, the completed summary, all 58 original sealed assessment
 JSON files and the archive provenance. The copied ablation_status.json is the historical
@@ -66,3 +67,8 @@ replace published records.
 
 The source-to-system entry points and original policies are documented in
 historical/SOURCE_MAP.md, configs/systems/ and prompts/published/.
+
+M1 is displayed once as LLM + Verification & Repair, using the final 51/54
+dataset. The original M1 CSV is exported under `historical/` for provenance,
+not as a second system in the main comparison. Explicit `--view original`
+remains available for audits.

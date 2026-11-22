@@ -1,6 +1,9 @@
-# Canonical reporting views
+# Primary results and historical audit records
 
-M0, M1 original, M1 S4-reconciled and M2 each have 54 logical case rows. These are
+The primary comparison displays M0, M1 — LLM + Verification & Repair (51/54),
+and M2. M1 uses the final reconciled dataset. The original M1 records remain
+archived for audit and are not displayed as another primary system. Each
+archived view has 54 logical case rows. These are
 normalized exports of actual run-result JSON, not synthesized aggregate rows.
 Each row retains its original result-entry path and exact raw-result SHA-256.
 Complete original run records remain in the separate evidence asset.

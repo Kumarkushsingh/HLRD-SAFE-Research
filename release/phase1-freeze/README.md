@@ -86,5 +86,15 @@ qualified checks and obtain explicit merge approval. The public website and
 local/hosted laboratories remain later phases.
 
 The baseline inventory is never rewritten to make a later licence appear
-historical. Only the explicitly bound licence/packaging updates are accepted by
-the verifier; executable source and evidence overrides are refused.
+historical. Only explicitly bound licence/packaging and primary-reporting changes are
+accepted by the verifier; historical scientific source and evidence overrides
+are refused.
+
+## Author-approved primary M1 presentation
+
+The main comparison now shows three systems, with one M1 row: LLM +
+Verification & Repair, 51/54. Original M1 endpoints remain in explicit audit
+views and the regenerated `historical/` folder. The manifest records the
+authorized reporting-only code, tests and documentation changes against the
+unchanged baseline inventory. No historical result, scientific engine or
+acceptance policy is changed. This does not approve the final freeze or merge.

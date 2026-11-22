@@ -106,6 +106,61 @@
         "sha256": "1edb530821530443057668ccc58e9aa71d83d25e246a92384bc01e07e1dec513",
         "git_blob_sha": "80506fb48d3a208d88ac24e787097369162a7e26"
       }
+    },
+    {
+      "path": "README.md",
+      "reason": "AUTHOR_APPROVED_PRIMARY_M1_REPORTING",
+      "baseline_sha256": "7a89b3d03b948805530e70308fdc3c28106df5cc88ec821d893d2118209c4c49",
+      "replacement": {
+        "path": "README.md",
+        "size_bytes": 5292,
+        "sha256": "27a2576b614fb5ada90396933873fdf24e85657d49fa81a1200b0e2588c7cd7a",
+        "git_blob_sha": "b9a2e17b39fdabd9ed73e684080054a70e10d859"
+      }
+    },
+    {
+      "path": "src/hlrd_safe/reproduction.py",
+      "reason": "AUTHOR_APPROVED_PRIMARY_M1_REPORTING",
+      "baseline_sha256": "bf4fd7929805e57775eb23508fe4918752ab1e76be10ae53e460a3a25b0166bb",
+      "replacement": {
+        "path": "src/hlrd_safe/reproduction.py",
+        "size_bytes": 5120,
+        "sha256": "288c3c46aedc4ad2e1c02d43518e45704722d23d8e6c2389a003e29fc1ff10c9",
+        "git_blob_sha": "dca262e41927baed2bf994efc0ac573154d2c2d7"
+      }
+    },
+    {
+      "path": "tests/test_scientific_package.py",
+      "reason": "AUTHOR_APPROVED_PRIMARY_M1_REPORTING",
+      "baseline_sha256": "a4874816295b5777152b98bc6bbac4b8e248650fd3cc20ab6cc7a1b3accbc34f",
+      "replacement": {
+        "path": "tests/test_scientific_package.py",
+        "size_bytes": 7806,
+        "sha256": "12ce73b213a31f400bfed1d91d7173e8c283d9c9ecf6edf93041f2344e38bdd1",
+        "git_blob_sha": "8572589eaf1e4e49f20afd5c612bf04e28c14124"
+      }
+    },
+    {
+      "path": "docs/REPRODUCIBILITY.md",
+      "reason": "AUTHOR_APPROVED_PRIMARY_M1_REPORTING",
+      "baseline_sha256": "ca4609e0ea7f9efa2ca10cb08af9069fa99293f9684c6909b5a7ab9ecb5bb53f",
+      "replacement": {
+        "path": "docs/REPRODUCIBILITY.md",
+        "size_bytes": 4127,
+        "sha256": "9600403038be9f9de47256f06f2fc62551426233968e5a2f6616328d088ae725",
+        "git_blob_sha": "a94156c9278bbe2a3d36b2d3bc4885b77adaa8bd"
+      }
+    },
+    {
+      "path": "results/published/README.md",
+      "reason": "AUTHOR_APPROVED_PRIMARY_M1_REPORTING",
+      "baseline_sha256": "f290f22bcaacdfdce5d345bd8febb57eaf1207550ec5670fcc97916e86773ac4",
+      "replacement": {
+        "path": "results/published/README.md",
+        "size_bytes": 1303,
+        "sha256": "552417ecb2a3746c41427790af14ae174cccef3214a731ee294e9aa59856f752",
+        "git_blob_sha": "d08f6c640f43c9f4e6289a526355e51ac4f47ef6"
+      }
     }
   ]
 }

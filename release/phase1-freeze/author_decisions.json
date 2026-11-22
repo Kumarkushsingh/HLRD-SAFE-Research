@@ -82,7 +82,17 @@
         "final_asset_manifest",
         "review_approval_record"
       ],
-      "note": "Does not authorize merging PR #1. Merge permission is separately required."
+      "note": "Does not authorize merging PR #1. Merge permission is separately required.",
+      "primary_m1_reporting_decision": {
+        "status": "APPROVED",
+        "system": "M1",
+        "view": "reconciled",
+        "validated_feasible": 51,
+        "cases": 54,
+        "display_name": "M1 \u2014 LLM + Verification & Repair",
+        "historical_original": "Preserve for audit only; do not display as a second primary system",
+        "approval_basis": "Explicit author request to show only final 51/54 and update GitHub. This is not final-freeze or merge approval."
+      }
     }
   ],
   "decision_policy": "Draft proposals are not author approvals; no licence or citation is invented."

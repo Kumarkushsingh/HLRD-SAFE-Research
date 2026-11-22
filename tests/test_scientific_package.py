@@ -39,8 +39,8 @@ class ScientificPackageTests(unittest.TestCase):
             self.assertNotIn(b'\r', (a / 'README.md').read_bytes())
             with self.assertRaisesRegex(ValueError,'DESTINATION_EXISTS'):reproduce(a)
 
-    def test_regenerated_csvs_keep_four_reporting_views(self):
-        expected = {'M0': 0, 'M1_original': 48, 'M1_reconciled': 51, 'M2': 54}
+    def test_main_comparison_has_one_final_m1_and_preserves_history(self):
+        expected = {'M0': 0, 'M1': 51, 'M2': 54}
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / 'results'
             reproduce(output)
@@ -56,6 +56,17 @@ class ScientificPackageTests(unittest.TestCase):
                         records = list(csv.DictReader(cases))
                     self.assertEqual(len(records), 54)
                     self.assertEqual(sum(row['validated_feasible'] == 'True' for row in records), feasible)
+            with (output / 'historical/M1_original_cases.csv').open(encoding='utf-8', newline='') as cases:
+                historical = list(csv.DictReader(cases))
+            self.assertEqual(len(historical), 54)
+            self.assertEqual(sum(r['validated_feasible'] == 'True' for r in historical), 48)
+            self.assertFalse((output / 'M1_original_cases.csv').exists())
+            chart = (output / 'validated_feasible.svg').read_text(encoding='utf-8')
+            self.assertIn('51/54', chart)
+            self.assertNotIn('48/54', chart)
+            self.assertNotIn('M1_original', chart)
+            self.assertIn('M1 — LLM + Verification &amp; Repair', chart)
+
     def test_regenerated_adjudication_bundle_preserves_raw_records_and_provenance(self):
         import hashlib
         with tempfile.TemporaryDirectory() as directory:

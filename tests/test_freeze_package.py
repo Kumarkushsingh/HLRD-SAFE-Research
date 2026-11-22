@@ -56,13 +56,27 @@ class CheckoutByteTests(unittest.TestCase):
 class AuthorMetadataTests(unittest.TestCase):
     def test_real_author_licence_updates_are_explicit(self):
         report = module.verify(ROOT)
-        self.assertEqual(report['authorized_metadata_updates'], ['LICENSE', 'pyproject.toml'])
+        self.assertIn('LICENSE', report['authorized_metadata_updates'])
+        self.assertIn('pyproject.toml', report['authorized_metadata_updates'])
+        self.assertIn('src/hlrd_safe/reproduction.py', report['authorized_metadata_updates'])
 
     def test_executable_source_override_refused(self):
         with self.assertRaisesRegex(ValueError, 'UNAUTHORIZED_BASELINE_UPDATE'):
-            module.apply_author_metadata([], [dict(path='src/engine.py')], [])
+            module.apply_author_metadata([], [dict(path='src/engine.py', reason='AUTHOR_APPROVED_PRIMARY_M1_REPORTING')], [])
 
     def test_licence_change_without_approval_refused(self):
         row = dict(path='LICENSE', sha256='a'*64)
         with self.assertRaisesRegex(ValueError, 'SOFTWARE_LICENCE_APPROVAL_MISSING'):
             module.apply_author_metadata([row], [dict(path='LICENSE', reason='AUTHOR_APPROVED_SOFTWARE_LICENCE')], [])
+
+
+class PrimaryReportingApprovalTests(unittest.TestCase):
+    def test_reporting_change_requires_separate_author_approval(self):
+        with self.assertRaisesRegex(ValueError, 'PRIMARY_M1_REPORTING_APPROVAL_MISSING'):
+            module.apply_author_metadata([dict(path='README.md', sha256='a'*64)],
+                [dict(path='README.md', reason='AUTHOR_APPROVED_PRIMARY_M1_REPORTING')], [])
+
+    def test_historical_result_override_is_never_allowed(self):
+        with self.assertRaisesRegex(ValueError, 'UNAUTHORIZED_BASELINE_UPDATE'):
+            module.apply_author_metadata([], [dict(path='results/published/M1/cases.jsonl',
+                reason='AUTHOR_APPROVED_PRIMARY_M1_REPORTING')], [])
