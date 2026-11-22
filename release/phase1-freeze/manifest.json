@@ -173,5 +173,41 @@
         "git_blob_sha": "4c210aeeb24f7816fdcf3ac4ad02fe9de5d3ae31"
       }
     }
-  ]
+  ],
+  "evidence_rights_record": {
+    "path": "docs/EVIDENCE_RIGHTS.md",
+    "status": "DOCUMENTED_PENDING_AUTHOR_REVIEW",
+    "software_licence": "MIT",
+    "software_rights_holder": "Kumar Kush Singh",
+    "evidence_licence_or_terms": "NONE_APPROVED",
+    "public_evidence_distribution_approved": false,
+    "repository_visibility": "PRIVATE",
+    "note": "The software MIT grant does not blanket-license historical evidence, prompts, provider responses, generated artifacts, assessment uploads, datasets, manuscript material or third-party content. Preserve original notices and upstream terms."
+  },
+  "citation_metadata": {
+    "software_title": "HLRD-SAFE Research",
+    "software_package_name": "hlrd-safe-research",
+    "software_version": "0.1.0",
+    "software_author_list": [
+      "Kumar Kush Singh"
+    ],
+    "paper_title": "A Multi-Agent Framework for Verified Optimization Modeling of Intermodal Hub Location, Routing, and Route Dimensioning",
+    "paper_authors": [
+      "Kumar Kush Singh",
+      "Rony Mitra"
+    ],
+    "paper_status": "Manuscript in preparation",
+    "paper_doi": null,
+    "software_doi": null,
+    "current_review_prerelease_tag": "v0.1.0-phase1-review",
+    "current_review_prerelease_visibility": "PRIVATE",
+    "final_release_tag": null,
+    "final_release_date": null,
+    "status": "PREPARED_METADATA_PENDING_FINAL_AUTHOR_APPROVAL"
+  },
+  "deferred_disclosures": {
+    "usage_disclosure": "DEFERRED_BY_AUTHOR",
+    "controller_disclosure": "DEFERRED_BY_AUTHOR",
+    "note": "The proposed disclosure text remains unchanged in author_decisions.json; neither decision is approved."
+  }
 }
