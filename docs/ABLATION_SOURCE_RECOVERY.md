@@ -61,8 +61,13 @@ hlrd-safe audit-ablation-source \
 ```
 
 This command reads ZIP members directly, never extracts or executes archived
-Python, and checks the actual endpoint and review-state bindings. Archive-level
-identities should also match the recorded recovery report. The earlier
+Python, and checks the actual endpoint and review-state bindings. It now also
+checks both archive SHA-256 values, sizes and entry counts against the recovery
+report, then compares every one of the 946 study files and 2,483 engine-export
+files against the sharded SHA-256 inventories committed in this repository.
+The 432 expected runtime source/configuration files are separately reconciled
+against the 434-file qualification manifest, preserving the two labelled local
+export omissions. The earlier
 `audit-ablation` command continues to describe the smaller published assessment
 export; that export alone lacks the parent-state records now supplied by the
 full launcher ZIP.

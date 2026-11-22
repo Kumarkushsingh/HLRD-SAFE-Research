@@ -5,7 +5,7 @@ import unittest
 import zipfile
 from pathlib import Path
 from test_ablation import fixture, with_rows, encoded
-from hlrd_safe.ablation_source import canonical_hash, audit_study, read_zip
+from hlrd_safe.ablation_source import canonical_hash, audit_study, read_zip, verify_file_inventory
 
 
 def source_fixture():
@@ -88,6 +88,35 @@ class RecoveredSourceTests(unittest.TestCase):
         files = source_fixture();files['core.py'] += b'changed'
         with self.assertRaisesRegex(ValueError, 'LAUNCHER_HASH_MISMATCH'):
             audit_study(files)
+
+
+    def test_exact_inventory_matches_bytes(self):
+        raw = b"inventory-bound source"
+        rows = [dict(path="src/module.py", size_bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest())]
+        self.assertEqual(verify_file_inventory({"src/module.py": raw}, rows, "TEST"), 1)
+
+    def test_inventory_rejects_missing_and_extra_files(self):
+        raw = b"inventory-bound source"
+        rows = [dict(path="src/module.py", size_bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest())]
+        with self.assertRaisesRegex(ValueError, "TEST_FILE_SET_MISMATCH"):
+            verify_file_inventory({}, rows, "TEST")
+        with self.assertRaisesRegex(ValueError, "TEST_FILE_SET_MISMATCH"):
+            verify_file_inventory({"src/module.py": raw, "extra.py": b"x"}, rows, "TEST")
+
+    def test_inventory_rejects_same_size_hash_change(self):
+        raw = b"inventory-bound source"
+        changed = b"inventory-bound sourcf"
+        rows = [dict(path="src/module.py", size_bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest())]
+        with self.assertRaisesRegex(ValueError, "TEST_HASH_MISMATCH"):
+            verify_file_inventory({"src/module.py": changed}, rows, "TEST")
+
+    def test_launcher_archive_rejects_unexpected_root_file(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "bad.zip"
+            with zipfile.ZipFile(path, "w") as archive:
+                archive.writestr("outside.txt", "unexpected")
+            with self.assertRaisesRegex(ValueError, "ARCHIVE_PREFIX_MISMATCH"):
+                read_zip(path, "HLRD-SAFE-paired-ablation/")
 
     def test_zip_path_escape_rejected_without_extraction(self):
         with tempfile.TemporaryDirectory() as folder:

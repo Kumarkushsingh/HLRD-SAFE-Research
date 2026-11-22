@@ -73,6 +73,7 @@ def build_parser():
     source = sub.add_parser("audit-ablation-source", help="Verify recovered launcher/study and engine ZIPs without executing them.")
     source.add_argument("--launcher-archive", required=True)
     source.add_argument("--engine-archive", required=True)
+    source.add_argument("--repository", required=True)
 
     sub.add_parser("show-policies")
     return parser
@@ -126,7 +127,7 @@ def main(argv=None):
             load_results("M1", "original")
             result = replay_published(repository_root(args.repository))
         elif args.command == "audit-ablation-source":
-            result = audit_archives(args.launcher_archive, args.engine_archive)
+            result = audit_archives(args.launcher_archive, args.engine_archive, args.repository)
         elif args.command == "audit-ablation":
             result = audit_ablation(repository_root(args.repository))
         elif args.command == "verify-evidence":
