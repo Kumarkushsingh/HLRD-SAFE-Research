@@ -7,6 +7,6 @@ Phase 0 is closed as **completed with qualifications**. Packaging does not remov
 3. Earlier M2 controller-source linkage is incomplete. Per-case recorded execution-release paths are retained; all cases are not relabelled as 5.42.95 executions.
 4. Cross-platform native Python, Docker and licensed solver modes remain qualification targets. This offline package's test results do not qualify a solver backend.
 5. M1 and M2 differ in code-acceptance gates as well as HITL. No exclusive causal HITL claim follows from aggregate success rates.
-6. The ablation has 135 operational branch evaluations and 58 formulation artifacts; formal mathematical adjudication and its separate execution runner remain unresolved.
+6. The paired-ablation mathematical assessment is complete: 58 sealed author assessments are linked to 135 dependent branch evaluations across 27 paired initial candidates. Three outcomes are representation unresolved, not pending. The assessments are not independent of A3 review, and solver feasibility was not evaluated. The historical execution runner remains a separate archived source artifact; this offline package does not execute it.
 
 Original M1 48/54 and S4-reconciled 51/54 are independent views. Reconciled rows retain the corrective run ID and original logical case ID. Archive/environment references that still point to the original machine are historical metadata, not active filesystem dependencies.
