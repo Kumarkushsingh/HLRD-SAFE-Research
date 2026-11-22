@@ -93,3 +93,40 @@ class SoftwareAuthorshipTests(unittest.TestCase):
         record = next(d for d in decisions['decisions'] if d['id'] == 'citation')
         self.assertEqual(record['approved_value']['paper_authors_in_order'], ['Kumar Kush Singh', 'Rony Mitra'])
         self.assertEqual(record['approved_value']['software_authors_in_order'], ['Kumar Kush Singh'])
+
+
+class EvidenceRightsAndCitationTests(unittest.TestCase):
+    def test_mit_software_licence_does_not_grant_evidence_redistribution(self):
+        decisions = json.loads((ROOT / 'release/phase1-freeze/author_decisions.json').read_text(encoding='utf-8'))
+        rights = next(d for d in decisions['decisions'] if d['id'] == 'licence_and_rights')
+        self.assertEqual(rights['software_licence_decision']['status'], 'APPROVED')
+        self.assertEqual(rights['software_licence_decision']['licence'], 'MIT')
+        self.assertEqual(rights['status'], 'SOFTWARE_APPROVED_EVIDENCE_TERMS_PENDING')
+        self.assertFalse(rights['provided_details']['public_evidence_distribution_approved'])
+        policy = (ROOT / 'docs/EVIDENCE_RIGHTS.md').read_text(encoding='utf-8').lower()
+        self.assertIn('does not place every file', policy)
+        self.assertIn('no separate evidence licence', policy)
+        self.assertIn('hashes establish byte identity, not copyright ownership', policy)
+
+    def test_both_disclosures_remain_deferred(self):
+        decisions = json.loads((ROOT / 'release/phase1-freeze/author_decisions.json').read_text(encoding='utf-8'))
+        for decision_id in ('usage_disclosure', 'controller_disclosure'):
+            record = next(d for d in decisions['decisions'] if d['id'] == decision_id)
+            self.assertEqual(record['status'], 'DEFERRED_BY_AUTHOR')
+            self.assertIsNone(record['approved_value'])
+            self.assertTrue(record['proposed_text'])
+
+    def test_prepared_citation_metadata_matches_package_and_cff(self):
+        decisions = json.loads((ROOT / 'release/phase1-freeze/author_decisions.json').read_text(encoding='utf-8'))
+        record = next(d for d in decisions['decisions'] if d['id'] == 'citation')
+        details = record['provided_details']
+        cff = (ROOT / 'CITATION.cff').read_text(encoding='utf-8')
+        project = (ROOT / 'pyproject.toml').read_text(encoding='utf-8')
+        self.assertEqual(details['software_title'], 'HLRD-SAFE Research')
+        self.assertEqual(details['software_version'], '0.1.0')
+        self.assertIn('title: "HLRD-SAFE Research"', cff)
+        self.assertIn('version: 0.1.0', cff)
+        self.assertIn('version = "0.1.0"', project)
+        self.assertEqual(details['paper_status'], 'Manuscript in preparation')
+        self.assertIsNone(details['paper_doi'])
+        self.assertIsNone(details['final_release_tag'])
