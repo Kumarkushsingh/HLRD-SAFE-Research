@@ -9,7 +9,7 @@ Portable offline scientific submission foundation, version 0.1.0. This is a new 
 | M1 — S4-reconciled | 51/54 |
 | M2 — HLRD-SAFE | 54/54 |
 
-M1 reconciled replaces three failed endpoints with separately preserved S4 corrective executions. M2 preserves 30 earlier successes plus 24 subsequent completions. **M2 also uses additional code-acceptance gates; the comparison does not isolate HITL alone.** The paired-ablation operational results are separate and mathematical adjudication remains pending.
+M1 reconciled replaces three failed endpoints with separately preserved S4 corrective executions. M2 preserves 30 earlier successes plus 24 subsequent completions. **M2 also uses additional code-acceptance gates; the comparison does not isolate HITL alone.** The paired-ablation assessment is complete: 58 sealed author assessments are linked to 135 branch rows across 27 paired candidates. The completed dispositions are 52 VALID, 3 INVALID and 3 REPRESENTATION_UNRESOLVED. The author also performed A3 review, so these are not independent assessments; solver feasibility was not evaluated.
 
 ## Install and reproduce
 
@@ -22,6 +22,7 @@ source .venv/bin/activate
 # Windows PowerShell instead: .venv\Scripts\Activate.ps1
 python -m pip install -e .
 hlrd-safe doctor
+hlrd-safe audit-adjudications
 hlrd-safe show-results --system M1
 hlrd-safe show-results --system M1 --view original
 hlrd-safe reproduce-results --output reproduced-results
@@ -59,7 +60,7 @@ Source inventories are in historical/. Exact files are stored once in the eviden
 2. **Evidence verification:** stored-byte integrity and coverage, with preserved Phase 0 replay reports.
 3. **Fresh replication:** future qualified execution through historical adapters; not implemented by this offline foundation.
 
-The generated figure is a new descriptive chart, not a claim to reproduce every typeset paper figure or layout. Original numeric values are retained in case-level CSVs. See docs/SYSTEMS_AND_PROVENANCE.md, docs/QUALIFICATIONS.md, historical/SOURCE_MAP.md, docs/REPRODUCIBILITY.md and docs/PHASE_1_STATUS.md.
+The generated figure is a new descriptive chart, not a claim to reproduce every typeset paper figure or layout. Result regeneration includes the immutable pre-assessment ablation export, the separate adjudicated branch CSV, all 58 original sealed assessment JSON files, and their archive provenance. The historical status.json remains a pre-adjudication snapshot; the completed mathematical_assessment_summary.json is the current assessment result. Original numeric values are retained in case-level CSVs. See docs/SYSTEMS_AND_PROVENANCE.md, docs/QUALIFICATIONS.md, historical/SOURCE_MAP.md, docs/REPRODUCIBILITY.md and docs/PHASE_1_STATUS.md.
 
 No website or authenticated laboratory is included in Phase 1.
 
