@@ -13,8 +13,9 @@ The installed package includes the data needed by both commands.
 The output contains four 54-case CSV views, a system summary, scenario summary,
 descriptive SVG, the immutable pre-assessment ablation export, the separate
 adjudicated branch CSV, the completed summary, all 58 original sealed assessment
-JSON files and the archive provenance. The copied status.json is the historical
-pre-adjudication snapshot, not the current assessment status. Repeating regeneration in
+JSON files and the archive provenance. The copied ablation_status.json is the historical
+pre-adjudication snapshot, not the current assessment status; the completed
+summary is ablation_mathematical_assessment_summary.json. Repeating regeneration in
 another new directory yields byte-identical files. No live experiments are
 started and no historical outcomes are recalculated with newer policies.
 
