@@ -1,0 +1,12 @@
+# Evidence digests bind bytes. Never rewrite line endings during checkout.
+*.json -text
+*.jsonl -text
+*.csv -text
+*.gz -text
+*.zip -text
+*.whl -text
+*.txt -text
+*.py text eol=lf
+*.toml text eol=lf
+*.yml text eol=lf
+*.md text eol=lf

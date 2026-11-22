@@ -23,6 +23,9 @@
       "M2": 54
     }
   },
-  "cross_platform_remote_CI": "PENDING",
-  "live_solver_qualification": "NOT_PERFORMED"
+  "cross_platform_remote_CI": "FIRST_RUN_FOUND_PORTABILITY_DEFECTS_FIX_PENDING_CI",
+  "live_solver_qualification": "NOT_PERFORMED",
+  "wheel_install": "PASS",
+  "wheel_result_regeneration": "PASS",
+  "publication_status": "OWNER_AUTHORIZED_BRANCH_PUBLICATION"
 }

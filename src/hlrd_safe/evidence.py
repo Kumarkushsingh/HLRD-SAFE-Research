@@ -75,8 +75,10 @@ def materialize(root,group,destination):
     doc=catalog(root)
     if group not in doc['groups']:raise ValueError('UNKNOWN_EVIDENCE_GROUP')
     target=Path(destination).absolute()
-    # Reject a symlink anywhere along the output path, including existing parents.
-    if any(p.is_symlink() for p in (target,*target.parents)):raise ValueError('SYMLINK_OUTPUT_PATH')
+    # The explicitly selected parent may be a normal OS alias (macOS /var).
+    # Anchor restoration at its canonical path; never follow a final output link.
+    if target.is_symlink():raise ValueError('SYMLINK_OUTPUT_PATH')
+    target=target.parent.resolve()/target.name
     if target.exists():raise ValueError('DESTINATION_EXISTS: choose a new directory')
     pack=root/safe_relative(doc['pack'])
     if digest(pack)!=doc['pack_sha256']:raise ValueError('EVIDENCE_ASSET_HASH_MISMATCH')
