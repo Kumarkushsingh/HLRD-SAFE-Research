@@ -5,13 +5,21 @@ byte inventories; deduplicated historical evidence asset; distinct M0/M1/M2
 policy registry; original/reconciled M1 results; M2 release labels; offline CLI;
 deterministic descriptive regeneration; stored-byte verification; safe
 restoration; exact case inspection; deterministic case-level evidence export
-and export verification; tests; documentation; and cross-platform CI.
+and export verification; source-to-system provenance documentation; tests;
+and cross-platform CI.
 
 The four reporting views remain separate: M0 0/54, original M1 48/54,
 S4-reconciled M1 51/54, and M2 54/54. Case export binds the selected view to
-its exact recorded run ID and archived result entry. It includes a recorded
-first-request prompt only when an exact run-ID match exists; it never guesses
-from a shared logical case ID.
+its exact recorded run ID, archived result entry and actual archive evidence
+groups. It includes a recorded first-request prompt only when an exact run-ID
+match exists; it never guesses from a shared logical case ID.
+
+The first reviewer journey now passes in CI: clean package installation,
+offline result regeneration, inspection of a published case, download and
+SHA-256 verification of the pinned evidence asset, and export/verification of
+the same MH12 Standard case in both original and S4-reconciled M1 views. The
+two exports resolve to different run IDs and result digests; only the original
+run has an exact recorded prompt in the published prompt bundles.
 
 Not claimed complete: paper-specific typeset figure reproduction, fresh engine
 execution adapters, ablation execution-source recovery, author-approved licence
@@ -20,8 +28,10 @@ or laboratory, and cross-platform live solver qualification.
 
 CI qualification covers the portable package only. It does not qualify native
 solver execution, Docker isolation, licensed solver operation, or live adapters.
+The pinned private prerelease assets are uploaded and their GitHub SHA-256
+digests match the recorded local checksums.
 
-The next Phase 1 acceptance step is a clean-checkout reviewer journey:
-install -> inspect one case -> regenerate published tables -> export and verify
-that case. Phase 2 is the public website; live local/hosted laboratory work
-remains a later, separately qualified capability.
+Phase 1 closure still requires the remaining source/provenance decisions and
+author approval of licensing and citation metadata. Phase 2 is the public
+research website; local and hosted live laboratories remain later, separately
+qualified capabilities.

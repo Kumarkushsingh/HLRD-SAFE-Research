@@ -140,6 +140,9 @@ def export_case(root, system, case_id, output, view=None):
         raise ValueError("SYSTEM_POLICY_IDENTITY_MISMATCH")
 
     prompt, prompt_resolution = _prompt_for_run(root, system, run_id)
+    source_archive_groups = sorted({
+        group for entry in run_entries for group in groups_for_entry.get(entry, set())
+    })
     files = {
         "README.md": _CASE_README.encode("utf-8"),
         "case_manifest.json": _json_bytes({
@@ -154,7 +157,8 @@ def export_case(root, system, case_id, output, view=None):
             "recorded_result_entry": result_entry,
             "recorded_result_sha256": result_sha,
             "source_evidence_pack_sha256": document["pack_sha256"],
-            "source_group": policy.get("source_group"),
+            "policy_source_group": policy.get("source_group"),
+            "source_archive_groups": source_archive_groups,
             "prompt_resolution": prompt_resolution,
             "historical_run_file_count": len(run_entries),
             "scope": "archived case evidence; no execution, formulation proof, or optimality proof",
@@ -193,7 +197,7 @@ def export_case(root, system, case_id, output, view=None):
         "run_id": run_id,
         "source_evidence_pack_sha256": document["pack_sha256"],
         "source_reporting_rows": len(rows),
-        "source_archive_groups": sorted({g for entry in run_entries for g in groups_for_entry.get(entry, set())}),
+        "source_archive_groups": source_archive_groups,
         "prompt_resolution": prompt_resolution,
         "files": file_rows,
         "verification_scope": "SHA-256 and size verification of exported bytes; no execution or mathematical adjudication",

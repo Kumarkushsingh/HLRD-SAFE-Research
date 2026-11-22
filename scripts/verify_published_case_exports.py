@@ -60,6 +60,9 @@ def main():
                     raise SystemExit("corrective M1 run incorrectly borrowed an original prompt")
                 if case_manifest["case_id"] != CASE_ID or case_manifest["view"] != view:
                     raise SystemExit("case/view identity mismatch: " + view)
+                expected_group = "M1_original_continuation" if view == "original" else "M1_S4_corrective"
+                if expected_group not in case_manifest["source_archive_groups"]:
+                    raise SystemExit("exact archived evidence group missing: " + view)
                 summaries[view] = {
                     "run_id": result_record["run_id"],
                     "recorded_result_sha256": result_record["recorded_result_sha256"],

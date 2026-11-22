@@ -59,6 +59,6 @@ Source inventories are in historical/. Exact files are stored once in the eviden
 2. **Evidence verification:** stored-byte integrity and coverage, with preserved Phase 0 replay reports.
 3. **Fresh replication:** future qualified execution through historical adapters; not implemented by this offline foundation.
 
-The generated figure is a new descriptive chart, not a claim to reproduce every typeset paper figure or layout. Original numeric values are retained in case-level CSVs. See docs/QUALIFICATIONS.md, historical/SOURCE_MAP.md, docs/REPRODUCIBILITY.md and docs/PHASE_1_STATUS.md.
+The generated figure is a new descriptive chart, not a claim to reproduce every typeset paper figure or layout. Original numeric values are retained in case-level CSVs. See docs/SYSTEMS_AND_PROVENANCE.md, docs/QUALIFICATIONS.md, historical/SOURCE_MAP.md, docs/REPRODUCIBILITY.md and docs/PHASE_1_STATUS.md.
 
 No website or authenticated laboratory is included in Phase 1.

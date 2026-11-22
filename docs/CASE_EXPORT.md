@@ -32,7 +32,10 @@ hlrd-safe verify-case-export --archive case-evidence.zip
 
 The ZIP contains the normalized result record, exact archived run directory,
 system policy descriptor, source map, and the recorded first-user-request prompt
-when an exact run_id match exists. M1 original and reconciled are separate
+when an exact run_id match exists. The case manifest separates the policy
+source-group label from the actual archive groups containing the selected run;
+this matters because M1 reconciled can select either an original M1 execution
+or one of the separately recorded S4 corrective executions. M1 original and reconciled are separate
 views. A missing prompt is declared; the exporter never borrows a prompt from
 another run that merely shares the logical case ID.
 

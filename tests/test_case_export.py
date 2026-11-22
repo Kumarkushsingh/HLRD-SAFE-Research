@@ -88,6 +88,9 @@ class CaseExportTests(unittest.TestCase):
             self.assertIn("historical_run/" + self.result_entry, names)
             self.assertIn("historical_run/" + self.artifact_entry, names)
             self.assertNotIn("historical_run/" + self.unrelated_entry, names)
+            manifest = json.loads(archive.read("case_manifest.json"))
+            self.assertIn("M2_final", manifest["source_archive_groups"])
+            self.assertEqual(manifest["policy_source_group"], "M2_source")
 
     def test_prompt_is_not_guessed_from_case_id(self):
         output = self.root / "case-no-prompt.zip"
