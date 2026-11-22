@@ -38,3 +38,16 @@ class FreezePackageTests(unittest.TestCase):
             (folder/'manifest.json').write_text(json.dumps(manifest))
             with self.assertRaisesRegex(ValueError, 'FREEZE_SOURCE_BYTES_CHANGED'):
                 module.verify(root)
+
+
+class CheckoutByteTests(unittest.TestCase):
+    def row(self, raw):
+        return dict(path='example', size_bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest(),
+                    git_blob_sha=hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest())
+
+    def test_text_checkout_crlf_is_reported(self):
+        self.assertTrue(module.verify_source(b'line\r\n', self.row(b'line\n'), 'unspecified'))
+
+    def test_evidence_minus_text_never_normalized(self):
+        with self.assertRaisesRegex(ValueError, 'FREEZE_SOURCE_BYTES_CHANGED'):
+            module.verify_source(b'line\r\n', self.row(b'line\n'), 'unset')

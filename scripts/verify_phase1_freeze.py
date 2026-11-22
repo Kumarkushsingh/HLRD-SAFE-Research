@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 import re
+import subprocess
 from pathlib import Path, PurePosixPath
 
 
@@ -14,6 +15,37 @@ def relative(root, name):
     if any(root.joinpath(*p.parts[:i]).is_symlink() for i in range(1, len(p.parts)+1)):
         raise ValueError('SYMLINK_FREEZE_PATH')
     return result
+
+
+def git_text_attributes(root, paths):
+    # Git -text evidence must never be normalized. Outside a Git checkout,
+    # retain strict byte checking because no checkout attributes are available.
+    try:
+        p = subprocess.run(['git', '-C', str(root), 'check-attr', '-z', '--stdin', 'text'],
+                           input=b''.join(x.encode('utf-8') + b'\0' for x in paths),
+                           stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False)
+    except OSError:
+        return {}
+    if p.returncode:
+        return {}
+    values = p.stdout.split(b'\0')
+    return {values[i].decode('utf-8'): values[i+2].decode('utf-8')
+            for i in range(0, len(values)-2, 3)}
+
+
+def source_matches(raw, row):
+    blob = hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest()
+    return len(raw) == row['size_bytes'] and hashlib.sha256(raw).hexdigest() == row['sha256'] and blob == row['git_blob_sha']
+
+
+def verify_source(raw, row, text_attribute=None):
+    if source_matches(raw, row):
+        return False
+    if text_attribute in ('set', 'auto', 'unspecified') and b'\0' not in raw:
+        canonical = raw.replace(b'\r\n', b'\n')
+        if canonical != raw and source_matches(canonical, row):
+            return True
+    raise ValueError('FREEZE_SOURCE_BYTES_CHANGED:' + row['path'])
 
 
 def verify(root, require_final=False):
@@ -28,11 +60,12 @@ def verify(root, require_final=False):
     rows = inventory['files']
     if len(rows) != m['source_inventory_files'] or len({r['path'] for r in rows}) != len(rows):
         raise ValueError('FREEZE_INVENTORY_COVERAGE')
+    attrs = git_text_attributes(root, [r['path'] for r in rows])
+    normalized = []
     for row in rows:
         b = relative(root, row['path']).read_bytes()
-        blob = hashlib.sha1(b'blob ' + str(len(b)).encode() + b'\0' + b).hexdigest()
-        if len(b) != row['size_bytes'] or hashlib.sha256(b).hexdigest() != row['sha256'] or blob != row['git_blob_sha']:
-            raise ValueError('FREEZE_SOURCE_BYTES_CHANGED:' + row['path'])
+        if verify_source(b, row, attrs.get(row['path'])):
+            normalized.append(row['path'])
     decisions = json.loads(relative(root, m['decision_register']).read_text())['decisions']
     expected = {'licence_and_rights', 'citation', 'usage_disclosure', 'controller_disclosure', 'final_freeze'}
     if len(decisions) != 5 or {d['id'] for d in decisions} != expected:
@@ -44,7 +77,7 @@ def verify(root, require_final=False):
     if require_final and (pending or m['status'] != 'FROZEN' or not m['final_target_commit'] or not m['final_tag']):
         raise ValueError('FINAL_FREEZE_NOT_APPROVED:' + ','.join(pending))
     return dict(status='VERIFIED_DRAFT_NOT_FROZEN' if m['status'] != 'FROZEN' or pending else 'OFFLINE_METADATA_VERIFIED_REQUIRES_REMOTE_RELEASE_REVIEW',
-                source_baseline_commit=m['source_baseline_commit'], source_files_verified=len(rows),
+                source_baseline_commit=m['source_baseline_commit'], source_files_verified=len(rows), checkout_text_line_endings_normalized=normalized,
                 asset_identities_recorded=len(m['historical_release']['assets']),
                 release_asset_bytes_freshly_downloaded=False, pending_author_decisions=pending,
                 final_target_commit=m['final_target_commit'], final_tag=m['final_tag'],

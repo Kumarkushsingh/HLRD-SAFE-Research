@@ -63,7 +63,10 @@ that commit alongside the preserved evidence assets.
 python scripts/verify_phase1_freeze.py --repository .
 ```
 
-This verifies all baseline bytes and reports the five pending author decisions.
+This verifies the pinned baseline Git bytes and reports the five pending author decisions.
+In a Git checkout, CRLF-only conversions are allowed solely for Git text files
+and are reported explicitly. Files marked `-text`, including evidence JSON/CSV,
+require exact bytes. Outside a Git checkout, byte checking remains strict.
 It does not contact GitHub or redownload release assets. The stricter command
 must currently fail:
 
