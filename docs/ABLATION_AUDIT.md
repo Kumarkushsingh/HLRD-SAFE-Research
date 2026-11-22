@@ -83,3 +83,17 @@ The full launcher and engine export have since been uploaded and verified.
 See [recovered-source audit](ABLATION_SOURCE_RECOVERY.md). The full source
 bundle CI check verifies the 946 study files and 2,483 engine-export files,
 without executing archived code or making provider or solver calls.
+
+
+## Per-artifact evidence linkage
+
+The branch-level counts above are the aggregate values supplied in the completed
+assessment CSV and comparison summary. The repository's original
+`branches.csv` remains the pre-adjudication operational export embedded in the
+frozen source-evidence package; its `NOT_ADJUDICATED` field is a historical
+snapshot, not the current assessment status. The aggregate summary does not
+assign individual verdicts to formulation hashes. The per-artifact verdict
+records and their hash linkage from the newly supplied archive still need to be
+imported and independently checksum-checked before the repository can claim
+case-level adjudication traceability. No per-case mapping is inferred from
+branch totals.

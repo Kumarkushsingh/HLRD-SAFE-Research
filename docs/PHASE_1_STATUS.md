@@ -69,3 +69,17 @@ audit. It does not qualify native solver execution, Docker isolation, licensed
 solver operation or live adapters. Phase 2 is the public research website;
 local and hosted live laboratories remain later, separately qualified
 capabilities.
+
+
+## Per-artifact evidence linkage
+
+The branch-level counts above are the aggregate values supplied in the completed
+assessment CSV and comparison summary. The repository's original
+`branches.csv` remains the pre-adjudication operational export embedded in the
+frozen source-evidence package; its `NOT_ADJUDICATED` field is a historical
+snapshot, not the current assessment status. The aggregate summary does not
+assign individual verdicts to formulation hashes. The per-artifact verdict
+records and their hash linkage from the newly supplied archive still need to be
+imported and independently checksum-checked before the repository can claim
+case-level adjudication traceability. No per-case mapping is inferred from
+branch totals.
