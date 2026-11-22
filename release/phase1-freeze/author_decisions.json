@@ -11,7 +11,16 @@
         "rights_holder",
         "evidence_licence_or_terms",
         "historical_and_third_party_rights_scope"
-      ]
+      ],
+      "provided_details": {
+        "reported_rights_holder": "Kumar Kush Singh",
+        "university_supervisor_requirement": "No specific licence has been communicated. Confirmation pending.",
+        "institutional_confirmation_pending": true,
+        "software_licence": null,
+        "licence_guidance_requested": true,
+        "evidence_terms": null,
+        "ownership_status": "AUTHOR_REPORTED_NOT_INSTITUTIONALLY_CONFIRMED"
+      }
     },
     {
       "id": "citation",
@@ -23,21 +32,35 @@
         "software_title",
         "paper_citation_or_explicit_unpublished_status",
         "version_and_release_metadata"
-      ]
+      ],
+      "provided_details": {
+        "authors_in_order": [
+          "Kumar Kush Singh",
+          "Rony Mitra"
+        ],
+        "author_name_spelling_confirmed_in_chat": true,
+        "paper_title": "A Multi-Agent Framework for Verified Optimization Modeling of Intermodal Hub Location, Routing, and Route Dimensioning",
+        "paper_status": "Manuscript in preparation",
+        "doi": null,
+        "doi_status": "Not assigned yet",
+        "software_title_and_release_metadata": "Pending final software citation review"
+      }
     },
     {
       "id": "usage_disclosure",
       "topic": "Approve incomplete measured-usage disclosure",
-      "status": "PENDING_AUTHOR_DECISION",
+      "status": "DEFERRED_BY_AUTHOR",
       "approved_value": null,
-      "proposed_text": "Measured terminal usage is 1,280,027 tokens across 101 requests and 102 provider attempts. One failed streamed attempt has no measured usage in the preserved records; complete measured usage remains unknown. The 1,567,617 accounted tokens are operational reservations, not measured billing or a proven billing upper bound."
+      "proposed_text": "Measured terminal usage is 1,280,027 tokens across 101 requests and 102 provider attempts. One failed streamed attempt has no measured usage in the preserved records; complete measured usage remains unknown. The 1,567,617 accounted tokens are operational reservations, not measured billing or a proven billing upper bound.",
+      "author_note": "Author deferred this disclosure decision for later review; no approval given."
     },
     {
       "id": "controller_disclosure",
       "topic": "Approve historical controller-provenance qualification",
-      "status": "PENDING_AUTHOR_DECISION",
+      "status": "DEFERRED_BY_AUTHOR",
       "approved_value": null,
-      "proposed_text": "M2 preserves 30 carried results and 24 subsequent completions with recorded execution-release labels. Current controller bytes match the recorded current freeze; complete earlier controller-to-execution linkage for the carried cases remains unresolved. Current replay or source compatibility is not proof of historical execution identity."
+      "proposed_text": "M2 preserves 30 carried results and 24 subsequent completions with recorded execution-release labels. Current controller bytes match the recorded current freeze; complete earlier controller-to-execution linkage for the carried cases remains unresolved. Current replay or source compatibility is not proof of historical execution identity.",
+      "author_note": "Author deferred this disclosure decision for later review; no approval given."
     },
     {
       "id": "final_freeze",
