@@ -1,0 +1,66 @@
+"""Validate the draft Phase 1 freeze kit offline; never tag, publish or merge."""
+import argparse
+import hashlib
+import json
+import re
+from pathlib import Path, PurePosixPath
+
+
+def relative(root, name):
+    p = PurePosixPath(name)
+    if not name or p.is_absolute() or '..' in p.parts or '\\' in name or ':' in name:
+        raise ValueError('UNSAFE_FREEZE_PATH')
+    result = root.joinpath(*p.parts)
+    if any(root.joinpath(*p.parts[:i]).is_symlink() for i in range(1, len(p.parts)+1)):
+        raise ValueError('SYMLINK_FREEZE_PATH')
+    return result
+
+
+def verify(root, require_final=False):
+    root = Path(root).resolve()
+    m = json.loads((root/'release/phase1-freeze/manifest.json').read_text())
+    raw = relative(root, m['source_inventory_file']).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != m['source_inventory_sha256']:
+        raise ValueError('FREEZE_INVENTORY_HASH_MISMATCH')
+    inventory = json.loads(raw)
+    if inventory['source_baseline_commit'] != m['source_baseline_commit'] or inventory['git_tree_sha'] != m['source_baseline_tree']:
+        raise ValueError('FREEZE_BASELINE_MISMATCH')
+    rows = inventory['files']
+    if len(rows) != m['source_inventory_files'] or len({r['path'] for r in rows}) != len(rows):
+        raise ValueError('FREEZE_INVENTORY_COVERAGE')
+    for row in rows:
+        b = relative(root, row['path']).read_bytes()
+        blob = hashlib.sha1(b'blob ' + str(len(b)).encode() + b'\0' + b).hexdigest()
+        if len(b) != row['size_bytes'] or hashlib.sha256(b).hexdigest() != row['sha256'] or blob != row['git_blob_sha']:
+            raise ValueError('FREEZE_SOURCE_BYTES_CHANGED:' + row['path'])
+    decisions = json.loads(relative(root, m['decision_register']).read_text())['decisions']
+    expected = {'licence_and_rights', 'citation', 'usage_disclosure', 'controller_disclosure', 'final_freeze'}
+    if len(decisions) != 5 or {d['id'] for d in decisions} != expected:
+        raise ValueError('AUTHOR_DECISION_COVERAGE')
+    pending = [d['id'] for d in decisions if d['status'] != 'APPROVED' or d['approved_value'] is None]
+    for a in m['historical_release']['assets']:
+        if not re.fullmatch('[0-9a-f]{64}', a['sha256']) or not isinstance(a['size_bytes'], int) or a['size_bytes'] < 0:
+            raise ValueError('INVALID_RELEASE_ASSET_IDENTITY')
+    if require_final and (pending or m['status'] != 'FROZEN' or not m['final_target_commit'] or not m['final_tag']):
+        raise ValueError('FINAL_FREEZE_NOT_APPROVED:' + ','.join(pending))
+    return dict(status='VERIFIED_DRAFT_NOT_FROZEN' if m['status'] != 'FROZEN' or pending else 'OFFLINE_METADATA_VERIFIED_REQUIRES_REMOTE_RELEASE_REVIEW',
+                source_baseline_commit=m['source_baseline_commit'], source_files_verified=len(rows),
+                asset_identities_recorded=len(m['historical_release']['assets']),
+                release_asset_bytes_freshly_downloaded=False, pending_author_decisions=pending,
+                final_target_commit=m['final_target_commit'], final_tag=m['final_tag'],
+                provider_calls=0, solver_runs=0, merge_performed=False)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--repository', default=Path(__file__).resolve().parents[1])
+    p.add_argument('--require-final', action='store_true')
+    args = p.parse_args()
+    try:
+        print(json.dumps(verify(args.repository, args.require_final), indent=2))
+    except (ValueError, OSError, KeyError) as exc:
+        p.exit(2, str(exc) + '\n')
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,40 @@
+import importlib.util
+import json
+import hashlib
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+spec = importlib.util.spec_from_file_location('freeze_verifier', ROOT/'scripts/verify_phase1_freeze.py')
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+
+
+class FreezePackageTests(unittest.TestCase):
+    def test_actual_candidate_is_verified_but_not_final(self):
+        report = module.verify(ROOT)
+        self.assertEqual(report['source_files_verified'], 316)
+        self.assertEqual(len(report['pending_author_decisions']), 5)
+        self.assertEqual(report['status'], 'VERIFIED_DRAFT_NOT_FROZEN')
+        self.assertFalse(report['release_asset_bytes_freshly_downloaded'])
+
+    def test_final_gate_rejects_pending_author_decisions(self):
+        with self.assertRaisesRegex(ValueError, 'FINAL_FREEZE_NOT_APPROVED'):
+            module.verify(ROOT, require_final=True)
+
+    def test_changed_baseline_byte_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory);folder = root/'release/phase1-freeze';folder.mkdir(parents=True)
+            (root/'source.py').write_bytes(b'changed')
+            original = b'original'
+            inventory = dict(source_baseline_commit='a'*40, git_tree_sha='b'*40,
+                files=[dict(path='source.py', size_bytes=len(original), sha256=hashlib.sha256(original).hexdigest(),
+                    git_blob_sha=hashlib.sha1(b'blob 8\0'+original).hexdigest())])
+            raw=json.dumps(inventory).encode();(folder/'source_inventory.json').write_bytes(raw)
+            manifest=dict(source_inventory_file='release/phase1-freeze/source_inventory.json',
+                source_inventory_sha256=hashlib.sha256(raw).hexdigest(),source_baseline_commit='a'*40,
+                source_baseline_tree='b'*40,source_inventory_files=1)
+            (folder/'manifest.json').write_text(json.dumps(manifest))
+            with self.assertRaisesRegex(ValueError, 'FREEZE_SOURCE_BYTES_CHANGED'):
+                module.verify(root)

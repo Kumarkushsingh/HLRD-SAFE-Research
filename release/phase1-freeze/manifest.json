@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "status": "DRAFT_NOT_FROZEN",
+  "repository": "Singhkrkush/HLRD-SAFE-Research",
+  "review_branch": "phase-1/research-package",
+  "pull_request": 1,
+  "source_baseline_commit": "164017b0581ae5402a33690c0dee8a8bca344dd1",
+  "source_baseline_tree": "637f9ee62fb52edda159bf86426b6db5af3b6754",
+  "source_inventory_file": "release/phase1-freeze/source_inventory.json",
+  "source_inventory_sha256": "feb826dd96956a0ce4540c91a8a16ba0350f89456bede040c920a5567291d6da",
+  "source_inventory_files": 316,
+  "final_target_commit": null,
+  "final_tag": null,
+  "decision_register": "release/phase1-freeze/author_decisions.json",
+  "historical_release": {
+    "tag": "v0.1.0-phase1-review",
+    "target_commit": "14d9461e56da1f2b529da1614cb69d9347c21494",
+    "url": "https://github.com/Singhkrkush/HLRD-SAFE-Research/releases/tag/v0.1.0-phase1-review",
+    "prerelease": true,
+    "assets": [
+      {
+        "name": "HLRD_SAFE_PairedAblation_SourceBundle_v1.zip",
+        "asset_id": 777919065,
+        "size_bytes": 17399412,
+        "sha256": "6b54b38038d3b3e1e25dec5fd7562a712a95f02dbbf8afc7f23343d3273433a9",
+        "url": "https://github.com/Singhkrkush/HLRD-SAFE-Research/releases/download/v0.1.0-phase1-review/HLRD_SAFE_PairedAblation_SourceBundle_v1.zip",
+        "verification_scope": "GitHub_API_size_and_digest_observed_2026-11-22"
+      },
+      {
+        "name": "HLRD_SAFE_PairedAblation_SourceBundle_v1.zip.sha256",
+        "asset_id": 777919836,
+        "size_bytes": 111,
+        "sha256": "93fdd09242ec1e4d994361a4a3145511dd255a9048609ed3e7b295fbc2a5336a",
+        "url": "https://github.com/Singhkrkush/HLRD-SAFE-Research/releases/download/v0.1.0-phase1-review/HLRD_SAFE_PairedAblation_SourceBundle_v1.zip.sha256",
+        "verification_scope": "GitHub_API_size_and_digest_observed_2026-11-22"
+      },
+      {
+        "name": "HLRD_SAFE_Phase1_Repository.zip",
+        "asset_id": 777648712,
+        "size_bytes": 1294885,
+        "sha256": "37a6d80cf2b9155be4a81ba384073c299b235d247558286d4424a52173a050e2",
+        "url": "https://github.com/Singhkrkush/HLRD-SAFE-Research/releases/download/v0.1.0-phase1-review/HLRD_SAFE_Phase1_Repository.zip",
+        "verification_scope": "GitHub_API_size_and_digest_observed_2026-11-22"
+      },
+      {
+        "name": "published-evidence.zip",
+        "asset_id": 777648031,
+        "size_bytes": 151168689,
+        "sha256": "1caea50a7a80efc763057517c2657dcc8f3ffcb0c3c2a80c742f6c8735711869",
+        "url": "https://github.com/Singhkrkush/HLRD-SAFE-Research/releases/download/v0.1.0-phase1-review/published-evidence.zip",
+        "verification_scope": "GitHub_API_size_and_digest_observed_2026-11-22"
+      }
+    ],
+    "repository_zip_scope": "Original repository ZIP matches 14d9461; it is not a snapshot of the current review branch."
+  },
+  "scientific_views": {
+    "M0": {
+      "cases": 54,
+      "validated_feasible": 0
+    },
+    "M1_original": {
+      "cases": 54,
+      "validated_feasible": 48
+    },
+    "M1_reconciled": {
+      "cases": 54,
+      "validated_feasible": 51
+    },
+    "M2": {
+      "cases": 54,
+      "validated_feasible": 54,
+      "carried": 30,
+      "subsequent": 24
+    }
+  },
+  "qualifications": [
+    "Incomplete measured usage for one failed streamed provider attempt",
+    "Incomplete earlier-controller execution linkage for 30 carried M2 cases",
+    "Two generated M2 packaging metadata differences",
+    "Intermediate case-54 checkpoint",
+    "Author mathematical assessment is not independent; no ablation solver-feasibility evaluation",
+    "M2 has acceptance gates beyond M1",
+    "Live solver and Docker cross-platform qualification pending"
+  ],
+  "verification_scope": "Offline source/evidence package; no experiments or live solver qualification",
+  "self_reference_rule": "The enclosing Git commit identifies this freeze kit; the inventory pins the earlier scientific source baseline. No final commit or tag is declared until author review."
+}

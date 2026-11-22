@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "decisions": [
+    {
+      "id": "licence_and_rights",
+      "topic": "Software/evidence licences and rights holder",
+      "status": "PENDING_AUTHOR_DECISION",
+      "approved_value": null,
+      "required_fields": [
+        "software_licence",
+        "rights_holder",
+        "evidence_licence_or_terms",
+        "historical_and_third_party_rights_scope"
+      ]
+    },
+    {
+      "id": "citation",
+      "topic": "Author and citation metadata",
+      "status": "PENDING_AUTHOR_DECISION",
+      "approved_value": null,
+      "required_fields": [
+        "approved_author_list",
+        "software_title",
+        "paper_citation_or_explicit_unpublished_status",
+        "version_and_release_metadata"
+      ]
+    },
+    {
+      "id": "usage_disclosure",
+      "topic": "Approve incomplete measured-usage disclosure",
+      "status": "PENDING_AUTHOR_DECISION",
+      "approved_value": null,
+      "proposed_text": "Measured terminal usage is 1,280,027 tokens across 101 requests and 102 provider attempts. One failed streamed attempt has no measured usage in the preserved records; complete measured usage remains unknown. The 1,567,617 accounted tokens are operational reservations, not measured billing or a proven billing upper bound."
+    },
+    {
+      "id": "controller_disclosure",
+      "topic": "Approve historical controller-provenance qualification",
+      "status": "PENDING_AUTHOR_DECISION",
+      "approved_value": null,
+      "proposed_text": "M2 preserves 30 carried results and 24 subsequent completions with recorded execution-release labels. Current controller bytes match the recorded current freeze; complete earlier controller-to-execution linkage for the carried cases remains unresolved. Current replay or source compatibility is not proof of historical execution identity."
+    },
+    {
+      "id": "final_freeze",
+      "topic": "Approve exact reviewed commit, final assets and checksums",
+      "status": "PENDING_AUTHOR_DECISION",
+      "approved_value": null,
+      "required_fields": [
+        "final_target_commit",
+        "final_tag",
+        "final_asset_manifest",
+        "review_approval_record"
+      ],
+      "note": "Does not authorize merging PR #1. Merge permission is separately required."
+    }
+  ],
+  "decision_policy": "Draft proposals are not author approvals; no licence or citation is invented."
+}

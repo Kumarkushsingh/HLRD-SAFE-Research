@@ -1,0 +1,23 @@
+name: Phase 1 freeze draft
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify-draft:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify pinned scientific baseline and pending decision register
+        run: python scripts/verify_phase1_freeze.py --repository .
+      - name: Upload author-review freeze kit (not a final release)
+        uses: actions/upload-artifact@v4
+        with:
+          name: HLRD-SAFE-Phase1-Freeze-Review-Kit
+          path: |
+            release/phase1-freeze/
+            scripts/verify_phase1_freeze.py
+          if-no-files-found: error
+          retention-days: 90
