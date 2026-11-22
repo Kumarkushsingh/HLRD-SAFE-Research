@@ -1,0 +1,23 @@
+{
+  "payload": {
+    "formulation_sha256": "d40661ccddef3edf7faa8bdad04c3d8bfef3e99c6af374ea9582f6528cb2bee8",
+    "status": "VALID",
+    "assessor": "KUMAR KUSH SINGH",
+    "independent_of_A3_reviewer": false,
+    "rationale": "The objective, variable domains, hub count, assignment constraints, access incidence, OD balances, hub-pair allocation, route activation and arc-wise capacity match the grounded HLRD problem. The natural-language access membership predicate is correctly scoped inside its summation. OD pairs, hub pairs, directed route arcs and visited route nodes have explicit index domains. Excluding diagonal hub-activation rows preserves equivalence because those rows would only impose x_k_k <= x_k_k. Aggregate arc flow is bounded directly by compatible vehicle capacity without additional aggregation. Both metadata sections consistently declare all five required variable domains. Controls are p=3, W=125, T_a=7 and T_h=11 under the recovery hub-failure scenario. Failed hub 2 is excluded from candidate-hub eligibility, access-route hub endpoints and inter-hub route nodes while remaining a demand node. All 79 access and 256 hub routes satisfy the checked service limits, and total OD demand agrees with W. This verdict concerns mathematical content, not machine acceptance. No mathematical defect was identified; solver feasibility was not evaluated.",
+    "checklist": {
+      "objective": "PASS",
+      "domains": "PASS",
+      "hub_count": "PASS",
+      "assignment": "PASS",
+      "access_incidence": "PASS",
+      "origin_balance": "PASS",
+      "destination_balance": "PASS",
+      "hub_pair_allocation": "PASS",
+      "route_activation": "PASS",
+      "arc_capacity": "PASS",
+      "scenario": "PASS"
+    }
+  },
+  "sha256": "7ad40692f8ea6a477faa8ec562fac8df2bfe45324e6198a49edcb23c0b5b42e0"
+}

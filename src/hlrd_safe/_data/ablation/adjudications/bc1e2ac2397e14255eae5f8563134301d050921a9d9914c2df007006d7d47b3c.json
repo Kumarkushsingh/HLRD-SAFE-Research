@@ -1,0 +1,23 @@
+{
+  "payload": {
+    "formulation_sha256": "bc1e2ac2397e14255eae5f8563134301d050921a9d9914c2df007006d7d47b3c",
+    "status": "INVALID",
+    "assessor": "KUMAR KUSH SINGH",
+    "independent_of_A3_reviewer": false,
+    "rationale": "REQ_HUB_ROUTE_FLOW sets each individual f_k_l_pi equal to the entire aggregate OD flow assigned to hub pair (k,l), with pi quantified externally over Pi_kl. The required relationship instead equates the sum of f_k_l_pi over Pi_kl to that aggregate flow. The saved equation duplicates positive hub-pair flow across every admissible route. This distinction is substantive in the supplied grounding: pair (1,4) has 13 admissible routes, so a positive hub-pair flow F would imply total assigned route flow 13F. This is a mathematical allocation error, not solely unsupported tuple-binder notation. Other core relationships agree with the intended model. Excluding diagonal hub-activation rows is harmless because those rows are tautologies. Controls are p=3, W=125, T_a=7 and T_h=11 under the recovery hub-failure scenario. Failed hub 2 is excluded from candidate-hub eligibility, access-route hub endpoints and inter-hub route nodes while remaining a demand node. All 79 access and 256 hub routes satisfy the checked service limits, and total OD demand agrees with W. Solver feasibility was not evaluated.",
+    "checklist": {
+      "objective": "PASS",
+      "domains": "PASS",
+      "hub_count": "PASS",
+      "assignment": "PASS",
+      "access_incidence": "PASS",
+      "origin_balance": "PASS",
+      "destination_balance": "PASS",
+      "hub_pair_allocation": "FAIL",
+      "route_activation": "PASS",
+      "arc_capacity": "PASS",
+      "scenario": "PASS"
+    }
+  },
+  "sha256": "24230dcc23ea3542fe84b2a78bd6bc07d01d5b9432a2b7d2bafc74b6c7076932"
+}
