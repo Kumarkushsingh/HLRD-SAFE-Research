@@ -46,3 +46,5 @@ jobs:
           gh release download v0.1.0-phase1-review --repo "$GITHUB_REPOSITORY" --pattern published-evidence.zip --dir artifacts
       - name: Verify published asset and original/reconciled case exports
         run: python scripts/verify_published_case_exports.py --repository "$GITHUB_WORKSPACE"
+      - name: Audit actual paired-ablation assessment evidence
+        run: hlrd-safe audit-ablation --repository "$GITHUB_WORKSPACE"

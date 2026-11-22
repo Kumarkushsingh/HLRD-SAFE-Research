@@ -35,3 +35,9 @@ Phase 1 closure still requires the remaining source/provenance decisions and
 author approval of licensing and citation metadata. Phase 2 is the public
 research website; local and hosted live laboratories remain later, separately
 qualified capabilities.
+
+Paired-ablation assessment integrity and recorded-pairing checks are implemented
+through `audit-ablation` (see [scope and source recovery](ABLATION_AUDIT.md)).
+They preserve the 58 pending mathematical adjudications and incomplete usage
+ledger. Actual execution-runner source recovery remains open; a small standalone
+source collector is provided instead of reconstructing missing historical code.

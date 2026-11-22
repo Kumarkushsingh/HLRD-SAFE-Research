@@ -62,3 +62,6 @@ Source inventories are in historical/. Exact files are stored once in the eviden
 The generated figure is a new descriptive chart, not a claim to reproduce every typeset paper figure or layout. Original numeric values are retained in case-level CSVs. See docs/SYSTEMS_AND_PROVENANCE.md, docs/QUALIFICATIONS.md, historical/SOURCE_MAP.md, docs/REPRODUCIBILITY.md and docs/PHASE_1_STATUS.md.
 
 No website or authenticated laboratory is included in Phase 1.
+
+Paired-ablation assessment checks and the small launcher-source collection
+command are documented in [Ablation audit and source recovery](docs/ABLATION_AUDIT.md).

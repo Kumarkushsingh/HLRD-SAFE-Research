@@ -8,6 +8,7 @@ from ..evidence import repository_root, verify_evidence, materialize
 from ..reproduction import reproduce
 from ..replay import replay_published
 from ..case_export import export_case, verify_case_export
+from ..ablation import audit_ablation
 
 
 def build_parser():
@@ -65,6 +66,9 @@ def build_parser():
     )
     verify_export.add_argument("--archive", required=True)
 
+    ablation = sub.add_parser("audit-ablation", help="Check recorded paired-ablation evidence; no mathematical adjudication or execution.")
+    ablation.add_argument("--repository")
+
     sub.add_parser("show-policies")
     return parser
 
@@ -116,6 +120,8 @@ def main(argv=None):
                 load_results(system)
             load_results("M1", "original")
             result = replay_published(repository_root(args.repository))
+        elif args.command == "audit-ablation":
+            result = audit_ablation(repository_root(args.repository))
         elif args.command == "verify-evidence":
             result = verify_evidence(repository_root(args.repository))
         elif args.command == "materialize-historical":
