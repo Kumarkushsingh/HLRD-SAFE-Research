@@ -5,7 +5,7 @@ import unittest
 import zipfile
 from pathlib import Path
 from test_ablation import fixture, with_rows, encoded
-from hlrd_safe.ablation_source import canonical_hash, audit_study, read_zip, verify_file_inventory
+from hlrd_safe.ablation_source import canonical_hash, audit_study, read_zip, verify_file_inventory, _archive_file_entry_count
 
 
 def source_fixture():
@@ -109,6 +109,15 @@ class RecoveredSourceTests(unittest.TestCase):
         rows = [dict(path="src/module.py", size_bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest())]
         with self.assertRaisesRegex(ValueError, "TEST_HASH_MISMATCH"):
             verify_file_inventory({"src/module.py": changed}, rows, "TEST")
+
+    def test_archive_entry_count_includes_macos_sidecars_but_not_directories(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "metadata.zip"
+            with zipfile.ZipFile(path, "w") as archive:
+                archive.writestr("root/", "")
+                archive.writestr("root/source.py", "print('ok')\n")
+                archive.writestr("__MACOSX/root/._source.py", "sidecar")
+            self.assertEqual(_archive_file_entry_count(path), 2)
 
     def test_launcher_archive_rejects_unexpected_root_file(self):
         with tempfile.TemporaryDirectory() as folder:

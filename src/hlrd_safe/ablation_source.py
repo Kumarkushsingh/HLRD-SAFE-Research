@@ -164,6 +164,11 @@ def verify_file_inventory(files, rows, label):
     return len(expected)
 
 
+def _archive_file_entry_count(path):
+    with zipfile.ZipFile(path) as archive:
+        return sum(1 for item in archive.infolist() if not item.is_dir())
+
+
 def _verify_archive_metadata(path, recovery_report):
     path = Path(path)
     matches = [row for row in recovery_report['archives'] if row['filename'] == path.name]
@@ -184,8 +189,10 @@ def audit_archives(launcher_archive, engine_archive, repository):
 
     files = read_zip(launcher_archive, 'HLRD-SAFE-paired-ablation/')
     engine = read_zip(engine_archive)
-    _require(len(files) == launcher_meta['file_count'], 'LAUNCHER_ARCHIVE_FILE_COUNT_MISMATCH')
-    _require(len(engine) == engine_meta['file_count'], 'ENGINE_ARCHIVE_FILE_COUNT_MISMATCH')
+    launcher_entry_count = _archive_file_entry_count(launcher_archive)
+    engine_entry_count = _archive_file_entry_count(engine_archive)
+    _require(launcher_entry_count == launcher_meta['file_count'], 'LAUNCHER_ARCHIVE_FILE_COUNT_MISMATCH')
+    _require(engine_entry_count == engine_meta['file_count'], 'ENGINE_ARCHIVE_FILE_COUNT_MISMATCH')
 
     study_files = {name[len('study/'):]: raw for name, raw in files.items()
                    if name.startswith('study/')}
@@ -222,6 +229,10 @@ def audit_archives(launcher_archive, engine_archive, repository):
 
     report['launcher_archive_sha256'] = launcher_meta['sha256']
     report['engine_archive_sha256'] = engine_meta['sha256']
+    report['launcher_archive_file_entries'] = launcher_entry_count
+    report['launcher_non_macos_payload_files'] = len(files)
+    report['launcher_macos_metadata_entries'] = launcher_entry_count - len(files)
+    report['engine_archive_file_entries'] = engine_entry_count
     report['study_inventory_files_verified'] = study_count
     report['engine_inventory_files_verified'] = engine_count
     report['engine_export_files'] = len(engine)
