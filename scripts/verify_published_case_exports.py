@@ -3,10 +3,9 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import subprocess
 import tempfile
 import zipfile
-
-from hlrd_safe.case_export import export_case, verify_case_export
 
 
 CASE_ID = "rep1_m1_0034_mh12_standard_rep01"
@@ -37,9 +36,31 @@ def main():
     summaries = {}
     with tempfile.TemporaryDirectory(prefix="hlrd-safe-case-export-") as temp:
         for view in ("original", "reconciled"):
+            inspected = subprocess.run(
+                [
+                    "hlrd-safe", "show-results", "--system", "M1", "--view", view,
+                    "--case-id", CASE_ID,
+                ],
+                check=True, capture_output=True, text=True,
+            )
+            inspection = json.loads(inspected.stdout)
+            if inspection["cases"] != 1 or inspection["records"][0]["case_id"] != CASE_ID:
+                raise SystemExit("CLI case inspection did not return the selected case: " + view)
+
             output = Path(temp) / ("m1-" + view + ".zip")
-            result = export_case(root, "M1", CASE_ID, output, view=view)
-            verified = verify_case_export(output)
+            exported = subprocess.run(
+                [
+                    "hlrd-safe", "export-case", "--system", "M1", "--view", view,
+                    "--case-id", CASE_ID, "--output", str(output), "--repository", str(root),
+                ],
+                check=True, capture_output=True, text=True,
+            )
+            result = json.loads(exported.stdout)
+            verified_run = subprocess.run(
+                ["hlrd-safe", "verify-case-export", "--archive", str(output)],
+                check=True, capture_output=True, text=True,
+            )
+            verified = json.loads(verified_run.stdout)
             if result["status"] != "PASS" or verified["status"] != "PASS":
                 raise SystemExit("case export verification did not pass: " + view)
 
