@@ -2,5 +2,22 @@
   "file": "published-evidence.zip",
   "sha256": "1caea50a7a80efc763057517c2657dcc8f3ffcb0c3c2a80c742f6c8735711869",
   "size_bytes": 151168689,
-  "publication_status": "GITHUB_RELEASE_DELIVERY_PENDING"
+  "publication_status": "VERIFIED_GITHUB_PRERELEASE_ASSET",
+  "release_tag": "v0.1.0-phase1-review",
+  "release_url": "https://github.com/Singhkrkush/HLRD-SAFE-Research/releases/tag/v0.1.0-phase1-review",
+  "verified_on": "2026-11-22",
+  "release_assets": [
+    {
+      "file": "HLRD_SAFE_Phase1_Repository.zip",
+      "size_bytes": 1294885,
+      "sha256": "37a6d80cf2b9155be4a81ba384073c299b235d247558286d4424a52173a050e2",
+      "github_state": "uploaded"
+    },
+    {
+      "file": "published-evidence.zip",
+      "size_bytes": 151168689,
+      "sha256": "1caea50a7a80efc763057517c2657dcc8f3ffcb0c3c2a80c742f6c8735711869",
+      "github_state": "uploaded"
+    }
+  ]
 }
