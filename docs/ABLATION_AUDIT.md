@@ -87,13 +87,23 @@ without executing archived code or making provider or solver calls.
 
 ## Per-artifact evidence linkage
 
-The branch-level counts above are the aggregate values supplied in the completed
-assessment CSV and comparison summary. The repository's original
-`branches.csv` remains the pre-adjudication operational export embedded in the
-frozen source-evidence package; its `NOT_ADJUDICATED` field is a historical
-snapshot, not the current assessment status. The aggregate summary does not
-assign individual verdicts to formulation hashes. The per-artifact verdict
-records and their hash linkage from the newly supplied archive still need to be
-imported and independently checksum-checked before the repository can claim
-case-level adjudication traceability. No per-case mapping is inferred from
-branch totals.
+The completed study upload is now integrated by formulation hash. All 58 original
+sealed assessment JSONs are preserved verbatim under
+`results/published/ablation/adjudications/`. The provenance manifest records the
+uploaded ZIP identity, original member paths, raw record SHA-256 values and
+sealed payload hashes. The installed package includes the same records in
+`adjudications.jsonl`.
+
+`adjudicated_branches.csv` preserves the completed upload's 135 rows. Each verdict
+is checked against its formulation's sealed assessment. Every other field matches
+the original pre-adjudication `branches.csv`; that original export remains
+unchanged. Branch totals and the 52 valid / 3 invalid / 3 representation-unresolved
+artifact totals are derived from these records and reconcile with Supplementary
+Table S1. No individual verdict is inferred from aggregate counts.
+
+`hlrd-safe audit-ablation --repository .` verifies both the historical assessment
+export and the completed verdict-to-hash mapping. `reproduce-results` emits the
+original operational CSV and the separate adjudicated CSV/assessment records.
+These are recorded author assessments, not independent reassessment or evidence
+of solver feasibility. All 58 assessments are complete, including the three
+representation-unresolved outcomes.

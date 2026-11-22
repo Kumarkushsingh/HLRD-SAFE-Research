@@ -1,0 +1,23 @@
+{
+  "payload": {
+    "formulation_sha256": "24bdbde5227783e7c38b963e2d6063986d7212b95268f5a7c3d464c832c5c059",
+    "status": "VALID",
+    "assessor": "KUMAR KUSH SINGH",
+    "independent_of_A3_reviewer": false,
+    "rationale": "The objective, variable domains, hub count, single assignment, hub activation, access incidence, OD balances, hub-pair allocation, route activation and arc-wise capacity match the grounded HLRD problem. OD pairs, route arcs and visited route nodes have explicit index domains. The capacity inequality correctly bounds aggregate arc flow by compatible allocated vehicle capacity without additional aggregation. Variables metadata and the domains array consistently declare all five required domains. Controls are p=3, W=125, T_a=7 and T_h=11 under the strict standard scenario. All 51 access and 380 hub routes satisfy the checked service limits, and total OD demand agrees with W. No mathematical defect was identified; solver feasibility was not evaluated.",
+    "checklist": {
+      "objective": "PASS",
+      "domains": "PASS",
+      "hub_count": "PASS",
+      "assignment": "PASS",
+      "access_incidence": "PASS",
+      "origin_balance": "PASS",
+      "destination_balance": "PASS",
+      "hub_pair_allocation": "PASS",
+      "route_activation": "PASS",
+      "arc_capacity": "PASS",
+      "scenario": "PASS"
+    }
+  },
+  "sha256": "15f1c10be8ae3abe8d0ac233eea9ee8de2ce1e99309a490fd15852f8b93ed863"
+}

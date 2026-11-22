@@ -1,0 +1,23 @@
+{
+  "payload": {
+    "formulation_sha256": "11fb2fc13768946e107dc170a307ab89dce73c29c2fafb3be3d0cda3188d7b90",
+    "status": "VALID",
+    "assessor": "KUMAR KUSH SINGH",
+    "independent_of_A3_reviewer": false,
+    "rationale": " The intended objective, domains and core equations match the grounded HLRD problem. Natural-language membership predicates, tuple-binder notation and incomplete structured index declarations are representation defects; their intended scope is supplied by the expressions and conditions. Controls are p=4, W=100, T_a=8 and T_h=10. Failed hub 5 is excluded from candidate-hub eligibility and route activation while remaining a demand node. All 116 access and 170 hub routes satisfy the checked service limits. No mathematical defect was identified; solver feasibility was not evaluated.",
+    "checklist": {
+      "objective": "PASS",
+      "domains": "PASS",
+      "hub_count": "PASS",
+      "assignment": "PASS",
+      "access_incidence": "PASS",
+      "origin_balance": "PASS",
+      "destination_balance": "PASS",
+      "hub_pair_allocation": "PASS",
+      "route_activation": "PASS",
+      "arc_capacity": "PASS",
+      "scenario": "PASS"
+    }
+  },
+  "sha256": "2f0caedf5a40f58caac4286679279af0a593df1cbea3764f0c498e261f7e294a"
+}

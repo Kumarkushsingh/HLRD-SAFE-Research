@@ -92,7 +92,7 @@
     "automatic_repair": "After up to two automatic repairs, all 27 terminal A2 formulations were assessed as mathematically valid, although three remained operationally blocked.",
     "additional_automatic_repair": "One additional automatic repair increased acceptance from 24/27 to 25/27.",
     "human_review": "Human review with at most one guided revision achieved acceptance of 27/27. A3 comprised 24 approval-only reviews and three representation-only revisions, resolving two cases that remained blocked in A2+.",
-    "human_mathematical_correction": "No residual mathematical defects requiring human correction were identified in the reviewed A2 candidates; therefore, this study did not evaluate HITL’s ability to correct residual mathematical errors."
+    "human_mathematical_correction": "No residual mathematical defects requiring human correction were identified in the reviewed A2 candidates; therefore, this study did not evaluate HITL\u2019s ability to correct residual mathematical errors."
   },
   "footnote": "Percentages use all 27 candidates per branch. The 135 evaluations share 27 initial draws and are dependent. Mathematical assessments were conducted by the author, who also performed A3 reviews; they are not independent assessments. Solver feasibility was not evaluated in this study.",
   "token_usage": {
@@ -107,5 +107,5 @@
     "conservative_accounted_tokens": 1567617,
     "token_ceiling": 2100000
   },
-  "source_note": "Aggregate counts and interpretation transcribed from the user-supplied assessment summary and comparison summary. Per-artifact verdict-to-formulation-hash linkage is maintained in the assessment archive and is not reconstructed in this aggregate file."
+  "source_note": "The supplied aggregate counts are reconciled against all 58 imported sealed author assessments and the 135 hash-bound completed branch rows. Original pre-adjudication exports remain unchanged; see adjudication_provenance.json for the source ZIP and raw member identities."
 }

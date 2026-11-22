@@ -8,6 +8,7 @@ import zipfile
 from collections import defaultdict
 
 from .evidence import catalog, digest, safe_relative
+from .adjudication import audit_adjudications
 
 BRANCHES = ('A0', 'A1', 'A2', 'A2plus', 'A3')
 
@@ -200,4 +201,22 @@ def audit_ablation(root):
     summary = json.loads(summary_path.read_text(encoding='utf-8'))
     result.update(audit_assessment_summary(summary))
     result['historical_export_mathematical_status'] = historical_status
+    folder = root / 'results/published/ablation'
+    records = [json.loads(line) for line in (folder / 'adjudications.jsonl').read_text(encoding='utf-8').splitlines()]
+    old_rows = list(csv.DictReader(io.StringIO(files['exports/branches.csv'].decode('utf-8'))))
+    new_rows = list(csv.DictReader(io.StringIO((folder / 'adjudicated_branches.csv').read_text(encoding='utf-8'))))
+    hashes = {p.removeprefix('assessment_pack/').removesuffix('.json') for p in files
+              if p.startswith('assessment_pack/') and p.endswith('.json') and not p.endswith('_assessment_template.json')}
+    result.update(audit_adjudications(records, old_rows, new_rows, hashes, summary))
+    provenance = json.loads((folder / 'adjudication_provenance.json').read_text(encoding='utf-8'))
+    by_hash = {r['payload']['formulation_sha256']: r for r in records}
+    if len(provenance['records']) != 58 or {r['path'].split('/')[-1].removesuffix('.json') for r in provenance['records']} != hashes:
+        raise ValueError('ADJUDICATION_PROVENANCE_COVERAGE')
+    for row in provenance['records']:
+        raw = (root / safe_relative(row['path'])).read_bytes()
+        item = json.loads(raw)
+        if row['path'] != 'results/published/ablation/adjudications/' + item['payload']['formulation_sha256'] + '.json' or hashlib.sha256(raw).hexdigest() != row['sha256'] or item != by_hash[item['payload']['formulation_sha256']] or item['sha256'] != row['sealed_payload_sha256']:
+            raise ValueError('ADJUDICATION_RAW_RECORD_MISMATCH')
+    if digest(folder / 'adjudicated_branches.csv') != provenance['completed_csv_sha256']:
+        raise ValueError('ADJUDICATION_CSV_HASH_MISMATCH')
     return result

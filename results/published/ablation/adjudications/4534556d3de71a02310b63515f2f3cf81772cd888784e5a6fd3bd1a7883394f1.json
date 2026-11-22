@@ -1,0 +1,23 @@
+{
+  "payload": {
+    "formulation_sha256": "4534556d3de71a02310b63515f2f3cf81772cd888784e5a6fd3bd1a7883394f1",
+    "status": "VALID",
+    "assessor": "KUMAR KUSH SINGH",
+    "independent_of_A3_reviewer": false,
+    "rationale": "The objective, variable domains and core equations match the grounded HLRD problem when read with their expressions, conditions and variable descriptions. Some structured outer-index declarations omit domains; these are representation defects, with the intended node, OD-pair and visited-route-node scopes supplied by the surrounding declarations. Access membership is scoped inside its summation. The capacity inequality correctly bounds aggregate arc flow by compatible allocated vehicle capacity without additional aggregation. Both structured metadata sections consistently declare all five required variable domains. This verdict concerns mathematical content, not machine acceptance. Controls are p=3, W=125, T_a=7 and T_h=11 under the strict standard scenario. All 51 access and 380 hub routes satisfy the checked service limits, and total OD demand agrees with W. No mathematical defect was identified; solver feasibility was not evaluated.",
+    "checklist": {
+      "objective": "PASS",
+      "domains": "PASS",
+      "hub_count": "PASS",
+      "assignment": "PASS",
+      "access_incidence": "PASS",
+      "origin_balance": "PASS",
+      "destination_balance": "PASS",
+      "hub_pair_allocation": "PASS",
+      "route_activation": "PASS",
+      "arc_capacity": "PASS",
+      "scenario": "PASS"
+    }
+  },
+  "sha256": "a2dd2a240a92b9a11f02c659e77c770b4f99c18aec26f7426bd2bb66f2dc1fb1"
+}

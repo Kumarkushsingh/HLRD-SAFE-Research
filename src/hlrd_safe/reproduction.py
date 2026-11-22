@@ -31,12 +31,13 @@ def reproduce(destination):
         svg.extend([f'<text x="24" y="{y+19}" font-size="13">{row["view"]}</text>',f'<rect x="170" y="{y}" width="480" height="28" fill="#e8eef2"/>',f'<rect x="170" y="{y}" width="{480*row["validated_feasible"]/54}" height="28" fill="#286c83"/>',f'<text x="665" y="{y+19}" font-size="13">{row["validated_feasible"]}/54</text>'])
     svg.append('<text x="24" y="301" font-size="11">Descriptive comparison; acceptance-policy differences also affect M1–M2 interpretation.</text></g></svg>')
     (out/'validated_feasible.svg').write_text(''.join(svg),encoding='utf-8')
-    for name in ('branches.csv','paired_comparisons.json','status.json'):
+    for name in ('branches.csv','paired_comparisons.json','status.json','adjudicated_branches.csv','adjudications.jsonl','mathematical_assessment_summary.csv','mathematical_assessment_summary.json'):
         (out/('ablation_'+name)).write_bytes(data_root().joinpath('ablation/'+name).read_bytes())
     (out / 'README.md').write_bytes(
         b'Regenerated from preserved records; no optimizer or provider was called.\n'
         b'M1 reconciled includes three S4 replacements. M2 includes 30 carried results.\n'
-        b'The ablation assessment remains mathematically unadjudicated.\n'
+        b'Ablation: branches.csv preserves the pre-assessment export; adjudicated_branches.csv links completed author verdicts.\n'
+        b'The assessments are not independent and do not evaluate solver feasibility.\n'
         b'Original numeric values are retained; this is descriptive regeneration, not fresh replication.\n'
     )
     return dict(status='PASS',output=str(out.resolve()),summary=summary,provider_calls=0,solver_runs=0)
