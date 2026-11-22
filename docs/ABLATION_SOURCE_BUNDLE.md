@@ -42,10 +42,12 @@ not stored twice in the bundle.
 ## Scope and limitations
 
 The bundle is a distribution package for recovered source and study records.
-It is not a new experiment run, a solver replay, or a mathematical adjudication.
-The 58 distinct formulation artifacts remain pending mathematical adjudication.
-The recorded operational approvals and representation revisions are not
-substitutes for those adjudications.
+It is not a new experiment run or solver replay. The 58 formulation assessments
+were completed and imported separately into the Phase 1 repository, with sealed
+records, raw-file hashes and formulation-bound branch verdicts. The three
+representation-unresolved dispositions are completed outcomes. The author also
+performed A3 review, and solver feasibility was not evaluated. See
+[the current paired-ablation assessment audit](ABLATION_AUDIT.md).
 
 ## Existing prerelease assets
 
