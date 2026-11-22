@@ -1,69 +1,85 @@
 # Paired-ablation assessment evidence
 
-**Update:** The full launcher and engine export have since been uploaded and
-verified. See [recovered-source audit](ABLATION_SOURCE_RECOVERY.md). The limitations
-below describe the smaller assessment export by itself.
+## Current assessment status
 
-Run after installing the package and downloading the pinned published evidence
-asset to `artifacts/published-evidence.zip`:
+**All 58 distinct formulation assessments are complete.** The three
+`REPRESENTATION_UNRESOLVED` verdicts are completed assessment outcomes, not
+pending reviews. The 58 unique formulation artifacts occur across 135 branch
+evaluations grouped into 27 paired initial candidates; branch observations are
+not independent.
+
+Mathematical assessment and operational acceptance are separate outcomes:
+
+| Branch | Mathematical validity | Invalid | Representation unresolved | Operational acceptance |
+|---|---:|---:|---:|---:|
+| A0 | 21/27 (77.8%) | 3 | 3 | 27/27 (100.0%)† |
+| A1 | 21/27 (77.8%) | 3 | 3 | 0/27 (0.0%) |
+| A2 | 27/27 (100.0%) | 0 | 0 | 24/27 (88.9%) |
+| A2+ | 27/27 (100.0%) | 0 | 0 | 25/27 (92.6%) |
+| A3 | 27/27 (100.0%) | 0 | 0 | 27/27 (100.0%) |
+
+†A0 admits candidates without verification; admission does not establish
+correctness. Percentages use all 27 candidates per branch.
+
+Across the 27 initial formulations, mathematical assessment classified 21 as
+valid, three as invalid and three as representation unresolved. Verification
+blocked all initial candidates, including the 21 assessed as mathematically
+valid, demonstrating that operational rejection also reflected representation
+requirements. After up to two automatic repairs, all 27 terminal A2
+formulations were assessed as mathematically valid, although three remained
+operationally blocked. One additional automatic repair increased acceptance
+from 24/27 to 25/27, whereas human review with at most one guided revision
+achieved acceptance of 27/27. A3 comprised 24 approval-only reviews and three
+representation-only revisions, resolving two cases that remained blocked in
+A2+ and yielding a paired operational acceptance gain of 7.4 percentage
+points. No residual mathematical defects requiring human correction were
+identified in the reviewed A2 candidates; therefore, this study did not
+evaluate HITL's ability to correct residual mathematical errors.
+
+## Assessment independence and scope
+
+Mathematical assessments were conducted by the author, who also performed A3
+reviews. They are not independent assessments. Solver feasibility was not
+evaluated in this study. The 135 branch evaluations share 27 initial draws and
+must not be treated as 135 independent observations.
+
+The earlier blinded assessment handoff documents the pre-assessment workflow
+and is retained as historical provenance; it is superseded by the completed
+assessment outcomes. The earlier source-recovery report's
+`PENDING_58_ARTIFACTS` field is a historical snapshot of the state before
+adjudication and is not the current status. The current aggregate results are
+recorded in `results/published/ablation/mathematical_assessment_summary.json`
+and `results/published/ablation/paired_comparisons.json`.
+
+## Reproduction and provenance
+
+The data-only commands remain:
 
 ```sh
 hlrd-safe audit-ablation --repository .
+hlrd-safe audit-ablation-source \
+  --launcher-archive /path/to/HLRD-SAFE-paired-ablation.zip \
+  --engine-archive /path/to/HLRD_54295_ablation_source.zip \
+  --repository .
 ```
 
-This data-only command verifies the pinned asset hash and the 119 assessment
-files against the evidence catalogue. It recomputes all 58 formulation hashes,
-checks 27 complete five-branch paired units, A0/A1 initial identity, recorded
-initial bindings, A2+/A3 parent-digest agreement, recorded repair budgets and
-summary consistency. It executes no historical code, provider call or solver.
-It validates the frozen unadjudicated export, not arbitrary future study formats.
+These checks validate archived bytes and recorded branch/assessment bindings;
+they do not independently authenticate human authorship or establish
+mathematical correctness beyond the supplied author assessments. Preserve the
+original 535-record source audit and its hashes as a historical source-recovery
+result rather than silently rewriting it.
 
-The supplied export passes these checks. Recorded operational acceptance is
-A0 27/27 (ungated), A1 0/27, A2 24/27, A2+ 25/27 and A3 27/27. These are **not
-mathematical-validity counts**. All 58 formulation artifacts remain unadjudicated;
-the paired units are 27 initial candidates, not 135 independent observations.
-Token usage is incomplete: 1,280,027 measured terminal tokens are a lower bound,
-and the complete measured total remains unknown.
+## Usage limitation
 
-The A2+/A3 parent field records an endpoint/state digest. It is not the A2
-formulation digest. Agreement between the two fork records can be checked, but
-the assessment export lacks the parent-state bytes needed to rederive it.
+The usage ledger remains incomplete: 1,280,027 measured terminal tokens are a
+lower bound, while the conservative accounted amount is 1,567,617 against a
+2,100,000 ceiling. The complete measured total remains unknown. Branch
+cumulative tokens share inherited work and must not be summed as physical
+expenditure.
 
-## Earlier source-recovery gap (now supplied)
+## Earlier source recovery
 
-Available file searches returned the assessment archive, not the separate
-execution runner. Development history names these original archives:
-
-- `HLRD_paired_ablation_design.zip`
-- `HLRD_54295_ablation_source.zip`
-- `HLRD-SAFE-paired-ablation-runner.zip`
-- `HLRD-SAFE-paired-ablation-source-guard-fix.zip`
-
-The later recovery audit verifies the supplied launcher and active-engine
-identities; this earlier assessment-only package did not contain those bytes. The assessment artifacts do not establish runner-source
-identity, actual review-event bindings or engine qualification. No runner has
-been reconstructed from conversation descriptions, and the historical engine
-source has not been changed.
-
-## Small launcher-source collection
-
-From a checkout of `phase-1/research-package`, on the machine holding the
-original launcher:
-
-```sh
-python3 scripts/collect_ablation_source.py \
-  --source "$HOME/Documents/HLRD-SAFE-paired-ablation" \
-  --output "$HOME/Documents/HLRD_ablation_launcher_source.zip"
-```
-
-Upload that small ZIP for inspection. The collector reads the known launcher
-entry points, design, engine-source inventory, protocol, qualification metadata,
-`paired_ablation/*.py` and Python tests. It includes per-file sizes and SHA-256,
-refuses symlinks and existing destinations, and changes no source files. It does
-not traverse campaign outputs, collect licence files or `.env` files, or include
-the historical engine tree. It is a targeted source collection, not proof of a
-complete dependency closure. The original engine-source archive may still be
-needed after the launcher inventory is inspected.
-
-Check the collected files before sharing: source/configuration text is included
-verbatim. The source collection does not execute the launcher or make API calls.
+The full launcher and engine export have since been uploaded and verified.
+See [recovered-source audit](ABLATION_SOURCE_RECOVERY.md). The full source
+bundle CI check verifies the 946 study files and 2,483 engine-export files,
+without executing archived code or making provider or solver calls.

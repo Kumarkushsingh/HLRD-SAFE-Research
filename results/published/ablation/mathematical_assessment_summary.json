@@ -1,0 +1,111 @@
+{
+  "title": "Supplementary Table S1. Mathematical validity and operational acceptance in the paired formulation ablation.",
+  "paired_unit": "initial_candidate",
+  "independent_branch_observations": false,
+  "initial_candidates": 27,
+  "branch_evaluations": 135,
+  "distinct_formulation_artifacts": 58,
+  "assessment_status": "COMPLETE",
+  "assessment_dispositions": {
+    "valid": 52,
+    "invalid": 3,
+    "representation_unresolved": 3
+  },
+  "assessor": {
+    "role": "author",
+    "same_person_as_A3_reviewer": true,
+    "independent_assessment": false
+  },
+  "solver_feasibility_evaluated": false,
+  "branches": [
+    {
+      "branch": "A0",
+      "intervention": "Raw generation; no acceptance gate",
+      "evaluations": 27,
+      "mathematically_valid": 21,
+      "mathematically_valid_percent": 77.8,
+      "invalid": 3,
+      "representation_unresolved": 3,
+      "operationally_accepted": 27,
+      "operationally_accepted_percent": 100,
+      "acceptance_interpretation": "Ungated admission; does not establish correctness"
+    },
+    {
+      "branch": "A1",
+      "intervention": "Verification without repair",
+      "evaluations": 27,
+      "mathematically_valid": 21,
+      "mathematically_valid_percent": 77.8,
+      "invalid": 3,
+      "representation_unresolved": 3,
+      "operationally_accepted": 0,
+      "operationally_accepted_percent": 0
+    },
+    {
+      "branch": "A2",
+      "intervention": "Verification with up to two automatic repairs",
+      "evaluations": 27,
+      "mathematically_valid": 27,
+      "mathematically_valid_percent": 100,
+      "invalid": 0,
+      "representation_unresolved": 0,
+      "operationally_accepted": 24,
+      "operationally_accepted_percent": 88.9
+    },
+    {
+      "branch": "A2plus",
+      "intervention": "Terminal A2 candidate with up to one additional automatic repair",
+      "evaluations": 27,
+      "mathematically_valid": 27,
+      "mathematically_valid_percent": 100,
+      "invalid": 0,
+      "representation_unresolved": 0,
+      "operationally_accepted": 25,
+      "operationally_accepted_percent": 92.6
+    },
+    {
+      "branch": "A3",
+      "intervention": "Human review of terminal A2 history with at most one guided revision",
+      "evaluations": 27,
+      "mathematically_valid": 27,
+      "mathematically_valid_percent": 100,
+      "invalid": 0,
+      "representation_unresolved": 0,
+      "operationally_accepted": 27,
+      "operationally_accepted_percent": 100
+    }
+  ],
+  "A3_review": {
+    "approval_only": 24,
+    "representation_only_revisions": 3,
+    "mathematical_content_changed_in_revisions": 0,
+    "unresolved_A2plus_cases_resolved": 2
+  },
+  "paired_operational_acceptance_gain_percentage_points": {
+    "A2_to_A2plus": 3.7,
+    "A2plus_to_A3": 7.4,
+    "A2_to_A3": 11.1
+  },
+  "interpretation": {
+    "initial_math_distribution": "Across the 27 initial formulations, mathematical assessment classified 21 as valid, three as invalid and three as representation unresolved.",
+    "verification": "Verification blocked all initial candidates, including the 21 assessed as mathematically valid, demonstrating that operational rejection also reflected representation requirements.",
+    "automatic_repair": "After up to two automatic repairs, all 27 terminal A2 formulations were assessed as mathematically valid, although three remained operationally blocked.",
+    "additional_automatic_repair": "One additional automatic repair increased acceptance from 24/27 to 25/27.",
+    "human_review": "Human review with at most one guided revision achieved acceptance of 27/27. A3 comprised 24 approval-only reviews and three representation-only revisions, resolving two cases that remained blocked in A2+.",
+    "human_mathematical_correction": "No residual mathematical defects requiring human correction were identified in the reviewed A2 candidates; therefore, this study did not evaluate HITL’s ability to correct residual mathematical errors."
+  },
+  "footnote": "Percentages use all 27 candidates per branch. The 135 evaluations share 27 initial draws and are dependent. Mathematical assessments were conducted by the author, who also performed A3 reviews; they are not independent assessments. Solver feasibility was not evaluated in this study.",
+  "token_usage": {
+    "logical_call_envelopes": 101,
+    "observed_provider_attempts": 102,
+    "measured_terminal_usage_lower_bound": {
+      "input_tokens": 1004802,
+      "output_tokens": 275225,
+      "total_tokens": 1280027
+    },
+    "usage_complete": false,
+    "conservative_accounted_tokens": 1567617,
+    "token_ceiling": 2100000
+  },
+  "source_note": "Aggregate counts and interpretation transcribed from the user-supplied assessment summary and comparison summary. Per-artifact verdict-to-formulation-hash linkage is maintained in the assessment archive and is not reconstructed in this aggregate file."
+}
