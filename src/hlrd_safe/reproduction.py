@@ -31,12 +31,20 @@ def reproduce(destination):
         svg.extend([f'<text x="24" y="{y+19}" font-size="13">{row["view"]}</text>',f'<rect x="170" y="{y}" width="480" height="28" fill="#e8eef2"/>',f'<rect x="170" y="{y}" width="{480*row["validated_feasible"]/54}" height="28" fill="#286c83"/>',f'<text x="665" y="{y+19}" font-size="13">{row["validated_feasible"]}/54</text>'])
     svg.append('<text x="24" y="301" font-size="11">Descriptive comparison; acceptance-policy differences also affect M1–M2 interpretation.</text></g></svg>')
     (out/'validated_feasible.svg').write_text(''.join(svg),encoding='utf-8')
-    for name in ('branches.csv','paired_comparisons.json','status.json','adjudicated_branches.csv','adjudications.jsonl','mathematical_assessment_summary.csv','mathematical_assessment_summary.json'):
+    for name in ('branches.csv','paired_comparisons.json','status.json','adjudicated_branches.csv','adjudications.jsonl','mathematical_assessment_summary.csv','mathematical_assessment_summary.json','adjudication_provenance.json'):
         (out/('ablation_'+name)).write_bytes(data_root().joinpath('ablation/'+name).read_bytes())
+    raw_source = data_root().joinpath('ablation/adjudications')
+    raw_output = out / 'ablation_adjudications'
+    raw_output.mkdir()
+    for source in sorted(raw_source.iterdir(), key=lambda item: item.name):
+        if source.is_file() and source.suffix == '.json':
+            (raw_output / source.name).write_bytes(source.read_bytes())
     (out / 'README.md').write_bytes(
         b'Regenerated from preserved records; no optimizer or provider was called.\n'
         b'M1 reconciled includes three S4 replacements. M2 includes 30 carried results.\n'
-        b'Ablation: branches.csv preserves the pre-assessment export; adjudicated_branches.csv links completed author verdicts.\n'
+        b'Ablation: branches.csv is the immutable pre-assessment export; adjudicated_branches.csv links completed author verdicts.\n'
+        b'The 58 original sealed assessment JSON files and their archive provenance are included under ablation_adjudications/.\n'
+        b'ablation_status.json is the historical pre-adjudication snapshot; mathematical_assessment_summary.json is the completed assessment summary.\n'
         b'The assessments are not independent and do not evaluate solver feasibility.\n'
         b'Original numeric values are retained; this is descriptive regeneration, not fresh replication.\n'
     )
