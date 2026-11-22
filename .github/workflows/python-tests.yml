@@ -69,5 +69,7 @@ jobs:
             --launcher-archive "$RUNNER_TEMP/ablation-source-archives/HLRD-SAFE-paired-ablation.zip" \
             --engine-archive "$RUNNER_TEMP/ablation-source-archives/HLRD_54295_ablation_source.zip" \
             --repository "$GITHUB_WORKSPACE"
+      - name: Reconcile historical usage and controller-source qualifications
+        run: hlrd-safe audit-research-records --launcher-archive "$RUNNER_TEMP/ablation-source-archives/HLRD-SAFE-paired-ablation.zip" --repository "$GITHUB_WORKSPACE"
       - name: Restore hash-bound historical ablation engine without execution
         run: hlrd-safe materialize-historical --group ablation_engine --repository "$GITHUB_WORKSPACE" --output "$RUNNER_TEMP/restored-ablation-engine"

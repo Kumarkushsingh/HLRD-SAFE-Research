@@ -102,3 +102,11 @@ original operational CSV and the separate adjudicated CSV/assessment records.
 These are recorded author assessments, not independent reassessment or evidence
 of solver feasibility. All 58 assessments are complete, including the three
 representation-unresolved outcomes.
+
+## Completion audit and proposed freeze
+
+See [submission-freeze readiness](SUBMISSION_FREEZE_READINESS.md) for the
+receipt-level usage reconciliation, current-controller freeze comparison and
+remaining author decisions. Both audits are reproducible through
+`audit-research-records`. They preserve incomplete measured usage and earlier
+controller linkage as explicit qualifications; no experiment is reopened.

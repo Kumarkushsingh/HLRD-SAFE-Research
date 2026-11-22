@@ -3,6 +3,7 @@ import json
 import platform
 import sys
 from .. import __version__
+from ..research_audit import audit_usage_archive, audit_m2_controller
 from ..registry import load_results, policies, data_root
 from ..evidence import repository_root, verify_evidence, materialize
 from ..reproduction import reproduce
@@ -76,6 +77,10 @@ def build_parser():
     source.add_argument("--engine-archive", required=True)
     source.add_argument("--repository", required=True)
 
+    maintenance = sub.add_parser("audit-research-records", help="Reconcile saved usage and current M2 controller bytes; retain historical gaps.")
+    maintenance.add_argument("--launcher-archive", required=True)
+    maintenance.add_argument("--repository")
+
     sub.add_parser("show-policies")
     return parser
 
@@ -131,6 +136,8 @@ def main(argv=None):
             result = audit_archives(args.launcher_archive, args.engine_archive, args.repository)
         elif args.command == "audit-adjudications":
             result = audit_packaged_adjudications(data_root().joinpath("ablation"))
+        elif args.command == "audit-research-records":
+            result = dict(status="PASS_WITH_QUALIFICATIONS", usage=audit_usage_archive(args.launcher_archive), controller=audit_m2_controller(repository_root(args.repository)))
         elif args.command == "audit-ablation":
             result = audit_ablation(repository_root(args.repository))
         elif args.command == "verify-evidence":
