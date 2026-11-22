@@ -72,8 +72,9 @@ class ReleaseBundleTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             bundle, sidecar, digest = self.make_fixture(root)
+            bundle.write_bytes(bundle.read_bytes() + b"tampered")
             with self.assertRaisesRegex(ValueError, "RELEASE_BUNDLE_SHA256_MISMATCH"):
-                verify_release_bundle(bundle, sidecar, root, root / "out", "f" * 64)
+                verify_release_bundle(bundle, sidecar, root, root / "out", digest)
 
     def test_rejects_nonempty_output_directory(self):
         with tempfile.TemporaryDirectory() as tmp:
