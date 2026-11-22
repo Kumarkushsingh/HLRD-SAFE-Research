@@ -42,7 +42,16 @@ relative to A2+ is 2/27 (7.4 percentage points).
 
 The author conducted the mathematical assessments and A3 reviews; these are
 not independent assessments. Solver feasibility was not evaluated. The
-manuscript-ready table and text are in
+installable wheel now carries the 58 original raw JSON assessment files and
+their source-archive provenance manifest alongside the sealed JSONL index.
+`hlrd-safe audit-adjudications` verifies these records, raw-file hashes,
+formulation links, all 135 branch rows and the aggregate counts from any
+working directory, without requiring the large historical evidence ZIP.
+`reproduce-results` exports the same raw assessment files and provenance
+separately from the immutable pre-assessment branch CSV. The CI workflow runs
+this package-only audit on every supported OS/Python matrix and no longer
+publishes the superseded blank-template handoff as a current assessment
+artifact. The manuscript-ready table and text are in
 `docs/PAIRED_ABLATION_MANUSCRIPT_TEXT.md`. Aggregate data are in
 `results/published/ablation/mathematical_assessment_summary.json`,
 `results/published/ablation/mathematical_assessment_summary.csv` and
