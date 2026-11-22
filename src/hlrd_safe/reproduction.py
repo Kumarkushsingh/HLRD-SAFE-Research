@@ -33,5 +33,10 @@ def reproduce(destination):
     (out/'validated_feasible.svg').write_text(''.join(svg),encoding='utf-8')
     for name in ('branches.csv','paired_comparisons.json','status.json'):
         (out/('ablation_'+name)).write_bytes(data_root().joinpath('ablation/'+name).read_bytes())
-    (out/'README.md').write_text('Regenerated from preserved records; no optimizer or provider was called.\nM1 reconciled includes three S4 replacements. M2 includes 30 carried results.\nThe ablation assessment remains mathematically unadjudicated.\nOriginal numeric values are retained; this is descriptive regeneration, not fresh replication.\n')
+    (out / 'README.md').write_bytes(
+        b'Regenerated from preserved records; no optimizer or provider was called.\n'
+        b'M1 reconciled includes three S4 replacements. M2 includes 30 carried results.\n'
+        b'The ablation assessment remains mathematically unadjudicated.\n'
+        b'Original numeric values are retained; this is descriptive regeneration, not fresh replication.\n'
+    )
     return dict(status='PASS',output=str(out.resolve()),summary=summary,provider_calls=0,solver_runs=0)

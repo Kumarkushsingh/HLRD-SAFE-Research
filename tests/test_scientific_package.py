@@ -1,3 +1,4 @@
+import csv
 import hashlib
 import gzip
 import json
@@ -34,7 +35,26 @@ class ScientificPackageTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as t:
             a=Path(t)/'a';b=Path(t)/'b';reproduce(a);reproduce(b)
             self.assertEqual({p.name:p.read_bytes() for p in a.iterdir()},{p.name:p.read_bytes() for p in b.iterdir()})
+            self.assertNotIn(b'\r', (a / 'README.md').read_bytes())
             with self.assertRaisesRegex(ValueError,'DESTINATION_EXISTS'):reproduce(a)
+
+    def test_regenerated_csvs_keep_four_reporting_views(self):
+        expected = {'M0': 0, 'M1_original': 48, 'M1_reconciled': 51, 'M2': 54}
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / 'results'
+            reproduce(output)
+            with (output / 'system_summary.csv').open(encoding='utf-8', newline='') as summary:
+                rows = list(csv.DictReader(summary))
+            self.assertEqual(
+                [(row['view'], int(row['cases']), int(row['validated_feasible'])) for row in rows],
+                [(view, 54, feasible) for view, feasible in expected.items()],
+            )
+            for view, feasible in expected.items():
+                with self.subTest(view=view):
+                    with (output / f'{view}_cases.csv').open(encoding='utf-8', newline='') as cases:
+                        records = list(csv.DictReader(cases))
+                    self.assertEqual(len(records), 54)
+                    self.assertEqual(sum(row['validated_feasible'] == 'True' for row in records), feasible)
     def test_manifest_paths_reject_escape(self):
         for path in ('../escape','/tmp/x','C:/x','a\\b','a/../../b',''):
             with self.subTest(path=path),self.assertRaises(ValueError):safe_relative(path)

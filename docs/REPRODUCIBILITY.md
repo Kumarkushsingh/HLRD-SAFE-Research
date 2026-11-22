@@ -5,6 +5,10 @@ to validate embedded dataset coverage. `show-results --cases` emits the normaliz
 case records (full original JSON is retained in the evidence asset) and reporting annotations as JSON. `reproduce-results` creates a
 new output directory and refuses to overwrite a prior output.
 
+For a wheel-based review, run `python -m pip install .` from the checkout, then
+run `hlrd-safe doctor` and `hlrd-safe reproduce-results` from another directory.
+The installed package includes the data needed by both commands.
+
 The output contains four 54-case CSV views, a system summary, scenario summary,
 descriptive SVG and unmodified ablation export files. Repeating regeneration in
 another new directory yields byte-identical files. No live experiments are
