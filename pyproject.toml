@@ -16,4 +16,4 @@ hlrd-safe = "hlrd_safe.cli.main:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-hlrd_safe = ["_data/*.json", "_data/results/*.jsonl", "_data/ablation/*"]
+hlrd_safe = ["_data/*.json", "_data/results/*.jsonl", "_data/ablation/*", "_data/ablation/adjudications/*.json"]
