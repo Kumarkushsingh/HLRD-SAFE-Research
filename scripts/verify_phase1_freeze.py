@@ -48,6 +48,24 @@ def verify_source(raw, row, text_attribute=None):
     raise ValueError('FREEZE_SOURCE_BYTES_CHANGED:' + row['path'])
 
 
+def apply_author_metadata(rows, updates, decisions):
+    expected = {r['path']: r for r in rows}
+    seen = set()
+    approval = next((d.get('software_licence_decision', {}) for d in decisions
+                     if d['id'] == 'licence_and_rights'), {})
+    for update in updates:
+        path = update['path']
+        if path not in {'LICENSE', 'pyproject.toml'} or path in seen or path not in expected:
+            raise ValueError('UNAUTHORIZED_BASELINE_UPDATE')
+        if update['reason'] != 'AUTHOR_APPROVED_SOFTWARE_LICENCE' or approval.get('status') != 'APPROVED' or approval.get('licence') != 'MIT' or not approval.get('rights_holder'):
+            raise ValueError('SOFTWARE_LICENCE_APPROVAL_MISSING')
+        if update['baseline_sha256'] != expected[path]['sha256'] or update['replacement']['path'] != path:
+            raise ValueError('BASELINE_UPDATE_BINDING_MISMATCH')
+        expected[path] = update['replacement']
+        seen.add(path)
+    return [expected[r['path']] for r in rows]
+
+
 def verify(root, require_final=False):
     root = Path(root).resolve()
     m = json.loads((root/'release/phase1-freeze/manifest.json').read_text())
@@ -60,6 +78,10 @@ def verify(root, require_final=False):
     rows = inventory['files']
     if len(rows) != m['source_inventory_files'] or len({r['path'] for r in rows}) != len(rows):
         raise ValueError('FREEZE_INVENTORY_COVERAGE')
+    updates = m.get('authorized_metadata_updates', [])
+    if updates:
+        author_decisions = json.loads(relative(root, m['decision_register']).read_text())['decisions']
+        rows = apply_author_metadata(rows, updates, author_decisions)
     attrs = git_text_attributes(root, [r['path'] for r in rows])
     normalized = []
     for row in rows:
@@ -77,7 +99,7 @@ def verify(root, require_final=False):
     if require_final and (pending or m['status'] != 'FROZEN' or not m['final_target_commit'] or not m['final_tag']):
         raise ValueError('FINAL_FREEZE_NOT_APPROVED:' + ','.join(pending))
     return dict(status='VERIFIED_DRAFT_NOT_FROZEN' if m['status'] != 'FROZEN' or pending else 'OFFLINE_METADATA_VERIFIED_REQUIRES_REMOTE_RELEASE_REVIEW',
-                source_baseline_commit=m['source_baseline_commit'], source_files_verified=len(rows), checkout_text_line_endings_normalized=normalized,
+                source_baseline_commit=m['source_baseline_commit'], source_files_verified=len(rows), authorized_metadata_updates=[u['path'] for u in updates], checkout_text_line_endings_normalized=normalized,
                 asset_identities_recorded=len(m['historical_release']['assets']),
                 release_asset_bytes_freshly_downloaded=False, pending_author_decisions=pending,
                 final_target_commit=m['final_target_commit'], final_tag=m['final_tag'],

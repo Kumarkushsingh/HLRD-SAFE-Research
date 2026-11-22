@@ -4,7 +4,7 @@
     {
       "id": "licence_and_rights",
       "topic": "Software/evidence licences and rights holder",
-      "status": "PENDING_AUTHOR_DECISION",
+      "status": "SOFTWARE_APPROVED_EVIDENCE_TERMS_PENDING",
       "approved_value": null,
       "required_fields": [
         "software_licence",
@@ -16,11 +16,19 @@
         "reported_rights_holder": "Kumar Kush Singh",
         "university_supervisor_requirement": "No specific licence has been communicated. Confirmation pending.",
         "institutional_confirmation_pending": true,
-        "software_licence": null,
-        "licence_guidance_requested": true,
+        "software_licence": "MIT",
+        "licence_guidance_requested": false,
         "evidence_terms": null,
         "ownership_status": "AUTHOR_CONFIRMED_IN_CHAT",
         "ownership_confirmation": "Author confirmed that the software belongs to Kumar Kush Singh."
+      },
+      "software_licence_decision": {
+        "status": "APPROVED",
+        "licence": "MIT",
+        "rights_holder": "Kumar Kush Singh",
+        "copyright_notice": "Copyright (c) 2026 Kumar Kush Singh",
+        "approval_basis": "Explicit author instruction in chat: keep MIT License; Copyright (c) 2026 Kumar Kush Singh",
+        "scope": "Software owned by the named rights holder; separate evidence and third-party terms remain unresolved"
       }
     },
     {

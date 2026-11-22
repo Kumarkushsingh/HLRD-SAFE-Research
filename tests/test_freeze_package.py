@@ -51,3 +51,18 @@ class CheckoutByteTests(unittest.TestCase):
     def test_evidence_minus_text_never_normalized(self):
         with self.assertRaisesRegex(ValueError, 'FREEZE_SOURCE_BYTES_CHANGED'):
             module.verify_source(b'line\r\n', self.row(b'line\n'), 'unset')
+
+
+class AuthorMetadataTests(unittest.TestCase):
+    def test_real_author_licence_updates_are_explicit(self):
+        report = module.verify(ROOT)
+        self.assertEqual(report['authorized_metadata_updates'], ['LICENSE', 'pyproject.toml'])
+
+    def test_executable_source_override_refused(self):
+        with self.assertRaisesRegex(ValueError, 'UNAUTHORIZED_BASELINE_UPDATE'):
+            module.apply_author_metadata([], [dict(path='src/engine.py')], [])
+
+    def test_licence_change_without_approval_refused(self):
+        row = dict(path='LICENSE', sha256='a'*64)
+        with self.assertRaisesRegex(ValueError, 'SOFTWARE_LICENCE_APPROVAL_MISSING'):
+            module.apply_author_metadata([row], [dict(path='LICENSE', reason='AUTHOR_APPROVED_SOFTWARE_LICENCE')], [])

@@ -75,9 +75,16 @@ python scripts/verify_phase1_freeze.py --repository . --require-final
 ```
 
 That failure means author decisions and final commit/tag approval remain open;
-it is not a scientific result failure. The existing `LICENSE` and `CITATION.cff`
-remain pending/provisional. No rights holder, licence or author list is invented.
+it is not a scientific result failure. The author selected MIT for the software, with Copyright (c) 2026 Kumar Kush
+Singh. The manifest records `LICENSE` and package licence metadata as explicit
+author-approved updates against the unchanged baseline inventory. `CITATION.cff`
+remains provisional, and separate evidence terms remain pending. No author list
+or evidence licence is invented.
 
 After author decisions, review the complete commit and assets, rerun the
 qualified checks and obtain explicit merge approval. The public website and
 local/hosted laboratories remain later phases.
+
+The baseline inventory is never rewritten to make a later licence appear
+historical. Only the explicitly bound licence/packaging updates are accepted by
+the verifier; executable source and evidence overrides are refused.

@@ -83,5 +83,29 @@
     "Live solver and Docker cross-platform qualification pending"
   ],
   "verification_scope": "Offline source/evidence package; no experiments or live solver qualification",
-  "self_reference_rule": "The enclosing Git commit identifies this freeze kit; the inventory pins the earlier scientific source baseline. No final commit or tag is declared until author review."
+  "self_reference_rule": "The enclosing Git commit identifies this freeze kit; the inventory pins the earlier scientific source baseline. No final commit or tag is declared until author review.",
+  "authorized_metadata_updates": [
+    {
+      "path": "LICENSE",
+      "reason": "AUTHOR_APPROVED_SOFTWARE_LICENCE",
+      "baseline_sha256": "d06332a08af2c9ea426a7b95293c5a083fd716353c4ec956618362629ec5bf5b",
+      "replacement": {
+        "path": "LICENSE",
+        "size_bytes": 1073,
+        "sha256": "c44b91ea9812de1168f04c3c404acba584820689364b8bb0da7f84c6bf82e92f",
+        "git_blob_sha": "51a2c81cef6df0eb5dbc077eadeb54836e0948de"
+      }
+    },
+    {
+      "path": "pyproject.toml",
+      "reason": "AUTHOR_APPROVED_SOFTWARE_LICENCE",
+      "baseline_sha256": "ab9b14ba57e01c440a08935ca86a47840f4782b8c511861a5223c988e1c3ad89",
+      "replacement": {
+        "path": "pyproject.toml",
+        "size_bytes": 562,
+        "sha256": "1edb530821530443057668ccc58e9aa71d83d25e246a92384bc01e07e1dec513",
+        "git_blob_sha": "80506fb48d3a208d88ac24e787097369162a7e26"
+      }
+    }
+  ]
 }
