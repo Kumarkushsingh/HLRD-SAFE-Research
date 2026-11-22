@@ -8,7 +8,7 @@ import zipfile
 from collections import defaultdict
 
 from .evidence import catalog, digest, safe_relative
-from .adjudication import audit_adjudications
+from .adjudication import audit_adjudications, audit_adjudication_provenance
 
 BRANCHES = ('A0', 'A1', 'A2', 'A2plus', 'A3')
 
@@ -101,9 +101,10 @@ def audit_records(files):
                 r['mathematically_valid'] == r['mathematically_invalid'] == 0, 'SUMMARY_MISMATCH:' + b)
     usage = status['usage_ledger']
     require(usage['usage_complete'] is False and usage['total_measured_tokens'] is None, 'USAGE_SCOPE_CHANGED')
-    return dict(status='PASS', scope='assessment_export_integrity_and_recorded_pairing',
+    return dict(status='PASS', scope='historical_pre_adjudication_export_integrity_and_recorded_pairing',
                 paired_units=27, branch_evaluations=135, formulation_artifacts=58,
-                operationally_accepted=accepted, mathematical_adjudication='PENDING_58_ARTIFACTS',
+                operationally_accepted=accepted,
+                historical_assessment_handoff_status='PRE_ADJUDICATION_HANDOFF_SNAPSHOT',
                 parent_state_binding='RECORDED_DIGEST_AGREEMENT_ONLY_PARENT_BYTES_UNAVAILABLE',
                 execution_source='NOT_PRESENT_IN_ASSESSMENT_EXPORT', usage_complete=False,
                 measured_terminal_usage_lower_bound=usage['measured_terminal_usage_lower_bound'],
@@ -162,7 +163,7 @@ def audit_assessment_summary(summary):
     return {
         'mathematical_adjudication': 'COMPLETE_58_AUTHOR_ASSESSMENTS',
         'assessment_summary_status': 'PASS',
-        'assessment_summary_scope': 'AGGREGATE_COUNTS_ONLY_PER_ARTIFACT_VERDICT_LINKAGE_NOT_IMPORTED',
+        'assessment_summary_scope': 'AGGREGATE_COUNTS_ONLY',
         'distinct_formulation_artifacts_assessed': 58,
         'assessor_independent': False,
         'solver_feasibility_evaluated': False,
@@ -173,6 +174,32 @@ def audit_assessment_summary(summary):
             for branch in expected
         },
     }
+
+def audit_packaged_adjudications(folder):
+    """Audit completed assessments using only installed package data."""
+    folder = Path(folder)
+    records = [json.loads(line) for line in
+               (folder / 'adjudications.jsonl').read_text(encoding='utf-8').splitlines() if line.strip()]
+    with (folder / 'branches.csv').open(encoding='utf-8', newline='') as stream:
+        original_rows = list(csv.DictReader(stream))
+    with (folder / 'adjudicated_branches.csv').open(encoding='utf-8', newline='') as stream:
+        completed_rows = list(csv.DictReader(stream))
+    summary = json.loads((folder / 'mathematical_assessment_summary.json').read_text(encoding='utf-8'))
+    hashes = {row['formulation_sha256'] for row in original_rows}
+    summary_result = audit_assessment_summary(summary)
+    link_result = audit_adjudications(records, original_rows, completed_rows, hashes, summary)
+    provenance = json.loads((folder / 'adjudication_provenance.json').read_text(encoding='utf-8'))
+    raw_folder = folder / 'adjudications'
+    raw_files = {path.name: path.read_bytes() for path in raw_folder.glob('*.json')}
+    provenance_result = audit_adjudication_provenance(records, provenance, raw_files)
+    result = {'status': 'PASS',
+              'scope': 'INSTALLED_58_SEALED_ASSESSMENTS_135_HASH_BOUND_BRANCH_ROWS_AND_ARCHIVE_PROVENANCE'}
+    result.update(summary_result)
+    result.update(link_result)
+    result.update(provenance_result)
+    result['mathematical_adjudication'] = 'COMPLETE_58_AUTHOR_ASSESSMENTS'
+    return result
+
 
 def audit_ablation(root):
     doc = catalog(root)
@@ -194,29 +221,13 @@ def audit_ablation(root):
             files[path] = raw
     result = audit_records(files)
     result['verified_assessment_files'] = len(files)
-    # The archived 119-file assessment export is the historical blank-template
-    # handoff. Current completed outcomes are stored separately as an aggregate.
-    historical_status = result['mathematical_adjudication']
-    summary_path = root / 'results/published/ablation/mathematical_assessment_summary.json'
-    summary = json.loads(summary_path.read_text(encoding='utf-8'))
-    result.update(audit_assessment_summary(summary))
-    result['historical_export_mathematical_status'] = historical_status
+    # The archived assessment pack is the original blank-template handoff;
+    # current completed author assessments are verified separately.
+    historical_status = result.pop('historical_assessment_handoff_status')
     folder = root / 'results/published/ablation'
-    records = [json.loads(line) for line in (folder / 'adjudications.jsonl').read_text(encoding='utf-8').splitlines()]
-    old_rows = list(csv.DictReader(io.StringIO(files['exports/branches.csv'].decode('utf-8'))))
-    new_rows = list(csv.DictReader(io.StringIO((folder / 'adjudicated_branches.csv').read_text(encoding='utf-8'))))
-    hashes = {p.removeprefix('assessment_pack/').removesuffix('.json') for p in files
-              if p.startswith('assessment_pack/') and p.endswith('.json') and not p.endswith('_assessment_template.json')}
-    result.update(audit_adjudications(records, old_rows, new_rows, hashes, summary))
+    result.update(audit_packaged_adjudications(folder))
+    result['historical_assessment_handoff_status'] = historical_status
     provenance = json.loads((folder / 'adjudication_provenance.json').read_text(encoding='utf-8'))
-    by_hash = {r['payload']['formulation_sha256']: r for r in records}
-    if len(provenance['records']) != 58 or {r['path'].split('/')[-1].removesuffix('.json') for r in provenance['records']} != hashes:
-        raise ValueError('ADJUDICATION_PROVENANCE_COVERAGE')
-    for row in provenance['records']:
-        raw = (root / safe_relative(row['path'])).read_bytes()
-        item = json.loads(raw)
-        if row['path'] != 'results/published/ablation/adjudications/' + item['payload']['formulation_sha256'] + '.json' or hashlib.sha256(raw).hexdigest() != row['sha256'] or item != by_hash[item['payload']['formulation_sha256']] or item['sha256'] != row['sealed_payload_sha256']:
-            raise ValueError('ADJUDICATION_RAW_RECORD_MISMATCH')
     if digest(folder / 'adjudicated_branches.csv') != provenance['completed_csv_sha256']:
         raise ValueError('ADJUDICATION_CSV_HASH_MISMATCH')
     return result
