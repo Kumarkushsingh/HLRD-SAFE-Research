@@ -1,18 +1,27 @@
 # Paired-ablation source distribution bundle
 
-## Release asset preparation
+## Release asset
 
-A versioned distribution bundle was assembled from the four recovered source
-archives. The original archive bytes are preserved inside the bundle under
-`archives/`; no source archive was unpacked and recompressed in place.
+The versioned source bundle has been attached to the existing
+`v0.1.0-phase1-review` GitHub prerelease.
 
-Bundle filename: `HLRD_SAFE_PairedAblation_SourceBundle_v1.zip`
+- ZIP: [HLRD_SAFE_PairedAblation_SourceBundle_v1.zip](https://github.com/Singhkrkush/HLRD-SAFE-Research/releases/download/v0.1.0-phase1-review/HLRD_SAFE_PairedAblation_SourceBundle_v1.zip)
+- Checksum sidecar: [HLRD_SAFE_PairedAblation_SourceBundle_v1.zip.sha256](https://github.com/Singhkrkush/HLRD-SAFE-Research/releases/download/v0.1.0-phase1-review/HLRD_SAFE_PairedAblation_SourceBundle_v1.zip.sha256)
+- Bundle size: 17,399,412 bytes
+- Bundle SHA-256: `6b54b38038d3b3e1e25dec5fd7562a712a95f02dbbf8afc7f23343d3273433a9`
+- GitHub Release API asset digest: `sha256:6b54b38038d3b3e1e25dec5fd7562a712a95f02dbbf8afc7f23343d3273433a9`
+- ZIP asset ID: `777919065`; sidecar asset ID: `777919836`
 
-- Size: 17,399,412 bytes
-- SHA-256: `6b54b38038d3b3e1e25dec5fd7562a712a95f02dbbf8afc7f23343d3273433a9`
-- Bundle ZIP CRC check: PASS
+The release API confirms that both named assets are attached to the intended
+prerelease. The GitHub-computed SHA-256 digest for the ZIP exactly matches the
+bundle digest above. The uploader reports that the sidecar's recorded checksum
+also matches the ZIP. The sidecar itself is a separate 111-byte release asset.
 
 ## Included source archives
+
+The bundle preserves the four distinct original source archives as byte
+payloads under `archives/`; the original archives were not unpacked and
+recompressed in place.
 
 | Archive | Size (bytes) | File entries | SHA-256 |
 |---|---:|---:|---|
@@ -38,21 +47,10 @@ The 58 distinct formulation artifacts remain pending mathematical adjudication.
 The recorded operational approvals and representation revisions are not
 substitutes for those adjudications.
 
-The bundle and sidecar checksum were generated and verified in the working
-environment. **The GitHub Release asset upload remains pending**; this
-repository commit records the exact package identity and upload checklist,
-not a completed release upload.
+## Existing prerelease assets
 
-After attaching the ZIP to the intended GitHub Release, verify the downloaded
-asset against the SHA-256 above (or the accompanying `.sha256` sidecar) and
-record the final release asset URL in the release notes.
-
-
-## Existing prerelease assets rechecked
-
-The two assets already attached to release `v0.1.0-phase1-review` were
-also rechecked against the repository's published asset manifest using the
-matching local source copies:
+The two earlier assets on `v0.1.0-phase1-review` were also rechecked against
+the published asset manifest using their matching local source copies:
 
 | Existing release asset | Size (bytes) | SHA-256 | ZIP CRC |
 |---|---:|---|---|
@@ -60,5 +58,5 @@ matching local source copies:
 | `published-evidence.zip` | 151,168,689 | `1caea50a7a80efc763057517c2657dcc8f3ffcb0c3c2a80c742f6c8735711869` | PASS |
 
 Both sizes and SHA-256 values match `artifacts/asset.json`; both local ZIP
-copies pass CRC validation. The live GitHub release currently lists these two
-assets. The new paired-ablation source bundle is not yet attached.
+copies pass CRC validation. The live release now lists these two assets and
+the newly uploaded source bundle plus checksum sidecar.
