@@ -5,6 +5,7 @@ import io
 import json
 import re
 import zipfile
+from pathlib import Path
 from collections import defaultdict
 
 from .evidence import catalog, digest, safe_relative
@@ -189,6 +190,8 @@ def audit_packaged_adjudications(folder):
     summary_result = audit_assessment_summary(summary)
     link_result = audit_adjudications(records, original_rows, completed_rows, hashes, summary)
     provenance = json.loads((folder / 'adjudication_provenance.json').read_text(encoding='utf-8'))
+    if hashlib.sha256((folder / 'adjudicated_branches.csv').read_bytes()).hexdigest() != provenance['completed_csv_sha256']:
+        raise ValueError('ADJUDICATION_CSV_HASH_MISMATCH')
     raw_folder = folder / 'adjudications'
     raw_files = {path.name: path.read_bytes() for path in raw_folder.glob('*.json')}
     provenance_result = audit_adjudication_provenance(records, provenance, raw_files)
