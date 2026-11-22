@@ -56,7 +56,7 @@ class AblationAuditTests(unittest.TestCase):
         files, rows = fixture()
         result = audit_records(with_rows(files, rows))
         self.assertEqual(result['paired_units'], 27)
-        self.assertEqual(result['mathematical_adjudication'], 'PENDING_58_ARTIFACTS')
+        self.assertEqual(result['historical_assessment_handoff_status'], 'PRE_ADJUDICATION_HANDOFF_SNAPSHOT')
         self.assertIsNone(result['total_measured_tokens'])
         self.assertIn('PARENT_BYTES_UNAVAILABLE', result['parent_state_binding'])
 
