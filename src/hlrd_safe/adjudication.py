@@ -1,4 +1,4 @@
-"""Link recorded author assessments to formulation hashes and historical branches."""
+"""Verify sealed author assessments and their original archive provenance."""
 import hashlib
 import json
 from collections import Counter
@@ -59,3 +59,45 @@ def audit_adjudications(records, original_rows, completed_rows, formulation_hash
                 completed_representation_unresolved_verdicts=3, assessor_independent=False,
                 assessment_record_scope='recorded_author_assessments_not_independent_reassessment',
                 solver_feasibility_evaluated=False)
+
+
+def audit_adjudication_provenance(records, provenance, raw_files):
+    """Bind packaged raw JSON records to the uploaded ZIP and sealed payloads."""
+    def require(ok, reason):
+        if not ok:
+            raise ValueError('ADJUDICATION_PROVENANCE_' + reason)
+
+    require(provenance.get('source_archive') == 'HLRD-SAFE-paired-ablation(1).zip', 'SOURCE_ARCHIVE')
+    source_digest = provenance.get('source_archive_sha256', '')
+    require(isinstance(source_digest, str) and len(source_digest) == 64 and
+            all(c in '0123456789abcdef' for c in source_digest), 'SOURCE_ARCHIVE_DIGEST')
+    require(isinstance(provenance.get('source_archive_size_bytes'), int) and
+            provenance['source_archive_size_bytes'] > 0 and provenance.get('source_archive_crc') == 'PASS',
+            'SOURCE_ARCHIVE_INTEGRITY')
+    require(provenance.get('assessment_role') == 'author_and_A3_reviewer' and
+            provenance.get('independent_assessment') is False and
+            provenance.get('solver_feasibility_evaluated') is False, 'ASSESSMENT_SCOPE')
+    by_hash = {item['payload']['formulation_sha256']: item for item in records}
+    rows = provenance.get('records', [])
+    require(len(rows) == 58 and len(by_hash) == 58, 'RECORD_COUNT')
+    expected_names = {key + '.json' for key in by_hash}
+    require(set(raw_files) == expected_names, 'RAW_FILE_COVERAGE')
+    seen = set()
+    for row in rows:
+        path = row.get('path', '')
+        name = path.rsplit('/', 1)[-1]
+        key = name.removesuffix('.json')
+        require(path == 'results/published/ablation/adjudications/' + key + '.json' and
+                name.endswith('.json') and key in by_hash and key not in seen, 'PATH_OR_IDENTITY')
+        require(row.get('archive_entry', '').endswith('study/adjudications/' + name), 'ARCHIVE_MEMBER')
+        raw = raw_files[name]
+        require(hashlib.sha256(raw).hexdigest() == row.get('sha256'), 'RAW_FILE_HASH:' + name)
+        item = json.loads(raw.decode('utf-8'))
+        require(item == by_hash[key], 'RAW_FILE_CONTENT:' + name)
+        require(item.get('sha256') == row.get('sealed_payload_sha256'), 'SEALED_PAYLOAD_HASH:' + name)
+        seen.add(key)
+    require(seen == set(by_hash), 'FORMULATION_COVERAGE')
+    return dict(original_assessment_archive=provenance['source_archive'],
+                original_assessment_archive_sha256=source_digest,
+                original_assessment_archive_crc='PASS',
+                raw_assessment_records_verified=58)
