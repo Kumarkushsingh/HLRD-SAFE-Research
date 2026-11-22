@@ -48,6 +48,26 @@ jobs:
         run: python scripts/verify_published_case_exports.py --repository "$GITHUB_WORKSPACE"
       - name: Audit actual paired-ablation assessment evidence
         run: hlrd-safe audit-ablation --repository "$GITHUB_WORKSPACE"
+      - name: Download published paired-ablation source bundle and checksum
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p artifacts
+          gh release download v0.1.0-phase1-review --repo "$GITHUB_REPOSITORY" --pattern HLRD_SAFE_PairedAblation_SourceBundle_v1.zip --dir artifacts
+          gh release download v0.1.0-phase1-review --repo "$GITHUB_REPOSITORY" --pattern HLRD_SAFE_PairedAblation_SourceBundle_v1.zip.sha256 --dir artifacts
+      - name: Verify release bundle and embedded source archive checksums
+        run: |
+          python scripts/verify_ablation_release_bundle.py \
+            --bundle artifacts/HLRD_SAFE_PairedAblation_SourceBundle_v1.zip \
+            --sidecar artifacts/HLRD_SAFE_PairedAblation_SourceBundle_v1.zip.sha256 \
+            --repository "$GITHUB_WORKSPACE" \
+            --output-dir "$RUNNER_TEMP/ablation-source-archives"
+      - name: Audit full recovered paired-ablation launcher and engine archives
+        run: |
+          hlrd-safe audit-ablation-source \
+            --launcher-archive "$RUNNER_TEMP/ablation-source-archives/HLRD-SAFE-paired-ablation.zip" \
+            --engine-archive "$RUNNER_TEMP/ablation-source-archives/HLRD_54295_ablation_source.zip" \
+            --repository "$GITHUB_WORKSPACE"
       - name: Restore hash-bound historical ablation engine without execution
         run: hlrd-safe materialize-historical --group ablation_engine --repository "$GITHUB_WORKSPACE" --output "$RUNNER_TEMP/restored-ablation-engine"
 

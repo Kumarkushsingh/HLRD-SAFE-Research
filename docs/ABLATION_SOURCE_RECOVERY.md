@@ -1,9 +1,9 @@
 # Recovered paired-ablation source and study provenance
 
-The uploaded launcher, engine export, design and guard-fix archives have now
-been inspected. Their original SHA-256 identities, sizes and file counts are
-recorded in `evidence/ablation_recovery/report.json`. The two engine ZIP uploads
-are byte-identical; they represent one source export, not two executions.
+The uploaded launcher, engine export, design and guard-fix archives have been
+inspected and are distributed together in the versioned
+[paired-ablation source bundle](ABLATION_SOURCE_BUNDLE.md) attached to the
+existing `v0.1.0-phase1-review` prerelease.
 
 ## Verified scope
 
@@ -54,48 +54,45 @@ The complete uploaded export inventory is preserved separately.
 
 ## Recheck the full uploaded study
 
+The CI workflow downloads the published four-archive bundle, verifies the
+sidecar and outer bundle digest, then checks all four embedded archives against
+the committed recovery report (byte size, SHA-256, entry count and ZIP CRC).
+It extracts only the launcher and engine ZIPs as opaque files into the runner's
+temporary directory. It then runs:
+
 ```sh
 hlrd-safe audit-ablation-source \
   --launcher-archive /path/to/HLRD-SAFE-paired-ablation.zip \
-  --engine-archive /path/to/HLRD_54295_ablation_source.zip
+  --engine-archive /path/to/HLRD_54295_ablation_source.zip \
+  --repository .
 ```
 
-This command reads ZIP members directly, never extracts or executes archived
-Python, and checks the actual endpoint and review-state bindings. It also checks
-both archive SHA-256 values, sizes and entry counts against the recovery report,
-then compares every one of the 946 study files and 2,483 engine-export files
-against the sharded SHA-256 inventories committed in this repository. The 432
-expected runtime source/configuration files are separately reconciled against
-the 434-file qualification manifest, preserving the two labelled local export
-omissions.
+The command reads ZIP members directly, never extracts or executes archived
+Python, and compares every one of the 946 study files and 2,483 engine-export
+files against the sharded SHA-256 inventories committed in this repository.
+It verifies the 535 sealed study records, all 135 branch endpoints, 54 A2 fork
+parent-state bindings, 24 recorded approval-only cases and three representation
+revisions. The 432 expected runtime source/configuration files are separately
+reconciled against the 434-file qualification manifest, preserving the two
+labelled local export omissions.
 
-The current CI run verifies the published 119-file assessment group and restores
-the 438-file engine group from the pinned asset. It does not have the two
-original raw ZIPs in the repository checkout, so it does not invoke the full
-archive-to-inventory command; re-run that command locally when those ZIPs are
-available. The previous full-source inspection remains recorded in
-evidence/ablation_recovery/report.json. The earlier
-`audit-ablation` command continues to describe the smaller published assessment
-export; that export alone lacks the parent-state records now supplied by the
-full launcher ZIP.
+This full archive-to-inventory check now runs in CI from the published release
+asset; it is not limited to the smaller 119-file assessment export or the
+438-file engine restoration group. The older published evidence ZIP and its
+pinned object shards remain unchanged.
 
-The 946 study-file inventory is in `evidence/ablation_recovery/study_inventory.json`.
-The CI workflow also creates a blinded assessor handoff containing the 58
-formulation artifacts and 58 matching templates only. See
-[assessment handoff instructions](ABLATION_ASSESSMENT_HANDOFF.md) and the
-[latest Actions run](https://github.com/Singhkrkush/HLRD-SAFE-Research/actions/runs/44982610667);
-the uploaded artifact is retained for 90 days.
-Full raw study bodies and all original engine-export files have **not** been
-added to the older release ZIP or replaced its pinned assets. The original
-uploaded archives remain necessary for the full-study command above; distributing
-those extra raw records as a separate versioned release asset remains a packaging
-task. Launcher and active-engine restoration no longer depend on recovering
-additional files from the researcher's old release folders.
+The 946 study-file inventory is in
+`evidence/ablation_recovery/study_inventory.json`. The CI workflow also creates
+a blinded assessor handoff containing the 58 formulation artifacts and 58
+matching templates only. See [assessment handoff instructions](ABLATION_ASSESSMENT_HANDOFF.md).
+The artifact is retained for 90 days.
 
 ## Qualifications retained
 
 All 58 mathematical adjudications remain pending. Operational acceptance counts
 are unchanged and do not establish mathematical validity. Usage remains
-incomplete; 135 branch evaluations are nested within 27 paired initial candidates.
-Recovering ablation source does not resolve unrelated earlier M2 controller
-linkage, author approval of licensing/citation or live solver qualification.
+incomplete; 135 branch evaluations are nested within 27 paired initial
+candidates. Recorded review bindings do not independently authenticate human
+authorship. Recovering and distributing the ablation source does not resolve
+unrelated earlier M2 controller linkage, author approval of licensing/citation
+or live solver qualification.
