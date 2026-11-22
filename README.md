@@ -1,6 +1,6 @@
 # HLRD-SAFE Research
 
-Portable offline scientific submission foundation, version 0.1.0. This is a new repository; the older `Singhkrkush/HLRD-SAFE` manual implementation is excluded.
+Portable offline scientific submission foundation, version 0.1.0. This is a new repository; the older Singhkrkush/HLRD-SAFE manual implementation is excluded.
 
 | Preserved reporting view | Validated feasible |
 |---|---:|
@@ -13,9 +13,9 @@ M1 reconciled replaces three failed endpoints with separately preserved S4 corre
 
 ## Install and reproduce
 
-Use a new virtual environment to avoid collision with historical packages also named `hlrd_safe`.
+Use a new virtual environment to avoid collision with historical packages also named hlrd_safe.
 
-```bash
+~~~bash
 python -m venv .venv
 # macOS/Linux:
 source .venv/bin/activate
@@ -26,22 +26,32 @@ hlrd-safe show-results --system M1
 hlrd-safe show-results --system M1 --view original
 hlrd-safe reproduce-results --output reproduced-results
 python -m unittest discover -s tests -v
-```
+~~~
 
-The commands above require no API key, Gurobi licence, Docker, historical release folder or runtime third-party dependency. Installation may fetch the declared setuptools build backend. `uv.lock` describes this new offline package, **not** the environment used for the published experiments.
+The commands above require no API key, Gurobi licence, Docker, historical release folder or runtime third-party dependency. Installation may fetch the declared setuptools build backend. uv.lock describes this new offline package, not the environment used for the published experiments.
+
+## Inspect, export and verify a case
+
+~~~bash
+hlrd-safe show-results --system M2 --case-id rep1_m2_0001_mh1_standard_rep01
+hlrd-safe export-case --system M2 --case-id rep1_m2_0001_mh1_standard_rep01 --output case-evidence.zip
+hlrd-safe verify-case-export --archive case-evidence.zip
+~~~
+
+For M1, use --view original or --view reconciled on both show-results and export-case. Case exports are data-only and include the exact archived run directory, reporting record, policy/source metadata and a recorded first-request prompt only when bound to the exact run ID. They do not execute archived code or prove formulation validity or optimality. See docs/CASE_EXPORT.md.
 
 ## Verify full evidence
 
-The portable download includes `artifacts/published-evidence.zip`. A Git checkout keeps this large asset outside Git history. If obtained separately, put the matching versioned asset in `artifacts/`; its expected SHA-256 and size are in `artifacts/asset.json`.
+The portable download includes artifacts/published-evidence.zip. A Git checkout keeps this large asset outside Git history. If obtained separately, put the matching versioned asset in artifacts/; its expected SHA-256 and size are in artifacts/asset.json.
 
-```bash
+~~~bash
 hlrd-safe replay-evidence --suite published
 hlrd-safe materialize-historical --group M1_original_source --output restored-M1
-```
+~~~
 
-`replay-evidence` checks all content-addressed bytes, result bindings, and native primal feasibility against the saved linear models. It **does not rerun the historical static acceptance or formulation-specific solution validators**, solve a model, or prove optimality. Those earlier checks and their scopes are preserved under `docs/phase0/verification/`. `verify-evidence` performs only byte/inventory checks. No archived generated Python is executed by this package.
+replay-evidence checks all content-addressed bytes, result bindings, and native primal feasibility against the saved linear models. It **does not rerun the historical static acceptance or formulation-specific solution validators**, solve a model, or prove optimality. Those earlier checks and their scopes are preserved under docs/phase0/verification/. verify-evidence performs only byte/inventory checks. No archived generated Python is executed by this package.
 
-Source inventories are in `historical/`. Exact files are stored once in the evidence asset, reducing repeated corrective-release copies. `materialize-historical` restores selected source or evidence groups into a new directory, preserving their bytes. Historical engines are not imported into the application namespace. The M0 source actually executed under 5.42.64, preserved through the selected 5.42.74 family; the directory label is not a rewritten execution identity.
+Source inventories are in historical/. Exact files are stored once in the evidence asset, reducing repeated corrective-release copies. materialize-historical restores selected source or evidence groups into a new directory, preserving their bytes. Historical engines are not imported into the application namespace. The M0 source actually executed under 5.42.64, preserved through the selected 5.42.74 family; the directory label is not a rewritten execution identity.
 
 ## Reproduction levels
 
@@ -49,6 +59,6 @@ Source inventories are in `historical/`. Exact files are stored once in the evid
 2. **Evidence verification:** stored-byte integrity and coverage, with preserved Phase 0 replay reports.
 3. **Fresh replication:** future qualified execution through historical adapters; not implemented by this offline foundation.
 
-The generated figure is a new descriptive chart, not a claim to reproduce every typeset paper figure or layout. Original numeric values are retained in case-level CSVs. See [qualifications](docs/QUALIFICATIONS.md), [source mapping](historical/SOURCE_MAP.md), [reproduction guide](docs/REPRODUCIBILITY.md) and [Phase 1 status](docs/PHASE_1_STATUS.md).
+The generated figure is a new descriptive chart, not a claim to reproduce every typeset paper figure or layout. Original numeric values are retained in case-level CSVs. See docs/QUALIFICATIONS.md, historical/SOURCE_MAP.md, docs/REPRODUCIBILITY.md and docs/PHASE_1_STATUS.md.
 
 No website or authenticated laboratory is included in Phase 1.
