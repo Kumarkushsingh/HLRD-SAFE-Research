@@ -72,6 +72,8 @@ class ScientificPackageTests(unittest.TestCase):
                 item = json.loads(raw.decode('utf-8'))
                 self.assertEqual(item['sha256'], row['sealed_payload_sha256'])
             self.assertIn(b'historical pre-adjudication snapshot', (output / 'README.md').read_bytes())
+            self.assertTrue((output / 'ablation_status.json').is_file())
+            self.assertTrue((output / 'ablation_mathematical_assessment_summary.json').is_file())
 
     def test_manifest_paths_reject_escape(self):
         for path in ('../escape','/tmp/x','C:/x','a\\b','a/../../b',''):
