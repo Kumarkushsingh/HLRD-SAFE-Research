@@ -82,16 +82,20 @@ asset; it is not limited to the smaller 119-file assessment export or the
 pinned object shards remain unchanged.
 
 The 946 study-file inventory is in
-`evidence/ablation_recovery/study_inventory.json`. The CI workflow also creates
-a blinded assessor handoff containing the 58 formulation artifacts and 58
-matching templates only. See [assessment handoff instructions](ABLATION_ASSESSMENT_HANDOFF.md).
-The artifact is retained for 90 days.
+`evidence/ablation_recovery/study_inventory.json`. The original blinded
+assessment handoff containing 58 formulation artifacts and 58 matching blank
+templates is retained as historical provenance, but is no longer emitted as a
+CI artifact because all 58 assessments have since been completed. See
+[assessment handoff instructions](ABLATION_ASSESSMENT_HANDOFF.md) for the
+historical procedure and [current assessment results](ABLATION_AUDIT.md).
 
 ## Qualifications retained
 
-All 58 mathematical adjudications remain pending. Operational acceptance counts
-are unchanged and do not establish mathematical validity. Usage remains
-incomplete; 135 branch evaluations are nested within 27 paired initial
+All 58 mathematical assessments are complete and imported separately from the
+original blank handoff. The three representation-unresolved verdicts are
+completed outcomes. Assessments were conducted by the author, who also performed
+A3 review; they are not independent. Solver feasibility was not evaluated.
+Operational acceptance is not mathematical validity. Usage remains incomplete; 135 branch evaluations are nested within 27 paired initial
 candidates. Recorded review bindings do not independently authenticate human
 authorship. Recovering and distributing the ablation source does not resolve
 unrelated earlier M2 controller linkage, author approval of licensing/citation
