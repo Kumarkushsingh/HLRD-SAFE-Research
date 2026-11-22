@@ -10,5 +10,9 @@ actual corrective execution where applicable. M2 keeps recorded per-case release
 labels, whose evidence class is a recorded execution path. Normalized fields do
 not silently replace or modify their raw archive sources.
 
-The ablation is an assessment export with pending mathematical adjudication and
-is not pooled with the primary experiments. See docs/QUALIFICATIONS.md.
+The ablation is separate from the primary experiments. The original
+pre-assessment branches.csv remains unchanged; adjudicated_branches.csv links
+all 135 branch rows to 58 sealed author assessments by formulation hash.
+Dispositions are 52 VALID, 3 INVALID and 3 REPRESENTATION_UNRESOLVED. These are
+completed author assessments, not independent review; solver feasibility was
+not evaluated. See docs/ABLATION_AUDIT.md and docs/QUALIFICATIONS.md.
