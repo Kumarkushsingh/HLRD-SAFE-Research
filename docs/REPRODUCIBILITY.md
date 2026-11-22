@@ -11,9 +11,17 @@ run hlrd-safe doctor and hlrd-safe reproduce-results from another directory.
 The installed package includes the data needed by both commands.
 
 The output contains four 54-case CSV views, a system summary, scenario summary,
-descriptive SVG and unmodified ablation export files. Repeating regeneration in
+descriptive SVG, the immutable pre-assessment ablation export, the separate
+adjudicated branch CSV, the completed summary, all 58 original sealed assessment
+JSON files and the archive provenance. The copied status.json is the historical
+pre-adjudication snapshot, not the current assessment status. Repeating regeneration in
 another new directory yields byte-identical files. No live experiments are
 started and no historical outcomes are recalculated with newer policies.
+
+The installed wheel also contains all 58 original sealed assessment JSON files
+and the source-archive provenance. Run `hlrd-safe audit-adjudications` from
+any working directory to verify their seals, raw-file hashes, 135 branch links
+and aggregate counts without requiring the full historical evidence ZIP.
 
 For full stored evidence, install the matching published-evidence.zip asset in
 artifacts/. Run hlrd-safe replay-evidence --suite published; it verifies stored
