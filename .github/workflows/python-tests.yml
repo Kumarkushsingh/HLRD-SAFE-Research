@@ -22,6 +22,7 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -m pip install .
       - run: python -m unittest discover -s tests -v
+      - run: hlrd-safe audit-adjudications
       - run: hlrd-safe doctor
         working-directory: ${{ runner.temp }}
       - run: hlrd-safe reproduce-results --output ci-results
@@ -70,31 +71,3 @@ jobs:
             --repository "$GITHUB_WORKSPACE"
       - name: Restore hash-bound historical ablation engine without execution
         run: hlrd-safe materialize-historical --group ablation_engine --repository "$GITHUB_WORKSPACE" --output "$RUNNER_TEMP/restored-ablation-engine"
-
-      - name: Materialize blinded mathematical assessment pack
-        run: |
-          mkdir -p "$RUNNER_TEMP/ablation-assessment"
-          hlrd-safe materialize-historical --group ablation_assessment --repository "$GITHUB_WORKSPACE" --output "$RUNNER_TEMP/ablation-assessment/materialized"
-          mkdir -p "$RUNNER_TEMP/ablation-assessment/handoff"
-          cp -R "$RUNNER_TEMP/ablation-assessment/materialized/assessment_pack" "$RUNNER_TEMP/ablation-assessment/handoff/"
-          cp docs/ABLATION_ASSESSMENT_HANDOFF.md "$RUNNER_TEMP/ablation-assessment/handoff/README.md"
-          python - "$RUNNER_TEMP/ablation-assessment/handoff/assessment_pack" <<'PY'
-          import sys
-          from pathlib import Path
-          root = Path(sys.argv[1])
-          forms = [p for p in root.glob("*.json") if not p.name.endswith("_assessment_template.json")]
-          templates = [p for p in root.glob("*_assessment_template.json")]
-          assert len(forms) == 58, f"expected 58 formulation artifacts, found {len(forms)}"
-          assert len(templates) == 58, f"expected 58 assessment templates, found {len(templates)}"
-          for form in forms:
-              template = root / (form.stem + "_assessment_template.json")
-              assert template.is_file(), f"missing matching template for {form.name}"
-          print(f"PASS: {len(forms)} distinct formulations and {len(templates)} matching templates")
-          PY
-      - name: Upload blinded mathematical assessment pack
-        uses: actions/upload-artifact@v4
-        with:
-          name: HLRD-SAFE-ablation-mathematical-assessment-pack
-          path: ${{ runner.temp }}/ablation-assessment/handoff/
-          if-no-files-found: error
-          retention-days: 90
