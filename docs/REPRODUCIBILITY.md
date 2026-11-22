@@ -1,0 +1,32 @@
+# Reproduction guide
+
+Start with README installation in an isolated environment. Use `hlrd-safe doctor`
+to validate embedded dataset coverage. `show-results --cases` emits the normalized
+case records (full original JSON is retained in the evidence asset) and reporting annotations as JSON. `reproduce-results` creates a
+new output directory and refuses to overwrite a prior output.
+
+The output contains four 54-case CSV views, a system summary, scenario summary,
+descriptive SVG and unmodified ablation export files. Repeating regeneration in
+another new directory yields byte-identical files. No live experiments are
+started and no historical outcomes are recalculated with newer policies.
+
+For full stored evidence, install the matching `published-evidence.zip` asset in
+`artifacts/`. Run `hlrd-safe replay-evidence --suite published`; it verifies stored bytes, binds normalized rows to their complete archived result JSON, binds executed code/container/model digests and rechecks native rows, bounds, integrality and objectives at tolerance 1e-5. It does not re-prove formulation fidelity or optimality. Missing assets and
+digest mismatches are errors, never a successful partial audit. Use `--repository`
+if invoking from outside a source checkout with a wheel installation.
+
+Groups available for restoration are in `evidence/manifests/catalog.json`:
+`M0_source`, `M1_original_source`, `M1_S4_source`, `M2_source`, each campaign,
+recorded environments, and the ablation assessment. For example:
+
+```bash
+hlrd-safe materialize-historical --group M2_final --output restored-M2-evidence
+```
+
+Restoration does not rewrite absolute paths inside historical JSON. It restores
+the original files into a new directory. Live use needs explicit adapters and
+qualification; a new prompt would create a new experiment identity, never replace
+published records.
+
+The source-to-system entry points and original policies are documented in
+`historical/SOURCE_MAP.md`, `configs/systems/` and `prompts/published/`.

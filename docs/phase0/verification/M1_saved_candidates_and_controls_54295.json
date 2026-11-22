@@ -1,0 +1,1041 @@
+{
+  "source_release": "5.42.95",
+  "scope": "offline AST/static/fidelity/semantic-IR replay after traceability materialization; no generated code execution",
+  "final_candidates": [
+    {
+      "run_id": "rep1_m1_0001_mh1_standard_rep01",
+      "status": "PASS",
+      "gate_statuses": {
+        "static": "PASS",
+        "fidelity": "PASS",
+        "semantic_ir": "PASS",
+        "execution": "NOT_RUN",
+        "solution_validation": "NOT_RUN"
+      },
+      "failed_checks": {
+        "static": [],
+        "fidelity": [],
+        "semantic_ir": [],
+        "execution": null,
+        "solution_validation": null
+      },
+      "executable_ast_preserved": true
+    },
+    {
+      "run_id": "rep1_m1_0002_mh1_hub_failure_rep01",
+      "status": "PASS",
+      "gate_statuses": {
+        "static": "PASS",
+        "fidelity": "PASS",
+        "semantic_ir": "PASS",
+        "execution": "NOT_RUN",
+        "solution_validation": "NOT_RUN"
+      },
+      "failed_checks": {
+        "static": [],
+        "fidelity": [],
+        "semantic_ir": [],
+        "execution": null,
+        "solution_validation": null
+      },
+      "executable_ast_preserved": true
+    },
+    {
+      "run_id": "rep1_m1_0003_mh1_route_blockage_rep01",
+      "status": "PASS",
+      "gate_statuses": {
+        "static": "PASS",
+        "fidelity": "PASS",
+        "semantic_ir": "PASS",
+        "execution": "NOT_RUN",
+        "solution_validation": "NOT_RUN"
+      },
+      "failed_checks": {
+        "static": [],
+        "fidelity": [],
+        "semantic_ir": [],
+        "execution": null,
+        "solution_validation": null
+      },
+      "executable_ast_preserved": true
+    },
+    {
+      "run_id": "rep1_m1_0004_mh2_standard_rep01",
+      "status": "PASS",
+      "gate_statuses": {
+        "static": "PASS",
+        "fidelity": "PASS",
+        "semantic_ir": "PASS",
+        "execution": "NOT_RUN",
+        "solution_validation": "NOT_RUN"
+      },
+      "failed_checks": {
+        "static": [],
+        "fidelity": [],
+        "semantic_ir": [],
+        "execution": null,
+        "solution_validation": null
+      },
+      "executable_ast_preserved": true
+    },
+    {
+      "run_id": "rep1_m1_0005_mh2_hub_failure_rep01",
+      "status": "PASS",
+      "gate_statuses": {
+        "static": "PASS",
+        "fidelity": "PASS",
+        "semantic_ir": "PASS",
+        "execution": "NOT_RUN",
+        "solution_validation": "NOT_RUN"
+      },
+      "failed_checks": {
+        "static": [],
+        "fidelity": [],
+        "semantic_ir": [],
+        "execution": null,
+        "solution_validation": null
+      },
+      "executable_ast_preserved": true
+    },
+    {
+      "run_id": "rep1_m1_0006_mh2_route_blockage_rep01",
+      "status": "PASS",
+      "gate_statuses": {
+        "static": "PASS",
+        "fidelity": "PASS",
+        "semantic_ir": "PASS",
+        "execution": "NOT_RUN",
+        "solution_validation": "NOT_RUN"
+      },
+      "failed_checks": {
+        "static": [],
+        "fidelity": [],
+        "semantic_ir": [],
+        "execution": null,
+        "solution_validation": null
+      },
+      "executable_ast_preserved": true
+    },
+    {
+      "run_id": "rep1_m1_0007_mh3_standard_rep01",
+      "status": "PASS",
+      "gate_statuses": {
+        "static": "PASS",
+        "fidelity": "PASS",
+        "semantic_ir": "PASS",
+        "execution": "NOT_RUN",
+        "solution_validation": "NOT_RUN"
+      },
+      "failed_checks": {
+        "static": [],
+        "fidelity": [],
+        "semantic_ir": [],
+        "execution": null,
+        "solution_validation": null
+      },
+      "executable_ast_preserved": true
+    },
+    {
+      "run_id": "rep1_m1_0009_mh3_route_blockage_rep01",
+      "status": "PASS",
+      "gate_statuses": {
+        "static": "PASS",
+        "fidelity": "PASS",
+        "semantic_ir": "PASS",
+        "execution": "NOT_RUN",
+        "solution_validation": "NOT_RUN"
+      },
+      "failed_checks": {
+        "static": [],
+        "fidelity": [],
+        "semantic_ir": [],
+        "execution": null,
+        "solution_validation": null
+      },
+      "executable_ast_preserved": true
+    },
+    {
+      "run_id": "rep1_m1_0010_mh4_standard_rep01",
+      "status": "PASS",
+      "gate_statuses": {
+        "static": "PASS",
+        "fidelity": "PASS",
+        "semantic_ir": "PASS",
+        "execution": "NOT_RUN",
+        "solution_validation": "NOT_RUN"
+      },
+      "failed_checks": {
+        "static": [],
+        "fidelity": [],
+        "semantic_ir": [],
+        "execution": null,
+        "solution_validation": null
+      },
+      "executable_ast_preserved": true
+    },
+    {
+      "run_id": "rep1_m1_0011_mh4_hub_failure_rep01",
+      "status": "PASS",
+      "gate_statuses": {
+        "static": "PASS",
+        "fidelity": "PASS",
+        "semantic_ir": "PASS",
+        "execution": "NOT_RUN",
+        "solution_validation": "NOT_RUN"
+      },
+      "failed_checks": {
+        "static": [],
+        "fidelity": [],
+        "semantic_ir": [],
+        "execution": null,
+        "solution_validation": null
+      },
+      "executable_ast_preserved": true
+    },
+    {
+      "run_id": "rep1_m1_0012_mh4_route_blockage_rep01",
+      "status": "PASS",
+      "gate_statuses": {
+        "static": "PASS",
+        "fidelity": "PASS",
+        "semantic_ir": "PASS",
+        "execution": "NOT_RUN",
+        "solution_validation": "NOT_RUN"
+      },
+      "failed_checks": {
+        "static": [],
+        "fidelity": [],
+        "semantic_ir": [],
+        "execution": null,
+        "solution_validation": null
+      },
+      "executable_ast_preserved": true
+    },
+    {
+      "run_id": "rep1_m1_0013_mh5_standard_rep01",
+      "status": "PASS",
+      "gate_statuses": {
+        "static": "PASS",
+        "fidelity": "PASS",
+        "semantic_ir": "PASS",
+        "execution": "NOT_RUN",
+        "solution_validation": "NOT_RUN"
+      },
+      "failed_checks": {
+        "static": [],
+        "fidelity": [],
+        "semantic_ir": [],
+        "execution": null,
+        "solution_validation": null
+      },
+      "executable_ast_preserved": true
+    },
+    {
+      "run_id": "rep1_m1_0014_mh5_hub_failure_rep01",
+      "status": "PASS",
+      "gate_statuses": {
+        "static": "PASS",
+        "fidelity": "PASS",
+        "semantic_ir": "PASS",
+        "execution": "NOT_RUN",
+        "solution_validation": "NOT_RUN"
+      },
+      "failed_checks": {
+        "static": [],
+        "fidelity": [],
+        "semantic_ir": [],
+        "execution": null,
+        "solution_validation": null
+      },
+      "executable_ast_preserved": true
+    },
+    {
+      "run_id": "rep1_m1_0015_mh5_route_blockage_rep01",
+      "status": "PASS",
+      "gate_statuses": {
+        "static": "PASS",
+        "fidelity": "PASS",
+        "semantic_ir": "PASS",
+        "execution": "NOT_RUN",
+        "solution_validation": "NOT_RUN"
+      },
+      "failed_checks": {
+        "static": [],
+        "fidelity": [],
+        "semantic_ir": [],
+        "execution": null,
+        "solution_validation": null
+      },
+      "executable_ast_preserved": true
+    },
+    {
+      "run_id": "rep1_m1_0016_mh6_standard_rep01",
+      "status": "PASS",
+      "gate_statuses": {
+        "static": "PASS",
+        "fidelity": "PASS",
+        "semantic_ir": "PASS",
+        "execution": "NOT_RUN",
+        "solution_validation": "NOT_RUN"
+      },
+      "failed_checks": {
+        "static": [],
+        "fidelity": [],
+        "semantic_ir": [],
+        "execution": null,
+        "solution_validation": null
+      },
+      "executable_ast_preserved": true
+    },
+    {
+      "run_id": "rep1_m1_0017_mh6_hub_failure_rep01",
+      "status": "PASS",
+      "gate_statuses": {
+        "static": "PASS",
+        "fidelity": "PASS",
+        "semantic_ir": "PASS",
+        "execution": "NOT_RUN",
+        "solution_validation": "NOT_RUN"
+      },
+      "failed_checks": {
+        "static": [],
+        "fidelity": [],
+        "semantic_ir": [],
+        "execution": null,
+        "solution_validation": null
+      },
+      "executable_ast_preserved": true
+    },
+    {
+      "run_id": "rep1_m1_0018_mh6_route_blockage_rep01",
+      "status": "PASS",
+      "gate_statuses": {
+        "static": "PASS",
+        "fidelity": "PASS",
+        "semantic_ir": "PASS",
+        "execution": "NOT_RUN",
+        "solution_validation": "NOT_RUN"
+      },
+      "failed_checks": {
+        "static": [],
+        "fidelity": [],
+        "semantic_ir": [],
+        "execution": null,
+        "solution_validation": null
+      },
+      "executable_ast_preserved": true
+    },
+    {
+      "run_id": "rep1_m1_0019_mh7_standard_rep01",
+      "status": "PASS",
+      "gate_statuses": {
+        "static": "PASS",
+        "fidelity": "PASS",
+        "semantic_ir": "PASS",
+        "execution": "NOT_RUN",
+        "solution_validation": "NOT_RUN"
+      },
+      "failed_checks": {
+        "static": [],
+        "fidelity": [],
+        "semantic_ir": [],
+        "execution": null,
+        "solution_validation": null
+      },
+      "executable_ast_preserved": true
+    },
+    {
+      "run_id": "rep1_m1_0020_mh7_hub_failure_rep01",
+      "status": "PASS",
+      "gate_statuses": {
+        "static": "PASS",
+        "fidelity": "PASS",
+        "semantic_ir": "PASS",
+        "execution": "NOT_RUN",
+        "solution_validation": "NOT_RUN"
+      },
+      "failed_checks": {
+        "static": [],
+        "fidelity": [],
+        "semantic_ir": [],
+        "execution": null,
+        "solution_validation": null
+      },
+      "executable_ast_preserved": true
+    },
+    {
+      "run_id": "rep1_m1_0021_mh7_route_blockage_rep01",
+      "status": "PASS",
+      "gate_statuses": {
+        "static": "PASS",
+        "fidelity": "PASS",
+        "semantic_ir": "PASS",
+        "execution": "NOT_RUN",
+        "solution_validation": "NOT_RUN"
+      },
+      "failed_checks": {
+        "static": [],
+        "fidelity": [],
+        "semantic_ir": [],
+        "execution": null,
+        "solution_validation": null
+      },
+      "executable_ast_preserved": true
+    },
+    {
+      "run_id": "rep1_m1_0024_mh8_route_blockage_rep01",
+      "status": "PASS",
+      "gate_statuses": {
+        "static": "PASS",
+        "fidelity": "PASS",
+        "semantic_ir": "PASS",
+        "execution": "NOT_RUN",
+        "solution_validation": "NOT_RUN"
+      },
+      "failed_checks": {
+        "static": [],
+        "fidelity": [],
+        "semantic_ir": [],
+        "execution": null,
+        "solution_validation": null
+      },
+      "executable_ast_preserved": true
+    },
+    {
+      "run_id": "rep1_m1_0025_mh9_standard_rep01",
+      "status": "PASS",
+      "gate_statuses": {
+        "static": "PASS",
+        "fidelity": "PASS",
+        "semantic_ir": "PASS",
+        "execution": "NOT_RUN",
+        "solution_validation": "NOT_RUN"
+      },
+      "failed_checks": {
+        "static": [],
+        "fidelity": [],
+        "semantic_ir": [],
+        "execution": null,
+        "solution_validation": null
+      },
+      "executable_ast_preserved": true
+    },
+    {
+      "run_id": "rep1_m1_0026_mh9_hub_failure_rep01",
+      "status": "PASS",
+      "gate_statuses": {
+        "static": "PASS",
+        "fidelity": "PASS",
+        "semantic_ir": "PASS",
+        "execution": "NOT_RUN",
+        "solution_validation": "NOT_RUN"
+      },
+      "failed_checks": {
+        "static": [],
+        "fidelity": [],
+        "semantic_ir": [],
+        "execution": null,
+        "solution_validation": null
+      },
+      "executable_ast_preserved": true
+    },
+    {
+      "run_id": "rep1_m1_0027_mh9_route_blockage_rep01",
+      "status": "PASS",
+      "gate_statuses": {
+        "static": "PASS",
+        "fidelity": "PASS",
+        "semantic_ir": "PASS",
+        "execution": "NOT_RUN",
+        "solution_validation": "NOT_RUN"
+      },
+      "failed_checks": {
+        "static": [],
+        "fidelity": [],
+        "semantic_ir": [],
+        "execution": null,
+        "solution_validation": null
+      },
+      "executable_ast_preserved": true
+    },
+    {
+      "run_id": "rep1_m1_0028_mh10_standard_rep01",
+      "status": "PASS",
+      "gate_statuses": {
+        "static": "PASS",
+        "fidelity": "PASS",
+        "semantic_ir": "PASS",
+        "execution": "NOT_RUN",
+        "solution_validation": "NOT_RUN"
+      },
+      "failed_checks": {
+        "static": [],
+        "fidelity": [],
+        "semantic_ir": [],
+        "execution": null,
+        "solution_validation": null
+      },
+      "executable_ast_preserved": true
+    },
+    {
+      "run_id": "rep1_m1_0029_mh10_hub_failure_rep01",
+      "status": "PASS",
+      "gate_statuses": {
+        "static": "PASS",
+        "fidelity": "PASS",
+        "semantic_ir": "PASS",
+        "execution": "NOT_RUN",
+        "solution_validation": "NOT_RUN"
+      },
+      "failed_checks": {
+        "static": [],
+        "fidelity": [],
+        "semantic_ir": [],
+        "execution": null,
+        "solution_validation": null
+      },
+      "executable_ast_preserved": true
+    },
+    {
+      "run_id": "rep1_m1_0030_mh10_route_blockage_rep01",
+      "status": "PASS",
+      "gate_statuses": {
+        "static": "PASS",
+        "fidelity": "PASS",
+        "semantic_ir": "PASS",
+        "execution": "NOT_RUN",
+        "solution_validation": "NOT_RUN"
+      },
+      "failed_checks": {
+        "static": [],
+        "fidelity": [],
+        "semantic_ir": [],
+        "execution": null,
+        "solution_validation": null
+      },
+      "executable_ast_preserved": true
+    },
+    {
+      "run_id": "rep1_m1_0031_mh11_standard_rep01",
+      "status": "PASS",
+      "gate_statuses": {
+        "static": "PASS",
+        "fidelity": "PASS",
+        "semantic_ir": "PASS",
+        "execution": "NOT_RUN",
+        "solution_validation": "NOT_RUN"
+      },
+      "failed_checks": {
+        "static": [],
+        "fidelity": [],
+        "semantic_ir": [],
+        "execution": null,
+        "solution_validation": null
+      },
+      "executable_ast_preserved": true
+    },
+    {
+      "run_id": "rep1_m1_0032_mh11_hub_failure_rep01",
+      "status": "PASS",
+      "gate_statuses": {
+        "static": "PASS",
+        "fidelity": "PASS",
+        "semantic_ir": "PASS",
+        "execution": "NOT_RUN",
+        "solution_validation": "NOT_RUN"
+      },
+      "failed_checks": {
+        "static": [],
+        "fidelity": [],
+        "semantic_ir": [],
+        "execution": null,
+        "solution_validation": null
+      },
+      "executable_ast_preserved": true
+    },
+    {
+      "run_id": "rep1_m1_0033_mh11_route_blockage_rep01",
+      "status": "PASS",
+      "gate_statuses": {
+        "static": "PASS",
+        "fidelity": "PASS",
+        "semantic_ir": "PASS",
+        "execution": "NOT_RUN",
+        "solution_validation": "NOT_RUN"
+      },
+      "failed_checks": {
+        "static": [],
+        "fidelity": [],
+        "semantic_ir": [],
+        "execution": null,
+        "solution_validation": null
+      },
+      "executable_ast_preserved": true
+    },
+    {
+      "run_id": "rep1_m1_0035_mh12_hub_failure_rep01",
+      "status": "PASS",
+      "gate_statuses": {
+        "static": "PASS",
+        "fidelity": "PASS",
+        "semantic_ir": "PASS",
+        "execution": "NOT_RUN",
+        "solution_validation": "NOT_RUN"
+      },
+      "failed_checks": {
+        "static": [],
+        "fidelity": [],
+        "semantic_ir": [],
+        "execution": null,
+        "solution_validation": null
+      },
+      "executable_ast_preserved": true
+    },
+    {
+      "run_id": "rep1_m1_0036_mh12_route_blockage_rep01",
+      "status": "PASS",
+      "gate_statuses": {
+        "static": "PASS",
+        "fidelity": "PASS",
+        "semantic_ir": "PASS",
+        "execution": "NOT_RUN",
+        "solution_validation": "NOT_RUN"
+      },
+      "failed_checks": {
+        "static": [],
+        "fidelity": [],
+        "semantic_ir": [],
+        "execution": null,
+        "solution_validation": null
+      },
+      "executable_ast_preserved": true
+    },
+    {
+      "run_id": "rep1_m1_0037_mh13_standard_rep01",
+      "status": "PASS",
+      "gate_statuses": {
+        "static": "PASS",
+        "fidelity": "PASS",
+        "semantic_ir": "PASS",
+        "execution": "NOT_RUN",
+        "solution_validation": "NOT_RUN"
+      },
+      "failed_checks": {
+        "static": [],
+        "fidelity": [],
+        "semantic_ir": [],
+        "execution": null,
+        "solution_validation": null
+      },
+      "executable_ast_preserved": true
+    },
+    {
+      "run_id": "rep1_m1_0038_mh13_hub_failure_rep01",
+      "status": "PASS",
+      "gate_statuses": {
+        "static": "PASS",
+        "fidelity": "PASS",
+        "semantic_ir": "PASS",
+        "execution": "NOT_RUN",
+        "solution_validation": "NOT_RUN"
+      },
+      "failed_checks": {
+        "static": [],
+        "fidelity": [],
+        "semantic_ir": [],
+        "execution": null,
+        "solution_validation": null
+      },
+      "executable_ast_preserved": true
+    },
+    {
+      "run_id": "rep1_m1_0039_mh13_route_blockage_rep01",
+      "status": "PASS",
+      "gate_statuses": {
+        "static": "PASS",
+        "fidelity": "PASS",
+        "semantic_ir": "PASS",
+        "execution": "NOT_RUN",
+        "solution_validation": "NOT_RUN"
+      },
+      "failed_checks": {
+        "static": [],
+        "fidelity": [],
+        "semantic_ir": [],
+        "execution": null,
+        "solution_validation": null
+      },
+      "executable_ast_preserved": true
+    },
+    {
+      "run_id": "rep1_m1_0040_mh14_standard_rep01",
+      "status": "PASS",
+      "gate_statuses": {
+        "static": "PASS",
+        "fidelity": "PASS",
+        "semantic_ir": "PASS",
+        "execution": "NOT_RUN",
+        "solution_validation": "NOT_RUN"
+      },
+      "failed_checks": {
+        "static": [],
+        "fidelity": [],
+        "semantic_ir": [],
+        "execution": null,
+        "solution_validation": null
+      },
+      "executable_ast_preserved": true
+    },
+    {
+      "run_id": "rep1_m1_0041_mh14_hub_failure_rep01",
+      "status": "PASS",
+      "gate_statuses": {
+        "static": "PASS",
+        "fidelity": "PASS",
+        "semantic_ir": "PASS",
+        "execution": "NOT_RUN",
+        "solution_validation": "NOT_RUN"
+      },
+      "failed_checks": {
+        "static": [],
+        "fidelity": [],
+        "semantic_ir": [],
+        "execution": null,
+        "solution_validation": null
+      },
+      "executable_ast_preserved": true
+    },
+    {
+      "run_id": "rep1_m1_0042_mh14_route_blockage_rep01",
+      "status": "PASS",
+      "gate_statuses": {
+        "static": "PASS",
+        "fidelity": "PASS",
+        "semantic_ir": "PASS",
+        "execution": "NOT_RUN",
+        "solution_validation": "NOT_RUN"
+      },
+      "failed_checks": {
+        "static": [],
+        "fidelity": [],
+        "semantic_ir": [],
+        "execution": null,
+        "solution_validation": null
+      },
+      "executable_ast_preserved": true
+    },
+    {
+      "run_id": "rep1_m1_0043_mh15_standard_rep01",
+      "status": "PASS",
+      "gate_statuses": {
+        "static": "PASS",
+        "fidelity": "PASS",
+        "semantic_ir": "PASS",
+        "execution": "NOT_RUN",
+        "solution_validation": "NOT_RUN"
+      },
+      "failed_checks": {
+        "static": [],
+        "fidelity": [],
+        "semantic_ir": [],
+        "execution": null,
+        "solution_validation": null
+      },
+      "executable_ast_preserved": true
+    },
+    {
+      "run_id": "rep1_m1_0044_mh15_hub_failure_rep01",
+      "status": "PASS",
+      "gate_statuses": {
+        "static": "PASS",
+        "fidelity": "PASS",
+        "semantic_ir": "PASS",
+        "execution": "NOT_RUN",
+        "solution_validation": "NOT_RUN"
+      },
+      "failed_checks": {
+        "static": [],
+        "fidelity": [],
+        "semantic_ir": [],
+        "execution": null,
+        "solution_validation": null
+      },
+      "executable_ast_preserved": true
+    },
+    {
+      "run_id": "rep1_m1_0045_mh15_route_blockage_rep01",
+      "status": "PASS",
+      "gate_statuses": {
+        "static": "PASS",
+        "fidelity": "PASS",
+        "semantic_ir": "PASS",
+        "execution": "NOT_RUN",
+        "solution_validation": "NOT_RUN"
+      },
+      "failed_checks": {
+        "static": [],
+        "fidelity": [],
+        "semantic_ir": [],
+        "execution": null,
+        "solution_validation": null
+      },
+      "executable_ast_preserved": true
+    },
+    {
+      "run_id": "rep1_m1_0046_mh16_standard_rep01",
+      "status": "PASS",
+      "gate_statuses": {
+        "static": "PASS",
+        "fidelity": "PASS",
+        "semantic_ir": "PASS",
+        "execution": "NOT_RUN",
+        "solution_validation": "NOT_RUN"
+      },
+      "failed_checks": {
+        "static": [],
+        "fidelity": [],
+        "semantic_ir": [],
+        "execution": null,
+        "solution_validation": null
+      },
+      "executable_ast_preserved": true
+    },
+    {
+      "run_id": "rep1_m1_0047_mh16_hub_failure_rep01",
+      "status": "PASS",
+      "gate_statuses": {
+        "static": "PASS",
+        "fidelity": "PASS",
+        "semantic_ir": "PASS",
+        "execution": "NOT_RUN",
+        "solution_validation": "NOT_RUN"
+      },
+      "failed_checks": {
+        "static": [],
+        "fidelity": [],
+        "semantic_ir": [],
+        "execution": null,
+        "solution_validation": null
+      },
+      "executable_ast_preserved": true
+    },
+    {
+      "run_id": "rep1_m1_0049_mh17_standard_rep01",
+      "status": "PASS",
+      "gate_statuses": {
+        "static": "PASS",
+        "fidelity": "PASS",
+        "semantic_ir": "PASS",
+        "execution": "NOT_RUN",
+        "solution_validation": "NOT_RUN"
+      },
+      "failed_checks": {
+        "static": [],
+        "fidelity": [],
+        "semantic_ir": [],
+        "execution": null,
+        "solution_validation": null
+      },
+      "executable_ast_preserved": true
+    },
+    {
+      "run_id": "rep1_m1_0050_mh17_hub_failure_rep01",
+      "status": "PASS",
+      "gate_statuses": {
+        "static": "PASS",
+        "fidelity": "PASS",
+        "semantic_ir": "PASS",
+        "execution": "NOT_RUN",
+        "solution_validation": "NOT_RUN"
+      },
+      "failed_checks": {
+        "static": [],
+        "fidelity": [],
+        "semantic_ir": [],
+        "execution": null,
+        "solution_validation": null
+      },
+      "executable_ast_preserved": true
+    },
+    {
+      "run_id": "rep1_m1_0051_mh17_route_blockage_rep01",
+      "status": "PASS",
+      "gate_statuses": {
+        "static": "PASS",
+        "fidelity": "PASS",
+        "semantic_ir": "PASS",
+        "execution": "NOT_RUN",
+        "solution_validation": "NOT_RUN"
+      },
+      "failed_checks": {
+        "static": [],
+        "fidelity": [],
+        "semantic_ir": [],
+        "execution": null,
+        "solution_validation": null
+      },
+      "executable_ast_preserved": true
+    },
+    {
+      "run_id": "rep1_m1_0053_mh18_hub_failure_rep01",
+      "status": "PASS",
+      "gate_statuses": {
+        "static": "PASS",
+        "fidelity": "PASS",
+        "semantic_ir": "PASS",
+        "execution": "NOT_RUN",
+        "solution_validation": "NOT_RUN"
+      },
+      "failed_checks": {
+        "static": [],
+        "fidelity": [],
+        "semantic_ir": [],
+        "execution": null,
+        "solution_validation": null
+      },
+      "executable_ast_preserved": true
+    },
+    {
+      "run_id": "rep1_m1_0054_mh18_route_blockage_rep01",
+      "status": "PASS",
+      "gate_statuses": {
+        "static": "PASS",
+        "fidelity": "PASS",
+        "semantic_ir": "PASS",
+        "execution": "NOT_RUN",
+        "solution_validation": "NOT_RUN"
+      },
+      "failed_checks": {
+        "static": [],
+        "fidelity": [],
+        "semantic_ir": [],
+        "execution": null,
+        "solution_validation": null
+      },
+      "executable_ast_preserved": true
+    },
+    {
+      "run_id": "s4c54275_rep1_m1_0034_mh12_standard_rep01",
+      "status": "PASS",
+      "gate_statuses": {
+        "static": "PASS",
+        "fidelity": "PASS",
+        "semantic_ir": "PASS",
+        "execution": "NOT_RUN",
+        "solution_validation": "NOT_RUN"
+      },
+      "failed_checks": {
+        "static": [],
+        "fidelity": [],
+        "semantic_ir": [],
+        "execution": null,
+        "solution_validation": null
+      },
+      "executable_ast_preserved": true
+    },
+    {
+      "run_id": "s4c54275_rep1_m1_0048_mh16_route_blockage_rep01",
+      "status": "PASS",
+      "gate_statuses": {
+        "static": "PASS",
+        "fidelity": "PASS",
+        "semantic_ir": "PASS",
+        "execution": "NOT_RUN",
+        "solution_validation": "NOT_RUN"
+      },
+      "failed_checks": {
+        "static": [],
+        "fidelity": [],
+        "semantic_ir": [],
+        "execution": null,
+        "solution_validation": null
+      },
+      "executable_ast_preserved": true
+    },
+    {
+      "run_id": "s4c54275_rep1_m1_0052_mh18_standard_rep01",
+      "status": "PASS",
+      "gate_statuses": {
+        "static": "PASS",
+        "fidelity": "PASS",
+        "semantic_ir": "PASS",
+        "execution": "NOT_RUN",
+        "solution_validation": "NOT_RUN"
+      },
+      "failed_checks": {
+        "static": [],
+        "fidelity": [],
+        "semantic_ir": [],
+        "execution": null,
+        "solution_validation": null
+      },
+      "executable_ast_preserved": true
+    }
+  ],
+  "controls": [
+    {
+      "control": "original",
+      "status": "PASS",
+      "gate_statuses": {
+        "static": "PASS",
+        "fidelity": "PASS",
+        "semantic_ir": "PASS",
+        "execution": "NOT_RUN",
+        "solution_validation": "NOT_RUN"
+      },
+      "failed_checks": {
+        "static": [],
+        "fidelity": [],
+        "semantic_ir": [],
+        "execution": null,
+        "solution_validation": null
+      },
+      "executable_ast_preserved": true
+    },
+    {
+      "control": "capacity_doubled_before_constraint",
+      "status": "FAIL",
+      "gate_statuses": {
+        "static": "PASS",
+        "fidelity": "FAIL",
+        "semantic_ir": "PASS",
+        "execution": "NOT_RUN",
+        "solution_validation": "NOT_RUN"
+      },
+      "failed_checks": {
+        "static": [],
+        "fidelity": [
+          "executable_capacity_orientation_fidelity"
+        ],
+        "semantic_ir": [],
+        "execution": null,
+        "solution_validation": null
+      },
+      "executable_ast_preserved": true
+    },
+    {
+      "control": "constraint_under_if_false",
+      "status": "FAIL",
+      "gate_statuses": {
+        "static": "PASS",
+        "fidelity": "FAIL",
+        "semantic_ir": "PASS",
+        "execution": "NOT_RUN",
+        "solution_validation": "NOT_RUN"
+      },
+      "failed_checks": {
+        "static": [],
+        "fidelity": [
+          "executable_capacity_orientation_fidelity"
+        ],
+        "semantic_ir": [],
+        "execution": null,
+        "solution_validation": null
+      },
+      "executable_ast_preserved": true
+    }
+  ],
+  "control_run_id": "rep1_m1_0032_mh11_hub_failure_rep01",
+  "provider_calls": 0,
+  "scientific_solver_runs": 0
+}

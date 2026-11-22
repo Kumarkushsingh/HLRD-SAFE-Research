@@ -1,0 +1,10 @@
+{
+  "group": "M0_source",
+  "kind": "historical_source",
+  "recorded_tree_sha256": "affdaf19dd9a9d1c3b34129cee44b759782d448670e0a22a0c23f624874154dd",
+  "materialization_directory": "historical/M0/5.42.74",
+  "file_count": 2015,
+  "frozen_hash_matches": 2015,
+  "frozen_hash_exceptions": [],
+  "full_file_index": "evidence/manifests/groups/M0_source_*.json"
+}

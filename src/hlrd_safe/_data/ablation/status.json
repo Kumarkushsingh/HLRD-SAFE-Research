@@ -1,0 +1,29 @@
+{
+  "status": "BRANCHES_COMPLETE_AUDIT_PENDING",
+  "adjudication_pending_artifacts": 58,
+  "initials": 27,
+  "completed_branches": {
+    "A0": 27,
+    "A1": 27,
+    "A2": 27,
+    "A2plus": 27,
+    "A3": 27
+  },
+  "evaluable_initials": 27,
+  "usage_ledger": {
+    "logical_call_envelopes": 101,
+    "observed_provider_attempts": 102,
+    "measured_terminal_usage_lower_bound": {
+      "input_tokens": 1004802,
+      "output_tokens": 275225,
+      "total_tokens": 1280027
+    },
+    "usage_complete": false,
+    "total_measured_tokens": null,
+    "conservative_accounted_tokens": 1567617,
+    "token_ceiling": 2100000
+  },
+  "mathematical_adjudications": 0,
+  "code_generation_runs": 0,
+  "solver_runs": 0
+}

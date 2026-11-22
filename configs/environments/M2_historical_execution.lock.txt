@@ -1,0 +1,9 @@
+PyYAML==6.0.1
+gurobipy==12.0.2
+jsonschema==4.23.0
+matplotlib==3.10.8
+numpy==1.26.4
+openai==2.13.0
+pandas==2.3.3
+pydantic==2.12.5
+python-dotenv==0.21.0

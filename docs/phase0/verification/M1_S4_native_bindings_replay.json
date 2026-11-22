@@ -1,0 +1,20 @@
+[
+  {
+    "run_id": "s4c54275_rep1_m1_0034_mh12_standard_rep01",
+    "container_hash_matches": true,
+    "code_hash_matches": true,
+    "post_solution_replay": "PASS"
+  },
+  {
+    "run_id": "s4c54275_rep1_m1_0048_mh16_route_blockage_rep01",
+    "container_hash_matches": true,
+    "code_hash_matches": true,
+    "post_solution_replay": "PASS"
+  },
+  {
+    "run_id": "s4c54275_rep1_m1_0052_mh18_standard_rep01",
+    "container_hash_matches": true,
+    "code_hash_matches": true,
+    "post_solution_replay": "PASS"
+  }
+]

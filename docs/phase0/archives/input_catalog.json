@@ -1,0 +1,72 @@
+[
+  {
+    "required_workspace_path": "upload/HLRD-SAFE-5.42.74-i4-arc-domain-feedback-corrective-release(3).zip",
+    "size": 162745231,
+    "sha256": "dc5b8330df179524d8075325766b747b3f4551cb48d03f867fe1e3187403581c"
+  },
+  {
+    "required_workspace_path": "review_current/m1_releases/HLRD-SAFE-5.42.76-acceptance-corrective-release.zip",
+    "size": 103919103,
+    "sha256": "7c8ab785f5a5d5019568d3481a5e07735f4f0c3c1ad7a5cfd17009d0de1db6e8"
+  },
+  {
+    "required_workspace_path": "upload/HLRD-SAFE-5.42.95-continuation-installer.zip",
+    "size": 19996939,
+    "sha256": "c605f46e591f39ca28a49675e37bbf453aac6cc2d7c40227aa2908fa9995c9cf"
+  },
+  {
+    "required_workspace_path": "upload/outputs 3.zip",
+    "size": 145701910,
+    "sha256": "6e52d7f1c7ffceccc1a081edabe9cd2acd4b0c923e527237ac13da571d06524e"
+  },
+  {
+    "required_workspace_path": "upload/HLRD_ablation_assessment.zip",
+    "size": 1831837,
+    "sha256": "992c665fcb6787ab0767c87aa0998e50d61cd4d25515fedbc1362dc32f11df13"
+  },
+  {
+    "required_workspace_path": "review_current/phase0_recovery/HLRD-SAFE-5.42.74-S4-lexical-corrective-release(1).zip",
+    "size": 226234249,
+    "sha256": "34062f3c6276f97244afe7388217632667e9cc3d90b7ce33872e5939dbcbe246"
+  },
+  {
+    "required_workspace_path": "review_current/phase0_recovery/HLRD-SAFE-5.42.64-final-corrective-release.zip",
+    "size": 128561804,
+    "sha256": "7bd5c88564c370f2f2e6762a0888df38c53c2ad3b30150e5870c28bbc05e7399"
+  },
+  {
+    "required_workspace_path": "review_current/project_parts/PROJECT_DATA_003(1).zip",
+    "size": 3681933,
+    "sha256": "7885937c0174669c304bbe41c8e585aee63a456793ac44753a885e71146de515"
+  },
+  {
+    "required_workspace_path": "review_current/project_parts/PROJECT_DATA_001(2).zip",
+    "size": 6089002,
+    "sha256": "2b54e22d14a4b243e51a513911c288373c332d0ace73e0795609bd915f1255ad"
+  },
+  {
+    "required_workspace_path": "review_current/project_parts/PROJECT_DATA_002(3).zip",
+    "size": 4514949,
+    "sha256": "a4b1762437df177205c784d015773a1d43b1dc59a0e6dbaacacefc1d7d9444e4"
+  },
+  {
+    "required_workspace_path": "review_current/packaging/PACKAGING_REPAIR_54294_EVIDENCE.zip",
+    "size": 133816,
+    "sha256": "74ee19ac12fea0c659e94cf5796a8697d375948b958aa6d5b00f4108a2fa821c"
+  },
+  {
+    "required_workspace_path": "review_current/packaging/HLRD-SAFE-5.42.94-packaging-repair.zip",
+    "size": 10581,
+    "sha256": "0e91e7e0e682c4a82836f49fff0552db29bf6928c1dbd803d69660db7d5ca0ad"
+  },
+  {
+    "required_workspace_path": "review_current/baseline/HLRD-SAFE-5.42.94-settings-guard-recognition-corrective-release.zip",
+    "size": 441977133,
+    "sha256": "dafc25c316eb2efbeb4e87f8e33c05d639d703cefe855e100bcea206440fd6d1"
+  },
+  {
+    "required_workspace_path": "review_current/m1_releases/HLRD-SAFE-5.42.75-S4-corrective-release.zip",
+    "size": 93640442,
+    "sha256": "82ea6c33f878b320488642b6ad0b4728e528a87faa93fffb0fa9219fac3084c1"
+  }
+]

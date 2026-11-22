@@ -1,0 +1,78 @@
+[
+  {
+    "release": "74",
+    "archive": "HLRD-SAFE-5.42.74-i4-arc-domain-feedback-corrective-release(3).zip",
+    "sha256": "dc5b8330df179524d8075325766b747b3f4551cb48d03f867fe1e3187403581c",
+    "size": 162745231,
+    "entries": 23884,
+    "crc_status": "PASS",
+    "bad_member": null,
+    "duplicates": [],
+    "unsafe_paths": [],
+    "symlinks": [],
+    "trusted_sha256": "c07cd32f993ce5bfb0a9910eb6f9392d934e4853a1b2c0682d91dbe4693250e7",
+    "trusted_match": "DIFFERENT_ARCHIVE_BYTES"
+  },
+  {
+    "release": "76",
+    "archive": "HLRD-SAFE-5.42.76-acceptance-corrective-release.zip",
+    "sha256": "7c8ab785f5a5d5019568d3481a5e07735f4f0c3c1ad7a5cfd17009d0de1db6e8",
+    "size": 103919103,
+    "entries": 3873,
+    "crc_status": "PASS",
+    "bad_member": null,
+    "duplicates": [],
+    "unsafe_paths": [],
+    "symlinks": [],
+    "trusted_sha256": "7c8ab785f5a5d5019568d3481a5e07735f4f0c3c1ad7a5cfd17009d0de1db6e8",
+    "trusted_match": "PASS"
+  },
+  {
+    "release": "95",
+    "archive": "HLRD-SAFE-5.42.95-continuation-installer.zip",
+    "sha256": "c605f46e591f39ca28a49675e37bbf453aac6cc2d7c40227aa2908fa9995c9cf",
+    "size": 19996939,
+    "entries": 27,
+    "crc_status": "PASS",
+    "bad_member": null,
+    "duplicates": [],
+    "unsafe_paths": [],
+    "symlinks": [],
+    "trusted_sha256": null,
+    "trusted_match": "UNAVAILABLE"
+  },
+  {
+    "release": "M2_outputs",
+    "archive": "outputs 3.zip",
+    "sha256": "6e52d7f1c7ffceccc1a081edabe9cd2acd4b0c923e527237ac13da571d06524e",
+    "size": 145701910,
+    "entries": 18402,
+    "crc_status": "PASS",
+    "bad_member": null,
+    "duplicates": [],
+    "unsafe_paths": [],
+    "symlinks": [],
+    "trusted_sha256": null,
+    "trusted_match": "UNAVAILABLE"
+  },
+  {
+    "release": "74_M1_S4_recovered",
+    "archive": "HLRD-SAFE-5.42.74-S4-lexical-corrective-release(1).zip",
+    "sha256": "34062f3c6276f97244afe7388217632667e9cc3d90b7ce33872e5939dbcbe246",
+    "size": 226234249,
+    "entries": 37224,
+    "crc_status": "PASS",
+    "trusted_match": "SOURCE_FREEZE_VERIFIED_SEPARATELY",
+    "duplicate_paths": []
+  },
+  {
+    "release": "64_M0_source_dependency",
+    "archive": "HLRD-SAFE-5.42.64-final-corrective-release.zip",
+    "sha256": "7bd5c88564c370f2f2e6762a0888df38c53c2ad3b30150e5870c28bbc05e7399",
+    "size": 128561804,
+    "entries": 7061,
+    "crc_status": "PASS",
+    "trusted_match": "SOURCE_FREEZE_VERIFIED_SEPARATELY",
+    "duplicate_paths": []
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "protected_files": 7022,
+  "missing": [],
+  "changed": [
+    "experiment_summary.json",
+    "hitl_queue.json",
+    "provenance.json",
+    "results_long.csv",
+    "runs/rep1_m2_0054_mh18_route_blockage_rep01/artifacts/02_strict_context.json",
+    "runs/rep1_m2_0054_mh18_route_blockage_rep01/artifacts/event_log.jsonl",
+    "runs/rep1_m2_0054_mh18_route_blockage_rep01/artifacts/llm_usage.json",
+    "runs/rep1_m2_0054_mh18_route_blockage_rep01/artifacts/runtime_segments.json",
+    "runs/rep1_m2_0054_mh18_route_blockage_rep01/command_record.json",
+    "runs/rep1_m2_0054_mh18_route_blockage_rep01/command_stdout.txt",
+    "runs/rep1_m2_0054_mh18_route_blockage_rep01/run_result.json",
+    "runs/rep1_m2_0054_mh18_route_blockage_rep01/state/rep1_m2_0054_mh18_route_blockage_rep01.json"
+  ],
+  "raw_checkpoint_sha256": "11b5d1682fe045f64476321a958b4ae94038a24b35b326d53b1e36eca1804330",
+  "protected_manifest_digest": "4477c0313d726693ae97970a244202fb9f1a13af620822ffd70fcce66969899c",
+  "recorded_protected_manifest_digest": "4477c0313d726693ae97970a244202fb9f1a13af620822ffd70fcce66969899c",
+  "scope": "retained checkpoint and supplied protected files; not a third-party signature or a fresh licensed execution",
+  "pointer_file_digest_matches": true,
+  "pointer_payload_matches_checkpoint": true,
+  "checkpoint_unsigned_payload_digest_matches": true,
+  "checkpoint_boundary": "AWAITING_HITL",
+  "pause_bindings": [
+    {
+      "run_id": "rep1_m2_0054_mh18_route_blockage_rep01",
+      "pause_action": "await_hitl_review"
+    }
+  ],
+  "interpretation": "The retained checkpoint predates final case completion. Current final files differ from that earlier checkpoint; do not reseal or represent it as a final complete-campaign checkpoint."
+}

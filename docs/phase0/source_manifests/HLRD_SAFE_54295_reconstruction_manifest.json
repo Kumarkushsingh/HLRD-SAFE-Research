@@ -1,0 +1,40 @@
+{
+  "project_index_verified": true,
+  "baseline_zip_matches_pin": true,
+  "parts": [
+    {
+      "file": "PROJECT_DATA_001(2).zip",
+      "sha256": "2b54e22d14a4b243e51a513911c288373c332d0ace73e0795609bd915f1255ad",
+      "pinned_match": true
+    },
+    {
+      "file": "PROJECT_DATA_002(3).zip",
+      "sha256": "a4b1762437df177205c784d015773a1d43b1dc59a0e6dbaacacefc1d7d9444e4",
+      "pinned_match": true
+    },
+    {
+      "file": "PROJECT_DATA_003(1).zip",
+      "sha256": "7885937c0174669c304bbe41c8e585aee63a456793ac44753a885e71146de515",
+      "pinned_match": true
+    }
+  ],
+  "verified_objects": 295,
+  "overlay_files_verified": 18,
+  "runtime_files": 19922,
+  "runtime_missing": [],
+  "syntax_errors": [],
+  "recorded_source_freeze_target": 2142,
+  "source_freeze_errors": [
+    {
+      "path": "src/hlrd_safe.egg-info/PKG-INFO",
+      "status": "CHANGED"
+    },
+    {
+      "path": "src/hlrd_safe.egg-info/SOURCES.txt",
+      "status": "CHANGED"
+    }
+  ],
+  "source_freeze_matched": 2140,
+  "full_historical_tree_materialized": false,
+  "scope": "runtime reconstruction and source-freeze verification, not installation or solver qualification"
+}

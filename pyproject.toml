@@ -1,22 +1,19 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "hlrd-safe-research"
 version = "0.1.0"
-description = "Source-preserving offline research package for HLRD-SAFE"
-readme = "README.md"
-requires-python = ">=3.11"
-license = { text = "License not yet selected; all rights reserved unless separately stated." }
-authors = [{ name = "HLRD-SAFE Research" }]
+description = "Source-preserving offline reproduction of the HLRD-SAFE scientific experiments"
+requires-python = ">=3.10"
 dependencies = []
 
 [project.scripts]
-hlrd-safe = "hlrd_safe.cli:main"
+hlrd-safe = "hlrd_safe.cli.main:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
-[tool.pytest.ini_options]
-testpaths = ["tests"]
+[tool.setuptools.package-data]
+hlrd_safe = ["_data/*.json", "_data/results/*.jsonl", "_data/ablation/*"]

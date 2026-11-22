@@ -1,69 +1,54 @@
 # HLRD-SAFE Research
 
-A source-preserving research repository for the HLRD-SAFE study. The repository is being assembled in phases, beginning with an offline, reproducible Python package and a canonical evidence registry.
+Portable offline scientific submission foundation, version 0.1.0. This is a new repository; the older `Singhkrkush/HLRD-SAFE` manual implementation is excluded.
 
-## Scientific systems
+| Preserved reporting view | Validated feasible |
+|---|---:|
+| M0 — Standalone LLM | 0/54 |
+| M1 — LLM + Verification & Repair, original | 48/54 |
+| M1 — S4-reconciled | 51/54 |
+| M2 — HLRD-SAFE | 54/54 |
 
-The published systems must remain distinct. Historical implementations and protocols are not to be silently replaced by the newest implementation.
+M1 reconciled replaces three failed endpoints with separately preserved S4 corrective executions. M2 preserves 30 earlier successes plus 24 subsequent completions. **M2 also uses additional code-acceptance gates; the comparison does not isolate HITL alone.** The paired-ablation operational results are separate and mathematical adjudication remains pending.
 
-| Evidence view | Recorded validated-feasible outcomes | Treatment |
-|---|---:|---|
-| M0 — Standalone LLM | 0/54 | Historical baseline; no verification or repair |
-| M1 — Original | 48/54 | Original historical campaign |
-| M1 — S4 reconciled | 51/54 | Original M1 plus three separately preserved corrective executions |
-| M2 — HLRD-SAFE | 54/54 | Completed campaign; provenance distinguishes 30 carried results from 24 later completions |
+## Install and reproduce
 
-These are audit-reported outcomes. The underlying case-level records and their provenance must be imported from the audited source archives before the repository can be treated as a complete evidence release.
+Use a new virtual environment to avoid collision with historical packages also named `hlrd_safe`.
 
-## Scientific preservation rules
-
-- Preserve original prompts, profiles, datasets, model settings, budgets, source identities and execution records.
-- Keep M1 original and M1 S4-reconciled result views separate.
-- Preserve M2 carried-result and later-completion provenance.
-- Keep historical code as immutable archived bytes; do not rewrite it merely to fit the new package.
-- Do not let M2 verification or repair policies leak into M0 or M1.
-- Distinguish historical reproduction, offline replay, corrective continuation and fresh live experiments.
-- Do not interpret operational acceptance as independent proof of mathematical validity.
-- Do not attribute every M1–M2 difference solely to HITL: M2 also has additional acceptance gates.
-
-## Phase 0 audit qualifications
-
-The Phase 0 audit records three outstanding qualifications:
-
-1. Two generated packaging metadata files differ from the recorded 5.42.95 source freeze; executable-source entries match.
-2. The retained M2 checkpoint predates completion of case 54; final artifacts were verified separately.
-3. Full historical M2 controller-source linkage and cross-platform live qualification remain incomplete.
-
-These qualifications must remain visible in documentation and release notes.
-
-## Phase 1 scope
-
-The first deliverable is an installable Python package that can inspect the published evidence, verify integrity, and regenerate publication tables/figures offline. It must not require an LLM provider, Docker, or Gurobi merely to regenerate already-published results.
-
-No fresh experiment is required for offline reproduction.
-
-## Repository status
-
-This repository is the new research repository. The pre-existing HLRD-SAFE repository is intentionally kept separate and is not modified by this project.
-
-The audited source archives and evidence bundle have not yet been imported into this repository. Until that import and its checksum checks are complete, this repository is a bootstrap scaffold, not a complete reproduction release.
-
-## Planned layout
-
-```text
-src/hlrd_safe/       Python package and CLI
-configs/             Frozen published protocol metadata
-historical/          Immutable historical source archives (added after verified import)
-results/published/   Canonical case-level evidence and manifests
-reproducibility/     Offline regeneration entry points
-tests/               Package and evidence-integrity tests
-docs/                Scientific provenance and qualification notes
+```bash
+python -m venv .venv
+# macOS/Linux:
+source .venv/bin/activate
+# Windows PowerShell instead: .venv\Scripts\Activate.ps1
+python -m pip install -e .
+hlrd-safe doctor
+hlrd-safe show-results --system M1
+hlrd-safe show-results --system M1 --view original
+hlrd-safe reproduce-results --output reproduced-results
+python -m unittest discover -s tests -v
 ```
 
-## Development
+The commands above require no API key, Gurobi licence, Docker, historical release folder or runtime third-party dependency. Installation may fetch the declared setuptools build backend. `uv.lock` describes this new offline package, **not** the environment used for the published experiments.
 
-The package targets Python 3.11 or newer. See `pyproject.toml` for installation and CLI entry points.
+## Verify full evidence
 
-## License
+The portable download includes `artifacts/published-evidence.zip`. A Git checkout keeps this large asset outside Git history. If obtained separately, put the matching versioned asset in `artifacts/`; its expected SHA-256 and size are in `artifacts/asset.json`.
 
-A license has not yet been selected. Until one is added, no license to reuse or redistribute this repository's contents should be inferred.
+```bash
+hlrd-safe replay-evidence --suite published
+hlrd-safe materialize-historical --group M1_original_source --output restored-M1
+```
+
+`replay-evidence` checks all content-addressed bytes, result bindings, and native primal feasibility against the saved linear models. It **does not rerun the historical static acceptance or formulation-specific solution validators**, solve a model, or prove optimality. Those earlier checks and their scopes are preserved under `docs/phase0/verification/`. `verify-evidence` performs only byte/inventory checks. No archived generated Python is executed by this package.
+
+Source inventories are in `historical/`. Exact files are stored once in the evidence asset, reducing repeated corrective-release copies. `materialize-historical` restores selected source or evidence groups into a new directory, preserving their bytes. Historical engines are not imported into the application namespace. The M0 source actually executed under 5.42.64, preserved through the selected 5.42.74 family; the directory label is not a rewritten execution identity.
+
+## Reproduction levels
+
+1. **Result regeneration:** CSV tables, descriptive SVG, and ablation exports from stored records.
+2. **Evidence verification:** stored-byte integrity and coverage, with preserved Phase 0 replay reports.
+3. **Fresh replication:** future qualified execution through historical adapters; not implemented by this offline foundation.
+
+The generated figure is a new descriptive chart, not a claim to reproduce every typeset paper figure or layout. Original numeric values are retained in case-level CSVs. See [qualifications](docs/QUALIFICATIONS.md), [source mapping](historical/SOURCE_MAP.md), [reproduction guide](docs/REPRODUCIBILITY.md) and [Phase 1 status](docs/PHASE_1_STATUS.md).
+
+No website or authenticated laboratory is included in Phase 1.

@@ -1,12 +1,8 @@
+import unittest
 from hlrd_safe.cli import build_parser
 
-
-def test_expected_commands_exist():
-    parser = build_parser()
-    subparsers = next(
-        action for action in parser._actions
-        if getattr(action, "dest", None) == "command"
-    )
-    assert set(subparsers.choices) == {
-        "doctor", "show-results", "verify-evidence", "reproduce-results"
-    }
+class CliContractTests(unittest.TestCase):
+    def test_expected_commands_exist(self):
+        parser=build_parser()
+        sub=next(a for a in parser._actions if a.dest=='command')
+        self.assertEqual(set(sub.choices),{'doctor','show-results','verify-evidence','replay-evidence','reproduce-results','materialize-historical','show-policies'})

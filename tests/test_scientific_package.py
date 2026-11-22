@@ -1,0 +1,71 @@
+import hashlib
+import gzip
+import json
+import tempfile
+import unittest
+import zipfile
+from pathlib import Path
+from hlrd_safe.registry import load_results,policies
+from hlrd_safe.evidence import safe_relative,materialize,verify_evidence
+from hlrd_safe.reproduction import reproduce
+
+class ScientificPackageTests(unittest.TestCase):
+    def test_original_and_reconciled_m1_are_distinct(self):
+        original=load_results('M1','original');reconciled=load_results('M1','reconciled')
+        self.assertEqual(sum(r['validated_feasible'] for r in original),48)
+        self.assertEqual(sum(r['validated_feasible'] for r in reconciled),51)
+        changed=[(a,b) for a,b in zip(original,reconciled) if a['run_id']!=b['run_id']]
+        self.assertEqual(len(changed),3)
+        for a,b in changed:
+            self.assertEqual(a['case_id'],b['case_id']);self.assertEqual(a['status'],'FAIL');self.assertEqual(b['status'],'PASS')
+    def test_coverage_and_release_identity(self):
+        self.assertEqual(len(load_results('M0')),54)
+        self.assertEqual(sum(r['validated_feasible'] for r in load_results('M0')),0)
+        rows=load_results('M2');self.assertEqual(sum(r['validated_feasible'] for r in rows),54)
+        self.assertEqual(sum(r['recorded_execution_release']=='5.42.95' for r in rows),24)
+        self.assertEqual(len({r['case_id'] for r in rows}),54)
+    def test_policies_do_not_leak(self):
+        p=policies();self.assertEqual(p['M0']['repair_budgets']['formulation_repairs'],0)
+        self.assertEqual(p['M0']['repair_budgets']['code_repairs'],0)
+        self.assertFalse(p['M1']['hitl_required']);self.assertTrue(p['M2']['hitl_required'])
+        self.assertEqual(p['M1']['repair_budgets']['code_repairs'],3)
+        self.assertTrue(all(not v['live_execution_enabled'] for v in p.values()))
+    def test_deterministic_regeneration(self):
+        with tempfile.TemporaryDirectory() as t:
+            a=Path(t)/'a';b=Path(t)/'b';reproduce(a);reproduce(b)
+            self.assertEqual({p.name:p.read_bytes() for p in a.iterdir()},{p.name:p.read_bytes() for p in b.iterdir()})
+            with self.assertRaisesRegex(ValueError,'DESTINATION_EXISTS'):reproduce(a)
+    def test_manifest_paths_reject_escape(self):
+        for path in ('../escape','/tmp/x','C:/x','a\\b','a/../../b',''):
+            with self.subTest(path=path),self.assertRaises(ValueError):safe_relative(path)
+
+class EvidenceBoundaryTests(unittest.TestCase):
+    def fixture(self,root,content=b'archived text',logical='src/example.py'):
+        digest=hashlib.sha256(content).hexdigest();pack=root/'artifacts/published-evidence.zip';pack.parent.mkdir()
+        with zipfile.ZipFile(pack,'w') as z:z.writestr('objects/'+digest,content)
+        d=dict(pack='artifacts/published-evidence.zip',pack_sha256=hashlib.sha256(pack.read_bytes()).hexdigest(),groups={'example':dict(files=[dict(path=logical,sha256=digest,size_bytes=len(content))])})
+        p=root/'evidence/manifests/catalog.json';p.parent.mkdir(parents=True);p.write_text(json.dumps(d));return pack,p
+    def test_roundtrip_and_no_overwrite(self):
+        with tempfile.TemporaryDirectory() as t:
+            root=Path(t);self.fixture(root)
+            self.assertEqual(verify_evidence(root)['verified_objects'],1)
+            target=root/'restored';materialize(root,'example',target)
+            self.assertEqual((target/'src/example.py').read_bytes(),b'archived text')
+            with self.assertRaisesRegex(ValueError,'DESTINATION_EXISTS'):materialize(root,'example',target)
+    def test_corrupt_asset_is_blocked(self):
+        with tempfile.TemporaryDirectory() as t:
+            root=Path(t);pack,_=self.fixture(root);pack.write_bytes(b'corrupted')
+            with self.assertRaisesRegex(ValueError,'HASH_MISMATCH'):verify_evidence(root)
+    def test_path_escape_is_blocked_before_creation(self):
+        with tempfile.TemporaryDirectory() as t:
+            root=Path(t);self.fixture(root,logical='../escape');target=root/'restored'
+            with self.assertRaisesRegex(ValueError,'UNSAFE_MANIFEST_PATH'):materialize(root,'example',target)
+            self.assertFalse(target.exists())
+    def test_forged_object_with_resealed_pack_is_rejected(self):
+        with tempfile.TemporaryDirectory() as t:
+            root=Path(t);pack,path=self.fixture(root);d=json.loads(path.read_text());key=d['groups']['example']['files'][0]['sha256']
+            with zipfile.ZipFile(pack,'w') as z:z.writestr('objects/'+key,b'altered')
+            d['pack_sha256']=hashlib.sha256(pack.read_bytes()).hexdigest();path.write_text(json.dumps(d))
+            with self.assertRaisesRegex(ValueError,'OBJECT_HASH_MISMATCH'):verify_evidence(root)
+
+if __name__=='__main__':unittest.main()

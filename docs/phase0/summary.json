@@ -1,0 +1,111 @@
+{
+  "M0": {
+    "runs": 54,
+    "pass": 0,
+    "failure_classes": {
+      "invalid_formulation": 54
+    },
+    "exact_frozen_source_files_recovered": 2015,
+    "exact_source_freeze_matches": 2015
+  },
+  "M1": {
+    "unique_original_cases": 54,
+    "original_pass": 48,
+    "reconciled_pass": 51,
+    "saved_code_candidates": 111,
+    "final_saved_candidates": 51,
+    "full_original_run_records": 54,
+    "full_campaign_trees_recovered": true,
+    "coverage_missing_required": 0,
+    "original_accepted_artifact_binding_pass": 48,
+    "post_solution_replay": {
+      "PASS": 48
+    },
+    "raw_provider_delivery_capture_policy": "UNRESOLVED",
+    "raw_provider_delivery_capture_fully_established": false,
+    "s4_corrective_revalidation_pass": 3,
+    "exact_original_source_freeze_matches": 2020,
+    "s4_source_freeze_match": 2023,
+    "saved_code_replays_54276": {
+      "finals_pass": 51,
+      "incorrect_controls_rejected": 0
+    },
+    "saved_code_replays_54295": {
+      "finals_pass": 51,
+      "incorrect_controls_rejected": 2
+    }
+  },
+  "M2": {
+    "runs": 54,
+    "pass": 54,
+    "binding_pass": 54,
+    "capacity_replay": {
+      "PASS": 54
+    },
+    "code_acceptance_replay": {
+      "PASS": 54
+    },
+    "execution_release_counts": {
+      "5.42.85": 13,
+      "5.42.86": 2,
+      "5.42.87": 5,
+      "5.42.90": 1,
+      "5.42.91": 4,
+      "5.42.92": 1,
+      "5.42.93": 2,
+      "5.42.94": 2,
+      "5.42.95": 24
+    },
+    "residual_replay": {
+      "PASS": 54
+    },
+    "grounded_authority_matches": 54,
+    "final_checkpoint_boundary": "AWAITING_HITL_CASE54",
+    "final_checkpoint_protected_differences": 12,
+    "native_primal_residual_replay_pass": 54
+  },
+  "reconstruction": {
+    "project_index_verified": true,
+    "baseline_zip_matches_pin": true,
+    "parts": [
+      {
+        "file": "PROJECT_DATA_001(2).zip",
+        "sha256": "2b54e22d14a4b243e51a513911c288373c332d0ace73e0795609bd915f1255ad",
+        "pinned_match": true
+      },
+      {
+        "file": "PROJECT_DATA_002(3).zip",
+        "sha256": "a4b1762437df177205c784d015773a1d43b1dc59a0e6dbaacacefc1d7d9444e4",
+        "pinned_match": true
+      },
+      {
+        "file": "PROJECT_DATA_003(1).zip",
+        "sha256": "7885937c0174669c304bbe41c8e585aee63a456793ac44753a885e71146de515",
+        "pinned_match": true
+      }
+    ],
+    "verified_objects": 295,
+    "overlay_files_verified": 18,
+    "runtime_files": 19922,
+    "runtime_missing": [],
+    "syntax_errors": [],
+    "recorded_source_freeze_target": 2142,
+    "source_freeze_errors": [
+      {
+        "path": "src/hlrd_safe.egg-info/PKG-INFO",
+        "status": "CHANGED"
+      },
+      {
+        "path": "src/hlrd_safe.egg-info/SOURCES.txt",
+        "status": "CHANGED"
+      }
+    ],
+    "source_freeze_matched": 2140,
+    "full_historical_tree_materialized": false,
+    "scope": "runtime reconstruction and source-freeze verification, not installation or solver qualification"
+  },
+  "provider_calls": 0,
+  "scientific_solver_runs": 0,
+  "historical_archives_modified": false,
+  "audit_status": "CORE_EVIDENCE_SUPPORTED_WITH_EXPLICIT_FREEZE_AND_QUALIFICATION_EXCEPTIONS"
+}

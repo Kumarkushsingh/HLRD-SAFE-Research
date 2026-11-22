@@ -1,0 +1,137 @@
+{
+  "paired_unit": "initial_candidate",
+  "independent_branch_observations": false,
+  "branches": [
+    {
+      "branch": "A0",
+      "planned_n": 27,
+      "completed_n": 27,
+      "mathematically_valid": 0,
+      "mathematically_invalid": 0,
+      "pending_or_unresolved": 27,
+      "operationally_accepted": 27,
+      "invalid_admitted": 0,
+      "valid_blocked": 0
+    },
+    {
+      "branch": "A1",
+      "planned_n": 27,
+      "completed_n": 27,
+      "mathematically_valid": 0,
+      "mathematically_invalid": 0,
+      "pending_or_unresolved": 27,
+      "operationally_accepted": 0,
+      "invalid_admitted": 0,
+      "valid_blocked": 0
+    },
+    {
+      "branch": "A2",
+      "planned_n": 27,
+      "completed_n": 27,
+      "mathematically_valid": 0,
+      "mathematically_invalid": 0,
+      "pending_or_unresolved": 27,
+      "operationally_accepted": 24,
+      "invalid_admitted": 0,
+      "valid_blocked": 0
+    },
+    {
+      "branch": "A2plus",
+      "planned_n": 27,
+      "completed_n": 27,
+      "mathematically_valid": 0,
+      "mathematically_invalid": 0,
+      "pending_or_unresolved": 27,
+      "operationally_accepted": 25,
+      "invalid_admitted": 0,
+      "valid_blocked": 0
+    },
+    {
+      "branch": "A3",
+      "planned_n": 27,
+      "completed_n": 27,
+      "mathematically_valid": 0,
+      "mathematically_invalid": 0,
+      "pending_or_unresolved": 27,
+      "operationally_accepted": 27,
+      "invalid_admitted": 0,
+      "valid_blocked": 0
+    }
+  ],
+  "comparisons": [
+    {
+      "before": "A0",
+      "after": "A1",
+      "primary": false,
+      "complete_pairs": 27,
+      "mathematically_adjudicated_pairs": 0,
+      "rescues_invalid_to_valid": 0,
+      "regressions_valid_to_invalid": 0,
+      "unchanged_valid": 0,
+      "unchanged_invalid": 0,
+      "pending_or_unresolved_pairs": 27
+    },
+    {
+      "before": "A1",
+      "after": "A2",
+      "primary": false,
+      "complete_pairs": 27,
+      "mathematically_adjudicated_pairs": 0,
+      "rescues_invalid_to_valid": 0,
+      "regressions_valid_to_invalid": 0,
+      "unchanged_valid": 0,
+      "unchanged_invalid": 0,
+      "pending_or_unresolved_pairs": 27
+    },
+    {
+      "before": "A2",
+      "after": "A2plus",
+      "primary": false,
+      "complete_pairs": 27,
+      "mathematically_adjudicated_pairs": 0,
+      "rescues_invalid_to_valid": 0,
+      "regressions_valid_to_invalid": 0,
+      "unchanged_valid": 0,
+      "unchanged_invalid": 0,
+      "pending_or_unresolved_pairs": 27
+    },
+    {
+      "before": "A2",
+      "after": "A3",
+      "primary": false,
+      "complete_pairs": 27,
+      "mathematically_adjudicated_pairs": 0,
+      "rescues_invalid_to_valid": 0,
+      "regressions_valid_to_invalid": 0,
+      "unchanged_valid": 0,
+      "unchanged_invalid": 0,
+      "pending_or_unresolved_pairs": 27
+    },
+    {
+      "before": "A2plus",
+      "after": "A3",
+      "primary": true,
+      "complete_pairs": 27,
+      "mathematically_adjudicated_pairs": 0,
+      "rescues_invalid_to_valid": 0,
+      "regressions_valid_to_invalid": 0,
+      "unchanged_valid": 0,
+      "unchanged_invalid": 0,
+      "pending_or_unresolved_pairs": 27
+    }
+  ],
+  "usage_ledger": {
+    "logical_call_envelopes": 101,
+    "observed_provider_attempts": 102,
+    "measured_terminal_usage_lower_bound": {
+      "input_tokens": 1004802,
+      "output_tokens": 275225,
+      "total_tokens": 1280027
+    },
+    "usage_complete": false,
+    "total_measured_tokens": null,
+    "conservative_accounted_tokens": 1567617,
+    "token_ceiling": 2100000
+  },
+  "warning": "Branch cumulative tokens share inherited work and must not be summed as physical expenditure."
+}

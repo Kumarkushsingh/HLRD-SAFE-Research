@@ -1,0 +1,23 @@
+{
+  "pyproject_54295.toml": {
+    "name": "hlrd-safe",
+    "version": "0.5.42.95",
+    "requires-python": ">=3.10",
+    "dependencies": null,
+    "optional-dependencies": null
+  },
+  "pyproject_54274.toml": {
+    "name": "hlrd-safe",
+    "version": "0.5.42.74",
+    "requires-python": ">=3.10",
+    "dependencies": null,
+    "optional-dependencies": null
+  },
+  "pyproject_54276.toml": {
+    "name": "hlrd-safe",
+    "version": "0.5.42.76",
+    "requires-python": ">=3.10",
+    "dependencies": null,
+    "optional-dependencies": null
+  }
+}

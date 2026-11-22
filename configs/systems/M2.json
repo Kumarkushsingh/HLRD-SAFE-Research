@@ -1,0 +1,22 @@
+{
+  "system": "M2",
+  "label": "HLRD-SAFE",
+  "configuration": "hlrd_safe_agentic",
+  "repair_budgets": {
+    "formulation_repairs": 2,
+    "hitl_repairs": 1,
+    "code_repairs": 3,
+    "code_repair_attempts": 3,
+    "provider_transport_retries": 1
+  },
+  "solver_config": {
+    "TimeLimit": 600,
+    "MIPGap": 0.01,
+    "Threads": 4,
+    "OutputFlag": 1
+  },
+  "hitl_required": true,
+  "plan_object_sha256": "1b6306d5a33d21d169b40886efc5fc61101743218ed67fd1806d53717e8fa964",
+  "source_group": "M2_source",
+  "live_execution_enabled": false
+}

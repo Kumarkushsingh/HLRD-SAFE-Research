@@ -1,0 +1,22 @@
+{
+  "system": "M1",
+  "label": "LLM + Verification & Repair",
+  "configuration": "llm_plus_verification",
+  "repair_budgets": {
+    "formulation_repairs": 2,
+    "hitl_repairs": 0,
+    "code_repairs": 3,
+    "code_repair_attempts": 3,
+    "provider_transport_retries": 1
+  },
+  "solver_config": {
+    "TimeLimit": 600,
+    "MIPGap": 0.01,
+    "Threads": 4,
+    "OutputFlag": 1
+  },
+  "hitl_required": false,
+  "plan_object_sha256": "7e05450c10e5b47e881ba88c1f51fda7b35046b64fe5c4fd83b0a748006c1a8b",
+  "source_group": "M1_original_source",
+  "live_execution_enabled": false
+}
