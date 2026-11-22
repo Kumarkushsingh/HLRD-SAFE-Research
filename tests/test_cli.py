@@ -19,6 +19,7 @@ class CliContractTests(unittest.TestCase):
                 "verify-case-export",
                 "show-policies",
                 "audit-ablation",
+                "audit-ablation-source",
             },
         )
 

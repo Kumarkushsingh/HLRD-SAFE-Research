@@ -136,6 +136,10 @@
     {
       "path": "evidence/manifests/groups/M2_source_02.json",
       "sha256": "8c73fe9e3ca541919fd53a17f5ba83be9704cdeb3671d49a040aa5c448bc7ef3"
+    },
+    {
+      "path": "evidence/manifests/groups/ablation_engine_00.json",
+      "sha256": "199135f6c8e1e3e7d3d62e00c5b549b0b4febbe79ed7de7a285137bed3bb3be4"
     }
   ]
 }

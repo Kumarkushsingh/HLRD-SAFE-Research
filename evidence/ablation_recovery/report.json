@@ -1,0 +1,72 @@
+{
+  "status": "PASS",
+  "sealed_records_verified": 535,
+  "branch_endpoints_verified": 135,
+  "fork_parent_states_rederived": 54,
+  "recorded_approval_only_cases": 24,
+  "recorded_representation_revision_cases": 3,
+  "launcher_source_files_verified": 10,
+  "mathematical_adjudication": "PENDING_58_ARTIFACTS",
+  "scope": "stored_bytes_and_recorded_bindings_not_human_authorship_authentication",
+  "provider_calls": 0,
+  "solver_runs": 0,
+  "engine_export_files": 2483,
+  "exported_frozen_engine_files_verified": 432,
+  "locally_enrolled_files_missing_from_engine_zip": [
+    "src/hlrd_safe/evidence/__init__.py",
+    "src/hlrd_safe/evidence/sprint5_package.py"
+  ],
+  "archives": [
+    {
+      "filename": "HLRD_paired_ablation_design.zip",
+      "size_bytes": 10067,
+      "sha256": "12235bf77361b09b5d942f46d68f6a1bd76898d5c8e239bde7876b9c8dfb81b5",
+      "file_count": 4,
+      "crc_status": "PASS"
+    },
+    {
+      "filename": "HLRD-SAFE-paired-ablation-source-guard-fix.zip",
+      "size_bytes": 12123,
+      "sha256": "50b53555a46d92b998f149f89255e72398cd329c55a08d511627a2dd75fbaa55",
+      "file_count": 4,
+      "crc_status": "PASS"
+    },
+    {
+      "filename": "HLRD-SAFE-paired-ablation.zip",
+      "size_bytes": 11896062,
+      "sha256": "9f573f8d6907a81717f9542ee7d5910779c1e5faf78b72383d6e0159b497bd59",
+      "file_count": 2444,
+      "crc_status": "PASS"
+    },
+    {
+      "filename": "HLRD_54295_ablation_source.zip",
+      "size_bytes": 7535260,
+      "sha256": "3ef00bb5087860e6d041e1637bef89fa6d8304c3ad4d918b5731566ecd76ad48",
+      "file_count": 2483,
+      "crc_status": "PASS"
+    },
+    {
+      "filename": "HLRD_54295_ablation_source(1).zip",
+      "size_bytes": 7535260,
+      "sha256": "3ef00bb5087860e6d041e1637bef89fa6d8304c3ad4d918b5731566ecd76ad48",
+      "file_count": 2483,
+      "crc_status": "PASS"
+    }
+  ],
+  "engine_python_syntax_checks": 1957,
+  "fresh_offline_tests": {
+    "tests_run": 61,
+    "failures": 0,
+    "errors": 0,
+    "network_blocked": true,
+    "provider_calls": 0,
+    "solver_runs": 0,
+    "scope": "fresh offline tests on source copy with two hash-matched recovered omissions"
+  },
+  "active_engine_files_restorable_from_existing_asset": 434,
+  "additional_test_support_files": 4,
+  "assessment_export_files_byte_identical": 119,
+  "guard_overlay_files_byte_identical": 4,
+  "design_file_identical": true,
+  "full_study_bodies_in_existing_release_asset": false
+}

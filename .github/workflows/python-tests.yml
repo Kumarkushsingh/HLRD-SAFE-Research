@@ -48,3 +48,5 @@ jobs:
         run: python scripts/verify_published_case_exports.py --repository "$GITHUB_WORKSPACE"
       - name: Audit actual paired-ablation assessment evidence
         run: hlrd-safe audit-ablation --repository "$GITHUB_WORKSPACE"
+      - name: Restore hash-bound historical ablation engine without execution
+        run: hlrd-safe materialize-historical --group ablation_engine --repository "$GITHUB_WORKSPACE" --output "$RUNNER_TEMP/restored-ablation-engine"

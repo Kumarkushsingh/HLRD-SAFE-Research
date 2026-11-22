@@ -22,7 +22,7 @@ two exports resolve to different run IDs and result digests; only the original
 run has an exact recorded prompt in the published prompt bundles.
 
 Not claimed complete: paper-specific typeset figure reproduction, fresh engine
-execution adapters, ablation execution-source recovery, author-approved licence
+execution adapters, full ablation raw-study release-asset distribution, author-approved licence
 and paper citation, complete historical controller provenance, hosted website
 or laboratory, and cross-platform live solver qualification.
 
@@ -39,5 +39,7 @@ qualified capabilities.
 Paired-ablation assessment integrity and recorded-pairing checks are implemented
 through `audit-ablation` (see [scope and source recovery](ABLATION_AUDIT.md)).
 They preserve the 58 pending mathematical adjudications and incomplete usage
-ledger. Actual execution-runner source recovery remains open; a small standalone
-source collector is provided instead of reconstructing missing historical code.
+ledger. The subsequently uploaded execution runner and engine export have now been
+verified; see [source recovery](ABLATION_SOURCE_RECOVERY.md). The 434-file active
+engine is restorable from existing evidence objects, and the launcher is
+preserved verbatim. Full raw-study asset distribution remains separate.

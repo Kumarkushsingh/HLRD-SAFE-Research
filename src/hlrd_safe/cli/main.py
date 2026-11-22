@@ -9,6 +9,7 @@ from ..reproduction import reproduce
 from ..replay import replay_published
 from ..case_export import export_case, verify_case_export
 from ..ablation import audit_ablation
+from ..ablation_source import audit_archives
 
 
 def build_parser():
@@ -69,6 +70,10 @@ def build_parser():
     ablation = sub.add_parser("audit-ablation", help="Check recorded paired-ablation evidence; no mathematical adjudication or execution.")
     ablation.add_argument("--repository")
 
+    source = sub.add_parser("audit-ablation-source", help="Verify recovered launcher/study and engine ZIPs without executing them.")
+    source.add_argument("--launcher-archive", required=True)
+    source.add_argument("--engine-archive", required=True)
+
     sub.add_parser("show-policies")
     return parser
 
@@ -120,6 +125,8 @@ def main(argv=None):
                 load_results(system)
             load_results("M1", "original")
             result = replay_published(repository_root(args.repository))
+        elif args.command == "audit-ablation-source":
+            result = audit_archives(args.launcher_archive, args.engine_archive)
         elif args.command == "audit-ablation":
             result = audit_ablation(repository_root(args.repository))
         elif args.command == "verify-evidence":

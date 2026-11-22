@@ -1,4 +1,8 @@
-# Paired-ablation evidence and source recovery
+# Paired-ablation assessment evidence
+
+**Update:** The full launcher and engine export have since been uploaded and
+verified. See [recovered-source audit](ABLATION_SOURCE_RECOVERY.md). The limitations
+below describe the smaller assessment export by itself.
 
 Run after installing the package and downloading the pinned published evidence
 asset to `artifacts/published-evidence.zip`:
@@ -25,7 +29,7 @@ The A2+/A3 parent field records an endpoint/state digest. It is not the A2
 formulation digest. Agreement between the two fork records can be checked, but
 the assessment export lacks the parent-state bytes needed to rederive it.
 
-## Missing execution source
+## Earlier source-recovery gap (now supplied)
 
 Available file searches returned the assessment archive, not the separate
 execution runner. Development history names these original archives:
@@ -35,8 +39,8 @@ execution runner. Development history names these original archives:
 - `HLRD-SAFE-paired-ablation-runner.zip`
 - `HLRD-SAFE-paired-ablation-source-guard-fix.zip`
 
-Their presence and executable contents have not been independently verified in
-this repository. The assessment artifacts do not establish runner-source
+The later recovery audit verifies the supplied launcher and active-engine
+identities; this earlier assessment-only package did not contain those bytes. The assessment artifacts do not establish runner-source
 identity, actual review-event bindings or engine qualification. No runner has
 been reconstructed from conversation descriptions, and the historical engine
 source has not been changed.

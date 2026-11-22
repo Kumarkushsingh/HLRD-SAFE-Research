@@ -1,0 +1,591 @@
+{
+  "study_id": "hlrd_paired_formulation_ablation_with_a2plus_v1",
+  "status": "FINAL_DESIGN_EXECUTION_NOT_STARTED",
+  "engine_target": "qualified_5.42.95",
+  "runtime_source_hash": null,
+  "profiles": [
+    "MH2",
+    "MH9",
+    "MH17"
+  ],
+  "scenarios": [
+    "standard",
+    "hub_failure",
+    "route_blockage"
+  ],
+  "draws_per_cell": 3,
+  "initial_candidates": 27,
+  "core_branch_evaluations": 108,
+  "model": "gpt-5.6-terra",
+  "reasoning_effort": "medium",
+  "temperature": null,
+  "automatic_formulation_repair_budget": 2,
+  "human_guided_repair_budget": 1,
+  "code_generation_enabled": false,
+  "solver_execution_enabled": false,
+  "share_exact_initial_candidate_across_branches": true,
+  "A3_source": "exact_terminal_A2_artifact_and_full_history",
+  "fresh_draw_on_failure_allowed": false,
+  "new_automatic_repair_after_human_feedback_allowed": false,
+  "canonical_equations_in_llm_prompts_allowed": false,
+  "primary_outcomes": [
+    "independently_adjudicated_mathematical_validity",
+    "workflow_acceptance",
+    "invalid_candidate_admitted",
+    "valid_candidate_blocked",
+    "final_formulation_atomic_CVR"
+  ],
+  "intervention_types": [
+    "approval_only",
+    "mathematical_revision",
+    "representation_only_revision",
+    "checker_engineering_interruption",
+    "reviewer_rejection"
+  ],
+  "runtime_qualification_required_before_execution": true,
+  "source_archive_sha256": "dc5b8330df179524d8075325766b747b3f4551cb48d03f867fe1e3187403581c",
+  "core_27_candidates": [
+    {
+      "candidate_id": "abl1_mh2_standard_draw01",
+      "profile": "MH2",
+      "scenario": "standard",
+      "draw": 1,
+      "initial_artifact_sha256": null,
+      "branch_ids": {
+        "A0": "abl1_mh2_standard_draw01_a0",
+        "A1": "abl1_mh2_standard_draw01_a1",
+        "A2": "abl1_mh2_standard_draw01_a2",
+        "A3": "abl1_mh2_standard_draw01_a3",
+        "A2plus": "abl1_mh2_standard_draw01_a2plus"
+      },
+      "A2plus_parent_branch_id": "abl1_mh2_standard_draw01_a2",
+      "A3_parent_branch_id": "abl1_mh2_standard_draw01_a2"
+    },
+    {
+      "candidate_id": "abl1_mh2_standard_draw02",
+      "profile": "MH2",
+      "scenario": "standard",
+      "draw": 2,
+      "initial_artifact_sha256": null,
+      "branch_ids": {
+        "A0": "abl1_mh2_standard_draw02_a0",
+        "A1": "abl1_mh2_standard_draw02_a1",
+        "A2": "abl1_mh2_standard_draw02_a2",
+        "A3": "abl1_mh2_standard_draw02_a3",
+        "A2plus": "abl1_mh2_standard_draw02_a2plus"
+      },
+      "A2plus_parent_branch_id": "abl1_mh2_standard_draw02_a2",
+      "A3_parent_branch_id": "abl1_mh2_standard_draw02_a2"
+    },
+    {
+      "candidate_id": "abl1_mh2_standard_draw03",
+      "profile": "MH2",
+      "scenario": "standard",
+      "draw": 3,
+      "initial_artifact_sha256": null,
+      "branch_ids": {
+        "A0": "abl1_mh2_standard_draw03_a0",
+        "A1": "abl1_mh2_standard_draw03_a1",
+        "A2": "abl1_mh2_standard_draw03_a2",
+        "A3": "abl1_mh2_standard_draw03_a3",
+        "A2plus": "abl1_mh2_standard_draw03_a2plus"
+      },
+      "A2plus_parent_branch_id": "abl1_mh2_standard_draw03_a2",
+      "A3_parent_branch_id": "abl1_mh2_standard_draw03_a2"
+    },
+    {
+      "candidate_id": "abl1_mh2_hub_failure_draw01",
+      "profile": "MH2",
+      "scenario": "hub_failure",
+      "draw": 1,
+      "initial_artifact_sha256": null,
+      "branch_ids": {
+        "A0": "abl1_mh2_hub_failure_draw01_a0",
+        "A1": "abl1_mh2_hub_failure_draw01_a1",
+        "A2": "abl1_mh2_hub_failure_draw01_a2",
+        "A3": "abl1_mh2_hub_failure_draw01_a3",
+        "A2plus": "abl1_mh2_hub_failure_draw01_a2plus"
+      },
+      "A2plus_parent_branch_id": "abl1_mh2_hub_failure_draw01_a2",
+      "A3_parent_branch_id": "abl1_mh2_hub_failure_draw01_a2"
+    },
+    {
+      "candidate_id": "abl1_mh2_hub_failure_draw02",
+      "profile": "MH2",
+      "scenario": "hub_failure",
+      "draw": 2,
+      "initial_artifact_sha256": null,
+      "branch_ids": {
+        "A0": "abl1_mh2_hub_failure_draw02_a0",
+        "A1": "abl1_mh2_hub_failure_draw02_a1",
+        "A2": "abl1_mh2_hub_failure_draw02_a2",
+        "A3": "abl1_mh2_hub_failure_draw02_a3",
+        "A2plus": "abl1_mh2_hub_failure_draw02_a2plus"
+      },
+      "A2plus_parent_branch_id": "abl1_mh2_hub_failure_draw02_a2",
+      "A3_parent_branch_id": "abl1_mh2_hub_failure_draw02_a2"
+    },
+    {
+      "candidate_id": "abl1_mh2_hub_failure_draw03",
+      "profile": "MH2",
+      "scenario": "hub_failure",
+      "draw": 3,
+      "initial_artifact_sha256": null,
+      "branch_ids": {
+        "A0": "abl1_mh2_hub_failure_draw03_a0",
+        "A1": "abl1_mh2_hub_failure_draw03_a1",
+        "A2": "abl1_mh2_hub_failure_draw03_a2",
+        "A3": "abl1_mh2_hub_failure_draw03_a3",
+        "A2plus": "abl1_mh2_hub_failure_draw03_a2plus"
+      },
+      "A2plus_parent_branch_id": "abl1_mh2_hub_failure_draw03_a2",
+      "A3_parent_branch_id": "abl1_mh2_hub_failure_draw03_a2"
+    },
+    {
+      "candidate_id": "abl1_mh2_route_blockage_draw01",
+      "profile": "MH2",
+      "scenario": "route_blockage",
+      "draw": 1,
+      "initial_artifact_sha256": null,
+      "branch_ids": {
+        "A0": "abl1_mh2_route_blockage_draw01_a0",
+        "A1": "abl1_mh2_route_blockage_draw01_a1",
+        "A2": "abl1_mh2_route_blockage_draw01_a2",
+        "A3": "abl1_mh2_route_blockage_draw01_a3",
+        "A2plus": "abl1_mh2_route_blockage_draw01_a2plus"
+      },
+      "A2plus_parent_branch_id": "abl1_mh2_route_blockage_draw01_a2",
+      "A3_parent_branch_id": "abl1_mh2_route_blockage_draw01_a2"
+    },
+    {
+      "candidate_id": "abl1_mh2_route_blockage_draw02",
+      "profile": "MH2",
+      "scenario": "route_blockage",
+      "draw": 2,
+      "initial_artifact_sha256": null,
+      "branch_ids": {
+        "A0": "abl1_mh2_route_blockage_draw02_a0",
+        "A1": "abl1_mh2_route_blockage_draw02_a1",
+        "A2": "abl1_mh2_route_blockage_draw02_a2",
+        "A3": "abl1_mh2_route_blockage_draw02_a3",
+        "A2plus": "abl1_mh2_route_blockage_draw02_a2plus"
+      },
+      "A2plus_parent_branch_id": "abl1_mh2_route_blockage_draw02_a2",
+      "A3_parent_branch_id": "abl1_mh2_route_blockage_draw02_a2"
+    },
+    {
+      "candidate_id": "abl1_mh2_route_blockage_draw03",
+      "profile": "MH2",
+      "scenario": "route_blockage",
+      "draw": 3,
+      "initial_artifact_sha256": null,
+      "branch_ids": {
+        "A0": "abl1_mh2_route_blockage_draw03_a0",
+        "A1": "abl1_mh2_route_blockage_draw03_a1",
+        "A2": "abl1_mh2_route_blockage_draw03_a2",
+        "A3": "abl1_mh2_route_blockage_draw03_a3",
+        "A2plus": "abl1_mh2_route_blockage_draw03_a2plus"
+      },
+      "A2plus_parent_branch_id": "abl1_mh2_route_blockage_draw03_a2",
+      "A3_parent_branch_id": "abl1_mh2_route_blockage_draw03_a2"
+    },
+    {
+      "candidate_id": "abl1_mh9_standard_draw01",
+      "profile": "MH9",
+      "scenario": "standard",
+      "draw": 1,
+      "initial_artifact_sha256": null,
+      "branch_ids": {
+        "A0": "abl1_mh9_standard_draw01_a0",
+        "A1": "abl1_mh9_standard_draw01_a1",
+        "A2": "abl1_mh9_standard_draw01_a2",
+        "A3": "abl1_mh9_standard_draw01_a3",
+        "A2plus": "abl1_mh9_standard_draw01_a2plus"
+      },
+      "A2plus_parent_branch_id": "abl1_mh9_standard_draw01_a2",
+      "A3_parent_branch_id": "abl1_mh9_standard_draw01_a2"
+    },
+    {
+      "candidate_id": "abl1_mh9_standard_draw02",
+      "profile": "MH9",
+      "scenario": "standard",
+      "draw": 2,
+      "initial_artifact_sha256": null,
+      "branch_ids": {
+        "A0": "abl1_mh9_standard_draw02_a0",
+        "A1": "abl1_mh9_standard_draw02_a1",
+        "A2": "abl1_mh9_standard_draw02_a2",
+        "A3": "abl1_mh9_standard_draw02_a3",
+        "A2plus": "abl1_mh9_standard_draw02_a2plus"
+      },
+      "A2plus_parent_branch_id": "abl1_mh9_standard_draw02_a2",
+      "A3_parent_branch_id": "abl1_mh9_standard_draw02_a2"
+    },
+    {
+      "candidate_id": "abl1_mh9_standard_draw03",
+      "profile": "MH9",
+      "scenario": "standard",
+      "draw": 3,
+      "initial_artifact_sha256": null,
+      "branch_ids": {
+        "A0": "abl1_mh9_standard_draw03_a0",
+        "A1": "abl1_mh9_standard_draw03_a1",
+        "A2": "abl1_mh9_standard_draw03_a2",
+        "A3": "abl1_mh9_standard_draw03_a3",
+        "A2plus": "abl1_mh9_standard_draw03_a2plus"
+      },
+      "A2plus_parent_branch_id": "abl1_mh9_standard_draw03_a2",
+      "A3_parent_branch_id": "abl1_mh9_standard_draw03_a2"
+    },
+    {
+      "candidate_id": "abl1_mh9_hub_failure_draw01",
+      "profile": "MH9",
+      "scenario": "hub_failure",
+      "draw": 1,
+      "initial_artifact_sha256": null,
+      "branch_ids": {
+        "A0": "abl1_mh9_hub_failure_draw01_a0",
+        "A1": "abl1_mh9_hub_failure_draw01_a1",
+        "A2": "abl1_mh9_hub_failure_draw01_a2",
+        "A3": "abl1_mh9_hub_failure_draw01_a3",
+        "A2plus": "abl1_mh9_hub_failure_draw01_a2plus"
+      },
+      "A2plus_parent_branch_id": "abl1_mh9_hub_failure_draw01_a2",
+      "A3_parent_branch_id": "abl1_mh9_hub_failure_draw01_a2"
+    },
+    {
+      "candidate_id": "abl1_mh9_hub_failure_draw02",
+      "profile": "MH9",
+      "scenario": "hub_failure",
+      "draw": 2,
+      "initial_artifact_sha256": null,
+      "branch_ids": {
+        "A0": "abl1_mh9_hub_failure_draw02_a0",
+        "A1": "abl1_mh9_hub_failure_draw02_a1",
+        "A2": "abl1_mh9_hub_failure_draw02_a2",
+        "A3": "abl1_mh9_hub_failure_draw02_a3",
+        "A2plus": "abl1_mh9_hub_failure_draw02_a2plus"
+      },
+      "A2plus_parent_branch_id": "abl1_mh9_hub_failure_draw02_a2",
+      "A3_parent_branch_id": "abl1_mh9_hub_failure_draw02_a2"
+    },
+    {
+      "candidate_id": "abl1_mh9_hub_failure_draw03",
+      "profile": "MH9",
+      "scenario": "hub_failure",
+      "draw": 3,
+      "initial_artifact_sha256": null,
+      "branch_ids": {
+        "A0": "abl1_mh9_hub_failure_draw03_a0",
+        "A1": "abl1_mh9_hub_failure_draw03_a1",
+        "A2": "abl1_mh9_hub_failure_draw03_a2",
+        "A3": "abl1_mh9_hub_failure_draw03_a3",
+        "A2plus": "abl1_mh9_hub_failure_draw03_a2plus"
+      },
+      "A2plus_parent_branch_id": "abl1_mh9_hub_failure_draw03_a2",
+      "A3_parent_branch_id": "abl1_mh9_hub_failure_draw03_a2"
+    },
+    {
+      "candidate_id": "abl1_mh9_route_blockage_draw01",
+      "profile": "MH9",
+      "scenario": "route_blockage",
+      "draw": 1,
+      "initial_artifact_sha256": null,
+      "branch_ids": {
+        "A0": "abl1_mh9_route_blockage_draw01_a0",
+        "A1": "abl1_mh9_route_blockage_draw01_a1",
+        "A2": "abl1_mh9_route_blockage_draw01_a2",
+        "A3": "abl1_mh9_route_blockage_draw01_a3",
+        "A2plus": "abl1_mh9_route_blockage_draw01_a2plus"
+      },
+      "A2plus_parent_branch_id": "abl1_mh9_route_blockage_draw01_a2",
+      "A3_parent_branch_id": "abl1_mh9_route_blockage_draw01_a2"
+    },
+    {
+      "candidate_id": "abl1_mh9_route_blockage_draw02",
+      "profile": "MH9",
+      "scenario": "route_blockage",
+      "draw": 2,
+      "initial_artifact_sha256": null,
+      "branch_ids": {
+        "A0": "abl1_mh9_route_blockage_draw02_a0",
+        "A1": "abl1_mh9_route_blockage_draw02_a1",
+        "A2": "abl1_mh9_route_blockage_draw02_a2",
+        "A3": "abl1_mh9_route_blockage_draw02_a3",
+        "A2plus": "abl1_mh9_route_blockage_draw02_a2plus"
+      },
+      "A2plus_parent_branch_id": "abl1_mh9_route_blockage_draw02_a2",
+      "A3_parent_branch_id": "abl1_mh9_route_blockage_draw02_a2"
+    },
+    {
+      "candidate_id": "abl1_mh9_route_blockage_draw03",
+      "profile": "MH9",
+      "scenario": "route_blockage",
+      "draw": 3,
+      "initial_artifact_sha256": null,
+      "branch_ids": {
+        "A0": "abl1_mh9_route_blockage_draw03_a0",
+        "A1": "abl1_mh9_route_blockage_draw03_a1",
+        "A2": "abl1_mh9_route_blockage_draw03_a2",
+        "A3": "abl1_mh9_route_blockage_draw03_a3",
+        "A2plus": "abl1_mh9_route_blockage_draw03_a2plus"
+      },
+      "A2plus_parent_branch_id": "abl1_mh9_route_blockage_draw03_a2",
+      "A3_parent_branch_id": "abl1_mh9_route_blockage_draw03_a2"
+    },
+    {
+      "candidate_id": "abl1_mh17_standard_draw01",
+      "profile": "MH17",
+      "scenario": "standard",
+      "draw": 1,
+      "initial_artifact_sha256": null,
+      "branch_ids": {
+        "A0": "abl1_mh17_standard_draw01_a0",
+        "A1": "abl1_mh17_standard_draw01_a1",
+        "A2": "abl1_mh17_standard_draw01_a2",
+        "A3": "abl1_mh17_standard_draw01_a3",
+        "A2plus": "abl1_mh17_standard_draw01_a2plus"
+      },
+      "A2plus_parent_branch_id": "abl1_mh17_standard_draw01_a2",
+      "A3_parent_branch_id": "abl1_mh17_standard_draw01_a2"
+    },
+    {
+      "candidate_id": "abl1_mh17_standard_draw02",
+      "profile": "MH17",
+      "scenario": "standard",
+      "draw": 2,
+      "initial_artifact_sha256": null,
+      "branch_ids": {
+        "A0": "abl1_mh17_standard_draw02_a0",
+        "A1": "abl1_mh17_standard_draw02_a1",
+        "A2": "abl1_mh17_standard_draw02_a2",
+        "A3": "abl1_mh17_standard_draw02_a3",
+        "A2plus": "abl1_mh17_standard_draw02_a2plus"
+      },
+      "A2plus_parent_branch_id": "abl1_mh17_standard_draw02_a2",
+      "A3_parent_branch_id": "abl1_mh17_standard_draw02_a2"
+    },
+    {
+      "candidate_id": "abl1_mh17_standard_draw03",
+      "profile": "MH17",
+      "scenario": "standard",
+      "draw": 3,
+      "initial_artifact_sha256": null,
+      "branch_ids": {
+        "A0": "abl1_mh17_standard_draw03_a0",
+        "A1": "abl1_mh17_standard_draw03_a1",
+        "A2": "abl1_mh17_standard_draw03_a2",
+        "A3": "abl1_mh17_standard_draw03_a3",
+        "A2plus": "abl1_mh17_standard_draw03_a2plus"
+      },
+      "A2plus_parent_branch_id": "abl1_mh17_standard_draw03_a2",
+      "A3_parent_branch_id": "abl1_mh17_standard_draw03_a2"
+    },
+    {
+      "candidate_id": "abl1_mh17_hub_failure_draw01",
+      "profile": "MH17",
+      "scenario": "hub_failure",
+      "draw": 1,
+      "initial_artifact_sha256": null,
+      "branch_ids": {
+        "A0": "abl1_mh17_hub_failure_draw01_a0",
+        "A1": "abl1_mh17_hub_failure_draw01_a1",
+        "A2": "abl1_mh17_hub_failure_draw01_a2",
+        "A3": "abl1_mh17_hub_failure_draw01_a3",
+        "A2plus": "abl1_mh17_hub_failure_draw01_a2plus"
+      },
+      "A2plus_parent_branch_id": "abl1_mh17_hub_failure_draw01_a2",
+      "A3_parent_branch_id": "abl1_mh17_hub_failure_draw01_a2"
+    },
+    {
+      "candidate_id": "abl1_mh17_hub_failure_draw02",
+      "profile": "MH17",
+      "scenario": "hub_failure",
+      "draw": 2,
+      "initial_artifact_sha256": null,
+      "branch_ids": {
+        "A0": "abl1_mh17_hub_failure_draw02_a0",
+        "A1": "abl1_mh17_hub_failure_draw02_a1",
+        "A2": "abl1_mh17_hub_failure_draw02_a2",
+        "A3": "abl1_mh17_hub_failure_draw02_a3",
+        "A2plus": "abl1_mh17_hub_failure_draw02_a2plus"
+      },
+      "A2plus_parent_branch_id": "abl1_mh17_hub_failure_draw02_a2",
+      "A3_parent_branch_id": "abl1_mh17_hub_failure_draw02_a2"
+    },
+    {
+      "candidate_id": "abl1_mh17_hub_failure_draw03",
+      "profile": "MH17",
+      "scenario": "hub_failure",
+      "draw": 3,
+      "initial_artifact_sha256": null,
+      "branch_ids": {
+        "A0": "abl1_mh17_hub_failure_draw03_a0",
+        "A1": "abl1_mh17_hub_failure_draw03_a1",
+        "A2": "abl1_mh17_hub_failure_draw03_a2",
+        "A3": "abl1_mh17_hub_failure_draw03_a3",
+        "A2plus": "abl1_mh17_hub_failure_draw03_a2plus"
+      },
+      "A2plus_parent_branch_id": "abl1_mh17_hub_failure_draw03_a2",
+      "A3_parent_branch_id": "abl1_mh17_hub_failure_draw03_a2"
+    },
+    {
+      "candidate_id": "abl1_mh17_route_blockage_draw01",
+      "profile": "MH17",
+      "scenario": "route_blockage",
+      "draw": 1,
+      "initial_artifact_sha256": null,
+      "branch_ids": {
+        "A0": "abl1_mh17_route_blockage_draw01_a0",
+        "A1": "abl1_mh17_route_blockage_draw01_a1",
+        "A2": "abl1_mh17_route_blockage_draw01_a2",
+        "A3": "abl1_mh17_route_blockage_draw01_a3",
+        "A2plus": "abl1_mh17_route_blockage_draw01_a2plus"
+      },
+      "A2plus_parent_branch_id": "abl1_mh17_route_blockage_draw01_a2",
+      "A3_parent_branch_id": "abl1_mh17_route_blockage_draw01_a2"
+    },
+    {
+      "candidate_id": "abl1_mh17_route_blockage_draw02",
+      "profile": "MH17",
+      "scenario": "route_blockage",
+      "draw": 2,
+      "initial_artifact_sha256": null,
+      "branch_ids": {
+        "A0": "abl1_mh17_route_blockage_draw02_a0",
+        "A1": "abl1_mh17_route_blockage_draw02_a1",
+        "A2": "abl1_mh17_route_blockage_draw02_a2",
+        "A3": "abl1_mh17_route_blockage_draw02_a3",
+        "A2plus": "abl1_mh17_route_blockage_draw02_a2plus"
+      },
+      "A2plus_parent_branch_id": "abl1_mh17_route_blockage_draw02_a2",
+      "A3_parent_branch_id": "abl1_mh17_route_blockage_draw02_a2"
+    },
+    {
+      "candidate_id": "abl1_mh17_route_blockage_draw03",
+      "profile": "MH17",
+      "scenario": "route_blockage",
+      "draw": 3,
+      "initial_artifact_sha256": null,
+      "branch_ids": {
+        "A0": "abl1_mh17_route_blockage_draw03_a0",
+        "A1": "abl1_mh17_route_blockage_draw03_a1",
+        "A2": "abl1_mh17_route_blockage_draw03_a2",
+        "A3": "abl1_mh17_route_blockage_draw03_a3",
+        "A2plus": "abl1_mh17_route_blockage_draw03_a2plus"
+      },
+      "A2plus_parent_branch_id": "abl1_mh17_route_blockage_draw03_a2",
+      "A3_parent_branch_id": "abl1_mh17_route_blockage_draw03_a2"
+    }
+  ],
+  "design_date": "2026-11-19",
+  "total_branch_evaluations": 135,
+  "extra_attempt_control_enabled": true,
+  "branch_order": [
+    "A0",
+    "A1",
+    "A2",
+    "A2plus",
+    "A3"
+  ],
+  "primary_comparison": "A3_vs_A2plus",
+  "secondary_comparisons": [
+    "A1_vs_A0_detection_and_blocking",
+    "A2_vs_A1_automatic_correction",
+    "A2plus_vs_A2_extra_automatic_attempt",
+    "A3_vs_A2_combined_review_and_repair"
+  ],
+  "schedule_seed": 54295,
+  "schedule_seed_is_model_seed": false,
+  "study_cost_ceiling_tokens": null,
+  "cost_ceiling_status": "MUST_BE_SET_BEFORE_LIVE_EXECUTION",
+  "independent_adjudicator_identity": null,
+  "independent_adjudication_status": "REVIEWER_TO_BE_ASSIGNED_BEFORE_EXECUTION",
+  "all_initials_generated_before_repair": true,
+  "common_normalization_policy_across_branches": true,
+  "no_feedback_between_initial_draws": true,
+  "A3_review_cannot_see_A2plus_or_final_audit_results": true,
+  "automatic_acceptance_includes_rendering_and_traceability": true,
+  "extra_attempt_control": {
+    "branch": "A2plus",
+    "source": "exact_terminal_A2_artifact_and_history",
+    "extra_automatic_repairs": 1,
+    "human_feedback": false,
+    "additional_evaluations_if_enabled": 27,
+    "must_be_enabled_before_generation": true,
+    "enabled": true,
+    "additional_evaluations": 27,
+    "gate_passing_A2_behavior": "carry_forward_exact_A2_without_LLM_call",
+    "gate_failing_A2_behavior": "one_additional_automatic_repair_then_revalidate",
+    "same_repair_model_and_output_cap_as_A3": true
+  },
+  "branch_contracts": {
+    "A0": {
+      "source": "shared_initial",
+      "operational_verification": false,
+      "automatic_repairs": 0,
+      "human_repairs": 0,
+      "offline_evaluation": true
+    },
+    "A1": {
+      "source": "shared_initial",
+      "operational_verification": true,
+      "automatic_repairs": 0,
+      "human_repairs": 0,
+      "offline_evaluation": true
+    },
+    "A2": {
+      "source": "shared_initial",
+      "operational_verification": true,
+      "automatic_repairs": 2,
+      "human_repairs": 0,
+      "stop_on_automatic_acceptance": true,
+      "offline_evaluation": true
+    },
+    "A2plus": {
+      "source": "exact_terminal_A2",
+      "operational_verification": true,
+      "additional_automatic_repairs": 1,
+      "human_repairs": 0,
+      "carry_forward_if_A2_passes": true,
+      "offline_evaluation": true
+    },
+    "A3": {
+      "source": "exact_terminal_A2",
+      "operational_verification": true,
+      "additional_automatic_repairs": 0,
+      "human_repairs": 1,
+      "review_all_endpoints": true,
+      "offline_evaluation": true
+    }
+  },
+  "initial_generation_schedule": [
+    "abl1_mh9_standard_draw02",
+    "abl1_mh2_standard_draw01",
+    "abl1_mh2_hub_failure_draw02",
+    "abl1_mh2_route_blockage_draw01",
+    "abl1_mh17_route_blockage_draw03",
+    "abl1_mh17_hub_failure_draw03",
+    "abl1_mh9_route_blockage_draw02",
+    "abl1_mh17_standard_draw03",
+    "abl1_mh9_route_blockage_draw01",
+    "abl1_mh17_standard_draw01",
+    "abl1_mh2_hub_failure_draw03",
+    "abl1_mh9_hub_failure_draw02",
+    "abl1_mh17_route_blockage_draw01",
+    "abl1_mh2_route_blockage_draw03",
+    "abl1_mh2_standard_draw03",
+    "abl1_mh17_hub_failure_draw02",
+    "abl1_mh2_hub_failure_draw01",
+    "abl1_mh2_route_blockage_draw02",
+    "abl1_mh9_route_blockage_draw03",
+    "abl1_mh9_hub_failure_draw01",
+    "abl1_mh2_standard_draw02",
+    "abl1_mh17_hub_failure_draw01",
+    "abl1_mh17_standard_draw02",
+    "abl1_mh17_route_blockage_draw02",
+    "abl1_mh9_standard_draw03",
+    "abl1_mh9_hub_failure_draw03",
+    "abl1_mh9_standard_draw01"
+  ]
+}

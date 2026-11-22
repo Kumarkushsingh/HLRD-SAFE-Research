@@ -1,0 +1,2634 @@
+{
+  "group": "ablation_engine",
+  "classification": "RECOVERED_HISTORICAL_SOURCE_WITH_EXPLICIT_TWO_FILE_RECOVERY",
+  "files": [
+    {
+      "path": "configs/experiments/base_implementation_regression_targets.json",
+      "sha256": "3cd7677a4fd945f1ddc503b3f112fd46536a05e818cf4a83c90b7926b86047ab",
+      "size_bytes": 2681,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/demand_sensitivity.json",
+      "sha256": "499d30512d3416ab5b4f8c987793b9b701a48e0c30bd4dd5b86852fa3f9e30f4",
+      "size_bytes": 776,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/demand_sensitivity_5_42_41.json",
+      "sha256": "367971b574d38a8fabc3a6744ca9966b7cbdd6595c2ee74ac1793ec3c544e276",
+      "size_bytes": 922,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/external_evidence_5_42_24.json",
+      "sha256": "2e31776ba84186f161a1876361caf00aa0a850496a736328115ff8026b0eff36",
+      "size_bytes": 1113,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/external_evidence_5_42_25.json",
+      "sha256": "fba59da9993e071169c24f2eede04f813c9c52b53e9e90281415a913e1bc8830",
+      "size_bytes": 2082,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/external_oracle_manifest.template.json",
+      "sha256": "ce8ce303879573e0de6ea1e8bcd7cb8f8e0bedc6f2306f7d2d6a7c02fc6e2a82",
+      "size_bytes": 262,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_64_plan.audit.json",
+      "sha256": "faa083bc2bd66e548cbc4172a178e6db455b25e62615244da392f070f38d5863",
+      "size_bytes": 517,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_64_plan.json",
+      "sha256": "3fe989879dda7c0c3c33462042f5a6ffe861a376af609b5c898da20e4d59c20e",
+      "size_bytes": 545647,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_65_plan.audit.json",
+      "sha256": "7c56a0b015455adc8aa5bffab8b8dabdc9f1fbcf253bf9a3dd5f82ef7426ceb4",
+      "size_bytes": 839,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_65_plan.json",
+      "sha256": "b5c352aea35752b39d832a79b1692322761c8435b8c721fa1c53c6125cfa0b63",
+      "size_bytes": 549571,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_66_plan.audit.json",
+      "sha256": "7c56a0b015455adc8aa5bffab8b8dabdc9f1fbcf253bf9a3dd5f82ef7426ceb4",
+      "size_bytes": 839,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_66_plan.json",
+      "sha256": "991d675ccfa58dc80977f3e25dd61313047de36a155127c54dc21490d5c71937",
+      "size_bytes": 549571,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_67_plan.audit.json",
+      "sha256": "c3c44936ce3ac053d2f94c408f3eff63f1760e4104ee5011fad2ea2c43824759",
+      "size_bytes": 931,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_67_plan.json",
+      "sha256": "1c7fa3b366bd81571df9c8a21732e595a3690603d3e2b38ed829476938316b97",
+      "size_bytes": 554445,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_67_reference_registry.audit.json",
+      "sha256": "fa2e51cffc98813294c6c10f9dc35244040c607e33a51e69deb785ae8ab91e17",
+      "size_bytes": 719,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_67_reference_registry.json",
+      "sha256": "54586342e576d2f60b2a1645451106a98ecd2ef3adaa7580e447d0507375fa59",
+      "size_bytes": 73230,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_68_plan.json",
+      "sha256": "c8fc70b09171d293c91a123eb8fc02eafd45eaa66b41472122b3da9d75534c38",
+      "size_bytes": 564007,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_68_reference_registry.json",
+      "sha256": "a0ecf766944e13bd6236a23f65ae732d8478260ed94673f4763e82997f23dda7",
+      "size_bytes": 73230,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_69_plan.json",
+      "sha256": "3d5c48df7e8b2d96247d6e4fdf10a2ba65bfd6e0bd78d780c216e8f0fbeb8682",
+      "size_bytes": 573895,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_69_reference_registry.json",
+      "sha256": "86f414f071d05ee2e523a1657c3ea49f6a76268f04dc48811506a2ec5b63dc84",
+      "size_bytes": 73230,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_70_plan.json",
+      "sha256": "4837e5fa37fc80e556a525ffa7ceb09a37aa1a5a1872ec047a2f9b5fee6e345a",
+      "size_bytes": 590942,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_70_reference_registry.json",
+      "sha256": "0d4a343c9c0f4795468b731ae95fe3ba33aecace077d6626531dc8805d3be2a2",
+      "size_bytes": 73230,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_73_plan.json",
+      "sha256": "869cdde594a2b9a8bc6df59a5d971afd46a818f2682f8f245268cf92ef028e95",
+      "size_bytes": 627142,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_73_reference_registry.json",
+      "sha256": "efdc66eee6ca87355b8e950eeb988499137f3cc2eb19a756e352b532dc5523e8",
+      "size_bytes": 73230,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_74_plan.json",
+      "sha256": "301653b198fed6069e293b0ce13bff075f60213dfa2195b3688078913565c5ea",
+      "size_bytes": 637144,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_74_reference_registry.json",
+      "sha256": "730f67429a2e429471a2ce12c6d06f589b28f2cbe99a209b5c39c63d81bea6db",
+      "size_bytes": 73230,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_75_plan.json",
+      "sha256": "f89821d2bdf9e2dc8d5391a708c4ed646d9214900bc0e4f2b3f366299fbf9d3d",
+      "size_bytes": 665610,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_75_reference_registry.json",
+      "sha256": "9793b37abce03c188e8635c945ee1c5542e5d6ec1d71654fda5ae2cc6210859d",
+      "size_bytes": 73249,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_76_plan.json",
+      "sha256": "7f6242bee7ecd5ca65b63f6402cf796332684e44f304527d778ce064cd8261ec",
+      "size_bytes": 660114,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_76_reference_registry.json",
+      "sha256": "c1c66eb10f57db70071c1dd67d66e97db600c730f5b51eea0139c43e9a9653e8",
+      "size_bytes": 73249,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_77_plan.json",
+      "sha256": "8a96dd7f1e53621ba49c0ed8582337d2ef367212b00d5353dac0ce3ad2702644",
+      "size_bytes": 682700,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_77_reference_registry.json",
+      "sha256": "f1fe077544855db07e518f514b98ad6519812eebf285ab82dcd18329a16e520e",
+      "size_bytes": 73249,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_78_plan.json",
+      "sha256": "380a24bbfb1f97d54fa094c7ff395b7217f2e38153e14aa70bfe99e99578fa02",
+      "size_bytes": 682700,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_78_reference_registry.json",
+      "sha256": "b04e519cfc1d3b193a0f722cc1c788f3bf32762ab704c3d94ca417b5f9ba1e20",
+      "size_bytes": 73249,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_79_plan.json",
+      "sha256": "30079d44f487a842234eed074bb7beba0f2994eb3acc439f9a3ca7543c4bdaaf",
+      "size_bytes": 694348,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_79_reference_registry.json",
+      "sha256": "817a5595d2ea8d3c28701e2d68043c476f2e3abf03ac697b369449a8ed784e49",
+      "size_bytes": 73249,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_80_plan.json",
+      "sha256": "e3b00fbe9262de344daccbfa6eea1d32d7a87ae32ae061490f8809ec9ccf90e5",
+      "size_bytes": 700775,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_80_reference_registry.json",
+      "sha256": "8361413b3c577e3f0f8908de708b542ca20ef9746e824093527f0238779acf5e",
+      "size_bytes": 73249,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_81_plan.json",
+      "sha256": "7b4108b4296f7453ba42682cf75387d2d2b93e03cb9ed7d5646f81f2b89fe513",
+      "size_bytes": 714953,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_81_reference_registry.json",
+      "sha256": "9db553d366c096f605887648bf7bab0de182c21998bed024e369d1537b70976d",
+      "size_bytes": 73249,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_82_plan.json",
+      "sha256": "95e599213d2db561e2bca8c6fe6533a83a96b7d69499a249b35701f8c30ced13",
+      "size_bytes": 723525,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_82_reference_registry.json",
+      "sha256": "eaf07b939f26b92c413f85467616797ee8296dbcb3729de0b2b9da234978a1ec",
+      "size_bytes": 73249,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_83_plan.json",
+      "sha256": "95bebe0c56c6f52bfb3215fe235fc256c60daf6827ad2d148703115a7cac1b2a",
+      "size_bytes": 733362,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_83_reference_registry.json",
+      "sha256": "ac407c88832a0d56fed24bfe1aa9c3d0a64221593b733d4517f2e06c7351e06e",
+      "size_bytes": 73249,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_84_plan.json",
+      "sha256": "c6c2181143a7f678bd35e3b442512a201eef2b0c83626c80aad9d7a5d1ae5a4b",
+      "size_bytes": 749186,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_84_reference_registry.json",
+      "sha256": "f32f831be23caa6d482f060eb4dc67a9709c25d53a3f415533ab4223608c3ce9",
+      "size_bytes": 73249,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_85_plan.json",
+      "sha256": "221b62ecfd0eeef64f8e3a6cf6cf667d185a50f9e54d45c4139f037546512643",
+      "size_bytes": 756713,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_85_reference_registry.json",
+      "sha256": "45a11b8090305f82f8e9f9c3ec1ab030548d000fc677da88de9826c28f2c9c71",
+      "size_bytes": 73249,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_86_plan.json",
+      "sha256": "978084f6b438a6d666c6bf044fa68eb3dbe331f2d5021918c9f1f26c1f22442d",
+      "size_bytes": 765505,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_86_reference_registry.json",
+      "sha256": "643f1d40d68183a41088be17292d984870a398d8257253bb3f12a985a3b50703",
+      "size_bytes": 73249,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_87_plan.json",
+      "sha256": "c2970e924fef208343b56fc54d64eeab695f85872f132e5bfb44be3e706ee3c8",
+      "size_bytes": 772647,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_87_reference_registry.json",
+      "sha256": "98072e89d06139a376b257a17ff5f73bf18401815220f0228f6a22f23b992830",
+      "size_bytes": 73249,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_88_plan.json",
+      "sha256": "4e8c66d0594759251f1a880afe13f57935eade934d46ad0fec15a7e78e459190",
+      "size_bytes": 781879,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_88_reference_registry.json",
+      "sha256": "713015e89c0fc35c79fc0158b5ccacb9eecd26e5ba1be4579e78e1142e9a2510",
+      "size_bytes": 73249,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_89_plan.json",
+      "sha256": "68d9cc43b3804bb5a59674e7a02414de113e00ba49985d8aa60caae642eceb1f",
+      "size_bytes": 790506,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_89_reference_registry.json",
+      "sha256": "0a6d461366247b1cba93d96ecba867fb8c81fc7d8398486d675c3d2b1e2dd09a",
+      "size_bytes": 73249,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_90_plan.json",
+      "sha256": "bbb1678a736c2224926f2001393c3003898e812744b7d9aa909ffd1d7e37ef16",
+      "size_bytes": 802869,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_90_reference_registry.json",
+      "sha256": "8c64a77d333284dbaa823876560eaade808e3bdb6632732119da1e89b4d8fb0d",
+      "size_bytes": 73249,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_91_plan.json",
+      "sha256": "98b145f9b5af6c7377023e6101e12fd30db4564a0da2c6b586cadca53b7a4c36",
+      "size_bytes": 816497,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_91_reference_registry.json",
+      "sha256": "0313bab8ffd01d16ebb0ca330611015bd101f64b371cdcd24434b360797e4948",
+      "size_bytes": 73249,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_92_plan.json",
+      "sha256": "c02a1729f92f3c8f2a03398e7e4bb64a41255aa480535acf219baf558efbd191",
+      "size_bytes": 825179,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_92_reference_registry.json",
+      "sha256": "37941c59148a0d5b108179f3c60257526e3877b60ed1cff214665ff42c88e374",
+      "size_bytes": 73249,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_93_plan.json",
+      "sha256": "08dbbb52402298e68e5006f9e183c054e28c670058d7b58220211ba121bcf9f2",
+      "size_bytes": 838532,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_93_reference_registry.json",
+      "sha256": "c2bf51f11d42fe3a28b1f229cf4a79916f7bb1fbfdb9bd7f10029d2509f778af",
+      "size_bytes": 73249,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_94_plan.json",
+      "sha256": "7b9740d2893c74ae1b2fd0c1704a03fa84c8593c73b5d3b645cea8707f926eb8",
+      "size_bytes": 851500,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_94_reference_registry.json",
+      "sha256": "6cd05b6f5788f8bcc122a545c3a14873336701df84e36ae753198a4ea1bf1b76",
+      "size_bytes": 73249,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_95_plan.json",
+      "sha256": "877edb31d06db50988c73e9020fc01319c6f17899db18b30dfbbba23173a9505",
+      "size_bytes": 864413,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_95_reference_registry.json",
+      "sha256": "25f69fd2ff6e72938528023a43d9a866d89690b9a9e84a68d4c19cab71d1f92c",
+      "size_bytes": 73249,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_96_plan.json",
+      "sha256": "b96d2398a12663496879002354ed3f4c27a8a5275e0dc123ca7fb9fa8aa35a87",
+      "size_bytes": 882272,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_96_reference_registry.json",
+      "sha256": "f50cc45c9a713b78e2abc563a6925b5ac0c03879aff8477c0871dfbc23e9bee6",
+      "size_bytes": 73249,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_97_plan.json",
+      "sha256": "faa7ebf618c2bcfe0a37a8bb345b07dfa4c70c911438abb67cf65c7dfc021426",
+      "size_bytes": 895955,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_97_reference_registry.json",
+      "sha256": "e4e1658f9e2f13ab5ae3bf07e75698206eb90e7a144d760d4263d455bfff2c95",
+      "size_bytes": 73249,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_98_plan.json",
+      "sha256": "bcd81d935fa8d20ca2e0b22c56cf0c7df2f4ceae7cbbc0a698f62d45f8344500",
+      "size_bytes": 913594,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_98_reference_registry.json",
+      "sha256": "9fce8b47dd9afa5dcc323370dc74e482956439ab219a53382f7ea3053bc3075f",
+      "size_bytes": 73249,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_99_plan.json",
+      "sha256": "51c43616f6a8337b56acc91680617d3e59c10bdb9ea4211ecd5a22e640a8825b",
+      "size_bytes": 927992,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_agentic_5_41_99_reference_registry.json",
+      "sha256": "a9612640e2a80bcbc5f098dc989d97805094ca2e9c8b48f47166276484126de1",
+      "size_bytes": 73249,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/hlrd_safe_verifier_base_formulation_5_42_0.json",
+      "sha256": "06e60c8d3476888671ef8fd86c12c2085cacfe02e3e136a528708b22005215c6",
+      "size_bytes": 20701,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/reference_objectives.template.json",
+      "sha256": "402dc563dfc813a109bdad21a0fb895cec330c000fe5cb3445c705d1d2536d4f",
+      "size_bytes": 11249,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/section4_results_contract.json",
+      "sha256": "09f0271db71b653f3f0347c6d3c39216a5eab1d3a75db45b6f1d68cf9db70961",
+      "size_bytes": 4244,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/temperature_sensitivity.json",
+      "sha256": "a83dd2d577aedb32492a74a787f1f0bc52f671bde8db321f0d1fdaa26e26517a",
+      "size_bytes": 1057,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/three_configuration_ablation.json",
+      "sha256": "16ff735d81b51bd174458be23c9a0d528452d9dfc9e8be66b7518ec90ba1f0e6",
+      "size_bytes": 75543,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/three_configuration_commands.example.json",
+      "sha256": "0b1b4f2036a4e6648ff2e49f5abaa1556d1e4a5df81d58b598ffe74214fe7e62",
+      "size_bytes": 427,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/experiments/three_configuration_shared_contract.json",
+      "sha256": "5de99bee0ad905c14edc3038fe0dce1dffe53ec808f276142c7e1486554e65c1",
+      "size_bytes": 78489,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/frozen/sprint5_10_formal_evaluation.json",
+      "sha256": "e95f344b1f942b6b31db3e64f382286f1f22389b2292d4602ad493f649b153bc",
+      "size_bytes": 992,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/frozen/sprint5_10_manifest.json",
+      "sha256": "11e852c685420dddef55d7511f5932bbacec0b3c5ce0d624d4a67609de976cd2",
+      "size_bytes": 6724,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/frozen/sprint5_11_formal_evaluation.json",
+      "sha256": "e009b56822c208b68e800cf483f387e597432757b564acfa93576afa7f106539",
+      "size_bytes": 1068,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/frozen/sprint5_11_manifest.json",
+      "sha256": "162e57d1a8a64c350f0ff2a5fa510f76b6220c6e8ff26e0c8cde6f658826ac55",
+      "size_bytes": 6857,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/frozen/sprint5_12_formal_evaluation.json",
+      "sha256": "5cf2894e7e4e85535af64368f238c81e78465e6c902f318c459ffcd59a1986e4",
+      "size_bytes": 1226,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/frozen/sprint5_12_manifest.json",
+      "sha256": "405494da380438f07f772c9ede12d31e35eab15850cdd9503c71bf8b73508dab",
+      "size_bytes": 4669,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/frozen/sprint5_13_formal_evaluation.json",
+      "sha256": "fa79a7b271eb459a1d11741cf0aced29871da0081721b6809906bc8450e23191",
+      "size_bytes": 1173,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/frozen/sprint5_13_manifest.json",
+      "sha256": "f7180e4f6ead92f4f553d794205fc6ac6c2875f164683cf7058876bb5e4813f0",
+      "size_bytes": 8578,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/frozen/sprint5_14_formal_evaluation.json",
+      "sha256": "e2c05852e3c1ff1aa894c01fe2098322007d69d2db5728261ee71976363bf545",
+      "size_bytes": 1233,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/frozen/sprint5_14_manifest.json",
+      "sha256": "7d4907f6f21f5af9185b906c5a613b45d19d3ff595daa52860ae1d086e20f894",
+      "size_bytes": 9030,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/frozen/sprint5_15_formal_evaluation.json",
+      "sha256": "8dd4e6d7316a3b628261d7c814fddc26dab33bec083fc03231e6af10e47509df",
+      "size_bytes": 1021,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/frozen/sprint5_15_manifest.json",
+      "sha256": "e9d7ebd456225d929607bdb3a7a3835065ea21aa4a37c095809ab1db6b9eaadc",
+      "size_bytes": 9812,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/frozen/sprint5_16_formal_evaluation.json",
+      "sha256": "ff882ef14559abe31e7d11f4c10b6348e23cfeec0d587e3a236231918f67d2d1",
+      "size_bytes": 1012,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/frozen/sprint5_16_manifest.json",
+      "sha256": "eec01131f4e1c720f0083c22442ae15212c7a39706be8fa1cce5fcf4b7d30bb9",
+      "size_bytes": 10255,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/frozen/sprint5_17_formal_evaluation.json",
+      "sha256": "39f6af5722f1813f73b79830b187d1d387e4285729a8ab55cd4986218318f752",
+      "size_bytes": 927,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/frozen/sprint5_17_manifest.json",
+      "sha256": "cf668f23fac22df6cfaabb97b532a3755849c0dc4f8fab566b1cb034bb329461",
+      "size_bytes": 10879,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/frozen/sprint5_18_formal_evaluation.json",
+      "sha256": "12b226dda39ebda8fbd033b13724ef861d84c7ed6b777cff2ea3a759939571b7",
+      "size_bytes": 999,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/frozen/sprint5_18_manifest.json",
+      "sha256": "a050621ee5c452e2c64117760408aaeeb2e6c709e42e7389b617a7dd1555d6dc",
+      "size_bytes": 11352,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/frozen/sprint5_19_formal_evaluation.json",
+      "sha256": "5de9c0b56e30e028d3f33e41b8fac4c3e0362687d2a9133738fac8dc3bd39f72",
+      "size_bytes": 1308,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/frozen/sprint5_19_manifest.json",
+      "sha256": "d03c9dce98fc50f05d097be1a866f44976cffe64ef2f36b9746ec29c48d18e89",
+      "size_bytes": 12178,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/frozen/sprint5_20_formal_evaluation.json",
+      "sha256": "9ece8b1124f4ec6a740e651817073f655c81956a85b167659a96391fb283440b",
+      "size_bytes": 1094,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/frozen/sprint5_20_manifest.json",
+      "sha256": "bac643a2333a9c097f2f630bfd393b8fffd81299412e2af0e83c1f4df848503c",
+      "size_bytes": 12736,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/frozen/sprint5_21_formal_evaluation.json",
+      "sha256": "f6b4c988134dd62e4bb5b0c27723cfac097ab3fd4f7f597e90ed9664d04341f4",
+      "size_bytes": 972,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/frozen/sprint5_21_manifest.json",
+      "sha256": "019f3c59720373910b931fcc2afc241de32c24ffe788309075ed683f59d3c38a",
+      "size_bytes": 13209,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/frozen/sprint5_22_formal_evaluation.json",
+      "sha256": "f2f464097bea8b9b2032f462d260e8261a1e66aab2e857163fc4e215a6c766c8",
+      "size_bytes": 1013,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/frozen/sprint5_22_manifest.json",
+      "sha256": "8eeda89e76c08c7cd197d4766f08b06ec93bdfc75889c5e385ac547fc73105fa",
+      "size_bytes": 13860,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/frozen/sprint5_23_formal_evaluation.json",
+      "sha256": "b14923ada3605b6b87afe9f59897f52e2d70b0bcb87ed1ac6947e26916b6b090",
+      "size_bytes": 1007,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/frozen/sprint5_23_manifest.json",
+      "sha256": "c23e3e3c4c794af997746ed2dffb2f2e7f6522ada1823c7bcfaf8f21c227ea55",
+      "size_bytes": 3279,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/frozen/sprint5_40_preexperiment_baseline_manifest.json",
+      "sha256": "1875c316b5105f3cddfc56266d4bc06002009249171d992d6bc42b5bb54fe94f",
+      "size_bytes": 91746,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/frozen/sprint5_6_formal_evaluation.json",
+      "sha256": "7e4f17891725532e62f5f9f4900ae191848f5db3fcc020960b02a4a24c0dea1d",
+      "size_bytes": 869,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/frozen/sprint5_6_manifest.json",
+      "sha256": "03013d13bbcb190ed8eb4c74365315e17a42cd7b160b992cc8afb989465c7982",
+      "size_bytes": 3584,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/frozen/sprint5_7_formal_evaluation.json",
+      "sha256": "54662359c426a41801ae9f61d3a65f0f2d4e83241365cd3973fa1990651a502f",
+      "size_bytes": 985,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/frozen/sprint5_7_manifest.json",
+      "sha256": "8a3fe9a58f5f0808a78bd62c968ac1bfc5e39dc4c48567d0ede5451d89e3c15e",
+      "size_bytes": 3884,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/frozen/sprint5_8_formal_evaluation.json",
+      "sha256": "5590b5e87359d6bd444552290cdece97d21be164047aaa5c532a6bae42f99859",
+      "size_bytes": 1324,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/frozen/sprint5_8_manifest.json",
+      "sha256": "a603466c397b3bcd1d1ba4d9720f72ae2c0ab00d86e62c08bd6cdc8ff00705bf",
+      "size_bytes": 5569,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/frozen/sprint5_9_formal_evaluation.json",
+      "sha256": "5fcbf5b48f723d9d0a9ab5aaa2c49624a81ccbdbdeda53b679735f927bed17af",
+      "size_bytes": 1275,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/frozen/sprint5_9_manifest.json",
+      "sha256": "6de83519ef7abae98cae973128c93ceb6611a1f0d4a9c3829034ec734dd97a80",
+      "size_bytes": 6427,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/instance/mh_10.yaml",
+      "sha256": "50b1eedf5677ec03b1c694346d510e1597d5698a149da6f879e9a07f665aa6c8",
+      "size_bytes": 160,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/llm/model_config.yaml",
+      "sha256": "dabddadc4948819d0b1b4494779812b2c49b12e5d2ad9488f239252ee26fcee0",
+      "size_bytes": 74,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/pipeline/live_plan_hlrd_safe_full.json",
+      "sha256": "b9ea01d1e3da1b269465d1784964d71a0e5dd7b7a6d9db6641a4737224f15e4a",
+      "size_bytes": 9827,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/pipeline/live_plan_hlrd_safe_full_api.json",
+      "sha256": "5b1a76922ee299efe5b0dfaf1fc6cdfc01c53df71adf7b3940479c4b76dbd1c7",
+      "size_bytes": 12766,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/pipeline/live_plan_hlrd_safe_stage2_stage3.json",
+      "sha256": "8fc6df6c4966bf1ccb11e0a9181eb2d84939874cfee10efc3dc1fe97b17c7d1e",
+      "size_bytes": 6401,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/pipeline/live_plan_mock.json",
+      "sha256": "e5e599b7e14403006c903292dfc41062e48927e438a07d7627b3b5b2b2edca15",
+      "size_bytes": 2508,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/pipeline/live_plan_template.json",
+      "sha256": "5e70f96f368061e77d64599aaa1fc698995b17755ed9df64305b33c2997879a7",
+      "size_bytes": 3323,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/pipeline/stage1_config.yaml",
+      "sha256": "cebdf110422406aa5fba7105249d0939f7d3ca043d85f1f7e02fce0182c40493",
+      "size_bytes": 184,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/release_allowlist.json",
+      "sha256": "77a4e4cccc4e606f06c68524d450272d0e47f14bfb5a4afeb5dc09fdf158f300",
+      "size_bytes": 985,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/scenarios/combined.yaml",
+      "sha256": "777b72f73bcd5df264f2385d6ea32c55e2a789df66611a62483dc1419676eda0",
+      "size_bytes": 81,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/scenarios/hub_failure.yaml",
+      "sha256": "c6d0641d81857d02400f18c19d3457c493af815651e56645c4375502f7092736",
+      "size_bytes": 113,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/scenarios/normal.yaml",
+      "sha256": "ee8164a5c08c9f7ac21831d168a520f9ba096dcd4df9f8d939012f1a455f0b8a",
+      "size_bytes": 55,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/scenarios/route_blockage.yaml",
+      "sha256": "10ad7e02d5a6f7fc17d619a17d81e29d9975d341f913cab01bcd2c67ebb78a34",
+      "size_bytes": 141,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/sprint5_live_command_plan.example.json",
+      "sha256": "930ac00ba06aaad99416cfe5edb95723c9b9474c677a9853a4ea229acfa0a204",
+      "size_bytes": 574,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/vehicles/vehicles.yaml",
+      "sha256": "c04027b5e16595ba241221074deb206c352171cc40d42f2928f2aa4ceb1c8342",
+      "size_bytes": 105,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "configs/verification_metric_registry_v1.json",
+      "sha256": "36d5f6f83adcb9ddf8bc5858f045610e487062fc71957abc63d2763c3f13d4f9",
+      "size_bytes": 29790,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "prompts/stage1_formulation/formulation_generator_system.md",
+      "sha256": "ad0cb3554511fdfc0f2f5a2d936e6ac7e80c32061d1fd04808ac326a318a20a9",
+      "size_bytes": 1976,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "prompts/stage1_formulation/formulation_generator_user.md",
+      "sha256": "f21eccc0833b6a01585c00c74fa73c8924eb4cc7f9a8b8fd389eb4a7b5f0d04f",
+      "size_bytes": 1771,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "prompts/stage1_formulation/formulation_self_check.md",
+      "sha256": "901ff12facf702a3ffa8ecc66e53ee5a2dd23059364e66bb2ff41558c74f99ab",
+      "size_bytes": 1307,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "prompts/stage1_formulation/semantic_repair.md",
+      "sha256": "813839aef6c4affbb04dcd8a62d24e86f7d3cf146d885930cf53b53185e940fb",
+      "size_bytes": 1432,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "prompts/stage1_formulation/structural_repair.md",
+      "sha256": "b34fb0a6afeba32e4367bde8494b72c968fcd167cc6de127442f29799fa73d12",
+      "size_bytes": 1530,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "prompts/stage1_pir/pir_clarification.md",
+      "sha256": "5eefde2245a0044f3668ed9ba5d0b57880fff06fab67f95f1bf1e5328ab1d9f5",
+      "size_bytes": 1252,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "prompts/stage1_pir/pir_classifier_system.md",
+      "sha256": "45424ab9503867b714152dbd5d2183a7379c809290b72c701dce40314ae9f869",
+      "size_bytes": 1430,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "prompts/stage1_pir/pir_classifier_user.md",
+      "sha256": "5f69298eb835192d5000b4d41fb46d38e7e0c03a0520176c5c679ed0125baec7",
+      "size_bytes": 2190,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "prompts/stage2_coding/code_repair.md",
+      "sha256": "1e88324df5071f712b885b7c5ccb05235075440aa2ed3b8a937d3e6c99153cc8",
+      "size_bytes": 1983,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "prompts/stage2_coding/gurobi_codegen_system.md",
+      "sha256": "e19453dba84de4ec4485866105641dfedbd27132da5c51e77676e7aaddade856",
+      "size_bytes": 1306,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "prompts/stage2_coding/gurobi_codegen_user.md",
+      "sha256": "6bf2c44f7f5f7cb04c4cb2672b4194002172d679d303b274a145d356f9375b9e",
+      "size_bytes": 1282,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "prompts/stage3_validation/infeasibility_diagnosis.md",
+      "sha256": "70ab098ebcf31d7a25121c9b5f5cd729d6eb25159f9b44e868613a26b988770e",
+      "size_bytes": 845,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "prompts/stage3_validation/solution_validation_explanation.md",
+      "sha256": "dd5d06f177b4d722d73314d1c4e4033f52bab644a2207419e166a0c664ab93f9",
+      "size_bytes": 837,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "prompts/stage4_explanation/disruption_explanation.md",
+      "sha256": "3d1958302b5f79639a20d382fe5708512a2f02c51ad42471a45732b460349449",
+      "size_bytes": 837,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "prompts/stage4_explanation/practitioner_query_router.md",
+      "sha256": "8634094152b7233457057f92d7dcca782b4fd0bc204cfd7a85e311571581f856",
+      "size_bytes": 889,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "prompts/stage4_explanation/sensitivity_explanation.md",
+      "sha256": "f1987f1b475d10522997d93db1a6ecd2b20703ca5ca668b949a891764e4a8e9e",
+      "size_bytes": 836,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "prompts/stage4_explanation/verified_explanation.md",
+      "sha256": "c95f473371ee3d75c1f88aee4c01a75c2c8c3967afbf344d658ddee0ccfdbde7",
+      "size_bytes": 838,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "afab3888e1eb47e84f7a09101bca85698f7bb2142d6134befe15337b0e679b96",
+      "size_bytes": 363,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/agents/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/agents/code_error_agent.py",
+      "sha256": "b5556791250061cf82f89af010c2937a5201f25e5a554ff532ff62cad767dcb3",
+      "size_bytes": 15624,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/agents/coding_agent.py",
+      "sha256": "331ad188f0934cfacad41c464ffd04842c7f1ea1767e879d85a378f583aff1e0",
+      "size_bytes": 100068,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/agents/formulation_agent.py",
+      "sha256": "23368e98ccfe87194e24dc5b220be10ce43bbc47a6aa5e44e271699e26e36b8b",
+      "size_bytes": 140458,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/agents/pir_agent.py",
+      "sha256": "1597d233a59b3f95f48181ba75e1a1d7090edf57ab84bfec0a1f0953a3c444db",
+      "size_bytes": 50480,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/agents/repair_agent.py",
+      "sha256": "5e1d361d461583879cb4d86289555b07a8bfa2b5a1c879e626cda28e04f3df73",
+      "size_bytes": 15702,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/alignment/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/alignment/alignment_certificate.py",
+      "sha256": "9837649deb43f4bf85a442a9ab26a9ee60a40fde4f4bc857c59a68484f87a1a1",
+      "size_bytes": 10630,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/alignment/demand_alignment.py",
+      "sha256": "9bfa71ac74f88fd713c1d6de0a94cc4a1e9689fa0e35e553a2330e08e451c1f4",
+      "size_bytes": 547,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/alignment/index_map.py",
+      "sha256": "9bfa71ac74f88fd713c1d6de0a94cc4a1e9689fa0e35e553a2330e08e451c1f4",
+      "size_bytes": 547,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/alignment/pir_context_compatibility.py",
+      "sha256": "55de6e3dc90a8adbf439961dc309dc9cd98f35d36da770e2b57e727e6df5dece",
+      "size_bytes": 7815,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/alignment/route_alignment.py",
+      "sha256": "9bfa71ac74f88fd713c1d6de0a94cc4a1e9689fa0e35e553a2330e08e451c1f4",
+      "size_bytes": 547,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/alignment/scenario_alignment.py",
+      "sha256": "9bfa71ac74f88fd713c1d6de0a94cc4a1e9689fa0e35e553a2330e08e451c1f4",
+      "size_bytes": 547,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/analysis/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/analysis/disruption_runner.py",
+      "sha256": "5527dccad19efc6bd4b9db043d8b13774257fbb227354c6a78e0332aab6ec79d",
+      "size_bytes": 1558,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/analysis/sensitivity_runner.py",
+      "sha256": "adcd30bcce0a9667426d91e04028a2ce0b41a003b7ae2b4c8e46ed1667ad49b4",
+      "size_bytes": 5993,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/analysis/stress_test_runner.py",
+      "sha256": "9bfa71ac74f88fd713c1d6de0a94cc4a1e9689fa0e35e553a2330e08e451c1f4",
+      "size_bytes": 547,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/approved/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/approved/artifact_integrity.py",
+      "sha256": "6e3c7256a54c515c059e71447ac69c3b4a34fa67b116930de1df83fe3ae899bd",
+      "size_bytes": 5649,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/approved/freeze_formulation.py",
+      "sha256": "2e3e4c4b4c7ac809db07b39f1bed93f7bd232e4384ac1c8c8c687e663738b38f",
+      "size_bytes": 5806,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/approved/version_registry.py",
+      "sha256": "8345cded91b9607ba6048aa1f41d806450199f7dda8c982eda8ecb3dcfc2d33d",
+      "size_bytes": 1447,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/artifacts/__init__.py",
+      "sha256": "0fa105da288d8b08e9622d686303c6da9af0ad972b1341d8c955c34106d01ae3",
+      "size_bytes": 421,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/artifacts/attempt_store.py",
+      "sha256": "e64709248dbd02871d5791de7c4f019cf8c2d6d33ca1ff43a18e089bfafd7826",
+      "size_bytes": 11239,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/artifacts/recoverable_io_54289.py",
+      "sha256": "5a64e5f2d2958c00181d8c04d79a969bb219ec414f416fe28f2d8a667ae191a9",
+      "size_bytes": 2236,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/artifacts/store.py",
+      "sha256": "d6b526dbb376c01b3b78df5883cd30c6edaf2b02a7088ad6fac4c67ffa602e97",
+      "size_bytes": 6115,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/assurance/__init__.py",
+      "sha256": "382c33f76618c427ce8b6c4a3e56efe134c83e82de4e41e99e030534dc1efeb0",
+      "size_bytes": 663,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/assurance/compiler_equivalence.py",
+      "sha256": "262c96ccc6f0571cee4faf6114dd7de8cbf7a9b852b11deb24cd591481d5cad4",
+      "size_bytes": 3481,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/assurance/dimensional_analysis.py",
+      "sha256": "45ff8917c63f85a41f2cc5d9c43dba1e8179c21a870cb52b43b5714a29b196a2",
+      "size_bytes": 5372,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/assurance/mutation_testing.py",
+      "sha256": "9b2b850ee4cd684367189690722ae7d3ff502b6f1a2093723d3302d27f7054a1",
+      "size_bytes": 3504,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/assurance/symbolic_normalization.py",
+      "sha256": "a79e30cbd76a241cccfa7646771ec270ba3f3a5e736b3b184fd66b6d0774ad41",
+      "size_bytes": 3900,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/assurance/tiny_instance_oracle.py",
+      "sha256": "cdcac8727cac1e7c6e6ff36f99b7a9edbf6102a6032f3ab5ca7d2237dc2cee42",
+      "size_bytes": 2944,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/codegen/__init__.py",
+      "sha256": "15cdb9131fac0dd7dbcf988519d9cbb754022955038b8396cfb26f72d7e8689f",
+      "size_bytes": 45,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/coding/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/coding/access_membership_proof.py",
+      "sha256": "e4de36c77bb528b8b5efd3e3876d4c257aac886a71b4b0844e92e5c12a8e5d8b",
+      "size_bytes": 20356,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/coding/access_route_sparse_proof.py",
+      "sha256": "76e6f3d75e2ddfa9327d91e9316873cf1396d817f165189a0b7560a1b3e339f7",
+      "size_bytes": 10068,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/coding/arc_normalization_proof.py",
+      "sha256": "b5cdc79f6ccb26ca65409fef1231899bfd5d5696dbd19b0bf0005de32a8ad998",
+      "size_bytes": 15252,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/coding/candidate_provenance.py",
+      "sha256": "62b1436af0ae4927bcfdf193356617f026d7b1e67a156c2a290e5351b202d28c",
+      "size_bytes": 11744,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/coding/captured_lookup_proof.py",
+      "sha256": "fb924eb8a741751018f8cff20c6e76ded05429ad60b2352195d942c68a8c491d",
+      "size_bytes": 2737,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/coding/code_fidelity_validator.py",
+      "sha256": "f40c3424cb9ae9ad29e0836ece3e3646bd1eac697f1ceb68a12e18f2f6a41321",
+      "size_bytes": 6558,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/coding/code_repair_agent.py",
+      "sha256": "c3fc11d2d2d465cad33421f19fefda85beedfa3ae53d9e413a0fd88db76ed752",
+      "size_bytes": 47684,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/coding/codegen_acceptance.py",
+      "sha256": "f992826b60c9cf64b4f454c3203b4bb23300478299c049903a2c3aa58e83cfb2",
+      "size_bytes": 8462,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/coding/codegen_contract.py",
+      "sha256": "ce036b48cd7107c098d8b4435c4a23806fa782bb4eada8de9d6dfd9d52fea912",
+      "size_bytes": 15575,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/coding/codegen_execution_validator.py",
+      "sha256": "87adef7cc250afea66fdb4e8d773862d791d45c54fb63d462f76fb5d78574271",
+      "size_bytes": 12205,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/coding/codegen_mutation_suite.py",
+      "sha256": "cdad294aceec9beb5919f19866a790496cee98e35c89e1dd28edde370c074794",
+      "size_bytes": 4711,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/coding/codegen_policy.py",
+      "sha256": "254ec845b21d5f843491d4e180f1ddaeb24fbff2d7a0fcbae47c8a2bd7fee98e",
+      "size_bytes": 1315,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/coding/codegen_prompt_builder.py",
+      "sha256": "f738ae27f1856d935238d92ed9412e80aaf9df5369598d09f77fcd8c21aa27c3",
+      "size_bytes": 19617,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/coding/codegen_repair_controller.py",
+      "sha256": "d40039d1775523efd9879a4afa39336b16160abbb9ca013af065c4b68a9f1327",
+      "size_bytes": 4832,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/coding/codegen_validator.py",
+      "sha256": "fb5390d8aea3a152d74062cbead3bcdf824b650d4149ac8ad3f23074ec3726e0",
+      "size_bytes": 79939,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/coding/flow_domain_loop_proof.py",
+      "sha256": "7f144bef4e9a30890a071b7ed002d1badafa86042e8f4752ff5e2bfe83887ba6",
+      "size_bytes": 10671,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/coding/flowarc_implementation_contract.py",
+      "sha256": "e7ebc341d1de58b24d4a45f4b58e1a6e59a66b975e496bd2b3eb90781aeb9011",
+      "size_bytes": 8145,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/coding/forbidden_code_patterns.py",
+      "sha256": "dfa7540caae1e722d89861f9c18e7eaf9ea1947103d48cbedad2136ca280e873",
+      "size_bytes": 2581,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/coding/grounded_capacity_proof.py",
+      "sha256": "78ac6a15acfc3eb9161156f7b8828a509a1a030f3abe197be4af3e322ac4952b",
+      "size_bytes": 34128,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/coding/grounding_implementation_contract.py",
+      "sha256": "73ecb4ade5b6f9b332a066eed5f1bb3155178bf99b768faad37f839ecafeff1b",
+      "size_bytes": 2527,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/coding/gurobi_codegen.py",
+      "sha256": "9bfa71ac74f88fd713c1d6de0a94cc4a1e9689fa0e35e553a2330e08e451c1f4",
+      "size_bytes": 547,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/coding/inequality_equivalence_proof.py",
+      "sha256": "278560cefa8bd9d4a88dea541772e57454f12e71f945bb1b7880ab952e8af3d2",
+      "size_bytes": 10977,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/coding/json_boundary_recovery_54286.py",
+      "sha256": "da62eea8a5a875dc22a3728ba4f503ca6a837332a179b7a0ffaa19278d682e98",
+      "size_bytes": 4756,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/coding/mandatory_context_access.py",
+      "sha256": "37589554be4bd0878cc0df61429b227542c6dcb31af5c34a9f7cb81b1d40e16d",
+      "size_bytes": 1064,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/coding/membership_data_proof.py",
+      "sha256": "1085d36849ea88784f67b0882163bc78b4c53492ecf9b4559d376e4e410f27c3",
+      "size_bytes": 20008,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/coding/objective_implementation_contract.py",
+      "sha256": "c30eaedfa78ccdcbee609486f4fd7d16c02891bc14e234c3ef869f1a2499da25",
+      "size_bytes": 2113,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/coding/proposal_completeness.py",
+      "sha256": "af69f7e608ed9133612b019ca108ed45ea33b31a237b292dbfad54013a4dac3f",
+      "size_bytes": 764,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/coding/repair_progress.py",
+      "sha256": "6971776e21c2155a8924033872daaf382a5bf9019ee8f3708a0654b1a06a36fe",
+      "size_bytes": 5233,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/coding/reviewed_sparse_lookup_proof.py",
+      "sha256": "fd14c9c54b57f2ac006bd89d0f67b5714ef76784fef6142af078a4c7f70da737",
+      "size_bytes": 2670,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/coding/runtime_representation_proof.py",
+      "sha256": "1c1f6d4ce5d35c7e7d7446f9d8a142cbbcc6abf1bb3612fee83a5143e514bb6d",
+      "size_bytes": 3958,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/coding/semantic_code_ir.py",
+      "sha256": "267cb018705a89255483f4f506e05ae1a352c8c767263a710636cba7d497e789",
+      "size_bytes": 8759,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/coding/semantic_lookup_proof.py",
+      "sha256": "3beb62a0539e22b13d9106250e0960c765648b2dde44a5f03d32f44be5091678",
+      "size_bytes": 23280,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/coding/sparse_copy_proof.py",
+      "sha256": "98f32e302974eb63078bf12387882dc4a15ba318f7f5480bfa7440ff57ce2500",
+      "size_bytes": 15418,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/coding/sparse_mapping_proof.py",
+      "sha256": "f1077c15d489b546109802e2bb6caef9a1d5a8b26c634ac91b04491c6e9ee348",
+      "size_bytes": 25100,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/coding/traceability_compiler.py",
+      "sha256": "02a63d9a798dca9d4c8c8c714104d844bf586b657817db7f650afacca4574a06",
+      "size_bytes": 23097,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/coding/traceability_name_proof.py",
+      "sha256": "5dd0205afc0751880e4273b9fc8b24cec963dbe456f16a507a77d13e7e22e8ff",
+      "size_bytes": 6620,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/coding/transparent_access.py",
+      "sha256": "6a9e78a9dc5ad27bb6ae8a53c81dfd76806160134c9e44b124bb07ae92cbafca",
+      "size_bytes": 10912,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/coding/verified_hlrd_compiler.py",
+      "sha256": "2d4204ecfd0cdf0a725ccf1a6e5f4884e95e32d5ade40f3b5a3838fa71e1c524",
+      "size_bytes": 28200,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/coding/verified_lookup_proof.py",
+      "sha256": "f696eb216ce9b8617e522a430ef8f85e8ad4244f625b94758c4a9c74bbb61a2d",
+      "size_bytes": 8590,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/common/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/common/exceptions.py",
+      "sha256": "8eb9d5701809adf1c92c685b6e2b17d6d7a6029b98f806a0275a27abcde07b7c",
+      "size_bytes": 2958,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/common/io.py",
+      "sha256": "0591ee557dfa511550bcb8974bd116d7f3e45f95e39b2eeff5a4d0fb94b5ad58",
+      "size_bytes": 3684,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/common/json_utils.py",
+      "sha256": "f32d69538627ddf29cff4ac533c180ece003e18081942a70f999426bc79cb3c8",
+      "size_bytes": 1990,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/common/logging_utils.py",
+      "sha256": "a9be7253200ad4c3438a6b3201d21e0b2a90a5a02aec6a7d0338a85fad8c102e",
+      "size_bytes": 2562,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/disruption/__init__.py",
+      "sha256": "3f947d24be98bd6440c4b0d0a289557e15fece3312066518a9e5c6a92360a8c4",
+      "size_bytes": 469,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/disruption/disruption_policy.py",
+      "sha256": "d0b91f940a319471ac9e3996aef96e7817a3f153f5b23e7febe8c9dea582198a",
+      "size_bytes": 4515,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/disruption/local_repair.py",
+      "sha256": "882c402f90366397e21bee85a298401ca32dc166b6a7e09f81e405133cb2c36c",
+      "size_bytes": 14871,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/evidence/__init__.py",
+      "sha256": "bfb19122d7ae559cf62109239a67864e3aa51b2ba3a307dce022dcd7a8435d03",
+      "size_bytes": 181,
+      "provenance": "separately_preserved_M2_matching_enrolled_hash"
+    },
+    {
+      "path": "src/hlrd_safe/evidence/sprint5_package.py",
+      "sha256": "fbefd1b145ecddd025e8f1a17b865bd51403ae7e536df99b44e16c2c1a963cba",
+      "size_bytes": 7557,
+      "provenance": "separately_preserved_M2_matching_enrolled_hash"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/__init__.py",
+      "sha256": "333b7478911d1b52c3e03a4e3ef03a6dddbf975955d5fadc6d1433611946a33e",
+      "size_bytes": 2640,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/ablation.py",
+      "sha256": "e77141540793688c4b0119e5dd83dd416cacd92c56bcd0593d0a2866b70718e8",
+      "size_bytes": 3979,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/ablation_runner.py",
+      "sha256": "64018df99604b8f539185e09b7afb5215f698df3c1b6a235c583722bb558d00f",
+      "size_bytes": 6529,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/adjudication_integration_54211.py",
+      "sha256": "674f68c965b7e757fcf7c36da79917b8a4e3c5c214148a7cd6be2d286a6d5c9a",
+      "size_bytes": 12301,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/agentic_release_qualification.py",
+      "sha256": "1c62da66cf20942c8bb69ff21d4ae2a1b1117ae6e0262d9aec2de7d3d28702a4",
+      "size_bytes": 15793,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/authentication_recovery_54291.py",
+      "sha256": "54f7bf4f444424125c73ccaa5534e566aa60b79fc10aec02c28d12fcf42c1067",
+      "size_bytes": 955,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/baseline_agents.py",
+      "sha256": "0aaa7205a25cc2932b7b619f8f06a13800cb9757c89ce51480f054f9221939eb",
+      "size_bytes": 20585,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/baselines.py",
+      "sha256": "25c1b957c5c6df7859ffae8e9bb9658364ad74f8be7ca6983a787bf57332ccb3",
+      "size_bytes": 3493,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/benchmark_equivalence.py",
+      "sha256": "d34b7d795ae8c0df49a75308344c9abdf44bece144baae85f254bef87b90cccf",
+      "size_bytes": 15427,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/carried_prefix.py",
+      "sha256": "cbde3dcced70b3e20e65659cbd8b8d3dd49a4fdceb807aae02fdcaa19d57e183",
+      "size_bytes": 24884,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/case_result_adapter.py",
+      "sha256": "ad1e9e67b5474d04047a1c24a569a5c8243c15564f8da1c40e7be14774334719",
+      "size_bytes": 4341,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/codegen_benchmark.py",
+      "sha256": "ca74f067621783ef9887ce18dfcdc9e55b95b039c4172db50343f8d56bdda6d5",
+      "size_bytes": 2669,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/codegen_quality_scorecard.py",
+      "sha256": "ef8c64cbb010297a7575f339dc3a9a68b2613d7088ed0e0a1c9cf65f2dd0b00f",
+      "size_bytes": 2995,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/confirmatory_binding_54214.py",
+      "sha256": "f688f97530876925c616bd89fa3b3cfd3b6b335efce90ad9fc9aa5b11bcad742",
+      "size_bytes": 16970,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/confirmatory_evidence_54210.py",
+      "sha256": "4e73b39169ca8618fe8edd8682719df8dd0ae54f08fc2c9858d206be39abe445",
+      "size_bytes": 28271,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/confirmatory_freeze_5428.py",
+      "sha256": "c5e87e8c33e8da5c99978e0e31cca3b8e076334fcb2110dea4e4b108ed96236e",
+      "size_bytes": 7607,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/confirmatory_freeze_5429.py",
+      "sha256": "04375f9794d6b61d380b86a6a09a51bf8cf38221eba4093a33c086484ef6da14",
+      "size_bytes": 9788,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/container_execution_qualification.py",
+      "sha256": "d2c05657c04b8d515fc8f8c1773d7545779940d312190243a302f61919a6b38e",
+      "size_bytes": 9306,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/context_registry.py",
+      "sha256": "ade1796c683d3873148c00468d441e089b70fce8ae639d43bd56019a830633d1",
+      "size_bytes": 6228,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/disruption_oracle.py",
+      "sha256": "68a2dd3a5ab847ac6aa20e9703c8f5a3d4d0556337f49b480189fe9519e6de47",
+      "size_bytes": 6667,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/disruption_reference.py",
+      "sha256": "433ee546f4114efa35170e6d13d6d7dd3a4aa2794c89233e6d01e4ed32d1a3f5",
+      "size_bytes": 11085,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/end_to_end_suite.py",
+      "sha256": "be042fc4dc6c8a37bebcbae9dd7eaeccbe49e2d778101eb6f873716fd46aa53e",
+      "size_bytes": 22456,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/execution_binding_5423.py",
+      "sha256": "1be4e9bfea87b16c6420e6204a5fa6c6b54c3332976b690e9b12623fe9dfaed5",
+      "size_bytes": 4528,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/execution_failure_boundary_54286.py",
+      "sha256": "83bdf0e28a79a90fdaa7ceb81190dd19dc834483b7e10100af687a414540667b",
+      "size_bytes": 4462,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/execution_recovery_54287.py",
+      "sha256": "3602de288eff8e80b430a041379e4c0db14d54e67c904b1e4ef96ff6b0fbab18",
+      "size_bytes": 4110,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/experiment_freeze.py",
+      "sha256": "e63ec261f5a07ba72a87bddb50e49c300585ee76edc79f8398c150fd97b15f37",
+      "size_bytes": 14199,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/experiment_matrix.py",
+      "sha256": "8e8ade663d835fe39a8361da14768e6f9ec9022a5cc8dd371c0a3e743e002006",
+      "size_bytes": 8075,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/experimental_design.py",
+      "sha256": "7171d10ebc972d97b4595483e7305cf8f38d2ab679d6b849279499a61cbca803",
+      "size_bytes": 7395,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/fresh_backend_qualification.py",
+      "sha256": "409c045fd7e1e3c801de657ebbfc457692de976521ef55f67f8545aef9437f28",
+      "size_bytes": 2430,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/frozen_scenario_profile.py",
+      "sha256": "8ce98abf561de36d97ae51405164449825ba02a3dc82fd28d3a6994a63a386a4",
+      "size_bytes": 4687,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/metamorphic_tests.py",
+      "sha256": "0775eccf5918c8834a0eb70256119def4b0b0b8334ea18e51f2a7857d24f9f2e",
+      "size_bytes": 12598,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/metrics.py",
+      "sha256": "511649bd67e96f19d85eb9f31ff7d64258709203506325335acab8929a7424a6",
+      "size_bytes": 6592,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/named_execution_qualification.py",
+      "sha256": "8aab6ba1d6239f117a3c1db48a11bb40845ad47f6c0c176b758c09a478d448ce",
+      "size_bytes": 6498,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/portable_audit_54289.py",
+      "sha256": "da550b4a42e5d4d01cd7a9a13f0fb950e5f6aa51746a8e986505feabc36601c4",
+      "size_bytes": 10683,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/portable_evidence_54289.py",
+      "sha256": "f5d341c76a7b6f3a7bb9bae1429e0769664a683fe6b1d3f8c7b0b20b554b505c",
+      "size_bytes": 8795,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/portable_prefix_54289.py",
+      "sha256": "e263d5182c8e12793992fef810c836ce7e0e619d7eb72180a51de3c4626fcf92",
+      "size_bytes": 11018,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/portable_prefix_54291.py",
+      "sha256": "263997a8ad7417a49a247305aef65ccf5d324e1fa337c8637121ab55b32073b9",
+      "size_bytes": 14210,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/portable_prefix_54292.py",
+      "sha256": "6f9a103ec43b03d2c8526bb43fff1e2174bf5385b4ea75d7adc2b2a5faad7392",
+      "size_bytes": 17502,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/portable_prefix_54293.py",
+      "sha256": "36b203bd11ded3d890e94eecb90c6acb26d7d847e9cd55e689da25645e6d3be4",
+      "size_bytes": 13795,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/portable_prefix_54294.py",
+      "sha256": "830031fb0f2d685419ae83e3f98c493c899e52fb1dfc243056a4f6fa1380f77b",
+      "size_bytes": 13939,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/portable_prefix_54295.py",
+      "sha256": "59055312fed8dabfffa858e158505e18dda4a09e8903edaa0e7d305208aff247",
+      "size_bytes": 6170,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/protocol_5420.py",
+      "sha256": "1d56fb31c3bdc08189ba227b01cab902eb3f53d3c257e953670994061cd3ec02",
+      "size_bytes": 89838,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/protocol_54241.py",
+      "sha256": "467416e9747d7ba5565ebee92d03d12ff13c2d5174b414d0050414c4b1763fc2",
+      "size_bytes": 5115,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/protocol_54242.py",
+      "sha256": "485f2dc153ce0456cae08b8147031ba5a85091b6cd56df824988190dddcaf88a",
+      "size_bytes": 5115,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/protocol_54243.py",
+      "sha256": "43152a9efa5edff3efaa7645f68c8c49242be940704b9e8c748cc89ee83aa643",
+      "size_bytes": 5115,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/protocol_54244.py",
+      "sha256": "5e289fcb0a95b4f2c1276acdee2656cc29b7f803be60bc226b1f4d018e3f7ec4",
+      "size_bytes": 5115,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/protocol_54245.py",
+      "sha256": "247836ef2b233e91dd0c87591e50f31863f1afa258cd188205f1780370ef0ebb",
+      "size_bytes": 5115,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/provenance.py",
+      "sha256": "b982209f8c180100a87c393ad4d021103f054d17ac7b658417847428bd1f3d0d",
+      "size_bytes": 5841,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/provider_credentials.py",
+      "sha256": "9a2ffec45bd647b1fa3b0d3e0510586ab4d9fc93602c32afbd00c94d23764514",
+      "size_bytes": 601,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/provider_recovery_54293.py",
+      "sha256": "69421bda1bd91f12ab13d18fbebb743391c9ab41b0164a8d356f6784a73e8008",
+      "size_bytes": 2084,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/qualification_evidence_54212.py",
+      "sha256": "b2c250a09d0368778b516921cb9c2a4f0edb7620309ba0c9bc5692b99d5211ad",
+      "size_bytes": 37079,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/qualification_evidence_54213.py",
+      "sha256": "eb04068820c1ca042dd896915d73f84779935d9ed7df7b95d73372f9564e80f1",
+      "size_bytes": 42234,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/reference_campaign_evidence.py",
+      "sha256": "18b793df49eeb8420f78983611e5620d1e0e19d862127efc10137852e359e078",
+      "size_bytes": 5571,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/reference_registry.py",
+      "sha256": "4b49e88a2dd99cb94307d0c5c7a5b245aff3c238b9b69279114ad50f3c183a6d",
+      "size_bytes": 13637,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/release_54215.py",
+      "sha256": "b763e5295187a862f84aa2e536850177270a2d4d0aaa10bb16b55b60d615b34b",
+      "size_bytes": 2679,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/rendering_recovery_54288.py",
+      "sha256": "8d768352eb815055a981143df24ab78dbaddfb8813929fc8fc4f4734f55ab3d8",
+      "size_bytes": 8577,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/review_reuse_54290.py",
+      "sha256": "d9a254e7db2ce489764aa0f3f6eb0b821aece9de170427c99171a88e87c163c2",
+      "size_bytes": 13082,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/runtime_summary.py",
+      "sha256": "ab7000a809037a71c0bac21bde898a88c3184440568a9c96711330253b10d482",
+      "size_bytes": 13436,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/shared_contract.py",
+      "sha256": "4214eff402ab86b77e3686b1faa37d388ab0e346ccbc90cf14f9fa309c5f5adf",
+      "size_bytes": 8058,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/stage2_metrics.py",
+      "sha256": "11178e7e32a73fd165627426184543ca019b5d2f5a2a3f4e415e3373cb280b59",
+      "size_bytes": 8256,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/terminal_classification_54226.py",
+      "sha256": "f96703ba6d344a0729761c99246331b7976a821251a7945db61f5345d23bc669",
+      "size_bytes": 3747,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/terminal_ingestion_54221.py",
+      "sha256": "aebee64263ca1818c97a38a8f2a881b16a56fc8ad56780cb06a60ed93706e506",
+      "size_bytes": 35933,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/terminal_provenance_54218.py",
+      "sha256": "ad3ea888004d409f718dc2f2f075db2a85d0c4357e695e99f917603fa4881879",
+      "size_bytes": 4972,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/three_configuration_runner.py",
+      "sha256": "a29dae14174c961e55450ab739246ba67dc38e335743360859d98f2028018b8c",
+      "size_bytes": 202246,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/token_usage.py",
+      "sha256": "86dcd1f8f507b7cfe30f948a9b15bcec1424fbbea39b409bdb79484d0d0497ed",
+      "size_bytes": 7654,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/transport_retry_policy.py",
+      "sha256": "ad53aa77d5cb446c50d1de4154a179df39652b6d55d76abb3eebf00d726956da",
+      "size_bytes": 4442,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/verification_metrics.py",
+      "sha256": "f71750d6231daa76da85a5b8a6a2b06ee735c04238409aafd7b695c541717e39",
+      "size_bytes": 13471,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/explanation/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/explanation/explanation_builder.py",
+      "sha256": "febc31bc855d085a84fb9a64d8d48d9e8b4ca4ec5532b501839a7285f7b92034",
+      "size_bytes": 8218,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/explanation/explanation_certificate.py",
+      "sha256": "8ed1b413d04172f24456143ba405030a843ef86182958d5bd3ee81f07c3caed1",
+      "size_bytes": 1616,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/explanation/query_router.py",
+      "sha256": "133b25eaa544403cfacb58a1383158525670c4ee2a0782876637446bbbb9b160",
+      "size_bytes": 2219,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/formulation/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/formulation/candidate_store.py",
+      "sha256": "8d8efe9c4f194a0553d5bc5cc1ce985c43602d05909f9b6461549c2ea76cf62d",
+      "size_bytes": 3223,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/formulation/compact_iphlrd_contract.py",
+      "sha256": "8f407119fd11dbb323ce4d2cd7dc1b42b9195cf6e5f9caf96905a161426f453f",
+      "size_bytes": 5093,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/formulation/condition_repair_proof.py",
+      "sha256": "5f129cebe4a1600b3a3de1f5862a6e024798d0590e57f845e5a39a4dda60b9a7",
+      "size_bytes": 12251,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/formulation/domain_declaration_proof.py",
+      "sha256": "374e2401c4b91edf894df1ab142d0f03b1637b8ec1d43a51809ff76bce09efde",
+      "size_bytes": 7359,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/formulation/equation_firewall.py",
+      "sha256": "59df54ef6886d625390bdd20c81752eebf1eb0c5cf9101dc78fb591d986753e5",
+      "size_bytes": 5414,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/formulation/expression_ast.py",
+      "sha256": "5b9d0f5d5a1549d356cb514bc685729231b611b2a346bbadbf4e568df004944c",
+      "size_bytes": 19932,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/formulation/formulation_normalizer.py",
+      "sha256": "a9d30ab7cd6187c427300568999e35aa87e277108523e34ec7854315645634df",
+      "size_bytes": 24381,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/formulation/formulation_package.py",
+      "sha256": "789bdc9cb26c00f1899ba1c39dbce6d836c2e52523ba31eaa3d3523281ef755f",
+      "size_bytes": 11959,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/formulation/generator.py",
+      "sha256": "94b70c336bf09daa017525e13095d573706c393a1fc503eb52fb1d3699506552",
+      "size_bytes": 3366,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/formulation/hlrd_required_registry.py",
+      "sha256": "a6dd21263f65057692608a2782a48515603b393f673468b7d4b12ad715d54494",
+      "size_bytes": 1007,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/formulation/index_binders.py",
+      "sha256": "d3d47d49760186e53bb43183d7243b9a9b0f6d88ffdd80a3c834ed799dac9be9",
+      "size_bytes": 3589,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/formulation/latex_renderer.py",
+      "sha256": "6f4d5edec05b2a609d589fae175bd91bac8cf6e73859e19e145fc64c81d39d8a",
+      "size_bytes": 10192,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/formulation/private_verification_contract.py",
+      "sha256": "cc3dfe5f004aeb37f4fda766917d0f6384e0a6b29779c84035b840ceddeddc95",
+      "size_bytes": 814,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/formulation/prompt_builder.py",
+      "sha256": "e46324bd4bb494796d795e4eb97743a387f1f5238945e3ae4d0e005de9ee46cf",
+      "size_bytes": 5936,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/formulation/public_formulation_contract.py",
+      "sha256": "a0489d53e1383acf21aaeac3a18d0fa9b68d4f90343869b1cb40e2cfb861034d",
+      "size_bytes": 11170,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/formulation/relation_normalization.py",
+      "sha256": "d4edac9d509bf16c00244f6afb349bb0b186e3e65e1da6a0c962e1acec05d1c6",
+      "size_bytes": 4951,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/formulation/representation_normalizer.py",
+      "sha256": "6a28bb28319c3ec980184ed8c9f5d3c55e0f9a79a9fadc98a67ef20abb4c0878",
+      "size_bytes": 42807,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/formulation/symbolic_schema.py",
+      "sha256": "698abc2a0bd6f2ddbb66405b0edeb513c463710ba303a2139e14be55139916f3",
+      "size_bytes": 5416,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/formulation/transport_boundary.py",
+      "sha256": "4db5c9fab3288ca2f193531e9e2713eb89fdccb09c61ad896b8be98d6a6b6912",
+      "size_bytes": 3128,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/framework/__init__.py",
+      "sha256": "2430b74835ca71361c478c5dc03ec230b1a39a0d0e21a4532fffa88b824e8595",
+      "size_bytes": 1137,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/framework/framework_audit.py",
+      "sha256": "5eef15f50b23aa735e887dbb90d1ce61db10ed7d32d51815a650f5c8344e3e83",
+      "size_bytes": 13042,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/framework/framework_contract.py",
+      "sha256": "a84baa04a3598205e68cb87803efd8c7a8eb7a3240e52bc0cade968b5782a34f",
+      "size_bytes": 8268,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/framework/framework_run_mapper.py",
+      "sha256": "8d91afe4c3fb799b39c2ceac7406859a9ed46a81dd5d9d006cf57b006d64be2e",
+      "size_bytes": 22673,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/grounding/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/grounding/build_distances.py",
+      "sha256": "327de0e529705bf91ce5e49dcc1c973cfd23cb4eb231223e8506a8f5d5749ca9",
+      "size_bytes": 1398,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/grounding/build_network.py",
+      "sha256": "823e077dd94ed617ed342f4df1880066c463c5ae88ddb49fda7125911c613c3b",
+      "size_bytes": 1159,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/grounding/certificate.py",
+      "sha256": "327fad9c55e1736916702dc1663d8cda25247281d5a17af39ac9323da560a002",
+      "size_bytes": 7490,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/grounding/dataset_manifest.py",
+      "sha256": "57a9181fac5eb05e193879dec62d3d57d260131d5c72e8929d060d5289a6c725",
+      "size_bytes": 8258,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/grounding/entity_resolver.py",
+      "sha256": "71d6611bdf6b379a614d57c9a38359ef82499629a8cb15619fabb2c08cf71b98",
+      "size_bytes": 5659,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/grounding/generate_access_routes.py",
+      "sha256": "55e6730a899866a9410a1fb1607561e0ddfe5c9853248c680e91cfaec5a8e3bb",
+      "size_bytes": 1542,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/grounding/generate_hub_routes.py",
+      "sha256": "92c56e7a72d39c164a3dad6e8e1a40cbe209d11ce0869ce4feca7d1e6f69e445",
+      "size_bytes": 1451,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/grounding/load_demand.py",
+      "sha256": "b6e4e42d96c02ac0c166c906ee91716a0fcdcd165448c28f40ec3c6b77f6e6e7",
+      "size_bytes": 8295,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/grounding/load_nodes.py",
+      "sha256": "8a67aaef787fa6d124b268298f0103d8389f100fd9004a3710e774c19ae0bae4",
+      "size_bytes": 6015,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/grounding/load_vehicles.py",
+      "sha256": "d7af54fdcd9ea32959c5fdd3f9d271ef0bed6780c95e31ee45dcfd1e377a8955",
+      "size_bytes": 8804,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/grounding/manual_hlrd_adapter.py",
+      "sha256": "64b33cfb09729ff4b1d230f07fc58856e2415890ee009c9c4c4a31de7689aa26",
+      "size_bytes": 14776,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/grounding/pir_grounding.py",
+      "sha256": "53fe8c466f7f12df4b89a688aff82732d3244f058a3109e0cde3c71f72f7a1b2",
+      "size_bytes": 4565,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/grounding/unit_normalizer.py",
+      "sha256": "dcdeca6d83d52ca41d09f4e80c8558412caf8d3cf6af540340fad632d2bad8d0",
+      "size_bytes": 5121,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/grounding/verified_instance_context.py",
+      "sha256": "ec05472e0df641f501457c6e77a6f40d1732ba8690f26232ff848d94c5388084",
+      "size_bytes": 5180,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/hitl/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/hitl/approval_record.py",
+      "sha256": "2e0e1c78168b1b74d68150c8634fe1f60299eb4b4334f6c3ba44c9811d6956d6",
+      "size_bytes": 3296,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/hitl/dossier_builder.py",
+      "sha256": "c4f06c6e61ee4a147a0dd4287a46dea9e47d96bcb07c7a2bb10849302fce53ef",
+      "size_bytes": 18681,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/hitl/human_readable_formulation.py",
+      "sha256": "4845525b7b9bc0ca460947ff5b6828235488b8fae8998bc3cd2484d2741ab3ed",
+      "size_bytes": 58520,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/hitl/review_template.md",
+      "sha256": "b5d83e22e0f64db8521dae21013b05baf00c6a414bc2261f31cd365f936f9f90",
+      "size_bytes": 638,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/hitl/route_realizability_proof.py",
+      "sha256": "c823cb46e8128b3dc3c2017960c04de77d6a255b34fbf6ecaa8054308dc680d6",
+      "size_bytes": 5510,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/llm/__init__.py",
+      "sha256": "e967cf877c672d5bb1e786386f11511cf5ccf9b3a9fc973aab8464ffed39fe05",
+      "size_bytes": 1017,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/llm/env_loader.py",
+      "sha256": "e99efba950473549f1fda3156837ada90b7202810d1108bc40e2e14663c9e642",
+      "size_bytes": 2105,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/llm/llm_trace.py",
+      "sha256": "5294862e7f8d33e52d4820f117f047d8890865ce13096a48891f5417dd2e9afd",
+      "size_bytes": 13064,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/llm/openai_client.py",
+      "sha256": "5239032743ee67eeed34f4ff6553ce98375f4ee775b13b39f9b6affd8fff0d82",
+      "size_bytes": 41170,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/llm/self_review_policy.py",
+      "sha256": "6801f1136d76730ad8da820a48c8f86214aaa83fc58c77e0e5c4e3e1ebd46018",
+      "size_bytes": 9965,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/llm/token_usage_extractor.py",
+      "sha256": "fff83213c1b0d4d2ee9a256e2533f7b4023720b1caded3e77ad4e9ee7ee240d5",
+      "size_bytes": 1709,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/orchestration/__init__.py",
+      "sha256": "9b8167718edee3b431287baefe8923e7cb2da41388c0a3a6463788f2d1041e9f",
+      "size_bytes": 274,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/orchestration/context_builder.py",
+      "sha256": "c2ccd21ebdb2e2285d0ecbeb8ee94c429d0995870aa3dee9ec61bdcea6be84f3",
+      "size_bytes": 1969,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/orchestration/event_log.py",
+      "sha256": "f33c2f4a3673647f096614252f3a05a34a9c1775fe8b92bf3bc3d8c86a90ab21",
+      "size_bytes": 6684,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/orchestration/hlrd_safe_orchestrator.py",
+      "sha256": "8de14c7a248f5c2301293ad7f8b4006bfb97be3fda261a8d4b583736147621be",
+      "size_bytes": 28940,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/orchestration/lifecycle_validator.py",
+      "sha256": "8df5b69fbac8952236220c738b2c00b258abe10afceac61ca1b9d70b1fbc4445",
+      "size_bytes": 6675,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/orchestration/stage1_workflow.py",
+      "sha256": "517df678629fe8fd84a2b7d8f465863fc8fca0f19ad8fce203d6f1a303e1a4fa",
+      "size_bytes": 22428,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/orchestration/stage2_handlers.py",
+      "sha256": "d3565bf478a421018b6eec53cbb20fb587988b2fe66c4ea35789307a6d593d13",
+      "size_bytes": 70411,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/orchestration/stage2_workflow.py",
+      "sha256": "170de020b01f7e64e9a944a5dac68c8939ac84af51ba5ef9a26c064f8c5b891d",
+      "size_bytes": 8345,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/orchestration/transition_router.py",
+      "sha256": "cb5b02b3814b2b2655e1474330668792e47ab62fbcfd8756373263fd878dd9f7",
+      "size_bytes": 6379,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/pipeline/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/pipeline/failure_router.py",
+      "sha256": "bbd0e629c51c1b34c0f6787dd190e01601835d3cb744eaae596e8f4b2d1f3dc5",
+      "size_bytes": 15450,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/pipeline/full_pipeline.py",
+      "sha256": "df6434fb6817198f468c0c61a49162de19f979d6a5f5c52f0658b94af2cb5670",
+      "size_bytes": 23700,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/pipeline/live_pipeline.py",
+      "sha256": "ff280ce34a8f9b3eda9b3603a9e462cf7015246db233bcf19420bd38710873c6",
+      "size_bytes": 13914,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/pipeline/live_plan_builder.py",
+      "sha256": "d24ff920e1bbeddcf5e7559e5f9ce7515d05b05b1fc9be279c3cc1260101584a",
+      "size_bytes": 5510,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/pipeline/stage1_pipeline.py",
+      "sha256": "aa124d6f9881d87440b1bc99a06c8f251080b2e951670630aff1fb0c7c2b66aa",
+      "size_bytes": 16469,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/pipeline/stage2_pipeline.py",
+      "sha256": "87bc7e8c20ae31d485eb4c9776ee240253e8484e13b5f9759ecdbf91cfe96362",
+      "size_bytes": 19729,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/pipeline/stage3_pipeline.py",
+      "sha256": "5813a2c8da31fb8ed864a1eae3f81f30fce60c2ec90e0818fddef85899fa78f2",
+      "size_bytes": 10858,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/pipeline/state.py",
+      "sha256": "eac2564057a6e67f85e5d4b349a8453dcd720c3a152ebb9d05907bc4ffad3c38",
+      "size_bytes": 7278,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/pir/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/pir/clarification.py",
+      "sha256": "9bfa71ac74f88fd713c1d6de0a94cc4a1e9689fa0e35e553a2330e08e451c1f4",
+      "size_bytes": 547,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/pir/classifier.py",
+      "sha256": "9bfa71ac74f88fd713c1d6de0a94cc4a1e9689fa0e35e553a2330e08e451c1f4",
+      "size_bytes": 547,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/pir/explicit_reconciliation.py",
+      "sha256": "88e91e9e6b3b6219d4568f9a42471ea9cdeddc6144efbe7364b2fbb46c3056ce",
+      "size_bytes": 17024,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/pir/nested_controls.py",
+      "sha256": "cc536af61f0c5f70c6b337bfa03256e50bf7b86d58ceca998bd37ec503c590b0",
+      "size_bytes": 4762,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/pir/schema.py",
+      "sha256": "c6e7e87452f63c3f75bbab54046afce180f81035f5a50ed1a02eaca000e67b8e",
+      "size_bytes": 11675,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/pir/validator.py",
+      "sha256": "3cbd68d487c54718b09636d1d74f014a8ddc5a875b878b0b8991665256bc16c0",
+      "size_bytes": 1358,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/repair/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/repair/repair_loop.py",
+      "sha256": "5aeab9838038b43e45406c71d265adf6d449350351b0e09e2b2072b5346d0692",
+      "size_bytes": 17518,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/repair/repair_prompt_builder.py",
+      "sha256": "8c0f134abfa57db5a115dcd6e4a1ca5fbdb1a1b0a8a77938763a9cf0120da113",
+      "size_bytes": 3508,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/repair/repair_record.py",
+      "sha256": "76c6634c0164d873c7b0eee999faaf64d8018556708d6eede6bed12a8859f0bb",
+      "size_bytes": 1327,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/security/__init__.py",
+      "sha256": "6be93f64fc402900a2e4bc4ee3f9d4d89f397c4bf7cf45b32bbdc71c735a6bf7",
+      "size_bytes": 408,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/security/capacity_boundary.py",
+      "sha256": "5d3b24e337ae1e22545843527a2e25cd41fedb5ac6aa72f88555737fe2add621",
+      "size_bytes": 9200,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/security/container_handoff_worker.py",
+      "sha256": "c0705ca356c300cf036be6fef5948dc86a2091421f3e1867a6f61d812f240ad7",
+      "size_bytes": 7318,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/security/container_sandbox.py",
+      "sha256": "1231acf6187467ec718c1356350486e83230550ac057c1b65a07b1c51b4f4561",
+      "size_bytes": 1876,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/security/container_solver_runner.py",
+      "sha256": "b40b269a93c17ea0a6506c8fd2d895951530a000d912f48eef6232d5fd06f0be",
+      "size_bytes": 19080,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/security/linear_handoff.py",
+      "sha256": "946a91efffd2653887c76e992c41b7aa57b5afbfdda9d541be0ff5640a3ee80a",
+      "size_bytes": 4159,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/security/named_native_runner.py",
+      "sha256": "c3da5040c6176f459de78e7582b509329c686941f2942ce4289b40f55cd00e6c",
+      "size_bytes": 10405,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/security/named_native_worker.py",
+      "sha256": "ee06ff87b9af406c42230c4911276b32a53d392dd226baa4c92d40daaafbb3be",
+      "size_bytes": 4243,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/security/named_profile.py",
+      "sha256": "917926e14e9025cb9b8d5fcf0a88229a462981deee8cee12f1c5f11057256475",
+      "size_bytes": 4319,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/security/release_packager.py",
+      "sha256": "9cb289ffe4248194b94389ffb79a8ead83c5cb6f5d0b7e09124c81665c01a995",
+      "size_bytes": 4890,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/security/sandbox.py",
+      "sha256": "cee30fcc2094f678f15210c623a89b2109ca0738ff420058b282c2ac239b723b",
+      "size_bytes": 10594,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/security/sandbox_worker.py",
+      "sha256": "ddb92335ce81bc94efa107e5b886a3a7784f91875777ac5defdd40ba04c0bce2",
+      "size_bytes": 7197,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/security/secret_scanner.py",
+      "sha256": "71171098fbbbd6769f4b96c4359dfa627deb1eadf83c774455d90b2b9a55f23e",
+      "size_bytes": 4214,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/security/solver_backend_contract.py",
+      "sha256": "41d885c344279cc5c43c658ed8fad2080262e71c0031d41fe95669d16f40e6f6",
+      "size_bytes": 5533,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/security/wls_container_bootstrap.py",
+      "sha256": "3899d455f8bcce2b185f4b6e1f146f45a1d81d6b9363b9c3a83039e0c998f8de",
+      "size_bytes": 11693,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/security/worker_exception.py",
+      "sha256": "560c249cfdac5401bfc06765abebf04ca3a0c3fc4766049a03a67cad36dc70c7",
+      "size_bytes": 2090,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/solving/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/solving/context_schema.py",
+      "sha256": "2d9edb2346ffa6d2deb1684f0e7513290d40f03b16360b6371fb2de9e84e8776",
+      "size_bytes": 721,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/solving/gurobi_runner.py",
+      "sha256": "9e86e9d506ad6b379eed874f6314bb41a85f3e5a6cfcf665db503c0461455d10",
+      "size_bytes": 12300,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/solving/infeasibility_certificate.py",
+      "sha256": "670dd4d466dd13afbabb9999d7c85110ffdd74ce5390a87478c5c8e48c66acc4",
+      "size_bytes": 13408,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/solving/local_repair_gurobi_adapter.py",
+      "sha256": "54917ffc248f7e7bfc40b45041144bf2e40d3f3dedd02050ef18196db341fec2",
+      "size_bytes": 8364,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/solving/solution_output_contract.py",
+      "sha256": "ffa9e003386271607c6ad9a80fc58215e8508ea7fad9db7a31d3ab38e792500e",
+      "size_bytes": 4803,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/solving/solution_validator.py",
+      "sha256": "6577a432b888ccb5eb1523267db4cb639edfc8d4a3cf0e29d940eb0528c945d6",
+      "size_bytes": 20027,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/solving/solver_config.py",
+      "sha256": "cb4bc25d8ef74f79502f9abf02ac13154bbc6925bc629b8af570c5683b752f70",
+      "size_bytes": 557,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/solving/solver_context.py",
+      "sha256": "ec64e392937963c8eed9aa9b11fe8e591d15fe3c3947e4a7d8756d7c4b09a876",
+      "size_bytes": 39123,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/solving/solver_log_parser.py",
+      "sha256": "d173097d22c4acd77dc498c463a4bf2d9db084637ea1966edbc47c520796fa13",
+      "size_bytes": 6738,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/validation/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/validation/flow_solution_checker.py",
+      "sha256": "9fcefca14fbad6f7c2f35386e20d72bdb421382ca151dc1149d3a9dfee38effc",
+      "size_bytes": 909,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/validation/route_solution_checker.py",
+      "sha256": "175592767a8fdd7d785c6a914f3977bd7eae484ff57c2395782ce11de87c26d2",
+      "size_bytes": 881,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/validation/solution_parser.py",
+      "sha256": "9bfa71ac74f88fd713c1d6de0a94cc4a1e9689fa0e35e553a2330e08e451c1f4",
+      "size_bytes": 547,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/validation/solution_validation_report.py",
+      "sha256": "49aec47c7aa94970af467a5f02c03a094526406678de2f16ec9d5be045f5501c",
+      "size_bytes": 34328,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/verification/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/verification/atomic_check_registry.py",
+      "sha256": "b3005eeaa9225b08aa2a0176dd59d178c69f6c8905ddf7252e28097dd75d6472",
+      "size_bytes": 14409,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/verification/category_registry.py",
+      "sha256": "4e507ab0f9d32ebbeb8f98541baafaabea3d90e59698f0195d95f81030e388e9",
+      "size_bytes": 10125,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/verification/counterexample_report.py",
+      "sha256": "9bfa71ac74f88fd713c1d6de0a94cc4a1e9689fa0e35e553a2330e08e451c1f4",
+      "size_bytes": 547,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/verification/helper_semantics.py",
+      "sha256": "94b8183b9884ffeedc20737abdd5dda10ae1d0eacd49e1865e4bb3cc599ca631",
+      "size_bytes": 5824,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/verification/invariant_rules.py",
+      "sha256": "2339687bfc42c460e9b0f2367a47949b443519d5bae0250c4cbe8f01a1885ec2",
+      "size_bytes": 1462,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/verification/mathematical_verifier.py",
+      "sha256": "c4e4d87691bf6dee2c36c081abcfe161203f81428c5bf2b7fb79e1005c2a9609",
+      "size_bytes": 35239,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/verification/metric_registry.py",
+      "sha256": "dff42b88e6520af52541a809d2bfd3cbe58321c6d56012075bde1a9c3c356cad",
+      "size_bytes": 5438,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/verification/objective_identity.py",
+      "sha256": "c8565bc014184528b01fdcf81e57b46d4bbb36199dd7243ca024e32b999da9ce",
+      "size_bytes": 4307,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/verification/repair_feedback.py",
+      "sha256": "baec6be0d48bfcd63663b381860b06d66201f89aa5ec2afb56d41bd5704e2c15",
+      "size_bytes": 9106,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/verification/safe_repair_feedback_builder.py",
+      "sha256": "99c0078cc4ebecb86eaee22c7e5767d56f09322bf6cabae26635115583fdab7b",
+      "size_bytes": 37667,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/verification/semantic_category_checker.py",
+      "sha256": "2a9faa410f3a90900cfb5cb6e726abfcb291adf7dfa511e04dd4a44bb1545924",
+      "size_bytes": 25729,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/verification/semantic_checker.py",
+      "sha256": "70e7ebf092a93123cf00bac5cbda85aef05da4e4aaf19753b464dfe5eb39e080",
+      "size_bytes": 6434,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/verification/structural_checker.py",
+      "sha256": "d08daf79fa8686f1ae6f2312b762c5c49c57368fcbcf4a29cd3e1ba7bc8dc1e8",
+      "size_bytes": 18296,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "src/hlrd_safe/verification/structural_invariant_checker.py",
+      "sha256": "ced49319df36f14f87a689c81217b07bacd62f1cd695d00b4993b40abd661b92",
+      "size_bytes": 39800,
+      "provenance": "ablation_engine_export"
+    },
+    {
+      "path": "tests/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "provenance": "ablation_engine_export_test_support_not_runtime_freeze"
+    },
+    {
+      "path": "tests/test_semantic_category_checker.py",
+      "sha256": "cd7d7731ba71b69095a386ea2102bc01c5b5ad166d77ea4a1a4918308f3d177d",
+      "size_bytes": 10969,
+      "provenance": "ablation_engine_export_test_support_not_runtime_freeze"
+    },
+    {
+      "path": "tests/test_semantic_checker.py",
+      "sha256": "5d903f82a3546da04b7f68cdaa11ff101a388e2aef0ab29cec8d4b84211b8411",
+      "size_bytes": 16313,
+      "provenance": "ablation_engine_export_test_support_not_runtime_freeze"
+    },
+    {
+      "path": "tests/test_structural_invariant_checker.py",
+      "sha256": "8fa2b14440b14ad4ca8811b851eb3873bec6e4ebad6d285a49309270622ff6c1",
+      "size_bytes": 15810,
+      "provenance": "ablation_engine_export_test_support_not_runtime_freeze"
+    }
+  ]
+}

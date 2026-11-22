@@ -65,3 +65,6 @@ No website or authenticated laboratory is included in Phase 1.
 
 Paired-ablation assessment checks and the small launcher-source collection
 command are documented in [Ablation audit and source recovery](docs/ABLATION_AUDIT.md).
+
+The [recovered ablation source audit](docs/ABLATION_SOURCE_RECOVERY.md) documents
+the original launcher, 434-file engine freeze and full-study provenance checks.
