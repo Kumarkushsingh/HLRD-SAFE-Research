@@ -13,4 +13,4 @@ The intended objective, domains and core equations agree with the grounded HLRD 
 
 ## Provenance
 
-The [sealed adjudication](../../../results/published/ablation/adjudications/0abd9e3e541361b586179a8fc338b669e04429ea0cc2c96b2d04fab815843165.json) remains the source of record. Its recorded checksum applies to the original payload. This display copy leaves the disposition, checklist, and paired-ablation counts intact.
+The [original sealed adjudication](https://github.com/Singhkrkush/HLRD-SAFE-Research/blob/d4aa9820c2edecde42f65d0bdfaef8a8729d47cd/results/published/ablation/adjudications/0abd9e3e541361b586179a8fc338b669e04429ea0cc2c96b2d04fab815843165.json) remains the source of record. Its recorded checksum applies to the original payload. This display copy leaves the disposition, checklist, and paired-ablation counts intact.
