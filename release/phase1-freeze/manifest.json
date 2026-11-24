@@ -179,9 +179,9 @@
       "baseline_sha256": "97070f93dc1b265c1332e4306eba29a76be89fbdb601a928183b46eab369ac4b",
       "replacement": {
         "path": "results/published/ablation/adjudications/0abd9e3e541361b586179a8fc338b669e04429ea0cc2c96b2d04fab815843165.json",
-        "size_bytes": 1193,
-        "sha256": "83fdeaa0c25c1621cd3abefe33e72e7e7a33bb0d8b3ad5e308e28af52134e744",
-        "git_blob_sha": "b3de17add26e13d1a68104159368534d539341d1"
+        "size_bytes": 1156,
+        "sha256": "bafbfb8a81d12f301f3d7309fd2ede12d00672297588c7a810924248bb565410",
+        "git_blob_sha": "c8e6cebbf7578e10ec3e87f6acf86f69eb6962bd"
       }
     },
     {
@@ -190,9 +190,9 @@
       "baseline_sha256": "f1958d6202e6f36b040401c955505e10c5a7bf33bd8c7d8dd9c213a4fa4d6b0b",
       "replacement": {
         "path": "results/published/ablation/adjudications.jsonl",
-        "size_bytes": 86213,
-        "sha256": "c3a0ebc084b40b679712fe294544456468ce4f43a80b9b0d69b9b3adca1dbb44",
-        "git_blob_sha": "75179966425d43a20f0f80c744a4a04245c009c0"
+        "size_bytes": 86176,
+        "sha256": "1a6a7ee34fdc27a3993325d9609cee77e617727048a4d1eee2c4c5830823c8e6",
+        "git_blob_sha": "fe03777090f5e25a9f722c314aff4c7fc96635c4"
       }
     },
     {
@@ -202,8 +202,8 @@
       "replacement": {
         "path": "results/published/ablation/adjudication_provenance.json",
         "size_bytes": 27808,
-        "sha256": "ba275cd3f77161695c840180d908d60ead89fddfaf58755d6472f0566ae16c99",
-        "git_blob_sha": "23ed89e48abf2218a9d7ba610af2db195e858b9c"
+        "sha256": "40d88c0f86f53562363c6e15c4bc14f6e6f3e9e294fd9019b3e587a790ddcacb",
+        "git_blob_sha": "cc9d1f75c12f4019cd29ef05f9827b35cf15d46a"
       }
     },
     {
@@ -212,9 +212,9 @@
       "baseline_sha256": "97070f93dc1b265c1332e4306eba29a76be89fbdb601a928183b46eab369ac4b",
       "replacement": {
         "path": "src/hlrd_safe/_data/ablation/adjudications/0abd9e3e541361b586179a8fc338b669e04429ea0cc2c96b2d04fab815843165.json",
-        "size_bytes": 1193,
-        "sha256": "83fdeaa0c25c1621cd3abefe33e72e7e7a33bb0d8b3ad5e308e28af52134e744",
-        "git_blob_sha": "b3de17add26e13d1a68104159368534d539341d1"
+        "size_bytes": 1156,
+        "sha256": "bafbfb8a81d12f301f3d7309fd2ede12d00672297588c7a810924248bb565410",
+        "git_blob_sha": "c8e6cebbf7578e10ec3e87f6acf86f69eb6962bd"
       }
     },
     {
@@ -223,9 +223,9 @@
       "baseline_sha256": "f1958d6202e6f36b040401c955505e10c5a7bf33bd8c7d8dd9c213a4fa4d6b0b",
       "replacement": {
         "path": "src/hlrd_safe/_data/ablation/adjudications.jsonl",
-        "size_bytes": 86213,
-        "sha256": "c3a0ebc084b40b679712fe294544456468ce4f43a80b9b0d69b9b3adca1dbb44",
-        "git_blob_sha": "75179966425d43a20f0f80c744a4a04245c009c0"
+        "size_bytes": 86176,
+        "sha256": "1a6a7ee34fdc27a3993325d9609cee77e617727048a4d1eee2c4c5830823c8e6",
+        "git_blob_sha": "fe03777090f5e25a9f722c314aff4c7fc96635c4"
       }
     },
     {
@@ -235,8 +235,8 @@
       "replacement": {
         "path": "src/hlrd_safe/_data/ablation/adjudication_provenance.json",
         "size_bytes": 27808,
-        "sha256": "ba275cd3f77161695c840180d908d60ead89fddfaf58755d6472f0566ae16c99",
-        "git_blob_sha": "23ed89e48abf2218a9d7ba610af2db195e858b9c"
+        "sha256": "40d88c0f86f53562363c6e15c4bc14f6e6f3e9e294fd9019b3e587a790ddcacb",
+        "git_blob_sha": "cc9d1f75c12f4019cd29ef05f9827b35cf15d46a"
       }
     },
     {
@@ -245,9 +245,9 @@
       "baseline_sha256": "a48e512ec1c4303205535109e93325e083a116a95563a862164f54e05a35c4fc",
       "replacement": {
         "path": "docs/ABLATION_AUDIT.md",
-        "size_bytes": 5808,
-        "sha256": "d4242b1722d933a316787bb8784936d310c0a0524b1f2a35db3e816eb2bdd1f7",
-        "git_blob_sha": "e033fe620989a6d86ee51671e032ecd5dd388b10"
+        "size_bytes": 5768,
+        "sha256": "d4f5c7a01d77a439ec0115c5ff6b3e73c3ab923ceb5c8a1edfd24513d8d6720d",
+        "git_blob_sha": "ee4e6cb0c5fdb0229eb3e1aecdede1658e59e911"
       }
     }
   ],

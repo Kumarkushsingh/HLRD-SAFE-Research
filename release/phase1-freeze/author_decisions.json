@@ -129,7 +129,7 @@
       "adjudication_redaction_decision": {
         "status": "APPROVED",
         "formulation_sha256": "0abd9e3e541361b586179a8fc338b669e04429ea0cc2c96b2d04fab815843165",
-        "scope": "Omit one process note in current assessment copies with a visible redaction marker.",
+        "scope": "Omit one process note in current assessment copies and retain the provenance in the manifests.",
         "approval_basis": "Explicit request to update the current GitHub copies directly.",
         "original_repository_commit": "d4aa9820c2edecde42f65d0bdfaef8a8729d47cd"
       }

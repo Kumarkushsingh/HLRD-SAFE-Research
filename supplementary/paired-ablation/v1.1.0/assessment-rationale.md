@@ -1,6 +1,6 @@
 # Paired ablation assessment display copy
 
-This version records a display redaction for one formulation assessment. A process note is omitted in this copy. The author adjudication and the submitted assessment have the same revised display rationale below.
+This version records a display redaction for one formulation assessment. The author adjudication and the submitted assessment have the same revised display rationale below.
 
 - Formulation SHA-256: `0abd9e3e541361b586179a8fc338b669e04429ea0cc2c96b2d04fab815843165`
 - Recorded disposition: `VALID`
