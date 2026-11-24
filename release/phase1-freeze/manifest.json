@@ -172,6 +172,83 @@
         "sha256": "1d41ebba32c126251701dadf478c92c119db74d73a3fec8705a01764980751d2",
         "git_blob_sha": "4c210aeeb24f7816fdcf3ac4ad02fe9de5d3ae31"
       }
+    },
+    {
+      "path": "results/published/ablation/adjudications/0abd9e3e541361b586179a8fc338b669e04429ea0cc2c96b2d04fab815843165.json",
+      "reason": "AUTHOR_APPROVED_ADJUDICATION_REDACTION",
+      "baseline_sha256": "97070f93dc1b265c1332e4306eba29a76be89fbdb601a928183b46eab369ac4b",
+      "replacement": {
+        "path": "results/published/ablation/adjudications/0abd9e3e541361b586179a8fc338b669e04429ea0cc2c96b2d04fab815843165.json",
+        "size_bytes": 1193,
+        "sha256": "83fdeaa0c25c1621cd3abefe33e72e7e7a33bb0d8b3ad5e308e28af52134e744",
+        "git_blob_sha": "b3de17add26e13d1a68104159368534d539341d1"
+      }
+    },
+    {
+      "path": "results/published/ablation/adjudications.jsonl",
+      "reason": "AUTHOR_APPROVED_ADJUDICATION_REDACTION",
+      "baseline_sha256": "f1958d6202e6f36b040401c955505e10c5a7bf33bd8c7d8dd9c213a4fa4d6b0b",
+      "replacement": {
+        "path": "results/published/ablation/adjudications.jsonl",
+        "size_bytes": 86213,
+        "sha256": "c3a0ebc084b40b679712fe294544456468ce4f43a80b9b0d69b9b3adca1dbb44",
+        "git_blob_sha": "75179966425d43a20f0f80c744a4a04245c009c0"
+      }
+    },
+    {
+      "path": "results/published/ablation/adjudication_provenance.json",
+      "reason": "AUTHOR_APPROVED_ADJUDICATION_REDACTION",
+      "baseline_sha256": "d92f8fc7d8033f55bba0c8855ac095f32cfafd4e54e9c61383ade00333edea24",
+      "replacement": {
+        "path": "results/published/ablation/adjudication_provenance.json",
+        "size_bytes": 27808,
+        "sha256": "ba275cd3f77161695c840180d908d60ead89fddfaf58755d6472f0566ae16c99",
+        "git_blob_sha": "23ed89e48abf2218a9d7ba610af2db195e858b9c"
+      }
+    },
+    {
+      "path": "src/hlrd_safe/_data/ablation/adjudications/0abd9e3e541361b586179a8fc338b669e04429ea0cc2c96b2d04fab815843165.json",
+      "reason": "AUTHOR_APPROVED_ADJUDICATION_REDACTION",
+      "baseline_sha256": "97070f93dc1b265c1332e4306eba29a76be89fbdb601a928183b46eab369ac4b",
+      "replacement": {
+        "path": "src/hlrd_safe/_data/ablation/adjudications/0abd9e3e541361b586179a8fc338b669e04429ea0cc2c96b2d04fab815843165.json",
+        "size_bytes": 1193,
+        "sha256": "83fdeaa0c25c1621cd3abefe33e72e7e7a33bb0d8b3ad5e308e28af52134e744",
+        "git_blob_sha": "b3de17add26e13d1a68104159368534d539341d1"
+      }
+    },
+    {
+      "path": "src/hlrd_safe/_data/ablation/adjudications.jsonl",
+      "reason": "AUTHOR_APPROVED_ADJUDICATION_REDACTION",
+      "baseline_sha256": "f1958d6202e6f36b040401c955505e10c5a7bf33bd8c7d8dd9c213a4fa4d6b0b",
+      "replacement": {
+        "path": "src/hlrd_safe/_data/ablation/adjudications.jsonl",
+        "size_bytes": 86213,
+        "sha256": "c3a0ebc084b40b679712fe294544456468ce4f43a80b9b0d69b9b3adca1dbb44",
+        "git_blob_sha": "75179966425d43a20f0f80c744a4a04245c009c0"
+      }
+    },
+    {
+      "path": "src/hlrd_safe/_data/ablation/adjudication_provenance.json",
+      "reason": "AUTHOR_APPROVED_ADJUDICATION_REDACTION",
+      "baseline_sha256": "d92f8fc7d8033f55bba0c8855ac095f32cfafd4e54e9c61383ade00333edea24",
+      "replacement": {
+        "path": "src/hlrd_safe/_data/ablation/adjudication_provenance.json",
+        "size_bytes": 27808,
+        "sha256": "ba275cd3f77161695c840180d908d60ead89fddfaf58755d6472f0566ae16c99",
+        "git_blob_sha": "23ed89e48abf2218a9d7ba610af2db195e858b9c"
+      }
+    },
+    {
+      "path": "docs/ABLATION_AUDIT.md",
+      "reason": "AUTHOR_APPROVED_ADJUDICATION_REDACTION",
+      "baseline_sha256": "a48e512ec1c4303205535109e93325e083a116a95563a862164f54e05a35c4fc",
+      "replacement": {
+        "path": "docs/ABLATION_AUDIT.md",
+        "size_bytes": 5808,
+        "sha256": "d4242b1722d933a316787bb8784936d310c0a0524b1f2a35db3e816eb2bdd1f7",
+        "git_blob_sha": "e033fe620989a6d86ee51671e032ecd5dd388b10"
+      }
     }
   ],
   "evidence_rights_record": {

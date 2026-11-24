@@ -16,8 +16,14 @@
     {
       "path": "results/published/ablation/adjudications/0abd9e3e541361b586179a8fc338b669e04429ea0cc2c96b2d04fab815843165.json",
       "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/0abd9e3e541361b586179a8fc338b669e04429ea0cc2c96b2d04fab815843165.json",
-      "sha256": "97070f93dc1b265c1332e4306eba29a76be89fbdb601a928183b46eab369ac4b",
-      "sealed_payload_sha256": "2444d9c37ee9640a55420bc8bebf52b446fcb037ef852bcc1f892a165796a9fe"
+      "sha256": "83fdeaa0c25c1621cd3abefe33e72e7e7a33bb0d8b3ad5e308e28af52134e744",
+      "sealed_payload_sha256": "07c4bb954eb109aabe7929c032c02a3d69fdf26f4d079fef348e09572342784c",
+      "redaction": {
+        "scope": "one process note in the rationale",
+        "original_repository_commit": "d4aa9820c2edecde42f65d0bdfaef8a8729d47cd",
+        "original_file_sha256": "97070f93dc1b265c1332e4306eba29a76be89fbdb601a928183b46eab369ac4b",
+        "original_sealed_payload_sha256": "2444d9c37ee9640a55420bc8bebf52b446fcb037ef852bcc1f892a165796a9fe"
+      }
     },
     {
       "path": "results/published/ablation/adjudications/11fb2fc13768946e107dc170a307ab89dce73c29c2fafb3be3d0cda3188d7b90.json",

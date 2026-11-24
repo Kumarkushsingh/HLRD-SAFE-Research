@@ -87,12 +87,14 @@ without executing archived code or making provider or solver calls.
 
 ## Per-artifact evidence linkage
 
-The completed study upload is now integrated by formulation hash. All 58 original
-sealed assessment JSONs are preserved verbatim under
-`results/published/ablation/adjudications/`. The provenance manifest records the
-uploaded ZIP identity, original member paths, raw record SHA-256 values and
-sealed payload hashes. The installed package includes the same records in
-`adjudications.jsonl`.
+The completed study upload is integrated by formulation hash. The repository
+and installed package both include all 58 assessment records. One rationale
+in the current copies omits a process note, with the omission marked in the
+record. The disposition, checklist, formulation identity and branch rows are
+unchanged. The provenance manifest records the original ZIP and member path,
+the original and revised digests, and the repository commit that contains the
+[original sealed record](https://github.com/Singhkrkush/HLRD-SAFE-Research/blob/d4aa9820c2edecde42f65d0bdfaef8a8729d47cd/results/published/ablation/adjudications/0abd9e3e541361b586179a8fc338b669e04429ea0cc2c96b2d04fab815843165.json).
+The original ZIP retains the contemporaneous record.
 
 `adjudicated_branches.csv` preserves the completed upload's 135 rows. Each verdict
 is checked against its formulation's sealed assessment. Every other field matches

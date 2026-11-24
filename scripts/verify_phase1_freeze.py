@@ -55,11 +55,23 @@ def apply_author_metadata(rows, updates, decisions):
                      if d['id'] == 'licence_and_rights'), {})
     reporting = next((d.get('primary_m1_reporting_decision', {}) for d in decisions if d['id'] == 'final_freeze'), {})
     citation = next((d for d in decisions if d['id'] == 'citation'), {})
+    redaction = next((d.get('adjudication_redaction_decision', {}) for d in decisions
+                      if d['id'] == 'final_freeze'), {})
+    redaction_key = '0abd9e3e541361b586179a8fc338b669e04429ea0cc2c96b2d04fab815843165'
+    redaction_paths = {'docs/ABLATION_AUDIT.md'}
+    for directory in ('results/published/ablation', 'src/hlrd_safe/_data/ablation'):
+        redaction_paths.update({f'{directory}/adjudications/{redaction_key}.json',
+                                f'{directory}/adjudications.jsonl',
+                                f'{directory}/adjudication_provenance.json'})
     report_paths = {'README.md', 'src/hlrd_safe/reproduction.py', 'tests/test_scientific_package.py', 'docs/REPRODUCIBILITY.md', 'results/published/README.md'}
     for update in updates:
         path = update['path']
         reason = update['reason']
         allowed = {'LICENSE', 'pyproject.toml'} if reason == 'AUTHOR_APPROVED_SOFTWARE_LICENCE' else report_paths if reason == 'AUTHOR_APPROVED_PRIMARY_M1_REPORTING' else {'CITATION.cff'} if reason == 'AUTHOR_APPROVED_SOFTWARE_AUTHORSHIP' else set()
+        if reason == 'AUTHOR_APPROVED_ADJUDICATION_REDACTION':
+            if redaction.get('status') != 'APPROVED' or redaction.get('formulation_sha256') != redaction_key:
+                raise ValueError('ADJUDICATION_REDACTION_APPROVAL_MISSING')
+            allowed = redaction_paths
         if path not in allowed or path in seen or path not in expected:
             raise ValueError('UNAUTHORIZED_BASELINE_UPDATE')
         if reason == 'AUTHOR_APPROVED_SOFTWARE_LICENCE' and (approval.get('status') != 'APPROVED' or approval.get('licence') != 'MIT' or not approval.get('rights_holder')):
