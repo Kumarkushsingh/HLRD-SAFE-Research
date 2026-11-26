@@ -39,7 +39,6 @@
     }
   ],
   "remaining": [
-    "M2 live revision to second review",
     "M2 live infrastructure recovery and qualification continuation",
     "additional live operating-system/architecture configurations",
     "final submission freeze"
@@ -69,6 +68,28 @@
       "included_in_published_results": false,
       "artifact_verification": "ARCHIVE_INTEGRITY_AND_RECORDED_OUTCOMES_VERIFIED",
       "saved_primal_residual_replay": "PASS"
+    },
+    {
+      "system": "M2",
+      "run_id": "reviewer96_m2_20261126T161247Z_2c37a8e909",
+      "status": "PASS",
+      "validated_feasible": true,
+      "qualification_sha256": "c7d90e0f5480cbaa9442fcc077b76de5043a610bd57b49a3fe4d1807e6e841df",
+      "type": "approval_workflow",
+      "artifact_verification": "ARCHIVE_INTEGRITY_AND_RECORDED_OUTCOMES_VERIFIED",
+      "saved_primal_residual_replay": "PASS",
+      "included_in_published_results": false
+    },
+    {
+      "system": "M2",
+      "run_id": "reviewer96_m2_20261126T170330Z_eb9d7c9388",
+      "status": "PASS",
+      "validated_feasible": true,
+      "qualification_sha256": "c7d90e0f5480cbaa9442fcc077b76de5043a610bd57b49a3fe4d1807e6e841df",
+      "type": "controlled_representation_revision",
+      "artifact_verification": "ARCHIVE_INTEGRITY_AND_RECORDED_OUTCOMES_VERIFIED",
+      "saved_primal_residual_replay": "PASS",
+      "included_in_published_results": false
     }
   ],
   "summary": [
@@ -85,5 +106,19 @@
       "result": "Successful runs; saved solutions passed independent numerical residual replay"
     }
   ],
-  "supplemental_m1_archive_sha256": "458d7ac98b2d329eb96e0797a57266e8dabc7866f5678cace88b6407fd76fbb2"
+  "supplemental_m1_archive_sha256": "458d7ac98b2d329eb96e0797a57266e8dabc7866f5678cace88b6407fd76fbb2",
+  "controlled_revision_qualification": {
+    "status": "PASS",
+    "run_id": "reviewer96_m2_20261126T170330Z_eb9d7c9388",
+    "type": "controlled_equivalent_representation_revision",
+    "mathematical_defect_alleged": false,
+    "audit_report": "reproducibility/qualification/controlled_revision_20261126_audit.json",
+    "archive_sha256": "40e0069439526bd5e43b4e9394e10086a559fe67a980da7da816302d8dd7747b",
+    "revision_count": 1,
+    "second_review": "APPROVED",
+    "semantic_verification": "PASS",
+    "structural_verification": "PASS",
+    "saved_primal_residual_replay": "PASS",
+    "included_in_published_results": false
+  }
 }

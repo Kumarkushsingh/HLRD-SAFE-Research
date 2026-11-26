@@ -74,12 +74,20 @@ the original local outputs folder.
 The local summary distinguishes recorded outcomes from independently replayed
 artifacts. The inspected export and its replay limits are documented below.
 
-## Outstanding live qualification
+## Live qualification procedures and status
 
 Use dedicated fresh qualification run IDs. Preserve the complete local outputs
 and do not modify saved engine state, erase histories or reset repair budgets.
 
-### Revision and second review
+### Revision and second review — controlled test completed
+
+The controlled representation-revision sequence completed successfully in
+`reviewer96_m2_20261126T170330Z_eb9d7c9388`. The retained request explicitly
+alleges no mathematical defect. It reverses the capacity operands and inequality
+direction equivalently. Artifact inspection verifies a new formulation/state,
+recorded semantic and structural PASS bound to that revised formulation, a
+second saved approval, and a validated-feasible completion. This qualifies the
+revision workflow, not correction of a mathematical error. General procedure:
 
 1. Start a fresh M2 qualification case under the recorded provider/settings.
 2. Review its actual dossier. If a genuine correction is needed, select
@@ -95,7 +103,8 @@ If a deliberately defective candidate is needed for a controlled route test,
 use a separately identified test fixture and label the result as controlled
 qualification. Do not relabel it as a naturally occurring human correction or
 insert it by editing the state of a genuine run. Existing offline tests cover
-synthetic routing; they do not substitute for this outstanding live sequence.
+synthetic routing; the completed controlled live sequence is recorded separately
+from both those tests and the published campaign.
 
 At await_human_repair_feedback, approval must remain unavailable. Use review to
 read the guidance-only dossier and decide to collect guidance. The printed
@@ -183,6 +192,26 @@ python reproducibility/qualification/audit_local_export_20261126.py --archive /p
 
 This does not independently establish global optimality or live recovery.
 Sealed run-local decision files, pre-resume state snapshots, full qualified
-source trees and qualification handoff artifacts are not included. M2
-revision/second review, replacement-qualification recovery and additional live
+source trees and qualification handoff artifacts are not included. Replacement-qualification recovery and additional live
 platforms remain pending. Raw local archives are not committed to GitHub.
+
+## Controlled revision export inspection
+
+The subsequent seven-run export has SHA-256
+`40e0069439526bd5e43b4e9394e10086a559fe67a980da7da816302d8dd7747b`.
+All 246 indexed files and seven complete dossier bundles pass integrity checks.
+Every previously indexed file from the five-run export remains byte-identical.
+The controlled run retains NEEDS_REVISION followed by a fresh APPROVED decision.
+The capacity AST changes from capacity >= flow to flow <= capacity by exact
+operand exchange; capacity metadata, other constraints, sets, parameters,
+variables, objective and domains are unchanged. One human-guided revision is
+recorded. Both newly exported M2 saved solutions pass all 13 residual families,
+with maximum residual about 3.55e-15 at tolerance 1e-5. No generated-code execution,
+provider call or optimization occurs during this audit.
+
+See `reproducibility/qualification/controlled_revision_20261126_audit.json`
+for decision/file/candidate bindings and residual reports. Live stale-decision
+submission was not attempted; changed bindings and a fresh second approval are
+verified. The terminal-resume rejection is supported by the supplied terminal
+output, since invocation logs are excluded from the export. Historical campaign
+results remain unchanged; live recovery remains pending.

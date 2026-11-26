@@ -1,0 +1,492 @@
+{
+  "status": "PASS",
+  "scope": "Controlled representation-revision qualification; no mathematical defect alleged or correction of a mathematical error demonstrated.",
+  "archive_sha256": "40e0069439526bd5e43b4e9394e10086a559fe67a980da7da816302d8dd7747b",
+  "inventory_files": 246,
+  "run_records": 7,
+  "review_bundles": 7,
+  "inventory_and_immutable_hashes": "PASS",
+  "previous_export_files_unchanged": true,
+  "controlled_run_id": "reviewer96_m2_20261126T170330Z_eb9d7c9388",
+  "decision_chain": [
+    {
+      "decision": "NEEDS_REVISION",
+      "reviewed_at": "2026-11-26T17:46:09.793087+00:00",
+      "decision_sha256": "5567ebb897eaf75d6150fa2026bcf312f73dc6c83dc32d354ceddad11bec3988",
+      "review_manifest_sha256": "9d068a639e092c036381dc2c26c68b6d6391e174071cb93a5af2f1b6bc3a462d",
+      "state_sha256": "857f5ca4ad0bf87fff676514c3826d8a8b2611217b622dee888b721dd274f847",
+      "formulation_sha256": "fe16096f7620dc89ce3f2d9c948302a9dc427e21d92e7035f917d96c030bb1b8",
+      "pdf_sha256": "973488f9bee5f253954305dc48b794ac21b16bfebebd07167e12533f647a249a",
+      "comments": "Controlled workflow qualification only. This request tests revision, re-verification and second review. No mathematical defect is alleged.",
+      "required_revisions": [
+        "For REQ_ARC_CAPACITY only, exchange the left and right operands and reverse the inequality direction, preserving mathematical equivalence. Update both the expression and expression AST consistently. Preserve all summations, index domains, conditions, grounded helpers, variable domains and other formulation content."
+      ]
+    },
+    {
+      "decision": "APPROVED",
+      "reviewed_at": "2026-11-26T17:57:05.291855+00:00",
+      "decision_sha256": "087f48b71667cfff489ab459904e34fc42169e13adedcb5e3f9bddec613c4c8f",
+      "review_manifest_sha256": "9f828f97d084f4d97c1d51b0f96fb48df030f8822b6d99d75a479f98433fc7de",
+      "state_sha256": "ffc99af91943025be367d65e6346661a70bc8c0d5a2c74b6a26f51e5a0ace324",
+      "formulation_sha256": "13a53bf61cc32877f18943431f0d49c7301ec904014f0784a9717271b19d99c3",
+      "pdf_sha256": "47da8ccf3b9c46911a58acf38d2917c874eacb462fd5dcc151d889c2841552d2",
+      "comments": "",
+      "required_revisions": []
+    }
+  ],
+  "capacity_before": {
+    "id": "REQ_ARC_CAPACITY",
+    "name": "Arc-wise route capacity",
+    "family": "arc_wise_route_capacity",
+    "expression": "sum_{v in V_pi} Q_v u_vpi >= flow_on_arc(pi,a,b) for every pi in Pi and every directed arc (a,b) in A(pi)",
+    "expression_ast": {
+      "type": "relation",
+      "operator": "ge",
+      "left": {
+        "type": "sum",
+        "index": "v",
+        "domain": "V_pi",
+        "body": {
+          "type": "product",
+          "factors": [
+            {
+              "type": "reference",
+              "symbol": "Q_v",
+              "indices": [
+                "v"
+              ]
+            },
+            {
+              "type": "reference",
+              "symbol": "u",
+              "indices": [
+                "v",
+                "pi"
+              ]
+            }
+          ]
+        }
+      },
+      "right": {
+        "type": "function",
+        "name": "flow_on_arc",
+        "arguments": [
+          {
+            "type": "reference",
+            "symbol": "pi",
+            "indices": []
+          },
+          {
+            "type": "reference",
+            "symbol": "a",
+            "indices": []
+          },
+          {
+            "type": "reference",
+            "symbol": "b",
+            "indices": []
+          }
+        ]
+      }
+    },
+    "indices": [
+      "pi in Pi",
+      "(a,b) in A(pi)"
+    ],
+    "conditions": [],
+    "uses_sets": [
+      "Pi",
+      "V_pi"
+    ],
+    "uses_parameters": [
+      "Q_v"
+    ],
+    "uses_variables": [
+      "u",
+      "f"
+    ],
+    "meaning": "On every grounded directed arc, compatible allocated vehicle capacity covers only the distinct-hub-pair flow traversing that arc.",
+    "implementation_hint": "Use the approved grounded flow_on_arc(pi,a,b) helper without redefining it."
+  },
+  "capacity_after": {
+    "id": "REQ_ARC_CAPACITY",
+    "name": "Arc-wise route capacity",
+    "family": "arc_wise_route_capacity",
+    "expression": "flow_on_arc(pi,a,b) <= sum_{v in V_pi} Q_v u_vpi for every pi in Pi and every directed arc (a,b) in A(pi)",
+    "expression_ast": {
+      "type": "relation",
+      "operator": "le",
+      "left": {
+        "type": "function",
+        "name": "flow_on_arc",
+        "arguments": [
+          {
+            "type": "reference",
+            "symbol": "pi",
+            "indices": []
+          },
+          {
+            "type": "reference",
+            "symbol": "a",
+            "indices": []
+          },
+          {
+            "type": "reference",
+            "symbol": "b",
+            "indices": []
+          }
+        ]
+      },
+      "right": {
+        "type": "sum",
+        "index": "v",
+        "domain": "V_pi",
+        "body": {
+          "type": "product",
+          "factors": [
+            {
+              "type": "reference",
+              "symbol": "Q_v",
+              "indices": [
+                "v"
+              ]
+            },
+            {
+              "type": "reference",
+              "symbol": "u",
+              "indices": [
+                "v",
+                "pi"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "indices": [
+      "pi in Pi",
+      "(a,b) in A(pi)"
+    ],
+    "conditions": [],
+    "uses_sets": [
+      "Pi",
+      "V_pi"
+    ],
+    "uses_parameters": [
+      "Q_v"
+    ],
+    "uses_variables": [
+      "u",
+      "f"
+    ],
+    "meaning": "On every grounded directed arc, compatible allocated vehicle capacity covers only the distinct-hub-pair flow traversing that arc.",
+    "implementation_hint": "Use the approved grounded flow_on_arc(pi,a,b) helper without redefining it."
+  },
+  "equivalent_operand_reversal": "PASS",
+  "other_constraints_identical": true,
+  "unchanged_mathematical_sections": [
+    "sets",
+    "parameters",
+    "variables",
+    "objective",
+    "domains"
+  ],
+  "human_guided_revision_count": 1,
+  "recorded_semantic_verification": "PASS",
+  "recorded_structural_verification": "PASS",
+  "verification_and_approval_bound_to_revised_formulation": "PASS",
+  "new_saved_primal_replays": [
+    {
+      "run_id": "reviewer96_m2_20261126T161247Z_2c37a8e909",
+      "recorded_status": "PASS",
+      "validated_feasible": true,
+      "run_result_sha256": "9b330f41503ae7f556e21b2b284f201f39a7017b0f5a9d9e427c36aee9e131b4",
+      "qualification_sha256": "c7d90e0f5480cbaa9442fcc077b76de5043a610bd57b49a3fe4d1807e6e841df",
+      "accepted_code_binding": "PASS",
+      "generated_solver_sha256": "f5ba8b0f0730bb419338b6fd0ae6f456752e3015f4d6fbd9593ce699e7db0f4d",
+      "numerical_replay": {
+        "validator": "compact_hlrd_post_solve_residual_validator",
+        "status": "PASS",
+        "solver_status": "OPTIMAL",
+        "tolerance": 1e-05,
+        "checks": {
+          "node_assignment": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "assigned_nodes": 10
+            }
+          },
+          "hub_activation": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {}
+          },
+          "hub_selection": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {}
+          },
+          "candidate_hub_eligibility": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "candidate_hub_count": 10
+            }
+          },
+          "access_route_consistency": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "selected_access_routes": 6
+            }
+          },
+          "flow_entry": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "demand_pairs": 90
+            }
+          },
+          "flow_exit": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "demand_pairs": 90
+            }
+          },
+          "hub_route_flow_assignment": {
+            "status": "PASS",
+            "max_residual": 3.552713678800501e-15,
+            "violation_count": 0,
+            "violations": [],
+            "details": {}
+          },
+          "arc_wise_route_capacity": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "arcs_checked": 488
+            }
+          },
+          "failed_hub_exclusion": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "failed_hubs": []
+            }
+          },
+          "blocked_arc_exclusion": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "blocked_arcs": []
+            }
+          },
+          "vehicle_compatibility": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "positive_vehicle_assignments": 6
+            }
+          },
+          "hub_route_realizability": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "positive_vehicle_assignments": 6
+            }
+          }
+        },
+        "failed_checks": [],
+        "aggregate": {
+          "total_constraint_families": 13,
+          "failed_constraint_families": 0,
+          "total_violations": 0,
+          "max_residual": 3.552713678800501e-15,
+          "constraint_violation_rate_percent": 0.0
+        },
+        "summary": "All recomputed Compact HLRD residual checks passed."
+      },
+      "context_sha256": "f0f36e9ea0bf36199240e03bc680bf53991ef2b2e86f0c211efa9cffcf2ba7ca",
+      "solution_digest": "8c89ff739c1e51d71c9d5b1f60cce4d9e21d2552872c91dec87f5b4c8775c586",
+      "validator_sha256": "49aec47c7aa94970af467a5f02c03a094526406678de2f16ec9d5be045f5501c",
+      "included_in_published_results": false
+    },
+    {
+      "run_id": "reviewer96_m2_20261126T170330Z_eb9d7c9388",
+      "recorded_status": "PASS",
+      "validated_feasible": true,
+      "run_result_sha256": "7444755337d8360f0433b6cefd46b6a7af063f4ef177bdfbedca619fbaed733f",
+      "qualification_sha256": "c7d90e0f5480cbaa9442fcc077b76de5043a610bd57b49a3fe4d1807e6e841df",
+      "accepted_code_binding": "PASS",
+      "generated_solver_sha256": "52bfe60232da4e870c6f3ed116f2a9cf19d65b04ee564fec179bb618be14e064",
+      "numerical_replay": {
+        "validator": "compact_hlrd_post_solve_residual_validator",
+        "status": "PASS",
+        "solver_status": "OPTIMAL",
+        "tolerance": 1e-05,
+        "checks": {
+          "node_assignment": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "assigned_nodes": 10
+            }
+          },
+          "hub_activation": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {}
+          },
+          "hub_selection": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {}
+          },
+          "candidate_hub_eligibility": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "candidate_hub_count": 10
+            }
+          },
+          "access_route_consistency": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "selected_access_routes": 6
+            }
+          },
+          "flow_entry": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "demand_pairs": 90
+            }
+          },
+          "flow_exit": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "demand_pairs": 90
+            }
+          },
+          "hub_route_flow_assignment": {
+            "status": "PASS",
+            "max_residual": 3.552713678800501e-15,
+            "violation_count": 0,
+            "violations": [],
+            "details": {}
+          },
+          "arc_wise_route_capacity": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "arcs_checked": 488
+            }
+          },
+          "failed_hub_exclusion": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "failed_hubs": []
+            }
+          },
+          "blocked_arc_exclusion": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "blocked_arcs": []
+            }
+          },
+          "vehicle_compatibility": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "positive_vehicle_assignments": 6
+            }
+          },
+          "hub_route_realizability": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "positive_vehicle_assignments": 6
+            }
+          }
+        },
+        "failed_checks": [],
+        "aggregate": {
+          "total_constraint_families": 13,
+          "failed_constraint_families": 0,
+          "total_violations": 0,
+          "max_residual": 3.552713678800501e-15,
+          "constraint_violation_rate_percent": 0.0
+        },
+        "summary": "All recomputed Compact HLRD residual checks passed."
+      },
+      "context_sha256": "f0f36e9ea0bf36199240e03bc680bf53991ef2b2e86f0c211efa9cffcf2ba7ca",
+      "solution_digest": "1cdacc143a3e8e23c2f49b48c58f0df05c4894fb0ede84c7351053362f856c2e",
+      "validator_sha256": "49aec47c7aa94970af467a5f02c03a094526406678de2f16ec9d5be045f5501c",
+      "included_in_published_results": false
+    }
+  ],
+  "provider_calls": 0,
+  "solver_runs": 0,
+  "included_in_published_results": false,
+  "limitations": [
+    "Recorded verification reports and their final candidate bindings were inspected; this audit did not independently rerun every formulation checker.",
+    "Saved-primal residual replay does not independently certify global optimality.",
+    "Live stale-decision rejection was not attempted; changed candidate/state bindings and a fresh approval were verified.",
+    "Terminal-resume rejection is supported by supplied terminal output; CLI invocation logs are excluded from this export.",
+    "Live infrastructure recovery including replacement-qualification continuation remains pending."
+  ]
+}
