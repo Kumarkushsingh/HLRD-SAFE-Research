@@ -94,7 +94,9 @@ choice, with feedback as appropriate. Then:
 python reviewer.py resume --run-dir RUN_DIRECTORY --decision-file PATH_TO_SUBMITTED_DECISION.json --live
 ```
 
-Resume checks the exact state/formulation binding, seals a copy of the submitted
+Resume requires a COMPILED presentation and verifies the PDF and every immutable
+review file against the manifest, in addition to the exact state/formulation
+binding. It seals a copy of the submitted
 decision, and invokes the original handler. A revised candidate needs a fresh
 review bundle and decision. Terminal PASS/FAIL records cannot be restarted by
 resume. Nonstandard pauses retain their original instructions and need inspection.
@@ -140,3 +142,24 @@ Historical results remain under `results/published/`. The offline wheel retains
 its own 0.1.0 version; 5.42.96 identifies this source-distribution integration.
 The release is a qualification candidate until live adapter/platform testing and
 the existing submission-freeze decisions are complete.
+
+## Paired-ablation execution scope
+
+This candidate supports **ablation evidence reproduction only**: the 135 saved
+branch rows, 58 author assessments, integrity checks and derived summaries.
+It does not provide a fresh paired-ablation command. The separate recovered
+source bundle remains a versioned prerelease asset; see
+[ablation source bundle](docs/ABLATION_SOURCE_BUNDLE.md) for its checksums and
+contents. It is not included in the complete reviewer ZIP, whose extra asset is
+only published-evidence.zip. Fresh ablation restoration/execution is a remaining
+integration task and must not be inferred from successful evidence audits.
+
+## Outstanding execution blockers
+
+The wrapper currently routes only the standard await_hitl_review decision pause.
+The engine's distinct await_human_repair_feedback pause still needs a bound
+feedback submission adapter and revision/review sequence tests. Terminal FAIL
+records and interrupted invocations currently have no supported recovery command.
+Do not clear failure flags, edit checkpoints or reset repair budgets manually.
+These are execution-release blockers, alongside the live qualification matrix;
+offline CI success does not remove them.

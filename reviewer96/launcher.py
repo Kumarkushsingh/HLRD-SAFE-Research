@@ -282,6 +282,41 @@ def start(a):
     write_new(run / 'reviewer96_run.json', ident)
     return execute(run, ident)
 
+def verify_review_bundle(view, run, state, state_path):
+    """Verify the presentation actually submitted for this candidate."""
+    view = Path(view).resolve()
+    manifest = read(view / 'COMPLETE_MANIFEST.json')
+    if manifest.get('status') != 'COMPILED':
+        raise ValueError('Review presentation is not COMPILED; render it again before deciding')
+    if manifest.get('run_id') != run.name:
+        raise ValueError('Review presentation belongs to another run')
+    identity = manifest.get('identity') or {}
+    if identity.get('state_sha256') != sha(state_path):
+        raise ValueError('Decision view is stale; regenerate the current dossier')
+    if identity.get('formulation_sha256') != stable(state['formulation']):
+        raise ValueError('Formulation binding differs')
+    required = {'COMPLETE_DOSSIER.pdf', 'COMPLETE_DOSSIER.tex',
+                'ORIGINAL_DOSSIER.md', 'ORIGINAL_REVIEW_CARD.md',
+                'ORIGINAL_DECISION_TEMPLATE.json', 'compile_complete.log'}
+    immutable = manifest.get('immutable_outputs')
+    if not isinstance(immutable, dict) or not required.issubset(immutable):
+        raise ValueError('Review immutable-file inventory is incomplete')
+    for name, expected in immutable.items():
+        if not isinstance(name, str) or not name or '/' in name or '\\' in name or ':' in name or name in ('.', '..'):
+            raise ValueError('Unsafe review inventory path')
+        path = view / name
+        if path.is_symlink() or not path.is_file() or path.resolve().parent != view:
+            raise ValueError('Review immutable file missing or linked: ' + name)
+        if sha(path) != expected:
+            raise ValueError('Review immutable file hash mismatch: ' + name)
+    pdf = view / 'COMPLETE_DOSSIER.pdf'
+    if not manifest.get('complete_pdf') or Path(manifest['complete_pdf']).resolve() != pdf:
+        raise ValueError('Review PDF path differs from its bound inventory')
+    if manifest.get('pdf_sha256') != sha(pdf) or not pdf.read_bytes().startswith(b'%PDF-'):
+        raise ValueError('Compiled PDF identity differs')
+    return manifest
+
+
 def resume(a):
     if not a.live: raise ValueError('resume requires --live')
     run, ident = checked_run(a.run_dir)
@@ -295,10 +330,8 @@ def resume(a):
         if not str(d.get(k, '')).strip(): raise ValueError('Missing reviewer field: ' + k)
     if d['expert_decision'] != 'APPROVED' and not any(d.get(k) for k in ('comments', 'issues', 'required_revisions')): raise ValueError('Revision/rejection requires feedback')
     # Bind to a review bundle generated for this exact current candidate, not an earlier revision.
-    manifest = read(a.decision_file.parent / 'COMPLETE_MANIFEST.json')
     state_path = next((run / 'state').glob('*.json'))
-    if manifest.get('identity', {}).get('state_sha256') != sha(state_path): raise ValueError('Decision view is stale; regenerate the current dossier')
-    if manifest['identity']['formulation_sha256'] != stable(state['formulation']): raise ValueError('Formulation binding differs')
+    manifest = verify_review_bundle(a.decision_file.parent, run, state, state_path)
     sealed = run / ('decision_' + uuid.uuid4().hex + '.json')
     write_new(sealed, d)
     write_new(sealed.with_suffix('.binding.json'), {'decision_sha256': sha(sealed), 'state_sha256': sha(state_path), 'formulation_sha256': stable(state['formulation'])})

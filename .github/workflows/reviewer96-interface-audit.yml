@@ -1,0 +1,56 @@
+name: Reviewer engine interface audit
+on:
+  push:
+    paths:
+      - '.github/workflows/reviewer96-interface-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect-preserved-interfaces:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download preserved evidence without executing archived code
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p artifacts
+          gh release download v0.1.0-phase1-review --repo "$GITHUB_REPOSITORY" --pattern published-evidence.zip --dir artifacts
+      - name: Inspect feedback and resume interfaces
+        env:
+          PYTHONPATH: src
+        shell: python
+        run: |
+          from hlrd_safe.evidence import materialize
+          from pathlib import Path
+          import ast
+          root=Path.cwd()
+          engine=root/'outputs/interface-audit-engine'
+          materialize(root,'M2_source',engine)
+          case=engine/'scripts/run_three_configuration_case.py'
+          text=case.read_text()
+          lines=text.splitlines()
+          tree=ast.parse(text)
+          for node in tree.body:
+              if isinstance(node,(ast.FunctionDef,ast.AsyncFunctionDef)) and node.name=='main':
+                  print('=== CASE MAIN ===')
+                  print('\n'.join(str(i+1)+': '+lines[i] for i in range(node.lineno-1,min(node.end_lineno,node.lineno+220))))
+          matches=0
+          for p in sorted((engine/'src').rglob('*.py')):
+              content=p.read_text(errors='replace')
+              if 'human_repair_feedback' not in content: continue
+              print('=== FEEDBACK SOURCE:',p.relative_to(engine),'===')
+              ls=content.splitlines()
+              indexes=[i for i,l in enumerate(ls) if 'human_repair_feedback' in l]
+              covered=set()
+              for i in indexes:
+                  if matches>=25: break
+                  if i in covered: continue
+                  start=max(0,i-12);end=min(len(ls),i+28)
+                  print('\n'.join(str(j+1)+': '+ls[j] for j in range(start,end)))
+                  covered.update(range(start,end));matches+=1
+          print('READ_ONLY_INTERFACE_AUDIT_COMPLETE; provider_calls=0; solver_runs=0')
