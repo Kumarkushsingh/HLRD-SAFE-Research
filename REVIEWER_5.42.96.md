@@ -336,3 +336,16 @@ artifact-verified live qualification summary and the outstanding revision/recove
 Run `python reviewer.py export-qualification` to create an allowlisted archive
 of new completed reviewer runs. It does not modify published results, upload
 files, or start provider/solver calls.
+
+
+## Inspected local execution qualification
+
+The case-level audits in `reproducibility/qualification/` now verify successful
+M1 numerical replay, M2 approval, controlled equivalent-representation revision
+and second review, and controlled interruption recovery with replacement-
+qualification continuation through review and completion on the tested Mac.
+See [qualification details](docs/REVIEWER_EXECUTION_QUALIFICATION.md) for exact
+hashes, evidence limits and platform scope. These fresh records do not change
+published results. Other failure branches and live platforms are not implied
+qualified. The automatic PDF-viewer request did not visibly open the recovery
+dossier for the user; opening the compiled file manually was required.

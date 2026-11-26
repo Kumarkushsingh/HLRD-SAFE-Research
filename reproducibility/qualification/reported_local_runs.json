@@ -39,7 +39,6 @@
     }
   ],
   "remaining": [
-    "M2 live infrastructure recovery and qualification continuation",
     "additional live operating-system/architecture configurations",
     "final submission freeze"
   ],
@@ -90,6 +89,17 @@
       "artifact_verification": "ARCHIVE_INTEGRITY_AND_RECORDED_OUTCOMES_VERIFIED",
       "saved_primal_residual_replay": "PASS",
       "included_in_published_results": false
+    },
+    {
+      "system": "M2",
+      "run_id": "reviewer96_m2_20261126T181400Z_ff7aa24016",
+      "status": "PASS",
+      "validated_feasible": true,
+      "type": "controlled_interruption_recovery",
+      "artifact_verification": "ARCHIVE_INTEGRITY_AND_RECORDED_OUTCOMES_VERIFIED",
+      "saved_primal_residual_replay": "PASS",
+      "qualification_sha256": "5ccc226724affad2b465b1eb75eb81e28335cf8e5f184a0f6e8b81bb2abe4059",
+      "included_in_published_results": false
     }
   ],
   "summary": [
@@ -118,6 +128,19 @@
     "second_review": "APPROVED",
     "semantic_verification": "PASS",
     "structural_verification": "PASS",
+    "saved_primal_residual_replay": "PASS",
+    "included_in_published_results": false
+  },
+  "recovery_qualification": {
+    "status": "PASS",
+    "type": "controlled_interrupted_invocation_with_replacement_qualification",
+    "run_id": "reviewer96_m2_20261126T181400Z_ff7aa24016",
+    "audit_report": "reproducibility/qualification/recovery_20261126_audit.json",
+    "archive_sha256": "a21485e9a5f0738921224d4553bed6aa65b7e82870069fecee266eccabf962a2",
+    "original_qualification_sha256": "c7d90e0f5480cbaa9442fcc077b76de5043a610bd57b49a3fe4d1807e6e841df",
+    "replacement_qualification_sha256": "5ccc226724affad2b465b1eb75eb81e28335cf8e5f184a0f6e8b81bb2abe4059",
+    "active_binding_sha256": "ee8343ceec5084279d150f86debf7d0af5c23fd15e431b3d6cc59e006058e7fc",
+    "review_and_completion_use_replacement_qualification": true,
     "saved_primal_residual_replay": "PASS",
     "included_in_published_results": false
   }

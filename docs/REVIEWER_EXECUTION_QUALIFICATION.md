@@ -110,7 +110,7 @@ At await_human_repair_feedback, approval must remain unavailable. Use review to
 read the guidance-only dossier and decide to collect guidance. The printed
 feedback command, rather than approval resume, must consume the bound feedback.
 
-### Infrastructure recovery and requalification
+### Infrastructure recovery and requalification — controlled test completed
 
 Use a dedicated run with an observed or deliberately controlled, documented
 infrastructure interruption. Retain its original checkpoint and event log.
@@ -136,8 +136,10 @@ Inspect the preserved prior attempt and the hash-linked active qualification
 history. If recovery subsequently pauses at review, complete review/decide/
 resume and verify that the same new qualification hash remains active. Original
 run identity, previous reports, repair counts and failed-attempt evidence must
-remain retained. Do not clear failure fields manually. This sequence is still
-pending live qualification, even though its offline regression passes.
+remain retained. Do not clear failure fields manually. The controlled interrupted-invocation sequence completed on the tested Mac
+with a replacement qualification, new human review and validated-feasible
+completion. Other error classifications and live platforms are not thereby
+qualified.
 
 ## Platform scope
 
@@ -192,8 +194,8 @@ python reproducibility/qualification/audit_local_export_20261126.py --archive /p
 
 This does not independently establish global optimality or live recovery.
 Sealed run-local decision files, pre-resume state snapshots, full qualified
-source trees and qualification handoff artifacts are not included. Replacement-qualification recovery and additional live
-platforms remain pending. Raw local archives are not committed to GitHub.
+source trees and qualification handoff artifacts are not included. Additional live platforms remain pending. Controlled replacement-qualification
+recovery is documented below. Raw local archives are not committed to GitHub.
 
 ## Controlled revision export inspection
 
@@ -214,4 +216,40 @@ for decision/file/candidate bindings and residual reports. Live stale-decision
 submission was not attempted; changed bindings and a fresh second approval are
 verified. The terminal-resume rejection is supported by the supplied terminal
 output, since invocation logs are excluded from the export. Historical campaign
-results remain unchanged; live recovery remains pending.
+results remain unchanged; the subsequent controlled recovery audit is recorded
+below.
+
+## Recovery export inspection
+
+The eight-run export has SHA-256 `a21485e9a5f0738921224d4553bed6aa65b7e82870069fecee266eccabf962a2`.
+All 291 indexed files and eight complete dossier bundles pass integrity checks;
+all previously exported files remain byte-identical. The recovered run is
+`reviewer96_m2_20261126T181400Z_ff7aa24016`.
+
+The hash-linked active-qualification sequence preserves the original run
+identity and qualification `c7d90e0f5480cbaa9442fcc077b76de5043a610bd57b49a3fe4d1807e6e841df`,
+then binds replacement `5ccc226724affad2b465b1eb75eb81e28335cf8e5f184a0f6e8b81bb2abe4059`
+through binding `ee8343ceec5084279d150f86debf7d0af5c23fd15e431b3d6cc59e006058e7fc`.
+The supplemental recovery receipt records interrupted_m2_invocation and
+state_edited=false. Its original log records KeyboardInterrupt during streamed
+PIR extraction. Snapshot inventory bindings agree for the original identity,
+spec, interrupted log and checkpoint hash. The supplied inventory is the
+engine-invocation snapshot after promotion; the full earlier pre-promotion
+snapshot directory is not included and is not claimed fully reverified.
+
+The new review and saved approval bind the final formulation. Execution's
+internal qualification digest and worker image match the replacement report,
+and the supplied final resume output retains the same active binding. The
+original source-plan repair budget is preserved. The saved solution passes all
+13 residual families at tolerance 1e-5 (maximum residual about 3.55e-15), using
+the source-manifest-bound retained validator. No optimization or generated-code
+execution occurs during this audit. See
+`reproducibility/qualification/recovery_20261126_audit.json`.
+
+This qualifies controlled interrupted-invocation recovery on the tested setup;
+it does not qualify every provider-transport or licence-expiry branch. Interrupted
+streaming-request usage is incomplete unless recoverable provider accounting
+supports it; missing usage must not be treated as zero. Automatic viewer launch
+was not confirmed; the PDF compiled and the user used manual viewer commands
+before approval. Published campaign records remain unchanged and PR #1 stays
+draft until the remaining release-scope and freeze checks are resolved.
