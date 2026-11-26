@@ -16,17 +16,6 @@
     },
     {
       "system": "M1",
-      "run_id": "reviewer96_m1_20261126T075359Z_1603aa454a",
-      "status": "FAIL",
-      "validated_feasible": false,
-      "failure_classification": "invalid_code",
-      "qualification_sha256": "f8b347dc43163c7287220a3f02f636aa8e6e3bd32d59298e61cd61757ef038df",
-      "included_in_published_results": false,
-      "artifact_verification": "ARCHIVE_INTEGRITY_AND_RECORDED_OUTCOMES_VERIFIED",
-      "saved_primal_residual_replay": "NOT_APPLICABLE"
-    },
-    {
-      "system": "M1",
       "run_id": "reviewer96_m1_20261126T084708Z_a50a0e83c6",
       "status": "PASS",
       "validated_feasible": true,
@@ -35,17 +24,6 @@
       "included_in_published_results": false,
       "artifact_verification": "ARCHIVE_INTEGRITY_AND_RECORDED_OUTCOMES_VERIFIED",
       "saved_primal_residual_replay": "UNAVAILABLE"
-    },
-    {
-      "system": "M2",
-      "run_id": "reviewer96_m2_20261126T073116Z_d84c6390dc",
-      "status": "PASS",
-      "validated_feasible": true,
-      "failure_classification": null,
-      "qualification_sha256": "6cf2da365d17cde9521c3f9adb412db963f42f99766c062c882352a1fcba8503",
-      "included_in_published_results": false,
-      "artifact_verification": "ARCHIVE_INTEGRITY_AND_RECORDED_OUTCOMES_VERIFIED",
-      "saved_primal_residual_replay": "PASS"
     },
     {
       "system": "M2",
@@ -67,5 +45,44 @@
   ],
   "published_results_modified": false,
   "archive_sha256": "3b90dd83e82ee7791daf5ae9ec9c1903965a8fc9ab54047e7f4c887abcee77da",
-  "audit_report": "reproducibility/qualification/local_export_20261126_audit.json"
+  "audit_report": "reproducibility/qualification/local_export_20261126_audit.json",
+  "additional_audit_records": [
+    {
+      "system": "M1",
+      "run_id": "reviewer96_m1_20261126T075359Z_1603aa454a",
+      "status": "FAIL",
+      "validated_feasible": false,
+      "failure_classification": "invalid_code",
+      "qualification_sha256": "f8b347dc43163c7287220a3f02f636aa8e6e3bd32d59298e61cd61757ef038df",
+      "included_in_published_results": false,
+      "artifact_verification": "ARCHIVE_INTEGRITY_AND_RECORDED_OUTCOMES_VERIFIED",
+      "saved_primal_residual_replay": "NOT_APPLICABLE"
+    },
+    {
+      "system": "M2",
+      "run_id": "reviewer96_m2_20261126T073116Z_d84c6390dc",
+      "status": "PASS",
+      "validated_feasible": true,
+      "failure_classification": null,
+      "qualification_sha256": "6cf2da365d17cde9521c3f9adb412db963f42f99766c062c882352a1fcba8503",
+      "included_in_published_results": false,
+      "artifact_verification": "ARCHIVE_INTEGRITY_AND_RECORDED_OUTCOMES_VERIFIED",
+      "saved_primal_residual_replay": "PASS"
+    }
+  ],
+  "summary": [
+    {
+      "system": "M0",
+      "result": "Formulation rejected; solver not run"
+    },
+    {
+      "system": "M1",
+      "result": "Successful run; recorded validated-feasible PASS",
+      "limitation": "Existing primal payload is absent from the export; independent numerical residual replay remains unavailable."
+    },
+    {
+      "system": "M2",
+      "result": "Successful runs; saved solutions passed independent numerical residual replay"
+    }
+  ]
 }

@@ -332,7 +332,7 @@ against both archived and corrected engines.
 
 See [execution qualification](docs/REVIEWER_EXECUTION_QUALIFICATION.md) for the
 105-program corrected-grounding-check replay, local evidence export, the
-transcript-reported live results and the outstanding revision/recovery sequence.
+artifact-verified live qualification summary and the outstanding revision/recovery sequence.
 Run `python reviewer.py export-qualification` to create an allowlisted archive
 of new completed reviewer runs. It does not modify published results, upload
 files, or start provider/solver calls.

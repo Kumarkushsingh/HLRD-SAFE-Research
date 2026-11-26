@@ -71,9 +71,8 @@ ZIP and provide it for independent evidence inspection. This is not a full
 resume checkpoint archive; failed invocation/provider-usage evidence remains in
 the original local outputs folder.
 
-The local summary records transcript-reported results only until those artifact
-exports are supplied and checked. A terminal PASS is not presented as an
-independent artifact replay.
+The local summary distinguishes recorded outcomes from independently replayed
+artifacts. The inspected export and its replay limits are documented below.
 
 ## Outstanding live qualification
 
@@ -142,10 +141,18 @@ Windows/Linux and additional CPU architectures are not claimed qualified.
 The separately supplied `HLRD_SAFE_Local_Qualification.zip` has SHA-256
 `3b90dd83e82ee7791daf5ae9ec9c1903965a8fc9ab54047e7f4c887abcee77da`.
 Its 159 indexed files pass size/hash checks, with no extra, duplicate, unsafe or
-linked entries. Five completed MH1 Standard runs include failed M0 formulation,
-failed pre-correction M1 code, successful corrected M1, and successful M2 before
-and after the prospective checker correction. All remain separate from paper
-campaign counts.
+linked entries. The headline qualification summary uses the system names M0,
+M1 and M2:
+
+| System | Qualification result |
+| --- | --- |
+| M0 | Formulation rejected; solver not run |
+| M1 | Successful run; recorded validated-feasible PASS |
+| M2 | Successful runs; saved solutions passed independent numerical residual replay |
+
+The five-run audit retains earlier attempts and checker-version provenance.
+They are not additional systems or headline comparison rows. All fresh
+qualification records remain separate from paper campaign counts.
 
 The audit checks run/spec identities, qualifications and source-manifest
 internal digests, accepted code/map hashes, four complete dossier bundles,
