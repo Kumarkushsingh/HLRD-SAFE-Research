@@ -23,8 +23,30 @@ jobs:
           name: reviewer96-offline-${{ matrix.os }}
           path: outputs/reviewer96/analysis/
 
+  renderer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build PDF compiler with required font package
+        run: docker build -t hlrd-safe-review-pdf:5.42.96 docker/review-pdf
+      - name: Compile representative dossier dependencies without network
+        run: |
+          mkdir -p renderer-smoke
+          cd renderer-smoke
+          cat > smoke.tex <<'TEX'
+          \documentclass{article}
+          \usepackage[T1]{fontenc}
+          \usepackage{geometry,amsmath,amssymb,array,tabularx,lmodern}
+          \begin{document}
+          \[\sum_{k\in N}x_{ik}=1\]
+          \begin{tabularx}{\textwidth}{lX}Variable & Meaning \\ $x$ & Assignment\end{tabularx}
+          \end{document}
+          TEX
+          docker run --rm --network none --mount "type=bind,source=$PWD,target=/work" hlrd-safe-review-pdf:5.42.96 -interaction=nonstopmode -halt-on-error -no-shell-escape smoke.tex
+          test -s smoke.pdf
+
   bundles:
-    needs: portable
+    needs: [portable, renderer]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
