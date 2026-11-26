@@ -71,12 +71,8 @@ def feedback_view(a):
     return {'status':'GUIDANCE_ONLY','approval_permitted':False,'output_dir':str(target),
             'feedback_working_copy':str(target/'SUBMITTED_FEEDBACK.json')}
 
-def feedback(a):
-    if not a.live: raise ValueError('feedback requires --live')
-    run,ident=l.checked_run(a.run_dir);state=l.current_state(run)
-    if ident['system']!='M2' or state.get('next_action')!='await_human_repair_feedback':
-        raise ValueError('Not at the separate repair-guidance pause')
-    d=l.read(a.feedback_file);view=a.feedback_file.parent.resolve()
+def verify_feedback_bundle(view,run,state):
+    view=Path(view).resolve()
     manifest=l.read(view/'FEEDBACK_MANIFEST.json')
     state_path=next((run/'state').glob('*.json'))
     if manifest.get('status')!='GUIDANCE_ONLY' or manifest.get('run_id')!=run.name:
@@ -91,6 +87,19 @@ def feedback(a):
         if not isinstance(name,str) or '/' in name or '\\' in name or ':' in name or name in ('.','..'): raise ValueError('Unsafe feedback path')
         p=view/name
         if p.is_symlink() or not p.is_file() or l.sha(p)!=expected: raise ValueError('Feedback evidence changed')
+    return manifest
+
+def feedback(a):
+    if not a.live: raise ValueError('feedback requires --live')
+    run,ident=l.checked_run(a.run_dir);state=l.current_state(run)
+    if ident['system']!='M2' or state.get('next_action')!='await_human_repair_feedback':
+        raise ValueError('Not at the separate repair-guidance pause')
+    if a.feedback_file is None:
+        from .questionnaire import saved_input
+        a.feedback_file=saved_input(run,'feedback')
+    d=l.read(a.feedback_file);view=a.feedback_file.parent.resolve()
+    manifest=verify_feedback_bundle(view,run,state)
+    state_path=next((run/'state').glob('*.json'))
     if d.get('pause_type')!='human_repair_feedback' or d.get('run_id')!=run.name or 'expert_decision' in d:
         raise ValueError('Repair guidance forbids approval and requires its own run identity')
     for key in ('expert_name','reviewer_role','reviewed_at'):

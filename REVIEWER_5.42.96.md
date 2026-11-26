@@ -86,6 +86,53 @@ PDF compilation occurs in Docker without network access or mounted credentials.
 `--open` requests the OS-associated viewer; omit it on a headless machine and
 open the printed PDF path manually. It never forces Chrome or VS Code.
 
+### Recommended: terminal questionnaire
+
+After a review pause, run:
+
+```sh
+python reviewer.py decide --open
+```
+
+The questionnaire finds a paused M2 run and its current compiled dossier
+automatically; when several runs are paused it asks which one to review.
+If the dossier has not yet been compiled it calls the existing renderer first.
+No dossier or JSON path needs to be pasted. The PDF stays in its bound review
+folder; copy it rather than move it when sharing.
+
+Required fields are explicitly labelled: reviewer name, role, a decision with no
+default, and an explicit attestation. Comments are optional for approval.
+Revision, rejection and guidance require specific multiline changes or a reason.
+Finish multiline input with a line containing only a period. Type `:cancel` at
+any prompt, or press Ctrl+C, to cancel without saving a new decision.
+
+The questionnaire displays the completed record and asks for the exact word
+`SAVE`. It supplies the UTC review timestamp automatically, revalidates the
+candidate and presentation, and saves a new decision JSON beside the dossier.
+Original templates and compiled artifacts remain unchanged. A bound local
+receipt remembers the saved file. Saving never calls the provider or resumes
+the engine. It prints the separate resume or feedback command; these commands
+can omit `--decision-file` or `--feedback-file` when using the saved receipt.
+Explicit JSON paths remain supported for scripted use.
+
+For `await_human_repair_feedback`, the same questionnaire collects guidance only:
+no approval option is offered. Terminal/completed runs open in read-only
+inspection mode and cannot create a new decision.
+
+To inspect a particular completed run without altering its recorded review:
+
+```sh
+python reviewer.py decide --run-dir RUN_DIRECTORY --open
+```
+
+To update an existing r3 folder without replacing outputs, extract the newer
+source bundle elsewhere and run its `INSTALL_TERMINAL_REVIEW_54296.py` with
+`--target` pointing to the existing release folder. It replaces only the three
+integration-interface files and backs up the prior versions; no setup rerun is
+needed.
+
+### Alternative: explicit JSON submission
+
 Edit that JSON using any text editor. Preserve the formulation ID and attestation;
 enter your name, role, review time and genuine APPROVED / NEEDS_REVISION / REJECTED
 choice, with feedback as appropriate. Then:

@@ -63,15 +63,15 @@ jobs:
         run: |
           python -m pip install .
           python -m unittest discover -s tests -v
-      - name: Build revision 3 candidate bundles
+      - name: Build revision 4 candidate bundles
         shell: python
         run: |
           import hashlib,json,os,subprocess,zipfile
           from pathlib import Path
           out=Path('candidate-bundles')
           out.mkdir()
-          source=out/'HLRD_SAFE_5.42.96_Reviewer_Candidate_r3_Source.zip'
-          complete=out/'HLRD_SAFE_5.42.96_Reviewer_Candidate_r3_Complete.zip'
+          source=out/'HLRD_SAFE_5.42.96_Reviewer_Candidate_r4_Source.zip'
+          complete=out/'HLRD_SAFE_5.42.96_Reviewer_Candidate_r4_Complete.zip'
           subprocess.run(['git','archive','--format=zip','--prefix=HLRD-SAFE-5.42.96/','--output='+str(source),'HEAD'],check=True)
           evidence=Path('artifacts/published-evidence.zip')
           expected=json.loads(Path('artifacts/asset.json').read_text())
@@ -93,6 +93,6 @@ jobs:
         run: sha256sum -c *.zip.sha256
       - uses: actions/upload-artifact@v4
         with:
-          name: reviewer96-candidate-r3-bundles
+          name: reviewer96-candidate-r4-bundles
           path: candidate-bundles/
           retention-days: 30

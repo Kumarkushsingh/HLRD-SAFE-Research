@@ -267,6 +267,8 @@ def execute(run, ident, decision=None):
     output['active_qualification_binding_sha256'] = ident.get('active_qualification_binding_sha256')
     if result.get('next_action') == 'await_human_repair_feedback': output['feedback_instruction'] = 'Run reviewer.py review for a guidance-only bundle, then reviewer.py feedback --feedback-file PATH --live'
     if result.get('status') == 'AWAITING_RETRY': output['recovery_instruction'] = 'Use reviewer.py recover --run-dir RUN --live; previous attempt evidence will be preserved'
+    if result.get('next_action') in ('await_hitl_review', 'await_human_repair_feedback'):
+        output['questionnaire_command'] = 'python reviewer.py decide --run-dir "' + str(run) + '" --open'
     if result.get('next_action') == 'await_hitl_review': output['review_command'] = 'python reviewer.py review --run-dir "' + str(run) + '"'
     return output
 
@@ -331,6 +333,9 @@ def resume(a):
     state = current_state(run)
     result = read(run / 'run_result.json')
     if result.get('status') in ('PASS', 'FAIL') or state.get('next_action') != 'await_hitl_review': raise ValueError('Only an active human-review pause may resume; terminal attempts remain preserved')
+    if a.decision_file is None:
+        from .questionnaire import saved_input
+        a.decision_file = saved_input(run, 'decision')
     d = read(a.decision_file)
     if d.get('formulation_id') != run.name: raise ValueError('Decision belongs to another formulation/run')
     if d.get('expert_decision') not in ('APPROVED', 'NEEDS_REVISION', 'REJECTED'): raise ValueError('A genuine decision is required')
@@ -385,11 +390,14 @@ def main(argv=None):
     sub.add_parser('fetch-evidence')
     sub.add_parser('offline')
     sub.add_parser('assurance')
+    decide_p = sub.add_parser('decide', help='Interactive human review; finds the dossier and saves JSON automatically')
+    decide_p.add_argument('--run-dir', type=Path)
+    decide_p.add_argument('--open', action='store_true')
     for name in ('feedback', 'recover'):
         extra = sub.add_parser(name)
         extra.add_argument('--run-dir', type=Path, required=True)
         extra.add_argument('--live', action='store_true')
-        if name == 'feedback': extra.add_argument('--feedback-file', type=Path, required=True)
+        if name == 'feedback': extra.add_argument('--feedback-file', type=Path)
         else: extra.add_argument('--use-current-qualification', action='store_true')
     setup_p = sub.add_parser('setup'); setup_p.add_argument('--system', choices=SYSTEMS, required=True); setup_p.add_argument('--offline', action='store_true')
     start_p = sub.add_parser('run'); start_p.add_argument('--system', choices=SYSTEMS, required=True)
@@ -399,7 +407,7 @@ def main(argv=None):
     for name in ('review', 'resume', 'status'):
         s = sub.add_parser(name); s.add_argument('--run-dir', type=Path, required=True)
         if name == 'review': s.add_argument('--open', action='store_true')
-        if name == 'resume': s.add_argument('--decision-file', type=Path, required=True); s.add_argument('--live', action='store_true')
+        if name == 'resume': s.add_argument('--decision-file', type=Path); s.add_argument('--live', action='store_true')
     a = p.parse_args(argv)
     try:
         if a.action == 'offline':
@@ -408,6 +416,9 @@ def main(argv=None):
         elif a.action == 'fetch-evidence': result = fetch_evidence()
         elif a.action == 'setup': result = setup(a)
         elif a.action == 'run': result = start(a)
+        elif a.action == 'decide':
+            from .questionnaire import questionnaire
+            result = questionnaire(a)
         elif a.action == 'review': result = review(a)
         elif a.action == 'resume': result = resume(a)
         elif a.action == 'assurance': result = assurance(a)
