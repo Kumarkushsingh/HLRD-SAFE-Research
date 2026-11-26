@@ -148,8 +148,10 @@ class RouteArcCopyTests(unittest.TestCase):
                       'print(json.dumps(check(Path(sys.argv[1]).read_text())))')
                 env=dict(os.environ,PYTHONPATH=str(root/'src'))
                 def replay():
-                    return __import__('json').loads(subprocess.run([sys.executable,'-c',code,str(fixture)],
-                         env=env,check=True,capture_output=True,text=True).stdout)
+                    result=subprocess.run([sys.executable,'-c',code,str(fixture)],
+                         env=env,capture_output=True,text=True)
+                    self.assertEqual(result.returncode,0,result.stderr)
+                    return __import__('json').loads(result.stdout)
                 self.assertEqual(replay()['status'],'FAIL')
                 records,added=apply(root,system)
                 self.assertTrue(records);self.assertEqual(len(added),1)

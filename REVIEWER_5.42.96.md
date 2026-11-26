@@ -301,3 +301,9 @@ For an existing r4 folder, extract the small r5 update elsewhere and run its
 `INSTALL_GROUNDED_COPY_54296.py --target /path/to/existing/release`. It updates
 only four integration-interface files and retains backups. Run setup for each
 corrected system afterward; do not delete the existing outputs folder.
+
+To run the evidence-backed checker tests locally, first install the small
+development dependency set with
+`python -m pip install -r release/5.42.96/reviewer-test-requirements.txt`.
+These tests need Pydantic to import the retained engines; offline published
+summary reproduction remains dependency-free.
