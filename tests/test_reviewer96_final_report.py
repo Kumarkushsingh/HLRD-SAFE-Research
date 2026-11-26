@@ -141,3 +141,13 @@ class FinalReportTests(unittest.TestCase):
         self.assertIn('1.0000', text)
         self.assertTrue((out / 'attempt_summary.csv').is_file())
         self.assertTrue((out / 'solver_details.csv').is_file())
+
+    def test_pdf_compiler_uses_three_passes_for_contents_pagination(self):
+        out = self.work / 'pdf'; out.mkdir()
+        (out / 'FINAL_RUN_REPORT.pdf').write_bytes(b'%PDF-test-fixture')
+        import subprocess
+        completed = subprocess.CompletedProcess([], 0, stdout='compiled', stderr='')
+        with patch.object(f.subprocess, 'run', return_value=completed) as compiler:
+            result = f.compile_pdf(out, 'local')
+        self.assertEqual(result['status'], 'COMPILED')
+        self.assertEqual(compiler.call_count, 3)

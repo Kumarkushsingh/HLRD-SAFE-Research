@@ -11,7 +11,7 @@ import subprocess
 import uuid
 from . import launcher as l
 
-VERSION = 'final_run_report_r8'
+VERSION = 'final_run_report_r8_1'
 SECRET_KEYS = {'api_key', 'openai_api_key', 'authorization', 'password', 'wlssecret', 'wlsaccessid', 'access_token', 'provider_api_key'}
 
 
@@ -631,7 +631,9 @@ def compile_pdf(output, mode):
     elif mode != 'local':
         raise ValueError('Unknown PDF engine')
     logs = []
-    for _ in range(2):
+    # The first pass can grow the contents to several pages; a third pass
+    # stabilizes the displayed page references after that pagination change.
+    for _ in range(3):
         proc = subprocess.run(args, cwd=output, env=env, capture_output=True, text=True, timeout=180)
         logs.append(proc.stdout + proc.stderr)
         if proc.returncode: break

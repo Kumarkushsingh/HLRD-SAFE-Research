@@ -1,4 +1,4 @@
-"""Install focused report and evidence-retention refinements into r6/r7 without reruns."""
+"""Install focused report and evidence-retention refinements into r6/r7/r8 without reruns."""
 import argparse
 import datetime as dt
 import hashlib
@@ -10,9 +10,9 @@ import uuid
 
 FILES = {
     'reviewer96/launcher.py': ('5a18380920609809a25de051419b2244490e1c34', 'f3f6905fd8367845e7f94df0508a89eb62d215fd'),
-    'reviewer96/final_report.py': ('532fa33b1cc9c8d66dbb55b776b2c2ee7205ed28',),
-    'reviewer96/qualification_export.py': ('42264731c35dc81bcab695510e32213affa734ec',),
-    'docs/FINAL_RUN_REPORT.md': ('3c8c6c3500d472864a16dcfd0d6065bcb312a512',),
+    'reviewer96/final_report.py': ('532fa33b1cc9c8d66dbb55b776b2c2ee7205ed28', '38f5b71ad24eed5094d5a24919fb934d3aa71ba7'),
+    'reviewer96/qualification_export.py': ('42264731c35dc81bcab695510e32213affa734ec', '53c691c91e88adb4e0c5960ec6c7b09c2fea7326'),
+    'docs/FINAL_RUN_REPORT.md': ('3c8c6c3500d472864a16dcfd0d6065bcb312a512', '7165bd7c09621d04c062d2542e66835a959e1e18'),
 }
 
 
@@ -24,7 +24,7 @@ def blob(data):
 def install(source, target):
     source=Path(source).resolve();target=Path(target).expanduser().resolve()
     if not (target/'reviewer.py').is_file() or not (target/'reviewer96/qualification_export.py').is_file():
-        raise ValueError('Target must be the existing r6 or r7 release folder containing reviewer.py')
+        raise ValueError('Target must be the existing r6, r7 or r8 release folder containing reviewer.py')
     if source==target:
         return {'status':'ALREADY_IN_SOURCE','directory':str(target),
                 'next':'Use reviewer.py report --run-dir RUN_DIRECTORY --open.'}
@@ -60,7 +60,7 @@ def install(source, target):
             if prior.exists():shutil.copyfile(prior,dst)
             else:dst.unlink(missing_ok=True)
         raise
-    receipt={'status':'INSTALLED','revision':'final_run_report_r8','directory':str(target),
+    receipt={'status':'INSTALLED','revision':'final_run_report_r8_1','directory':str(target),
              'backup':str(backup),'historical_results_modified':False,'previous_engines_modified':False,'candidate_sources_regenerated':False,
              'provider_calls':0,'solver_runs':0,'next':'Run python3.12 reviewer.py report --run-dir RUN_DIRECTORY --open. No setup rerun is needed.'}
     (backup/'INSTALL_RECORD.json').write_text(json.dumps(receipt,indent=2))

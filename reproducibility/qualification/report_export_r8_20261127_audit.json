@@ -1,0 +1,336 @@
+{
+  "status": "PASS",
+  "scope": "Artifact inspection of r8 report and expanded qualification export. No new provider call, generated-code execution, solver run or promotion of rejected candidates.",
+  "archive_sha256": "62a80e99187b3b4fd648782d3a55614c4bcba19e040bd404dfd723d0b03841d1",
+  "indexed_files": 360,
+  "run_records": 8,
+  "inventory_integrity": "PASS",
+  "previous_291_files_unchanged": true,
+  "candidate_source_inventories": [
+    {
+      "run_id": "reviewer96_m0_20261126T093551Z_a929d62dcc",
+      "available_source_files": 0,
+      "missing_referenced_sources": [],
+      "referenced_source_count": 0,
+      "inventory_bindings": "PASS"
+    },
+    {
+      "run_id": "reviewer96_m1_20261126T075359Z_1603aa454a",
+      "available_source_files": 4,
+      "missing_referenced_sources": [],
+      "referenced_source_count": 1,
+      "inventory_bindings": "PASS"
+    },
+    {
+      "run_id": "reviewer96_m1_20261126T084708Z_a50a0e83c6",
+      "available_source_files": 4,
+      "missing_referenced_sources": [],
+      "referenced_source_count": 2,
+      "inventory_bindings": "PASS"
+    },
+    {
+      "run_id": "reviewer96_m2_20261126T073116Z_d84c6390dc",
+      "available_source_files": 6,
+      "missing_referenced_sources": [],
+      "referenced_source_count": 4,
+      "inventory_bindings": "PASS"
+    },
+    {
+      "run_id": "reviewer96_m2_20261126T085851Z_338192592d",
+      "available_source_files": 6,
+      "missing_referenced_sources": [],
+      "referenced_source_count": 4,
+      "inventory_bindings": "PASS"
+    },
+    {
+      "run_id": "reviewer96_m2_20261126T161247Z_2c37a8e909",
+      "available_source_files": 8,
+      "missing_referenced_sources": [],
+      "referenced_source_count": 6,
+      "inventory_bindings": "PASS"
+    },
+    {
+      "run_id": "reviewer96_m2_20261126T170330Z_eb9d7c9388",
+      "available_source_files": 6,
+      "missing_referenced_sources": [],
+      "referenced_source_count": 4,
+      "inventory_bindings": "PASS"
+    },
+    {
+      "run_id": "reviewer96_m2_20261126T181400Z_ff7aa24016",
+      "available_source_files": 10,
+      "missing_referenced_sources": [],
+      "referenced_source_count": 8,
+      "inventory_bindings": "PASS"
+    }
+  ],
+  "previously_missing_six_sources": [
+    {
+      "attempt": 1,
+      "kind": "candidate",
+      "path": "artifacts/codegen/code_repair_1_candidate_generated_solver.py",
+      "sha256": "d949eed67415367e4610c7741426ca8e89fdaa608c98b8e6b570fe9d544f63b9",
+      "map_sha256": "5d272b02b9d713b50056550fe8c9d8e1df7846bafef2aec147f41441bd3ea383",
+      "recorded_outcome": "REJECTED_INEFFECTIVE",
+      "identity_binding": "PASS"
+    },
+    {
+      "attempt": 1,
+      "kind": "materialized",
+      "path": "artifacts/codegen/code_repair_1_materialized_generated_solver.py",
+      "sha256": "d949eed67415367e4610c7741426ca8e89fdaa608c98b8e6b570fe9d544f63b9",
+      "map_sha256": "ddfa833473782a3ad086a7fd5998f21df1d62f2371a944177c7ef7f46a2dae51",
+      "recorded_outcome": "REJECTED_INEFFECTIVE",
+      "identity_binding": "PASS"
+    },
+    {
+      "attempt": 2,
+      "kind": "candidate",
+      "path": "artifacts/codegen/code_repair_2_candidate_generated_solver.py",
+      "sha256": "984ca1a3f38b3b6d712029f3d70d928618a14a449a15fb739137f1ded8449e7f",
+      "map_sha256": "cea5d18121d3022b6ea4aaa836f66a2841cbd7d9ab15202ae3fd042dbc6494ac",
+      "recorded_outcome": "REJECTED_NO_PROGRESS",
+      "identity_binding": "PASS"
+    },
+    {
+      "attempt": 2,
+      "kind": "materialized",
+      "path": "artifacts/codegen/code_repair_2_materialized_generated_solver.py",
+      "sha256": "984ca1a3f38b3b6d712029f3d70d928618a14a449a15fb739137f1ded8449e7f",
+      "map_sha256": "68917b1c5fed73c80a4588462b27f2ff11af43e8eafeab2956624c413f2ea11c",
+      "recorded_outcome": "REJECTED_NO_PROGRESS",
+      "identity_binding": "PASS"
+    },
+    {
+      "attempt": 3,
+      "kind": "candidate",
+      "path": "artifacts/codegen/code_repair_3_candidate_generated_solver.py",
+      "sha256": "f67047d48d525c724f8e172307c5c041e97f1ee22745a20520a31e5359be84b9",
+      "map_sha256": "e6484e6dee8998dfdda9e07db1eb0a16e71b257d04ebc3f892fd72270f973211",
+      "recorded_outcome": "ACCEPTED",
+      "identity_binding": "PASS"
+    },
+    {
+      "attempt": 3,
+      "kind": "materialized",
+      "path": "artifacts/codegen/code_repair_3_materialized_generated_solver.py",
+      "sha256": "f67047d48d525c724f8e172307c5c041e97f1ee22745a20520a31e5359be84b9",
+      "map_sha256": "b551a007ca3147cf7177aff888224fd6316369f9fcb37f7a0e8010ee5cf6553b",
+      "recorded_outcome": "ACCEPTED",
+      "identity_binding": "PASS"
+    }
+  ],
+  "six_sources_and_maps_match_recorded_identities": "PASS",
+  "source_regenerated_recorded": false,
+  "existing_primal_payloads": [
+    {
+      "run_id": "reviewer96_m1_20261126T084708Z_a50a0e83c6",
+      "container_result_sha256": "1a203598ed0f3f07ba4f3ff9e5a055de7a4847aa3f6d711a3a705a39a856f303",
+      "recorded_binding": "PASS"
+    },
+    {
+      "run_id": "reviewer96_m2_20261126T073116Z_d84c6390dc",
+      "container_result_sha256": "a051a75c65079f2af7d31d711c2e874f59bb66dbb986bfdcf4976b53db2697ef",
+      "recorded_binding": "PASS"
+    },
+    {
+      "run_id": "reviewer96_m2_20261126T085851Z_338192592d",
+      "container_result_sha256": "0a26dfcd5aa3c35f3cc6a2336e1bbbbac56048d52eaef3af3c596acf17c1c83c",
+      "recorded_binding": "PASS"
+    },
+    {
+      "run_id": "reviewer96_m2_20261126T161247Z_2c37a8e909",
+      "container_result_sha256": "06422a53f95804ea4dcbc617512cc72ae05905266f05441584b7351c1577b024",
+      "recorded_binding": "PASS"
+    },
+    {
+      "run_id": "reviewer96_m2_20261126T170330Z_eb9d7c9388",
+      "container_result_sha256": "8bf0b87d2683fa67e14e9b05b45e40ef79f9b237ea0359d9b6e5c528be8a3e04",
+      "recorded_binding": "PASS"
+    },
+    {
+      "run_id": "reviewer96_m2_20261126T181400Z_ff7aa24016",
+      "container_result_sha256": "9baca6ae7fe657961bf9da5e77994bb9a17d49ecfeec68e571a434d89e31aef3",
+      "recorded_binding": "PASS"
+    }
+  ],
+  "report_pdf_sha256": "8cfe2bc7a415b5c7b3ac26421291c9fbd383e7e355ec306a0e212826d68193f6",
+  "report_pdf_pages": 199,
+  "report_runtime_units_and_gap_percentages": "PASS",
+  "front_attempt_summary_present": true,
+  "candidate_hashes_present_in_pdf": true,
+  "recovered_run_cost_reconciliation": {
+    "status": "PASS",
+    "checks": [
+      {
+        "check": "total = access + inter-hub",
+        "status": "PASS",
+        "recorded": 12648.613396837904,
+        "recomputed": 12648.613396837904
+      },
+      {
+        "check": "access_route_selection_cost",
+        "status": "PASS",
+        "recorded": 5699.045891868608,
+        "recomputed": 5699.045891868608
+      },
+      {
+        "check": "hub_route_vehicle_cost",
+        "status": "PASS",
+        "recorded": 6949.567504969295,
+        "recomputed": 6949.567504969295
+      }
+    ]
+  },
+  "costs": {
+    "recorded_total": 12648.613396837904,
+    "recomputed_total": 12648.613396837904,
+    "access": 5699.045891868608,
+    "inter_hub": 6949.567504969295,
+    "vehicle_types": {
+      "freight_train": 4532.568287956453,
+      "truck": 2416.9992170128426
+    },
+    "truck": 2416.9992170128426,
+    "trailer": 0,
+    "rail": 4532.568287956453,
+    "other": 0
+  },
+  "selected_hubs": [
+    {
+      "id": "1",
+      "name": "Mumbai"
+    },
+    {
+      "id": "6",
+      "name": "Amravati"
+    },
+    {
+      "id": "10",
+      "name": "Jalgaon"
+    }
+  ],
+  "assignments": [
+    {
+      "node": "1",
+      "city": "Mumbai",
+      "hub": "1",
+      "hub_city": "Mumbai",
+      "status": "DERIVED_FROM_SELECTED_ROUTES",
+      "candidate_hubs": [
+        "1"
+      ]
+    },
+    {
+      "node": "2",
+      "city": "Pune",
+      "hub": "1",
+      "hub_city": "Mumbai",
+      "status": "DERIVED_FROM_SELECTED_ROUTES",
+      "candidate_hubs": [
+        "1"
+      ]
+    },
+    {
+      "node": "3",
+      "city": "Nagpur",
+      "hub": "6",
+      "hub_city": "Amravati",
+      "status": "DERIVED_FROM_SELECTED_ROUTES",
+      "candidate_hubs": [
+        "6"
+      ]
+    },
+    {
+      "node": "4",
+      "city": "Nashik",
+      "hub": "1",
+      "hub_city": "Mumbai",
+      "status": "DERIVED_FROM_SELECTED_ROUTES",
+      "candidate_hubs": [
+        "1"
+      ]
+    },
+    {
+      "node": "5",
+      "city": "Aurangabad",
+      "hub": "6",
+      "hub_city": "Amravati",
+      "status": "DERIVED_FROM_SELECTED_ROUTES",
+      "candidate_hubs": [
+        "6"
+      ]
+    },
+    {
+      "node": "6",
+      "city": "Amravati",
+      "hub": "6",
+      "hub_city": "Amravati",
+      "status": "DERIVED_FROM_SELECTED_ROUTES",
+      "candidate_hubs": [
+        "6"
+      ]
+    },
+    {
+      "node": "7",
+      "city": "Kolhapur",
+      "hub": "1",
+      "hub_city": "Mumbai",
+      "status": "DERIVED_FROM_SELECTED_ROUTES",
+      "candidate_hubs": [
+        "1"
+      ]
+    },
+    {
+      "node": "8",
+      "city": "Solapur",
+      "hub": "1",
+      "hub_city": "Mumbai",
+      "status": "DERIVED_FROM_SELECTED_ROUTES",
+      "candidate_hubs": [
+        "1"
+      ]
+    },
+    {
+      "node": "9",
+      "city": "Akola",
+      "hub": "6",
+      "hub_city": "Amravati",
+      "status": "DERIVED_FROM_SELECTED_ROUTES",
+      "candidate_hubs": [
+        "6"
+      ]
+    },
+    {
+      "node": "10",
+      "city": "Jalgaon",
+      "hub": "10",
+      "hub_city": "Jalgaon",
+      "status": "DERIVED_FROM_SELECTED_ROUTES",
+      "candidate_hubs": [
+        "10"
+      ]
+    }
+  ],
+  "provider_calls_during_audit": 0,
+  "solver_runs_during_audit": 0,
+  "published_results_modified": false,
+  "limitations": [
+    "The source/map checks verify recorded SHA-256 bindings; rejected candidates were not executed or newly accepted.",
+    "Existing accepted-run solution payloads and previous exported state/results remain byte-identical; this audit does not rerun the solver or repeat all earlier residual checks.",
+    "The report PDF hash matches the supplied compilation output; the report manifest and CSV/JSON output directory were not uploaded, so their individual output hashes are not independently verified here.",
+    "Zero missing referenced source files applies to these eight exported runs, not to arbitrary future runs or files never referenced by retained evidence."
+  ],
+  "pdf_navigation_followup": {
+    "uploaded_pdf_first_section_contents_reference": 2,
+    "uploaded_pdf_first_section_actual_page": 4,
+    "generator_revision": "final_run_report_r8_1",
+    "compile_passes": 3,
+    "regenerated_report_first_section_contents_reference": 3,
+    "regenerated_report_first_section_actual_page": 3,
+    "regenerated_report_pdf_sha256": "5045567f767fed6d08ad8308a9b1cbf97bf705f7999e0043fc2123df15f8fae6",
+    "regenerated_report_page_count": 186,
+    "navigation_check": "PASS",
+    "uploaded_pdf_unchanged": true
+  }
+}

@@ -143,5 +143,19 @@
     "review_and_completion_use_replacement_qualification": true,
     "saved_primal_residual_replay": "PASS",
     "included_in_published_results": false
+  },
+  "reporting_export_qualification": {
+    "status": "PASS",
+    "revision": "final_run_report_r8",
+    "audit_report": "reproducibility/qualification/report_export_r8_20261127_audit.json",
+    "archive_sha256": "62a80e99187b3b4fd648782d3a55614c4bcba19e040bd404dfd723d0b03841d1",
+    "indexed_files": 360,
+    "retained_source_files": 44,
+    "run_records": 8,
+    "missing_referenced_source_files": 0,
+    "previously_missing_six_sources_and_maps": "MATCH_RECORDED_IDENTITIES",
+    "pdf_sha256": "8cfe2bc7a415b5c7b3ac26421291c9fbd383e7e355ec306a0e212826d68193f6",
+    "included_in_published_results": false,
+    "pdf_navigation_followup": "Generator r8.1 uses three passes; original uploaded PDF preserved."
   }
 }

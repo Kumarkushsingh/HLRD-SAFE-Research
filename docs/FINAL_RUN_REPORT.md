@@ -101,3 +101,21 @@ no run is reclassified, and earlier exports are not rewritten. If original
 candidate files still exist locally, export them again after this update. If
 they are absent, the missing status remains explicit; do not rerun an experiment
 to fill historical evidence gaps.
+
+## Verified expanded export and PDF page references - r8.1
+
+The inspected r8 export (SHA-256
+62a80e99187b3b4fd648782d3a55614c4bcba19e040bd404dfd723d0b03841d1)
+contains 360 indexed files and 44 retained source files across eight runs, with
+zero missing referenced sources. The six candidate/materialized files omitted
+by the earlier exporter and their associated maps match the pre-existing repair
+identities. Existing result/state/context files remain unchanged. This verifies
+retention and hash bindings; rejected candidates are not newly accepted or run.
+See reproducibility/qualification/report_export_r8_20261127_audit.json.
+
+PDF compilation now uses three passes. A contents section can grow after the
+first pass; the extra pass stabilizes its displayed page numbers. The supplied
+r8 PDF is preserved unchanged; the fix applies to newly generated reports.
+The installer accepts existing r6/r7/r8 source versions and retains backups.
+Only reporting needs regenerating; no experiment or qualification rerun is
+required, and the now-complete evidence need not be exported again for this fix.
