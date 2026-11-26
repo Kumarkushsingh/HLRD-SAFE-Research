@@ -1,6 +1,6 @@
 {
   "status": "PARTIAL_LIVE_QUALIFICATION",
-  "evidence_basis": "Uploaded local qualification export independently inspected: file hashes, run/spec and qualification/source-manifest bindings, accepted code/map hashes, compiled reviews and questionnaire receipts verified. Both M2 saved primals replayed; successful M1 primal absent from export.",
+  "evidence_basis": "Uploaded local qualification export and supplemental M1 primal archive independently inspected: file hashes, run/spec and qualification/source-manifest bindings, accepted code/map hashes, compiled reviews and questionnaire receipts verified. Successful M1 and both M2 saved primals passed numerical residual replay.",
   "reported_platform": "macOS with Docker and named host Gurobi licence",
   "records": [
     {
@@ -23,7 +23,8 @@
       "qualification_sha256": "4526aa86fcbf511cb407c8d80ed49aabaef4a9a2ba4d229b9afdc1c99032cc18",
       "included_in_published_results": false,
       "artifact_verification": "ARCHIVE_INTEGRITY_AND_RECORDED_OUTCOMES_VERIFIED",
-      "saved_primal_residual_replay": "UNAVAILABLE"
+      "saved_primal_residual_replay": "PASS",
+      "primal_audit_report": "reproducibility/qualification/m1_primal_20261126_audit.json"
     },
     {
       "system": "M2",
@@ -77,12 +78,12 @@
     },
     {
       "system": "M1",
-      "result": "Successful run; recorded validated-feasible PASS",
-      "limitation": "Existing primal payload is absent from the export; independent numerical residual replay remains unavailable."
+      "result": "Successful run; validated-feasible PASS with independent saved-primal numerical residual replay"
     },
     {
       "system": "M2",
       "result": "Successful runs; saved solutions passed independent numerical residual replay"
     }
-  ]
+  ],
+  "supplemental_m1_archive_sha256": "458d7ac98b2d329eb96e0797a57266e8dabc7866f5678cace88b6407fd76fbb2"
 }

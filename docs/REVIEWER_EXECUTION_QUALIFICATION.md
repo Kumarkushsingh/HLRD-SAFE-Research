@@ -147,7 +147,7 @@ M1 and M2:
 | System | Qualification result |
 | --- | --- |
 | M0 | Formulation rejected; solver not run |
-| M1 | Successful run; recorded validated-feasible PASS |
+| M1 | Successful run; saved solution passed independent numerical residual replay |
 | M2 | Successful runs; saved solutions passed independent numerical residual replay |
 
 The five-run audit retains earlier attempts and checker-version provenance.
@@ -161,8 +161,16 @@ matching saved decisions. Their saved numerical solutions pass all 13 residual
 families at tolerance 1e-5 (maximum residual about 3.55e-15), using the retained,
 source-manifest-bound validator and decoded solver transport context. No
 candidate execution or optimization is performed during this audit.
-M1 records code-validation PASS, OPTIMAL and solution-validation PASS, but its
-primal payload is absent, so its residuals were not replayed.
+The original export omitted M1's primal payload. The separately supplied
+`M1_PRIMAL_EVIDENCE.zip` restores that existing evidence without rerunning M1.
+Its SHA-256 is `458d7ac98b2d329eb96e0797a57266e8dabc7866f5678cace88b6407fd76fbb2`.
+The supplemental result file is byte-identical to the original inspected result,
+and the container payload matches that result's recorded hash. Its saved solution
+passes all 13 residual families at tolerance 1e-5, with maximum residual about
+3.55e-15. The validator bytes match the M1 qualified source manifest.
+See `reproducibility/qualification/m1_primal_20261126_audit.json` for the
+case-level bindings and residual report. The earlier five-run audit remains an
+accurate record of what the original export alone contained.
 
 See `reproducibility/qualification/local_export_20261126_audit.json` and the
 companion audit script. The script requires the exact export and trusted

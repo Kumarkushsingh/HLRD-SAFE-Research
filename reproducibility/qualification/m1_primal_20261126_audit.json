@@ -1,0 +1,155 @@
+{
+  "scope": "Independent saved-primal residual replay; no candidate execution, provider call or optimization.",
+  "archive_sha256": "458d7ac98b2d329eb96e0797a57266e8dabc7866f5678cace88b6407fd76fbb2",
+  "run_id": "reviewer96_m1_20261126T084708Z_a50a0e83c6",
+  "system": "M1",
+  "archive_integrity": "PASS",
+  "original_run_result_binding": "PASS",
+  "recorded_container_result_binding": "PASS",
+  "qualified_validator_binding": "PASS",
+  "qualification_sha256": "4526aa86fcbf511cb407c8d80ed49aabaef4a9a2ba4d229b9afdc1c99032cc18",
+  "validator_sha256": "49aec47c7aa94970af467a5f02c03a094526406678de2f16ec9d5be045f5501c",
+  "files": {
+    "run_result.json": "c77618dc9d138220620c1aa8b920ef2d73fe8ee5796cb5b6063ba237c7794021",
+    "container_result.json": "1a203598ed0f3f07ba4f3ff9e5a055de7a4847aa3f6d711a3a705a39a856f303",
+    "solver_context.json": "f0f36e9ea0bf36199240e03bc680bf53991ef2b2e86f0c211efa9cffcf2ba7ca"
+  },
+  "residual_report": {
+    "validator": "compact_hlrd_post_solve_residual_validator",
+    "status": "PASS",
+    "solver_status": "OPTIMAL",
+    "tolerance": 1e-05,
+    "checks": {
+      "node_assignment": {
+        "status": "PASS",
+        "max_residual": 0.0,
+        "violation_count": 0,
+        "violations": [],
+        "details": {
+          "assigned_nodes": 10
+        }
+      },
+      "hub_activation": {
+        "status": "PASS",
+        "max_residual": 0.0,
+        "violation_count": 0,
+        "violations": [],
+        "details": {}
+      },
+      "hub_selection": {
+        "status": "PASS",
+        "max_residual": 0.0,
+        "violation_count": 0,
+        "violations": [],
+        "details": {}
+      },
+      "candidate_hub_eligibility": {
+        "status": "PASS",
+        "max_residual": 0.0,
+        "violation_count": 0,
+        "violations": [],
+        "details": {
+          "candidate_hub_count": 10
+        }
+      },
+      "access_route_consistency": {
+        "status": "PASS",
+        "max_residual": 0.0,
+        "violation_count": 0,
+        "violations": [],
+        "details": {
+          "selected_access_routes": 6
+        }
+      },
+      "flow_entry": {
+        "status": "PASS",
+        "max_residual": 0.0,
+        "violation_count": 0,
+        "violations": [],
+        "details": {
+          "demand_pairs": 90
+        }
+      },
+      "flow_exit": {
+        "status": "PASS",
+        "max_residual": 0.0,
+        "violation_count": 0,
+        "violations": [],
+        "details": {
+          "demand_pairs": 90
+        }
+      },
+      "hub_route_flow_assignment": {
+        "status": "PASS",
+        "max_residual": 3.552713678800501e-15,
+        "violation_count": 0,
+        "violations": [],
+        "details": {}
+      },
+      "arc_wise_route_capacity": {
+        "status": "PASS",
+        "max_residual": 0.0,
+        "violation_count": 0,
+        "violations": [],
+        "details": {
+          "arcs_checked": 488
+        }
+      },
+      "failed_hub_exclusion": {
+        "status": "PASS",
+        "max_residual": 0.0,
+        "violation_count": 0,
+        "violations": [],
+        "details": {
+          "failed_hubs": []
+        }
+      },
+      "blocked_arc_exclusion": {
+        "status": "PASS",
+        "max_residual": 0.0,
+        "violation_count": 0,
+        "violations": [],
+        "details": {
+          "blocked_arcs": []
+        }
+      },
+      "vehicle_compatibility": {
+        "status": "PASS",
+        "max_residual": 0.0,
+        "violation_count": 0,
+        "violations": [],
+        "details": {
+          "positive_vehicle_assignments": 6
+        }
+      },
+      "hub_route_realizability": {
+        "status": "PASS",
+        "max_residual": 0.0,
+        "violation_count": 0,
+        "violations": [],
+        "details": {
+          "positive_vehicle_assignments": 6
+        }
+      }
+    },
+    "failed_checks": [],
+    "aggregate": {
+      "total_constraint_families": 13,
+      "failed_constraint_families": 0,
+      "total_violations": 0,
+      "max_residual": 3.552713678800501e-15,
+      "constraint_violation_rate_percent": 0.0
+    },
+    "summary": "All recomputed Compact HLRD residual checks passed."
+  },
+  "recorded_solver_status": "OPTIMAL",
+  "objective_value": 12648.613396837904,
+  "model_sha256": "ad073a684b2e07e4408adf664904fae1e434ec1f12eb0c102d6ddbe0a4997942",
+  "included_in_published_results": false,
+  "provider_calls": 0,
+  "solver_runs": 0,
+  "limitations": [
+    "Residual replay verifies the saved numerical solution; it does not independently certify global optimality or every model-fidelity claim.",
+    "The original local export remains byte-identical; this supplemental archive supplies its previously missing M1 primal payload."
+  ]
+}
