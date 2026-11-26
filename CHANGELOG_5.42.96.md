@@ -32,3 +32,16 @@
 - Clarify targeted repair guidance and require new setup qualification.
 - Replay the unchanged failed repair-3 fixture against archived and corrected
   M1/M2 checkers. The recorded failed attempt is not retroactively promoted.
+
+
+## r6 — separated review, compatibility coverage and qualification export
+
+- Make review/read/decide/resume separate by default; opening or freshly
+  compiling a dossier returns before questionnaire entry.
+- Replay all 105 retained accepted programs against the bundled pre-r5 and
+  corrected grounding check: 51 M1 and 54 M2 pass both, with no regression.
+  This is a focused static-gate comparison, not a solver or full-gate replay.
+- Add a credential-excluding, allowlisted export of fresh local qualification
+  evidence, including failures and review bindings.
+- Record transcript-reported outcomes with artifact verification pending, and
+  document remaining genuine revision and controlled recovery qualification.

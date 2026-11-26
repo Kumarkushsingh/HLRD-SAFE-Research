@@ -1,0 +1,138 @@
+# Reviewer execution qualification
+
+Published campaign results, offline compatibility checks and new live examples
+are three separate evidence sets. None is pooled into the paper's accuracy
+counts. PR #1 remains draft until the execution matrix and freeze are complete.
+
+## Default human-review sequence
+
+```sh
+python3.12 reviewer.py review --run-dir "$M2_RUN" --open
+```
+
+Read the compiled PDF fully. The command returns without asking for a decision.
+When ready, start the questionnaire in a separate command:
+
+```sh
+python3.12 reviewer.py decide --run-dir "$M2_RUN"
+```
+
+Review the decision preview, attest and type SAVE. No engine call is made.
+Only afterward, explicitly resume paid execution:
+
+```sh
+python3.12 reviewer.py resume --run-dir "$M2_RUN" --live
+```
+
+`decide --open` now only opens the dossier and returns DOSSIER_READY. If decide
+has to prepare a new dossier, it also returns before asking questions. Repeat
+decide without --open after reading. Completed runs stay read-only.
+
+## Offline corrected-checker compatibility
+
+```sh
+python3.12 reviewer.py compatibility
+```
+
+This needs the evidence asset and Pydantic, either in the prepared reviewer venv
+or installed from release/5.42.96/reviewer-test-requirements.txt. It needs no API
+key, Docker or solver licence. It reads all 51 accepted final M1 and 54 M2
+programs by their recorded code hashes. The comparison uses the bundled pre-r5
+M1 original/S4 and M2 engines, then their explicit corrected overlays. It checks
+only scenario_grounding_override_check. It does not execute generated Python,
+re-solve models, re-certify every historical gate or change any result.
+
+The committed case-level report is
+reproducibility/qualification/r5_grounding_compatibility.json. All 105 programs
+pass both versions of this check. Unsupported or failed cases would remain
+visible as baseline disagreement, regression or error, never as silent skips.
+The separate failed fresh repair-3 fixture demonstrates the newly recognized
+read-only copy. Negative tests cover mutation, filtering, shared-value changes,
+shadowing, escape and identity observation. Compatibility on these cases is not
+a universal correctness claim.
+
+## Preserve new live evidence
+
+From the installed r5 or later folder, run:
+
+```sh
+python3.12 reviewer.py export-qualification
+```
+
+The command reads completed fresh reviewer runs, including failures, and creates
+an indexed ZIP under outputs/reviewer96/qualification_exports. It retains
+result/spec/source identities, available qualification reports, validation
+reports, available numerical/context payloads, generated-code artifacts and review bindings/decisions. Selected files
+are hashed; original files are not changed. Credentials, licence files,
+environment files, invocation logs and standalone raw provider payload files are excluded.
+Credential-bearing JSON fields cause export to stop rather than upload them.
+The command never uploads anything or starts a provider/solver call. Review the
+ZIP and provide it for independent evidence inspection. This is not a full
+resume checkpoint archive; failed invocation/provider-usage evidence remains in
+the original local outputs folder.
+
+The local summary records transcript-reported results only until those artifact
+exports are supplied and checked. A terminal PASS is not presented as an
+independent artifact replay.
+
+## Outstanding live qualification
+
+Use dedicated fresh qualification run IDs. Preserve the complete local outputs
+and do not modify saved engine state, erase histories or reset repair budgets.
+
+### Revision and second review
+
+1. Start a fresh M2 qualification case under the recorded provider/settings.
+2. Review its actual dossier. If a genuine correction is needed, select
+   NEEDS_REVISION and give specific multiline feedback. Do not invent a defect
+   in a valid formulation to create a favorable study outcome.
+3. Save, then resume explicitly with --live. The original budget and verifier
+   must govern the revision. The revised candidate must return to a new review
+   with different candidate/state bindings. The previous decision must be stale.
+4. Read the new dossier, record a new genuine decision, and resume separately.
+5. Record the resulting status and numerical validation, including failure.
+
+If a deliberately defective candidate is needed for a controlled route test,
+use a separately identified test fixture and label the result as controlled
+qualification. Do not relabel it as a naturally occurring human correction or
+insert it by editing the state of a genuine run. Existing offline tests cover
+synthetic routing; they do not substitute for this outstanding live sequence.
+
+At await_human_repair_feedback, approval must remain unavailable. Use review to
+read the guidance-only dossier and decide to collect guidance. The printed
+feedback command, rather than approval resume, must consume the bound feedback.
+
+### Infrastructure recovery and requalification
+
+Use a dedicated run with an observed or deliberately controlled, documented
+infrastructure interruption. Retain its original checkpoint and event log.
+An interrupted provider request may have consumed tokens even without a saved
+response; never impute that usage as zero.
+
+```sh
+python3.12 reviewer.py recover --run-dir "$RECOVERY_RUN" --live
+```
+
+Only the documented typed provider retry, genuine checkpoint interruption and
+structured container-export licence-expiry classifications are admitted. Do not
+turn a scientific terminal failure into an infrastructure retry. There is no
+automatic M0/M1 restart adapter.
+
+When a newly qualified worker is required, run setup first, then explicitly:
+
+```sh
+python3.12 reviewer.py recover --run-dir "$RECOVERY_RUN" --use-current-qualification --live
+```
+
+Inspect the preserved prior attempt and the hash-linked active qualification
+history. If recovery subsequently pauses at review, complete review/decide/
+resume and verify that the same new qualification hash remains active. Original
+run identity, previous reports, repair counts and failed-attempt evidence must
+remain retained. Do not clear failure fields manually. This sequence is still
+pending live qualification, even though its offline regression passes.
+
+## Platform scope
+
+The reported live examples were on the user's Mac with Docker and a named host
+Gurobi licence. Windows/macOS/Linux CI covers offline/interface tests. Live
+Windows/Linux and additional CPU architectures are not claimed qualified.

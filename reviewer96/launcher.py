@@ -275,8 +275,8 @@ def execute(run, ident, decision=None):
     if result.get('next_action') == 'await_human_repair_feedback': output['feedback_instruction'] = 'Run reviewer.py review for a guidance-only bundle, then reviewer.py feedback --feedback-file PATH --live'
     if result.get('status') == 'AWAITING_RETRY': output['recovery_instruction'] = 'Use reviewer.py recover --run-dir RUN --live; previous attempt evidence will be preserved'
     if result.get('next_action') in ('await_hitl_review', 'await_human_repair_feedback'):
-        output['questionnaire_command'] = 'python reviewer.py decide --run-dir "' + str(run) + '" --open'
-    if result.get('next_action') == 'await_hitl_review': output['review_command'] = 'python reviewer.py review --run-dir "' + str(run) + '"'
+        output['questionnaire_command'] = 'python reviewer.py decide --run-dir "' + str(run) + '"'
+    if result.get('next_action') == 'await_hitl_review': output['review_command'] = 'python reviewer.py review --run-dir "' + str(run) + '" --open'
     return output
 
 def start(a):
@@ -397,6 +397,8 @@ def main(argv=None):
     sub.add_parser('fetch-evidence')
     sub.add_parser('offline')
     sub.add_parser('assurance')
+    sub.add_parser('compatibility')
+    sub.add_parser('export-qualification')
     decide_p = sub.add_parser('decide', help='Interactive human review; finds the dossier and saves JSON automatically')
     decide_p.add_argument('--run-dir', type=Path)
     decide_p.add_argument('--open', action='store_true')
@@ -428,6 +430,15 @@ def main(argv=None):
             result = questionnaire(a)
         elif a.action == 'review': result = review(a)
         elif a.action == 'resume': result = resume(a)
+        elif a.action == 'compatibility':
+            from .compatibility import replay
+            output = WORK / 'compatibility' / (uuid.uuid4().hex + '.json')
+            report = replay(output)
+            result = {k: v for k, v in report.items() if k != 'records'}
+            result['output'] = str(output)
+        elif a.action == 'export-qualification':
+            from .qualification_export import export
+            result = export()
         elif a.action == 'assurance': result = assurance(a)
         elif a.action in ('feedback', 'recover'):
             from . import continuation

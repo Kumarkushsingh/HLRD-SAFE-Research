@@ -1,0 +1,44 @@
+{
+  "status": "PARTIAL_LIVE_QUALIFICATION",
+  "evidence_basis": "User-supplied terminal outputs in the implementation conversation; raw local artifacts pending export and independent inspection",
+  "reported_platform": "macOS with Docker and named host Gurobi licence",
+  "records": [
+    {
+      "system": "M0",
+      "run_id": "reviewer96_m0_20261126T093551Z_a929d62dcc",
+      "status": "FAIL",
+      "validated_feasible": false,
+      "failure_classification": "invalid_formulation",
+      "qualification_sha256": "0d757d923ffedfe140f8efffbdf7d8bc5b51610e938adaaee9d2529a8c6029e0",
+      "artifact_verification": "PENDING",
+      "included_in_published_results": false
+    },
+    {
+      "system": "M1",
+      "run_id": "reviewer96_m1_20261126T084708Z_a50a0e83c6",
+      "status": "PASS",
+      "validated_feasible": true,
+      "failure_classification": null,
+      "qualification_sha256": "4526aa86fcbf511cb407c8d80ed49aabaef4a9a2ba4d229b9afdc1c99032cc18",
+      "artifact_verification": "PENDING",
+      "included_in_published_results": false
+    },
+    {
+      "system": "M2",
+      "run_id": "reviewer96_m2_20261126T085851Z_338192592d",
+      "status": "PASS",
+      "validated_feasible": true,
+      "failure_classification": null,
+      "qualification_sha256": "c7d90e0f5480cbaa9442fcc077b76de5043a610bd57b49a3fe4d1807e6e841df",
+      "artifact_verification": "PENDING",
+      "included_in_published_results": false
+    }
+  ],
+  "remaining": [
+    "M2 live revision to second review",
+    "M2 live infrastructure recovery and qualification continuation",
+    "additional live operating-system/architecture configurations",
+    "final submission freeze"
+  ],
+  "published_results_modified": false
+}

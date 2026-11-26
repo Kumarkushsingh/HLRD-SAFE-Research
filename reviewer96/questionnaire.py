@@ -191,6 +191,7 @@ def questionnaire(a):
             raise ValueError('Run is not at a human decision or guidance pause')
         kind = 'decision' if action == 'await_hitl_review' else 'feedback'
         view = find_view(run, kind)
+        prepared_now = view is None
         if view is None:
             print('Preparing the current dossier automatically. No provider call is made.')
             l.review(argparse.Namespace(run_dir=run, open=False))
@@ -212,6 +213,11 @@ def questionnaire(a):
             print('GUIDANCE ONLY — approval is unavailable.')
             print('Review folder: ' + str(view))
             print('Read ORIGINAL_FEEDBACK_DOSSIER.md, FAILING_FORMULATION.json and CHECKER_REPORTS.json.')
+        if prepared_now or a.open:
+            print('Read the dossier first. No questionnaire has started and no decision was saved.')
+            print('When ready: python3.12 reviewer.py decide --run-dir "' + str(run) + '"')
+            return {'status': 'DOSSIER_READY', 'run_directory': str(run),
+                    'decision_saved': False, 'engine_invoked': False}
         print('\nRequired fields are labelled. Type :cancel at any prompt to stop without saving.')
         data['expert_name'] = ask('Reviewer name — required')
         data['reviewer_role'] = ask('Role — required (for example, Student researcher)')

@@ -55,10 +55,10 @@ systems. Each gets its own source and qualification; the Python environment is
 shared and source imports occur only in separate child processes.
 
 3. Start one explicit new example, choosing a provider endpoint/model that you
-are authorized to use. The two strings below are placeholders:
+are authorized to use. The example uses the recorded provider/model; explicit overrides identify a new configuration:
 
 ```sh
-python reviewer.py run --system M2 --profile MH1 --scenario standard --model YOUR_MODEL --endpoint https://YOUR_PROVIDER/v1 --live
+python reviewer.py run --system M2 --profile MH1 --scenario standard --model gpt-5.6-terra --endpoint https://api.scalemax.pro/token/v1 --live
 ```
 
 The launcher asks for the licence path and API key privately. It does not save
@@ -88,11 +88,24 @@ open the printed PDF path manually. It never forces Chrome or VS Code.
 
 ### Recommended: terminal questionnaire
 
-After a review pause, run:
+First run the review command above and read the PDF fully. Then, in a separate
+command, start the questionnaire:
 
 ```sh
-python reviewer.py decide --open
+python reviewer.py decide --run-dir RUN_DIRECTORY
 ```
+
+After saving, resume separately:
+
+```sh
+python reviewer.py resume --run-dir RUN_DIRECTORY --live
+```
+
+The default sequence is **review → read PDF → decide → resume**.
+`decide --open` now opens the dossier and returns without asking questions.
+If decide has to prepare a new dossier, it likewise returns DOSSIER_READY; read
+it and run decide again without --open. Presentation never immediately starts
+the questionnaire.
 
 The questionnaire finds a paused M2 run and its current compiled dossier
 automatically; when several runs are paused it asks which one to review.
@@ -313,3 +326,13 @@ Its separate historical full-workflow case depends on unbundled
 `release_tools_5_42_76/85` and is explicitly deselected, not counted as passing.
 The new regression independently replays the uploaded repair-3 grounding check
 against both archived and corrected engines.
+
+
+## Qualification evidence and compatibility follow-up
+
+See [execution qualification](docs/REVIEWER_EXECUTION_QUALIFICATION.md) for the
+105-program corrected-grounding-check replay, local evidence export, the
+transcript-reported live results and the outstanding revision/recovery sequence.
+Run `python reviewer.py export-qualification` to create an allowlisted archive
+of new completed reviewer runs. It does not modify published results, upload
+files, or start provider/solver calls.
