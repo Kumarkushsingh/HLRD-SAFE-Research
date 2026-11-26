@@ -349,3 +349,21 @@ hashes, evidence limits and platform scope. These fresh records do not change
 published results. Other failure branches and live platforms are not implied
 qualified. The automatic PDF-viewer request did not visibly open the recovery
 dossier for the user; opening the compiled file manually was required.
+
+
+## Final Run Report - r7
+
+Completed fresh PASS and FAIL runs now automatically attempt a detailed report,
+without additional provider calls or solver execution. Terminal output includes
+the numerical summary and report path. A rendering failure does not change the
+scientific outcome. For existing completed runs:
+
+```sh
+python reviewer.py report --run-dir RUN_DIRECTORY --open
+```
+
+See [final report documentation](docs/FINAL_RUN_REPORT.md) for cost reconciliation,
+hub/city assignments, solver details, code/repair appendices, full JSON/CSV exports,
+missing-evidence rules and installation into an existing r6 folder. The original
+formulation-review dossier and all decisions/results remain unchanged. The
+narrow installer is INSTALL_FINAL_REPORT_54296.py; no setup rerun is needed.

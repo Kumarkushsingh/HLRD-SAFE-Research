@@ -399,6 +399,10 @@ def main(argv=None):
     sub.add_parser('assurance')
     sub.add_parser('compatibility')
     sub.add_parser('export-qualification')
+    report_p = sub.add_parser('report', help='Generate a read-only final PDF and numerical exports from a completed run')
+    report_p.add_argument('--run-dir', type=Path, required=True)
+    report_p.add_argument('--open', action='store_true')
+    report_p.add_argument('--pdf-engine', choices=('docker', 'local'), default='docker')
     decide_p = sub.add_parser('decide', help='Interactive human review; finds the dossier and saves JSON automatically')
     decide_p.add_argument('--run-dir', type=Path)
     decide_p.add_argument('--open', action='store_true')
@@ -439,12 +443,23 @@ def main(argv=None):
         elif a.action == 'export-qualification':
             from .qualification_export import export
             result = export()
+        elif a.action == 'report':
+            from .final_report import generate
+            result = generate(a.run_dir, pdf_engine=a.pdf_engine, open_view=a.open)
         elif a.action == 'assurance': result = assurance(a)
         elif a.action in ('feedback', 'recover'):
             from . import continuation
             result = getattr(continuation, a.action)(a)
         else:
             run, ident = checked_run(a.run_dir); result = read(run / 'run_result.json')
+        if a.action in ('run', 'resume', 'feedback', 'recover') and result.get('status') in ('PASS', 'FAIL') and result.get('run_directory'):
+            result['report_command'] = 'python reviewer.py report --run-dir ' + json.dumps(result['run_directory']) + ' --open'
+            try:
+                from .final_report import generate
+                result['final_report'] = generate(Path(result['run_directory']))
+            except Exception as report_error:
+                # A reporting problem cannot rewrite a scientific PASS/FAIL result.
+                result['final_report'] = {'status': 'UNAVAILABLE', 'reason': str(report_error), 'run_outcome_unchanged': True}
         print(json.dumps(result, indent=2, default=str)); return 0
     except (ValueError, OSError, KeyError, subprocess.SubprocessError) as e:
         print(json.dumps({'status': 'BLOCKED', 'reason': str(e)}), file=sys.stderr); return 2
