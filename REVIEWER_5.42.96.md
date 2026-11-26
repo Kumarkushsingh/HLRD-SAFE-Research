@@ -307,3 +307,9 @@ development dependency set with
 `python -m pip install -r release/5.42.96/reviewer-test-requirements.txt`.
 These tests need Pydantic to import the retained engines; offline published
 summary reproduction remains dependency-free.
+
+The additional retained sparse-copy suite runs 77 self-contained safety cases.
+Its separate historical full-workflow case depends on unbundled
+`release_tools_5_42_76/85` and is explicitly deselected, not counted as passing.
+The new regression independently replays the uploaded repair-3 grounding check
+against both archived and corrected engines.
