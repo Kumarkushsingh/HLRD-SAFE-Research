@@ -1,0 +1,417 @@
+{
+  "formulation_name": "compact_IPHLRD",  "model_type": "MILP",
+  "sets": {
+    "N": {
+      "symbol": "N",
+      "description": "Set of nodes.",
+      "source": "verified_instance_context"
+    },
+    "D": {
+      "symbol": "D",
+      "description": "Set of ordered OD demand pairs.",
+      "source": "verified_instance_context"
+    },
+    "P": {
+      "symbol": "P",
+      "description": "Set of feasible access routes.",
+      "source": "verified_instance_context"
+    },
+    "P_k": {
+      "symbol": "P_k",
+      "description": "Access routes ending at hub k.",
+      "source": "verified_instance_context"
+    },
+    "Pi": {
+      "symbol": "Pi",
+      "description": "Set of feasible hub routes.",
+      "source": "verified_instance_context"
+    },
+    "Pi_kl": {
+      "symbol": "Pi_kl",
+      "description": "Hub routes where k precedes l.",
+      "source": "verified_instance_context"
+    },
+    "V_pi": {
+      "symbol": "V_pi",
+      "description": "Vehicles feasible for hub route pi.",
+      "source": "verified_instance_context"
+    }
+  },
+  "parameters": {
+    "w": {
+      "symbol": "w",
+      "description": "Scaled OD demand w_ij.",
+      "indices": [
+        "i",
+        "j"
+      ],
+      "source": "verified_instance_context"
+    },
+    "p": {
+      "symbol": "p",
+      "description": "Number of hubs to open.",
+      "indices": [],
+      "source": "PIR"
+    },
+    "c_rho": {
+      "symbol": "c_rho",
+      "description": "Access route cost.",
+      "indices": [
+        "rho"
+      ],
+      "source": "verified_instance_context"
+    },
+    "c_v_pi": {
+      "symbol": "c_v_pi",
+      "description": "Cost of assigning vehicle v to hub route pi.",
+      "indices": [
+        "v",
+        "pi"
+      ],
+      "source": "verified_instance_context"
+    },
+    "Q_v": {
+      "symbol": "Q_v",
+      "description": "Vehicle capacity.",
+      "indices": [
+        "v"
+      ],
+      "source": "verified_instance_context"
+    }
+  },
+  "variables": {
+    "x": {
+      "symbol": "x",
+      "description": "Assignment and hub opening variable.",
+      "indices": [
+        "i",
+        "k"
+      ],
+      "domain": "binary",
+      "meaning": "Node i is assigned to hub k."
+    },
+    "z": {
+      "symbol": "z",
+      "description": "Access route selection variable.",
+      "indices": [
+        "rho"
+      ],
+      "domain": "binary",
+      "meaning": "Access route rho is selected."
+    },
+    "y": {
+      "symbol": "y",
+      "description": "OD flow routed through hubs k and l.",
+      "indices": [
+        "i",
+        "j",
+        "k",
+        "l"
+      ],
+      "domain": "continuous_nonnegative",
+      "meaning": "Flow from i to j enters at k and exits at l."
+    },
+    "f": {
+      "symbol": "f",
+      "description": "Hub-pair flow assigned to hub route pi.",
+      "indices": [
+        "k",
+        "l",
+        "pi"
+      ],
+      "domain": "continuous_nonnegative",
+      "meaning": "Flow for hub pair k,l on route pi."
+    },
+    "u": {
+      "symbol": "u",
+      "description": "Vehicle count assigned to hub route pi.",
+      "indices": [
+        "v",
+        "pi"
+      ],
+      "domain": "integer_nonnegative",
+      "meaning": "Number of vehicles of type v on route pi."
+    }
+  },
+  "objective": {
+    "sense": "minimize",
+    "terms": [
+      {
+        "id": "access_route_cost",
+        "expression": "sum_{rho in P} c_rho z_rho",
+        "description": "Cost of selected access routes.",
+        "uses_variables": [
+          "z"
+        ],
+        "uses_parameters": [
+          "c_rho"
+        ]
+      },
+      {
+        "id": "hub_route_vehicle_cost",
+        "expression": "sum_{pi in Pi} sum_{v in V_pi} c_v_pi u_v_pi",
+        "description": "Cost of hub-route vehicle dimensioning.",
+        "uses_variables": [
+          "u"
+        ],
+        "uses_parameters": [
+          "c_v_pi"
+        ]
+      }
+    ]
+  },
+  "constraints": [
+    {
+      "id": "C_SINGLE_ASSIGNMENT",
+      "name": "Single assignment",
+      "family": "single_assignment",
+      "expression": "sum_{k in N} x[i,k] = 1",
+      "indices": [
+        "i in N"
+      ],
+      "uses_sets": [
+        "N"
+      ],
+      "uses_parameters": [],
+      "uses_variables": [
+        "x"
+      ],
+      "meaning": "Each node is assigned to exactly one hub.",
+      "implementation_hint": "Loop over i in N."
+    },
+    {
+      "id": "C_HUB_OPENING_LINK",
+      "name": "Hub opening linking",
+      "family": "hub_opening_linking",
+      "expression": "x[i,k] <= x[k,k]",
+      "indices": [
+        "i in N",
+        "k in N"
+      ],
+      "uses_sets": [
+        "N"
+      ],
+      "uses_parameters": [],
+      "uses_variables": [
+        "x"
+      ],
+      "meaning": "A node can be assigned only to an open hub.",
+      "implementation_hint": "Loop over i,k in N."
+    },
+    {
+      "id": "C_HUB_COUNT",
+      "name": "Hub count",
+      "family": "hub_count",
+      "expression": "sum_{k in N} x[k,k] = p",
+      "indices": [],
+      "uses_sets": [
+        "N"
+      ],
+      "uses_parameters": [
+        "p"
+      ],
+      "uses_variables": [
+        "x"
+      ],
+      "meaning": "Exactly p hubs are opened.",
+      "implementation_hint": "Sum diagonal x[k,k]."
+    },
+    {
+      "id": "C_ACCESS_ROUTE_ASSIGNMENT",
+      "name": "Access route assignment linking",
+      "family": "access_route_assignment_linking",
+      "expression": "x[i,k] = sum_{rho in P_k: i in rho} z[rho]",
+      "indices": [
+        "i in N",
+        "k in N"
+      ],
+      "uses_sets": [
+        "N",
+        "P_k"
+      ],
+      "uses_parameters": [],
+      "uses_variables": [
+        "x",
+        "z"
+      ],
+      "meaning": "Assignment to hub k is supported by selected access routes ending at k.",
+      "implementation_hint": "Use verified access route membership."
+    },
+    {
+      "id": "C_ORIGIN_FLOW",
+      "name": "Origin-side OD flow linking",
+      "family": "origin_flow_linking",
+      "expression": "sum_{l in N} y[i,j,k,l] = w[i,j] x[i,k]",
+      "indices": [
+        "(i,j) in D",
+        "k in N"
+      ],
+      "uses_sets": [
+        "D",
+        "N"
+      ],
+      "uses_parameters": [
+        "w"
+      ],
+      "uses_variables": [
+        "x",
+        "y"
+      ],
+      "meaning": "OD flow uses the origin hub assigned to i.",
+      "implementation_hint": "Use equality for exact conservation."
+    },
+    {
+      "id": "C_DESTINATION_FLOW",
+      "name": "Destination-side OD flow linking",
+      "family": "destination_flow_linking",
+      "expression": "sum_{k in N} y[i,j,k,l] = w[i,j] x[j,l]",
+      "indices": [
+        "(i,j) in D",
+        "l in N"
+      ],
+      "uses_sets": [
+        "D",
+        "N"
+      ],
+      "uses_parameters": [
+        "w"
+      ],
+      "uses_variables": [
+        "x",
+        "y"
+      ],
+      "meaning": "OD flow uses the destination hub assigned to j.",
+      "implementation_hint": "Use equality for exact conservation."
+    },
+    {
+      "id": "C_HUB_PAIR_ROUTE_ASSIGNMENT",
+      "name": "Hub-pair route assignment",
+      "family": "hub_pair_route_assignment",
+      "expression": "sum_{pi in Pi_kl} f[k,l,pi] = sum_{(i,j) in D} y[i,j,k,l]",
+      "indices": [
+        "k in N",
+        "l in N"
+      ],
+      "uses_sets": [
+        "D",
+        "Pi_kl"
+      ],
+      "uses_parameters": [],
+      "uses_variables": [
+        "y",
+        "f"
+      ],
+      "meaning": "Hub-pair flow is assigned to feasible hub routes.",
+      "implementation_hint": "Use Pi_kl only."
+    },
+    {
+      "id": "C_ARC_WISE_CAPACITY",
+      "name": "Arc-wise hub route capacity",
+      "family": "arc_wise_capacity",
+      "expression": "sum_{k,l} f[k,l,pi] <= sum_{v in V_pi} Q_v u[v,pi]",
+      "indices": ["pi in Pi"],
+      "uses_sets": ["Pi", "V_pi"],
+      "uses_parameters": ["Q_v"],
+      "uses_variables": ["f", "u"],
+      "meaning": "Total route load is bounded by vehicles.",
+      "implementation_hint": "Use route-level total load."
+    },
+    {
+      "id": "C_VEHICLE_ROUTE_FEASIBILITY",
+      "name": "Vehicle-route feasibility",
+      "family": "vehicle_route_feasibility",
+      "expression": "u[v,pi] defined only for v in V_pi",
+      "indices": [
+        "pi in Pi",
+        "v in V_pi"
+      ],
+      "uses_sets": [
+        "Pi",
+        "V_pi"
+      ],
+      "uses_parameters": [],
+      "uses_variables": [
+        "u"
+      ],
+      "meaning": "Vehicles can be assigned only to feasible hub routes.",
+      "implementation_hint": "Create u only over V_pi."
+    },
+    {
+      "id": "C_DOMAIN",
+      "name": "Domain constraints",
+      "family": "domain_constraints",
+      "expression": "x,z binary; y,f nonnegative; u integer nonnegative",
+      "indices": [],
+      "uses_sets": [],
+      "uses_parameters": [],
+      "uses_variables": [
+        "x",
+        "z",
+        "y",
+        "f",
+        "u"
+      ],
+      "meaning": "Variable domains.",
+      "implementation_hint": "Use Gurobi variable types later."
+    }
+  ],
+  "domains": [
+    {
+      "variable": "x",
+      "domain": "binary",
+      "indices": [
+        "i",
+        "k"
+      ],
+      "expression": null
+    },
+    {
+      "variable": "z",
+      "domain": "binary",
+      "indices": [
+        "rho"
+      ],
+      "expression": null
+    },
+    {
+      "variable": "y",
+      "domain": "continuous_nonnegative",
+      "indices": [
+        "i",
+        "j",
+        "k",
+        "l"
+      ],
+      "expression": null
+    },
+    {
+      "variable": "f",
+      "domain": "continuous_nonnegative",
+      "indices": [
+        "k",
+        "l",
+        "pi"
+      ],
+      "expression": null
+    },
+    {
+      "variable": "u",
+      "domain": "integer_nonnegative",
+      "indices": [
+        "v",
+        "pi"
+      ],
+      "expression": null
+    }
+  ],
+  "paper_equation_mapping": {},
+  "implementation_hints": {},
+  "generation_metadata": {},
+  "forbidden_action_check": {
+    "created_routes": false,
+    "invented_big_m": false,
+    "invented_data": false,
+    "replaced_route_sets_with_direct_arcs": false,
+    "relaxed_constraints": false
+  }
+}

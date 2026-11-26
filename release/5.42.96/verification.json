@@ -1,0 +1,32 @@
+{
+  "release": "5.42.96",
+  "status": "OFFLINE_VERIFIED_LIVE_QUALIFICATION_PENDING",
+  "base_commit": "ce43786a4807553a20512cbd322c6d60cc1941da",
+  "baseline_files_checked": 330,
+  "baseline_bytes_changed": [],
+  "local_package_and_adapter_tests": 93,
+  "verifier_cases": 90,
+  "verifier_correct": 90,
+  "verifier_processing_errors": 0,
+  "verifier_split_sizes": [
+    30,
+    60
+  ],
+  "firewall_fixtures": 36,
+  "firewall_correct": 36,
+  "verified_evidence_objects": 9740,
+  "native_primal_replays": 105,
+  "source_adapters_restored": [
+    "M0_source",
+    "M1_original_source",
+    "M2_source"
+  ],
+  "clean_offline_wheel_install": "PASS",
+  "provider_calls": 0,
+  "solver_runs": 0,
+  "new_installer_live_qualification": "NOT_PERFORMED",
+  "reason": "Docker and licensed solver unavailable in this workspace; no provider credentials used.",
+  "platform": "Linux x86_64, Python3.12; other platforms covered by proposed CI, not claimed tested here",
+  "historical_mac_example": "User-reported PASS of separate 5.42.95 compiled-dossier test; not qualification of this installer",
+  "final_release_tag": null
+}

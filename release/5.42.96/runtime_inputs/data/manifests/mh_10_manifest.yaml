@@ -1,0 +1,5 @@
+instance_id: mh_10
+city_file: data/raw/mh_10/city_info_mh_10.csv
+demand_file: data/raw/mh_10/demand_mh_10.csv
+vehicle_config: configs/vehicles/vehicles.yaml
+description: Maharashtra 10-node HLRD instance

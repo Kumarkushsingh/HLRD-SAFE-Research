@@ -1,0 +1,66 @@
+{
+  "archive": "HLRD-SAFE-5.42.74-i4-arc-domain-feedback-corrective-release(2).zip",
+  "archive_sha256": "dc5b8330df179524d8075325766b747b3f4551cb48d03f867fe1e3187403581c",
+  "files": [
+    {
+      "path": "data/candidates/candidate_001.json",
+      "sha256": "2e68bc3eef2040bd7e1443183f5f27bb7f09f8b8237706fa42bbf35ae593713b",
+      "size_bytes": 10158,
+      "source_member": "HLRD-SAFE-5.42.74-i4-arc-domain-feedback-corrective-release/data/candidates/candidate_001.json"
+    },
+    {
+      "path": "data/candidates/candidate_bad_capacity.json",
+      "sha256": "a9e2bba7204cc0d273688ddec1dd594f11f8f1e469545767de827d01224477a8",
+      "size_bytes": 9992,
+      "source_member": "HLRD-SAFE-5.42.74-i4-arc-domain-feedback-corrective-release/data/candidates/candidate_bad_capacity.json"
+    },
+    {
+      "path": "data/candidates/candidate_001_contract.json",
+      "sha256": "070be22087fc0d4b62be9d778b9e15f1f1fe2224bc9b6ca650e3a8784fcd495b",
+      "size_bytes": 11125,
+      "source_member": "HLRD-SAFE-5.42.74-i4-arc-domain-feedback-corrective-release/data/candidates/candidate_001_contract.json"
+    },
+    {
+      "path": "data/candidates/candidate_001_verified.json",
+      "sha256": "42a8af71901462ca70013f0fdb65d9a08938bdb5bf8e4b84edca4cf4415d68d3",
+      "size_bytes": 12173,
+      "source_member": "HLRD-SAFE-5.42.74-i4-arc-domain-feedback-corrective-release/data/candidates/candidate_001_verified.json"
+    },
+    {
+      "path": "data/candidates/candidate_002.json",
+      "sha256": "2e68bc3eef2040bd7e1443183f5f27bb7f09f8b8237706fa42bbf35ae593713b",
+      "size_bytes": 10158,
+      "source_member": "HLRD-SAFE-5.42.74-i4-arc-domain-feedback-corrective-release/data/candidates/candidate_002.json"
+    },
+    {
+      "path": "data/manifests/mh_10_manifest.yaml",
+      "sha256": "c8003608719970822aee170de11e6d9c84e7c1b3c97e9233bb13872f4245b9fa",
+      "size_bytes": 204,
+      "source_member": "HLRD-SAFE-5.42.74-i4-arc-domain-feedback-corrective-release/data/manifests/mh_10_manifest.yaml"
+    },
+    {
+      "path": "data/raw/mh_10/demand_mh_10.csv",
+      "sha256": "b27c40b1f936134579ee34926d25d860b755b7d28fc1923c2cfa60bd68c0b599",
+      "size_bytes": 1171,
+      "source_member": "HLRD-SAFE-5.42.74-i4-arc-domain-feedback-corrective-release/data/raw/mh_10/demand_mh_10.csv"
+    },
+    {
+      "path": "data/raw/mh_10/city_info_mh_10.csv",
+      "sha256": "4a80339e9a780f963c5bd868e4db2526e6111e9182045e0d0e74bfda5cc3e6d0",
+      "size_bytes": 284,
+      "source_member": "HLRD-SAFE-5.42.74-i4-arc-domain-feedback-corrective-release/data/raw/mh_10/city_info_mh_10.csv"
+    },
+    {
+      "path": "experiments/assurance/verifier_manifest.json",
+      "sha256": "eeb7d0530d4c1a3b85a334f1763c324516d130a7bdf13fb9d204603ad013d89c",
+      "size_bytes": 2549672,
+      "source_member": "HLRD-SAFE-5.42.74-i4-arc-domain-feedback-corrective-release/release_verification/5_42_64/offline_support_package_clean/verifier_manifest.json"
+    },
+    {
+      "path": "experiments/assurance/firewall_manifest.json",
+      "sha256": "6cd2f7e233d638c21f6ae7cadb45843dc001b5b16eabe03ff71a3916247393bf",
+      "size_bytes": 28984,
+      "source_member": "HLRD-SAFE-5.42.74-i4-arc-domain-feedback-corrective-release/release_verification/5_42_64/offline_support_package_clean/firewall_manifest.json"
+    }
+  ]
+}
