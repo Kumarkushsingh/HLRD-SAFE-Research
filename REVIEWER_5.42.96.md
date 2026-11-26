@@ -264,3 +264,40 @@ establish successful live M0/M1 execution, the complete native M2 revision/revie
 sequence, provider interruption recovery or compiled-PDF retry on every platform.
 The paired-ablation pathway remains evidence reproduction only as described
 above. Keep PR #1 draft until the execution qualification matrix is complete.
+
+
+## Prospective route-arc copy correction — r5
+
+M1 and M2 now restore into separate `M1_route_copy_v1` and
+`M2_route_copy_v1` working directories. Archived source and previous working
+engines, qualifications, successful outcomes and failed attempts remain intact.
+M0 is unchanged. Run `setup --system M1` and `setup --system M2` again before
+new runs; their new reports bind the corrected source. Old qualifications do
+not silently authorize the new checker. Use the prior release to continue a
+pre-existing paused run under its original engine; this update does not migrate
+such runs or rewrite their acceptance evidence.
+
+The added validation-only AST proof recognizes a shallow `dict` copy of the
+exact verified `route_arcs` mapping, either directly or through a single-return
+helper and a leaf mandatory getter. It requires unshadowed builtins/helpers,
+read-only source/copy aliases and shared values, no mutable escape, and no
+observation of the copy's distinct outer identity. Unsupported, filtered,
+modified, defaulted or side-effecting forms remain rejected. Solver parameter
+setters are admitted only on a locally constructed, imported Gurobi model's
+`Params` object. Executable generated code and grounded data are never changed
+by this proof. Both engines receive the same bounded proof and clearer repair
+feedback; the repair budgets and formulation equations are unchanged.
+
+The regression fixture is the failed fresh M1 repair-3 candidate, SHA-256
+`09a8831b19d0dc12251307dcf7a18d698aaf2749550d2d1202705cf466afbcc9`.
+It fails the archived grounding check and passes the corrected check for both
+engines without changing its bytes. This focused replay does not certify the
+complete implementation or solver outcome. The existing terminal failed M1
+run remains failed, and published M1/M2 campaign results remain unchanged.
+Fresh r5 executions are new qualification/experiment records, not historical
+replays with an identical acceptance policy.
+
+For an existing r4 folder, extract the small r5 update elsewhere and run its
+`INSTALL_GROUNDED_COPY_54296.py --target /path/to/existing/release`. It updates
+only four integration-interface files and retains backups. Run setup for each
+corrected system afterward; do not delete the existing outputs folder.

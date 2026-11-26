@@ -63,15 +63,25 @@ jobs:
         run: |
           python -m pip install .
           python -m unittest discover -s tests -v
-      - name: Build revision 4 candidate bundles
+      - name: Replay retained sparse-copy safety regressions
+        run: |
+          python -m pip install pytest
+          python - <<'PYTEST'
+          import os,subprocess,sys
+          from reviewer96.launcher import engine
+          root=engine('M2')
+          env=dict(os.environ,PYTHONPATH=str(root/'src'))
+          subprocess.run([sys.executable,'-m','pytest','-q','tests/test_sparse_copy_54285.py'],cwd=root,env=env,check=True)
+          PYTEST
+      - name: Build revision 5 candidate bundles
         shell: python
         run: |
           import hashlib,json,os,subprocess,zipfile
           from pathlib import Path
           out=Path('candidate-bundles')
           out.mkdir()
-          source=out/'HLRD_SAFE_5.42.96_Reviewer_Candidate_r4_Source.zip'
-          complete=out/'HLRD_SAFE_5.42.96_Reviewer_Candidate_r4_Complete.zip'
+          source=out/'HLRD_SAFE_5.42.96_Reviewer_Candidate_r5_Source.zip'
+          complete=out/'HLRD_SAFE_5.42.96_Reviewer_Candidate_r5_Complete.zip'
           subprocess.run(['git','archive','--format=zip','--prefix=HLRD-SAFE-5.42.96/','--output='+str(source),'HEAD'],check=True)
           evidence=Path('artifacts/published-evidence.zip')
           expected=json.loads(Path('artifacts/asset.json').read_text())
@@ -93,6 +103,6 @@ jobs:
         run: sha256sum -c *.zip.sha256
       - uses: actions/upload-artifact@v4
         with:
-          name: reviewer96-candidate-r4-bundles
+          name: reviewer96-candidate-r5-bundles
           path: candidate-bundles/
           retention-days: 30

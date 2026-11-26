@@ -54,7 +54,10 @@ def python_path():
     return p / ('Scripts/python.exe' if os.name == 'nt' else 'bin/python')
 
 def engine(system):
-    return WORK / 'engines' / system
+    # Versioned directories preserve already-qualified archived working engines.
+    from .engine_overlay import REVISION
+    name = system + '_' + REVISION if system in ('M1', 'M2') else system
+    return WORK / 'engines' / name
 
 def child_env(system):
     e = clean_env()
@@ -134,12 +137,16 @@ def restore(system):
         file.write_bytes(text.replace(old, new).encode())
         overlays.append({'path': rel, 'original_sha256': hashlib.sha256(original).hexdigest(),
                          'working_sha256': sha(file), 'reason': 'Windows lacks getuid/getgid; use worker UID/GID 10001 there. POSIX behavior unchanged.'})
-    files = []
+    from .engine_overlay import apply as apply_checker_overlay
+    checker_overlays, added = apply_checker_overlay(p, system)
+    overlays.extend(checker_overlays)
+    files = [{'path': rel, 'sha256': sha(p / rel)} for rel in added]
     for f in source_rows(system): files.append({'path': f['path'], 'sha256': sha(p / f['path'])})
     for f in provenance['files']:
         if f['path'].startswith('data/'): files.append({'path': f['path'], 'sha256': f['sha256']})
     record = {'version': '5.42.96', 'system': system, 'source_group': SYSTEMS[system][0],
-              'overlays': overlays, 'files': files, 'historical_evidence_modified': False}
+              'overlays': overlays, 'files': files, 'historical_evidence_modified': False,
+              'checker_revision': 'route_copy_v1' if system in ('M1','M2') else 'archived'}
     write_new(p / 'reviewer96_identity.json', record)
     return record
 

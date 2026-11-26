@@ -20,3 +20,15 @@
   bindings instead of silently falling back to a retired worker.
 - Add recover → review pause → resume regression coverage with isolated
   external collaborators; real live qualification remains separate.
+
+
+## r5 — bounded route-arc dictionary-copy recognition
+
+- Apply the same versioned, validation-only proof to prospective M1 and M2
+  engines, preserving previous engine directories and all historical evidence.
+- Recognize exact read-only shallow copies, with alias/shared-value mutation,
+  shadowing, identity-observation and escape checks; retain fail-closed behavior
+  for unsupported patterns.
+- Clarify targeted repair guidance and require new setup qualification.
+- Replay the unchanged failed repair-3 fixture against archived and corrected
+  M1/M2 checkers. The recorded failed attempt is not retroactively promoted.
