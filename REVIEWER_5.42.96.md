@@ -99,7 +99,23 @@ review file against the manifest, in addition to the exact state/formulation
 binding. It seals a copy of the submitted
 decision, and invokes the original handler. A revised candidate needs a fresh
 review bundle and decision. Terminal PASS/FAIL records cannot be restarted by
-resume. Nonstandard pauses retain their original instructions and need inspection.
+resume. For the distinct `await_human_repair_feedback` pause, `review` creates a
+GUIDANCE_ONLY bundle containing the original feedback dossier/template, failing
+formulation and checker reports. Fill SUBMITTED_FEEDBACK.json with specific
+guidance and your reviewer identity, then run:
+
+```sh
+python reviewer.py feedback --run-dir RUN_DIRECTORY --feedback-file PATH_TO_SUBMITTED_FEEDBACK.json --live
+```
+
+Feedback cannot contain an expert_decision or approve a failing formulation.
+It is bound to the exact state, candidate, repair history and retained files,
+then passed through the original engine's human-input slot. The engine retains
+the bounded repair policy and sends a revised candidate back through verification
+and a new review. Full live revision-sequence qualification remains pending.
+
+If PDF compilation fails, rerun `review` after fixing the compiler environment.
+Each request gets a new presentation directory; failed previews remain preserved.
 
 ## Offline assurance suites
 
@@ -154,12 +170,38 @@ contents. It is not included in the complete reviewer ZIP, whose extra asset is
 only published-evidence.zip. Fresh ablation restoration/execution is a remaining
 integration task and must not be inferred from successful evidence audits.
 
-## Outstanding execution blockers
+## Conservative checkpoint recovery
 
-The wrapper currently routes only the standard await_hitl_review decision pause.
-The engine's distinct await_human_repair_feedback pause still needs a bound
-feedback submission adapter and revision/review sequence tests. Terminal FAIL
-records and interrupted invocations currently have no supported recovery command.
-Do not clear failure flags, edit checkpoints or reset repair budgets manually.
-These are execution-release blockers, alongside the live qualification matrix;
-offline CI success does not remove them.
+```sh
+python reviewer.py recover --run-dir RUN_DIRECTORY --live
+```
+
+Recovery currently supports M2 only. It admits typed provider-transport retry
+states, interrupted invocations with a saved state and lifecycle evidence, and
+container export licence expiry supported by the latest structured worker log.
+Completed results, terminal scientific failures and unclassified errors are
+refused. Baseline M0/M1 runs have no automatic restart adapter.
+
+Before invoking the preserved engine, the wrapper checks the saved run/spec and
+candidate/code identities, deserializes the checkpoint with the original state
+schema and copies the full previous attempt, including any FAIL result, partial
+usage and logs, into a separate immutable snapshot. It does not clear errors,
+edit checkpoint fields or reset repair histories. The original orchestrator
+closes interrupted transitions and validates its lifecycle before retrying.
+
+If setup produced a newly qualified worker, add
+`--use-current-qualification` explicitly. Original and invocation qualification
+hashes are recorded separately; the original run identity stays unchanged.
+No state means no supported checkpoint recovery. An interrupted provider request
+may have consumed tokens even if no result was saved; retained usage remains
+incomplete rather than being treated as zero.
+
+## Remaining execution-release qualification
+
+The new feedback, recovery and PDF-retry adapters need end-to-end qualification
+with the real provider, Docker and a compatible licence. Offline tests cover
+binding, routing, fail-closed classification and evidence retention. They do not
+establish successful live M0/M1 execution, the complete native M2 revision/review
+sequence, provider interruption recovery or compiled-PDF retry on every platform.
+The paired-ablation pathway remains evidence reproduction only as described
+above. Keep PR #1 draft until the execution qualification matrix is complete.

@@ -240,6 +240,8 @@ def backend_probe(env):
 
 def execute(run, ident, decision=None):
     system = ident['system']
+    from .continuation import preserve_attempt
+    preserve_attempt(run, 'engine_invocation')
     env = child_env(system)
     q = Path(ident['qualification'])
     if sha(q) != ident['qualification_sha256']: raise ValueError('Qualification changed')
@@ -259,6 +261,8 @@ def execute(run, ident, decision=None):
     result = read(run / 'run_result.json')
     output = {k: result.get(k) for k in ('run_id', 'status', 'next_action', 'validated_feasible', 'failure_classification')}
     output['run_directory'] = str(run)
+    if result.get('next_action') == 'await_human_repair_feedback': output['feedback_instruction'] = 'Run reviewer.py review for a guidance-only bundle, then reviewer.py feedback --feedback-file PATH --live'
+    if result.get('status') == 'AWAITING_RETRY': output['recovery_instruction'] = 'Use reviewer.py recover --run-dir RUN --live; previous attempt evidence will be preserved'
     if result.get('next_action') == 'await_hitl_review': output['review_command'] = 'python reviewer.py review --run-dir "' + str(run) + '"'
     return output
 
@@ -342,8 +346,11 @@ def resume(a):
 def review(a):
     run, ident = checked_run(a.run_dir)
     if ident['system'] != 'M2': raise ValueError('Human review applies to M2')
+    if current_state(run).get('next_action') == 'await_human_repair_feedback':
+        from .continuation import feedback_view
+        return feedback_view(a)
     script = ROOT / 'reviewer96/render.py'
-    call([python_path(), script, '--engine', engine('M2'), '--run-dir', run, '--output-root', WORK / 'reviews'] + (['--open'] if a.open else []), env=child_env('M2'))
+    call([python_path(), script, '--engine', engine('M2'), '--run-dir', run, '--output-root', WORK / 'reviews' / ('presentation_' + uuid.uuid4().hex)] + (['--open'] if a.open else []), env=child_env('M2'))
     return {'status': 'REVIEW_RENDER_REQUEST_FINISHED', 'decision_submitted': False}
 
 def fixture_bytes(name):
@@ -374,6 +381,12 @@ def main(argv=None):
     sub.add_parser('fetch-evidence')
     sub.add_parser('offline')
     sub.add_parser('assurance')
+    for name in ('feedback', 'recover'):
+        extra = sub.add_parser(name)
+        extra.add_argument('--run-dir', type=Path, required=True)
+        extra.add_argument('--live', action='store_true')
+        if name == 'feedback': extra.add_argument('--feedback-file', type=Path, required=True)
+        else: extra.add_argument('--use-current-qualification', action='store_true')
     setup_p = sub.add_parser('setup'); setup_p.add_argument('--system', choices=SYSTEMS, required=True); setup_p.add_argument('--offline', action='store_true')
     start_p = sub.add_parser('run'); start_p.add_argument('--system', choices=SYSTEMS, required=True)
     start_p.add_argument('--profile', default='MH1', choices=['MH'+str(i) for i in range(1,19)])
@@ -394,6 +407,9 @@ def main(argv=None):
         elif a.action == 'review': result = review(a)
         elif a.action == 'resume': result = resume(a)
         elif a.action == 'assurance': result = assurance(a)
+        elif a.action in ('feedback', 'recover'):
+            from . import continuation
+            result = getattr(continuation, a.action)(a)
         else:
             run, ident = checked_run(a.run_dir); result = read(run / 'run_result.json')
         print(json.dumps(result, indent=2, default=str)); return 0
