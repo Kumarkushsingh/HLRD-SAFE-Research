@@ -1,6 +1,6 @@
 {
   "status": "PARTIAL_LIVE_QUALIFICATION",
-  "evidence_basis": "User-supplied terminal outputs in the implementation conversation; raw local artifacts pending export and independent inspection",
+  "evidence_basis": "Uploaded local qualification export independently inspected: file hashes, run/spec and qualification/source-manifest bindings, accepted code/map hashes, compiled reviews and questionnaire receipts verified. Both M2 saved primals replayed; successful M1 primal absent from export.",
   "reported_platform": "macOS with Docker and named host Gurobi licence",
   "records": [
     {
@@ -10,8 +10,20 @@
       "validated_feasible": false,
       "failure_classification": "invalid_formulation",
       "qualification_sha256": "0d757d923ffedfe140f8efffbdf7d8bc5b51610e938adaaee9d2529a8c6029e0",
-      "artifact_verification": "PENDING",
-      "included_in_published_results": false
+      "included_in_published_results": false,
+      "artifact_verification": "ARCHIVE_INTEGRITY_AND_RECORDED_OUTCOMES_VERIFIED",
+      "saved_primal_residual_replay": "NOT_APPLICABLE"
+    },
+    {
+      "system": "M1",
+      "run_id": "reviewer96_m1_20261126T075359Z_1603aa454a",
+      "status": "FAIL",
+      "validated_feasible": false,
+      "failure_classification": "invalid_code",
+      "qualification_sha256": "f8b347dc43163c7287220a3f02f636aa8e6e3bd32d59298e61cd61757ef038df",
+      "included_in_published_results": false,
+      "artifact_verification": "ARCHIVE_INTEGRITY_AND_RECORDED_OUTCOMES_VERIFIED",
+      "saved_primal_residual_replay": "NOT_APPLICABLE"
     },
     {
       "system": "M1",
@@ -20,8 +32,20 @@
       "validated_feasible": true,
       "failure_classification": null,
       "qualification_sha256": "4526aa86fcbf511cb407c8d80ed49aabaef4a9a2ba4d229b9afdc1c99032cc18",
-      "artifact_verification": "PENDING",
-      "included_in_published_results": false
+      "included_in_published_results": false,
+      "artifact_verification": "ARCHIVE_INTEGRITY_AND_RECORDED_OUTCOMES_VERIFIED",
+      "saved_primal_residual_replay": "UNAVAILABLE"
+    },
+    {
+      "system": "M2",
+      "run_id": "reviewer96_m2_20261126T073116Z_d84c6390dc",
+      "status": "PASS",
+      "validated_feasible": true,
+      "failure_classification": null,
+      "qualification_sha256": "6cf2da365d17cde9521c3f9adb412db963f42f99766c062c882352a1fcba8503",
+      "included_in_published_results": false,
+      "artifact_verification": "ARCHIVE_INTEGRITY_AND_RECORDED_OUTCOMES_VERIFIED",
+      "saved_primal_residual_replay": "PASS"
     },
     {
       "system": "M2",
@@ -30,8 +54,9 @@
       "validated_feasible": true,
       "failure_classification": null,
       "qualification_sha256": "c7d90e0f5480cbaa9442fcc077b76de5043a610bd57b49a3fe4d1807e6e841df",
-      "artifact_verification": "PENDING",
-      "included_in_published_results": false
+      "included_in_published_results": false,
+      "artifact_verification": "ARCHIVE_INTEGRITY_AND_RECORDED_OUTCOMES_VERIFIED",
+      "saved_primal_residual_replay": "PASS"
     }
   ],
   "remaining": [
@@ -40,5 +65,7 @@
     "additional live operating-system/architecture configurations",
     "final submission freeze"
   ],
-  "published_results_modified": false
+  "published_results_modified": false,
+  "archive_sha256": "3b90dd83e82ee7791daf5ae9ec9c1903965a8fc9ab54047e7f4c887abcee77da",
+  "audit_report": "reproducibility/qualification/local_export_20261126_audit.json"
 }

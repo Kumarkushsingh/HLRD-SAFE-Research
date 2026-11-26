@@ -136,3 +136,38 @@ pending live qualification, even though its offline regression passes.
 The reported live examples were on the user's Mac with Docker and a named host
 Gurobi licence. Windows/macOS/Linux CI covers offline/interface tests. Live
 Windows/Linux and additional CPU architectures are not claimed qualified.
+
+## Artifact inspection of the 2026-11-26 local export
+
+The separately supplied `HLRD_SAFE_Local_Qualification.zip` has SHA-256
+`3b90dd83e82ee7791daf5ae9ec9c1903965a8fc9ab54047e7f4c887abcee77da`.
+Its 159 indexed files pass size/hash checks, with no extra, duplicate, unsafe or
+linked entries. Five completed MH1 Standard runs include failed M0 formulation,
+failed pre-correction M1 code, successful corrected M1, and successful M2 before
+and after the prospective checker correction. All remain separate from paper
+campaign counts.
+
+The audit checks run/spec identities, qualifications and source-manifest
+internal digests, accepted code/map hashes, four complete dossier bundles,
+and saved questionnaire receipts. Both M2 final checkpoints contain an approval
+matching saved decisions. Their saved numerical solutions pass all 13 residual
+families at tolerance 1e-5 (maximum residual about 3.55e-15), using the retained,
+source-manifest-bound validator and decoded solver transport context. No
+candidate execution or optimization is performed during this audit.
+M1 records code-validation PASS, OPTIMAL and solution-validation PASS, but its
+primal payload is absent, so its residuals were not replayed.
+
+See `reproducibility/qualification/local_export_20261126_audit.json` and the
+companion audit script. The script requires the exact export and trusted
+retained `solution_validation_report.py`; its hash must match each M2 qualified
+source manifest. Run with regular Python, not python -O (assertions are used):
+
+```sh
+python reproducibility/qualification/audit_local_export_20261126.py --archive /path/to/HLRD_SAFE_Local_Qualification.zip --validator outputs/reviewer96/engines/M2/src/hlrd_safe/validation/solution_validation_report.py --output local_export_audit.json
+```
+
+This does not independently establish global optimality or live recovery.
+Sealed run-local decision files, pre-resume state snapshots, full qualified
+source trees and qualification handoff artifacts are not included. M2
+revision/second review, replacement-qualification recovery and additional live
+platforms remain pending. Raw local archives are not committed to GitHub.
