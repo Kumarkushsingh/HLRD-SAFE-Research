@@ -12,6 +12,7 @@ from reviewer96 import qualification_binding as q
 
 class QualificationBindingTests(unittest.TestCase):
     def fixture(self, root):
+        root=root.resolve()
         work=root/'work';run=work/'runs'/'reviewer96_requalification';run.mkdir(parents=True)
         reports=[root/(name+'.json') for name in ('old','new','third')]
         for p in reports:l.write_new(p,{'label':p.stem,'status':'PASS'})
