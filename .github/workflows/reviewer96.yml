@@ -116,15 +116,15 @@ jobs:
         with:
           name: retained-program-grounding-compatibility
           path: outputs/reviewer96/compatibility/ci.json
-      - name: Build revision 7 candidate bundles
+      - name: Build revision 8 candidate bundles
         shell: python
         run: |
           import hashlib,json,os,subprocess,zipfile
           from pathlib import Path
           out=Path('candidate-bundles')
           out.mkdir()
-          source=out/'HLRD_SAFE_5.42.96_Reviewer_Candidate_r7_Source.zip'
-          complete=out/'HLRD_SAFE_5.42.96_Reviewer_Candidate_r7_Complete.zip'
+          source=out/'HLRD_SAFE_5.42.96_Reviewer_Candidate_r8_Source.zip'
+          complete=out/'HLRD_SAFE_5.42.96_Reviewer_Candidate_r8_Complete.zip'
           subprocess.run(['git','archive','--format=zip','--prefix=HLRD-SAFE-5.42.96/','--output='+str(source),'HEAD'],check=True)
           evidence=Path('artifacts/published-evidence.zip')
           expected=json.loads(Path('artifacts/asset.json').read_text())
@@ -146,6 +146,6 @@ jobs:
         run: sha256sum -c *.zip.sha256
       - uses: actions/upload-artifact@v4
         with:
-          name: reviewer96-candidate-r7-bundles
+          name: reviewer96-candidate-r8-bundles
           path: candidate-bundles/
           retention-days: 30

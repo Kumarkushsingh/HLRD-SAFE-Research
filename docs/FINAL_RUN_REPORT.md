@@ -1,4 +1,4 @@
-# Final Run Report - r7
+# Final Run Report - r8
 
 Completed fresh M0/M1/M2 runs now get an automatic final-report attempt after
 PASS or FAIL. The scientific result is saved first; a report/PDF failure never
@@ -31,7 +31,7 @@ Each request creates a new directory under outputs/reviewer96/reports. It contai
   raw selected validation/repair reports and input hashes. It complements the PDF;
   no LLM summarizes or regenerates mathematical/programming content.
 - summary.csv, assignments.csv, access_routes.csv, vehicle_allocations.csv and
-  code_index.csv: full-precision machine-readable results.
+  code_index.csv, attempt_summary.csv and solver_details.csv: full-precision machine-readable results.
 - REPORT_MANIFEST.json: input/output hashes, renderer identity, compilation status
   and confirmation that original run inputs were unchanged.
 - TeX/text sources and compile.log for presentation troubleshooting.
@@ -63,16 +63,41 @@ Keep local outputs private when prompts or generated programs contain private
 research inputs. Credential-shaped JSON fields are redacted in displayed
 records; environment files and raw invocation logs are not collected.
 
-## Installation into an existing r6 release
+## Installation into an existing r6 or r7 release
 
-Extract HLRD_SAFE_r7_Final_Report_Update, then run its installer:
+Extract HLRD_SAFE_r8_Report_Refinements_Update, then run its installer:
 
 ```sh
-python3.12 /path/to/HLRD_SAFE_r7_Final_Report_Update/INSTALL_FINAL_REPORT_54296.py --target /path/to/HLRD-SAFE-5.42.96
+python3.12 /path/to/HLRD_SAFE_r8_Report_Refinements_Update/INSTALL_REPORT_REFINEMENTS_54296.py --target /path/to/HLRD-SAFE-5.42.96
 ```
 
-Only the integration launcher, report module and this documentation are installed.
+Only the integration launcher, report module, qualification exporter and this documentation are installed.
 Existing files are checked and backed up; unexpected local modifications stop
 installation. Engines, setup qualifications, decisions and results are untouched.
 No setup rerun or new paid experiment is needed. The existing PDF image includes
 the reporting dependencies; Docker CI exercises real report compilation.
+
+## Focused r8 refinements
+
+An attempt-summary table near the front reports initial verification/generation,
+recorded formulation/code repairs, targeted failed checks, recorded repair
+progress, acceptance/rejection and candidate/accepted code SHA-256 identities.
+The table does not infer unrecorded source changes. Source availability is
+separate from a recorded hash. Complete histories and raw appendices remain.
+
+Solver labels distinguish recorded workflow runtime (seconds) from native solver
+runtime (seconds). Relative solver gap fractions are converted to percentages
+for the readable comparison: for example 0.009985458 becomes 0.9985 percent,
+against a configured 0.01 fraction = 1 percent. Raw fractions remain available
+and solver gap is distinct from reference-objective deviation.
+
+Future export-qualification archives now retain saved candidate and materialized
+*_generated_solver.py files, associated candidate maps/manifests, repair records,
+progress/diff records and existing container_result.json primal payloads.
+References to available run-local source files are included even when a naming
+variant is used. Each run's candidate_source_inventory lists exact available
+paths/hashes and missing referenced source paths. No candidate is regenerated,
+no run is reclassified, and earlier exports are not rewritten. If original
+candidate files still exist locally, export them again after this update. If
+they are absent, the missing status remains explicit; do not rerun an experiment
+to fill historical evidence gaps.

@@ -11,7 +11,7 @@ import subprocess
 import uuid
 from . import launcher as l
 
-VERSION = 'final_run_report_r7'
+VERSION = 'final_run_report_r8'
 SECRET_KEYS = {'api_key', 'openai_api_key', 'authorization', 'password', 'wlssecret', 'wlsaccessid', 'access_token', 'provider_api_key'}
 
 
@@ -180,6 +180,85 @@ def compute_decisions(solution, context, nodes):
             'costs': {'recorded_total': recorded, 'recomputed_total': reconstructed, 'access': access,
                       'inter_hub': inter, 'vehicle_types': totals if inter_complete else None, **buckets},
             'cost_reconciliation': {'status': recon_status, 'checks': checks}, 'issues': issues}
+
+
+def failed_ids(record):
+    if not isinstance(record, dict):
+        return []
+    found = set()
+    for key in ('failed_checks', 'failed_check_ids', 'failed_categories', 'remaining_failed_checks'):
+        for item in record.get(key) or []:
+            if isinstance(item, str): found.add(item)
+    for key in ('checks', 'categories'):
+        for name, value in (record.get(key) or {}).items():
+            if isinstance(value, dict) and value.get('status') == 'FAIL': found.add(str(name))
+    return sorted(found)
+
+
+def attempt_summary(result, history, reports, codes):
+    """Recorded actions/outcomes, not inferred code changes or new validation."""
+    rows = []
+    available = {c['sha256'] for c in codes}
+    final_hash = result.get('generated_solver_sha256')
+    formulation_repairs = history.get('formulation') or []
+    initial_form = [r for r in reports if 'initial' in Path(r['path']).name.lower() and any(k in r['path'] for k in ('semantic', 'structural'))]
+    if result.get('initial_semantic_status') is not None or result.get('initial_structural_status') is not None:
+        initial_failed = sorted({k for r in initial_form for k in failed_ids(r['record'])})
+        if not initial_failed and formulation_repairs and 'FAIL' in (result.get('initial_semantic_status'), result.get('initial_structural_status')):
+            initial_failed = failed_ids(formulation_repairs[0].get('feedback') or formulation_repairs[0].get('verification_before_repair') or {})
+        rows.append({'attempt': 'Formulation initial', 'failed_checks': initial_failed,
+                     'action': 'Initial formulation verification', 'outcome': 'Semantic: ' + shown(result.get('initial_semantic_status')) + '; structural: ' + shown(result.get('initial_structural_status')),
+                     'code_sha256': None, 'source_retained': None})
+    for i, record in enumerate(formulation_repairs):
+        if not isinstance(record, dict): continue
+        feedback = record.get('feedback') or record.get('verification_before_repair') or {}
+        rows.append({'attempt': ('Human' if record.get('human_feedback') else 'Automatic') + ' formulation repair ' + str(record.get('iteration', i + 1)),
+                     'failed_checks': failed_ids(feedback), 'action': 'Recorded bounded formulation repair',
+                     'outcome': ('Final semantic: ' + shown(result.get('final_semantic_status')) + '; structural: ' + shown(result.get('final_structural_status'))) if i == len(formulation_repairs) - 1 else 'Intermediate verification: see history',
+                     'code_sha256': None, 'source_retained': None})
+    code_repairs = history.get('code') or []
+    gates = result.get('initial_codegen_gate_results') or {}
+    if codes or gates or result.get('llm_codegen_attempted'):
+        initial_code_reports = [r for r in reports if ('initial' in Path(r['path']).name.lower() and 'code' in Path(r['path']).name.lower()) or Path(r['path']).name.startswith('llm_proposal_')]
+        initial_codes = [c for c in codes if 'initial' in Path(c['path']).parts or 'initial' in Path(c['path']).name.lower() or 'proposal' in Path(c['path']).name.lower()]
+        initial_hash = initial_codes[0]['sha256'] if initial_codes else (final_hash if result.get('accepted_codegen_source') == 'llm_initial' else None)
+        rows.append({'attempt': 'Code initial', 'failed_checks': sorted({k for r in initial_code_reports for k in failed_ids(r['record'])}),
+                     'action': 'Initial code generation and checks', 'outcome': '; '.join(str(k) + ': ' + shown(v) for k, v in gates.items()) or 'See retained initial checks',
+                     'code_sha256': initial_hash, 'source_retained': initial_hash in available if initial_hash else None})
+    for i, record in enumerate(code_repairs):
+        if not isinstance(record, dict): continue
+        progress = record.get('repair_progress') or {}
+        targeted = progress.get('targeted_failed_checks') or failed_ids(record.get('authoritative_classification') or {})
+        resolved = progress.get('resolved_targeted_checks')
+        identity = record.get('candidate_identity') or record.get('provider_candidate_identity') or {}
+        code_hash = identity.get('generated_solver_sha256') or identity.get('candidate_file_sha256')
+        status = record.get('status')
+        rows.append({'attempt': 'Code repair ' + str(record.get('attempt_number', i + 1)),
+                     'failed_checks': targeted, 'resolved_checks': resolved,
+                     'remaining_checks': progress.get('remaining_targeted_checks'),
+                     'action': 'LLM repair' + ('; ' + str(len(resolved)) + ' targeted checks resolved' if isinstance(resolved, list) else '; see recorded feedback'),
+                     'outcome': shown(status).replace('_', ' ') + (' / executed' if code_hash == final_hash and result.get('solver_executed') else ''),
+                     'recorded_outcome': status, 'code_sha256': code_hash,
+                     'provider_code_sha256': (record.get('provider_candidate_identity') or {}).get('generated_solver_sha256'),
+                     'source_retained': code_hash in available if code_hash else None})
+    if final_hash:
+        rows.append({'attempt': 'Final accepted code', 'failed_checks': [], 'action': 'Accepted candidate bound to final outcome',
+                     'outcome': 'Executed' if result.get('solver_executed') else 'Accepted; execution not recorded',
+                     'code_sha256': final_hash, 'source_retained': final_hash in available})
+    return rows
+
+
+def solver_metrics(result, security, spec):
+    native = security.get('native_solver_attributes') or {}
+    settings = spec.get('solver_config') or {}
+    configured = settings.get('MIPGap')
+    if configured is None: configured = settings.get('mip_gap')
+    achieved = native.get('MIPGap')
+    return {'workflow_runtime_seconds': result.get('runtime_seconds'),
+            'native_solver_runtime_seconds': native.get('Runtime'),
+            'achieved_mip_gap_percent': achieved * 100 if number(achieved) else None,
+            'configured_mip_gap_tolerance_percent': configured * 100 if number(configured) else None}
+
 
 
 class Reader:
@@ -367,9 +446,10 @@ def collect(run):
             'solver': {'host_packages_from_qualification': qualification_packages, 'recorded_status': result.get('solver_status'), 'configured_limits': spec.get('solver_config'),
                        'native_attributes': security.get('native_solver_attributes'), 'execution_profile': security.get('execution_profile'),
                        'worker_image_id': security.get('image_id'), 'internal_qualification_sha256': security.get('qualification_sha256'),
-                       'runtime_seconds': result.get('runtime_seconds'), 'note': 'Solver status and gap are reported as recorded. OPTIMAL is subject to configured tolerances; no new optimality proof is performed.'},
+                       **solver_metrics(result, security, spec), 'note': 'Solver status and gap are reported as recorded. OPTIMAL is subject to configured tolerances; no new optimality proof is performed.'},
             'decisions': decisions, 'repair_budget': spec.get('repair_budget'),
             'repair_counts': {k: result.get(k) for k in ('formulation_repairs', 'human_guided_formulation_repairs', 'code_repairs')},
+            'attempt_summary': private_fields(attempt_summary(result, repair_history, reports, codes)),
             'repair_history': private_fields(repair_history), 'human_review': private_fields(approvals),
             'recorded_errors': private_fields(state.get('errors') or (result.get('details') or {}).get('errors') or []),
             'final_formulation': private_fields(final_formulation), 'code_candidates': codes,
@@ -443,6 +523,8 @@ def render_sources(data, output):
     csv_file(output / 'assignments.csv', decisions.get('assignments', []), ['node', 'city', 'hub', 'hub_city', 'status'])
     csv_file(output / 'access_routes.csv', decisions.get('selected_access_routes', []), ['route', 'hub', 'hub_name', 'nodes', 'vehicle', 'cost'])
     csv_file(output / 'vehicle_allocations.csv', decisions.get('vehicle_allocations', []), ['route', 'vehicle', 'count', 'unit_cost', 'cost', 'nodes'])
+    csv_file(output / 'attempt_summary.csv', data['attempt_summary'], ['attempt', 'failed_checks', 'action', 'outcome', 'code_sha256', 'source_retained', 'resolved_checks', 'remaining_checks'])
+    csv_file(output / 'solver_details.csv', [{'field': k, 'value': v} for k, v in data['solver'].items()], ['field', 'value'])
     csv_file(output / 'code_index.csv', data['code_candidates'], ['path', 'sha256', 'role'])
     l.write_new(output / 'FINAL_RUN_REPORT.json', data)
     lines = [r'\documentclass[10pt]{article}', r'\usepackage[a4paper,margin=18mm]{geometry}',
@@ -479,6 +561,13 @@ def render_sources(data, output):
     lines.append('Vehicle-type costs partition the inter-hub subtotal. Do not add them to that subtotal again. Costs use recorded dataset units; no currency conversion is assumed.')
     lines.append('Cost reconciliation: ' + tex((decisions.get('cost_reconciliation') or {}).get('status')))
     for issue in decisions.get('issues', []): lines.append(tex(issue))
+    section('Attempt summary')
+    lines.append(tex('This table reports saved checks, actions and outcomes. Candidate hashes are not execution claims; only the final matching accepted hash is labelled executed. Source availability is recorded separately in attempt_summary.csv. Full feedback and code remain in the appendices and JSON.'))
+    lines.extend([r'{\footnotesize', r'\begin{longtable}{p{0.11\textwidth}p{0.24\textwidth}p{0.15\textwidth}p{0.15\textwidth}p{0.17\textwidth}}', r'\toprule',
+                  r'\textbf{Attempt} & \textbf{Failed / targeted checks} & \textbf{Repair action} & \textbf{Outcome} & \textbf{Code SHA-256}\\\midrule', r'\endhead'])
+    for row in data['attempt_summary']:
+        lines.append(' & '.join(tex(v) for v in (row['attempt'], '; '.join(row['failed_checks']) or 'None recorded', row['action'], row['outcome'], row['code_sha256'])) + r'\\')
+    lines.extend([r'\bottomrule', r'\end{longtable}', '}'])
     section('Selected hubs and cities served')
     groups = {}
     for row in decisions.get('assignments', []): groups.setdefault((row['hub'], row['hub_city']), []).append(row['city'] + ' (' + row['node'] + ')')
@@ -490,8 +579,18 @@ def render_sources(data, output):
     table(['Route / nodes', 'Vehicle', 'Count', 'Unit cost', 'Cost'], [(r['route'] + ' / ' + shown(r['nodes']), r['vehicle'], r['count'], r['unit_cost'], r['cost']) for r in decisions.get('vehicle_allocations', [])])
     section('Solver execution')
     lines.append(tex(data['solver']['note']))
-    table(['Field', 'Value'], [(k, v) for k, v in data['solver'].items() if k not in ('native_attributes', 'note')], 'lX')
-    table(['Native solver attribute', 'Recorded value'], list((data['solver'].get('native_attributes') or {}).items()), 'lX')
+    metrics = data['solver']
+    pct = lambda key: format(metrics[key], '.4f') if number(metrics.get(key)) else None
+    table(['Runtime or tolerance', 'Recorded value'], [
+        ('Recorded workflow runtime (seconds)', metrics.get('workflow_runtime_seconds')),
+        ('Native solver runtime (seconds)', metrics.get('native_solver_runtime_seconds')),
+        ('Achieved MIP gap (percent)', pct('achieved_mip_gap_percent')),
+        ('Configured MIP gap tolerance (percent)', pct('configured_mip_gap_tolerance_percent'))], 'Xr')
+    lines.append('Workflow runtime and native solver runtime are distinct recorded measures. The achieved solver MIP gap is not reference-objective deviation.')
+    metric_keys = {'workflow_runtime_seconds', 'native_solver_runtime_seconds', 'achieved_mip_gap_percent', 'configured_mip_gap_tolerance_percent'}
+    table(['Field', 'Value'], [(k, v) for k, v in metrics.items() if k not in metric_keys | {'native_attributes', 'note'}], 'lX')
+    native_labels = {'Runtime': 'Runtime (native solver seconds)', 'MIPGap': 'Relative MIP gap (fraction)'}
+    table(['Native solver attribute', 'Recorded value'], [(native_labels.get(k, k), v) for k, v in (metrics.get('native_attributes') or {}).items()], 'lX')
     section('Formulation and code history')
     table(['Count', 'Recorded value'], list(data['repair_counts'].items()), 'lX')
     lines.append('Every retained code file is indexed below. Only a matching accepted code hash plus recorded solver execution is labelled executed. Missing attempt sources are not reconstructed by an LLM.')

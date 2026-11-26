@@ -72,3 +72,39 @@ class QualificationToolTests(unittest.TestCase):
             Path(l.read(run/'reviewer96_run.json')['qualification']).write_text('{}')
             with patch.object(l,'WORK',work),self.assertRaisesRegex(ValueError,'Qualification report changed'):
                 export()
+
+    def test_export_retains_candidate_materialized_sources_and_reports_missing_references(self):
+        with tempfile.TemporaryDirectory() as t:
+            work=Path(t).resolve();run=self.make_run(work,'reviewer96_m1_candidates')
+            folder=run/'artifacts/codegen';folder.mkdir(parents=True)
+            candidate=folder/'code_repair_1_candidate_generated_solver.py'
+            materialized=folder/'code_repair_1_materialized_generated_solver.py'
+            candidate.write_text('raise AssertionError("Never execute export inputs")')
+            materialized.write_text('# retained materialized source')
+            l.write_new(folder/'code_repair_1_candidate_variable_constraint_map.json',{'mapping':'retained'})
+            l.write_new(folder/'code_repair_1_repair_progress.json',{'status':'FAIL'})
+            missing=folder/'code_repair_2_candidate_generated_solver.py'
+            result=l.read(run/'run_result.json');result['code_repair_attempts']=[{'candidate':str(candidate),'materialized':str(materialized),'missing':str(missing)}]
+            (run/'run_result.json').write_text(json.dumps(result))
+            originals={p:p.read_bytes() for p in run.rglob('*') if p.is_file()}
+            with patch.object(l,'WORK',work):r=export()
+            with zipfile.ZipFile(r['output']) as z:
+                base='runs/'+run.name+'/'
+                self.assertEqual(z.read(base+candidate.relative_to(run).as_posix()),candidate.read_bytes())
+                self.assertEqual(z.read(base+materialized.relative_to(run).as_posix()),materialized.read_bytes())
+                self.assertIn(base+'artifacts/codegen/code_repair_1_candidate_variable_constraint_map.json',z.namelist())
+                self.assertIn(base+'artifacts/codegen/code_repair_1_repair_progress.json',z.namelist())
+                inv=json.loads(z.read('QUALIFICATION_INDEX.json'))['records'][0]['candidate_source_inventory']
+                self.assertEqual(len(inv['available']),2)
+                self.assertEqual(inv['missing_referenced_sources'],[missing.relative_to(run).as_posix()])
+                self.assertFalse(inv['source_regenerated'])
+            self.assertTrue(all(p.read_bytes()==raw for p,raw in originals.items()))
+
+    def test_export_includes_existing_primal_container_result(self):
+        with tempfile.TemporaryDirectory() as t:
+            work=Path(t).resolve();run=self.make_run(work,'reviewer96_m1_primal')
+            path=run/'artifacts/container_execution/attempt/replay_out/container_result.json'
+            l.write_new(path,{'solution':{'objective_value':10}})
+            with patch.object(l,'WORK',work):r=export()
+            with zipfile.ZipFile(r['output']) as z:
+                self.assertEqual(z.read('runs/'+run.name+'/'+path.relative_to(run).as_posix()),path.read_bytes())

@@ -367,3 +367,19 @@ hub/city assignments, solver details, code/repair appendices, full JSON/CSV expo
 missing-evidence rules and installation into an existing r6 folder. The original
 formulation-review dossier and all decisions/results remain unchanged. The
 narrow installer is INSTALL_FINAL_REPORT_54296.py; no setup rerun is needed.
+
+
+## Focused final-report refinements - r8
+
+The report now includes a front attempt-summary table and attempt_summary.csv:
+recorded failed/targeted checks, repair progress, rejection/acceptance, candidate
+hashes and retained-source availability. The solver table labels workflow and
+native solver runtimes separately and shows achieved/configured MIP gaps in
+percent, while preserving raw recorded fractions and full appendices.
+
+The qualification exporter retains saved repair-candidate/materialized source,
+associated maps/manifests and progress records, plus existing primal payloads.
+Missing source references remain explicit; no source is regenerated and no
+experiment is rerun. Use INSTALL_REPORT_REFINEMENTS_54296.py for existing r6/r7
+folders, then regenerate reports and export-qualification from existing runs.
+See [report details](docs/FINAL_RUN_REPORT.md). Historical outcomes stay unchanged.

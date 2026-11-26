@@ -99,3 +99,45 @@ class FinalReportTests(unittest.TestCase):
         self.assertEqual(result['status'], 'PASS')
         self.assertTrue(result['validated_feasible'])
         self.assertEqual(result['final_report']['status'], 'UNAVAILABLE')
+
+    def test_solver_runtime_and_percent_units_are_distinct(self):
+        m = f.solver_metrics({'runtime_seconds': 1138.94}, {'native_solver_attributes': {'Runtime': 0.323, 'MIPGap': 0.009985458206915904}}, {'solver_config': {'MIPGap': 0.01}})
+        self.assertEqual(m['workflow_runtime_seconds'], 1138.94)
+        self.assertEqual(m['native_solver_runtime_seconds'], 0.323)
+        self.assertEqual(format(m['achieved_mip_gap_percent'], '.4f'), '0.9985')
+        self.assertEqual(m['configured_mip_gap_tolerance_percent'], 1)
+        self.assertEqual(f.solver_metrics({}, {}, {'solver_config': {'MIPGap': 0}})['configured_mip_gap_tolerance_percent'], 0)
+        self.assertIsNone(f.solver_metrics({}, {}, {})['native_solver_runtime_seconds'])
+
+    def test_attempt_summary_keeps_rejections_hashes_and_available_source_distinct(self):
+        records = [
+            {'attempt_number': 1, 'status': 'REJECTED_NO_PROGRESS', 'candidate_identity': {'generated_solver_sha256': 'old'}, 'repair_progress': {'targeted_failed_checks': ['grounding'], 'resolved_targeted_checks': []}},
+            {'attempt_number': 2, 'status': 'ACCEPTED', 'candidate_identity': {'generated_solver_sha256': 'accepted'}, 'repair_progress': {'targeted_failed_checks': ['grounding'], 'resolved_targeted_checks': ['grounding']}}]
+        rows = f.attempt_summary({'generated_solver_sha256': 'accepted', 'solver_executed': True, 'initial_structural_status': 'FAIL'}, {'code': records, 'formulation': [{'feedback': {'failed_categories': ['I4']}}]}, [], [{'path': 'artifacts/generated_solver.py', 'sha256': 'accepted'}])
+        self.assertEqual(rows[0]['failed_checks'], ['I4'])
+        failed, accepted = [r for r in rows if r['attempt'].startswith('Code repair')]
+        self.assertFalse(failed['source_retained'])
+        self.assertIn('REJECTED', failed['outcome'])
+        self.assertIn('0 targeted checks resolved', failed['action'])
+        self.assertTrue(accepted['source_retained'])
+        self.assertIn('executed', accepted['outcome'])
+        self.assertEqual(accepted['code_sha256'], 'accepted')
+        self.assertEqual(accepted['resolved_checks'], ['grounding'])
+
+    def test_summary_table_precedes_hub_details_and_solver_labels_are_explicit(self):
+        state_path = self.run / 'state' / (self.run.name + '.json')
+        state = l.read(state_path)
+        state['code_execution_report'] = {'security_boundary': {'native_solver_attributes': {'Runtime': 0.323, 'MIPGap': 0.009985458206915904}}}
+        state_path.write_text(json.dumps(state))
+        spec = l.read(self.run / 'run_spec.json'); spec['solver_config'] = {'MIPGap': 0.01}
+        (self.run / 'run_spec.json').write_text(json.dumps(spec))
+        ident = l.read(self.run / 'reviewer96_run.json'); ident['spec_sha256'] = l.sha(self.run / 'run_spec.json'); (self.run / 'reviewer96_run.json').write_text(json.dumps(ident))
+        with patch.object(l, 'WORK', self.work), patch.object(f, 'compile_pdf', return_value={'status': 'UNAVAILABLE'}): result = f.generate(self.run)
+        out = Path(result['output_dir']); text = (out / 'FINAL_RUN_REPORT.tex').read_text()
+        self.assertLess(text.index('Attempt summary'), text.index('Selected hubs and cities served'))
+        self.assertIn('Native solver runtime (seconds)', text)
+        self.assertIn('Recorded workflow runtime (seconds)', text)
+        self.assertIn('0.9985', text)
+        self.assertIn('1.0000', text)
+        self.assertTrue((out / 'attempt_summary.csv').is_file())
+        self.assertTrue((out / 'solver_details.csv').is_file())

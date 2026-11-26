@@ -61,12 +61,44 @@ def export():
             if not path.is_file():
                 continue
             name = path.name.lower()
-            is_report = path.suffix == '.json' and any(term in name for term in ('validation', 'semantic', 'structural', 'metrics'))
-            is_codegen = path.name in ('generated_solver.py', 'codegen_manifest.json', 'variable_constraint_map.json')
-            is_numerical = path.suffix == '.json' and (path.name in ('solution.json', 'solution_result.json', 'solver_result.json', 'result.json', 'execution_report.json')
+            is_report = path.suffix == '.json' and any(term in name for term in ('validation', 'semantic', 'structural', 'metrics', 'repair_record', 'repair_progress', 'candidate_diff'))
+            is_codegen = (path.name in ('generated_solver.py', 'codegen_manifest.json', 'variable_constraint_map.json')
+                or (path.suffix == '.py' and name.endswith('_generated_solver.py'))
+                or (path.suffix == '.json' and name.endswith(('_variable_constraint_map.json', '_codegen_manifest.json'))))
+            is_numerical = path.suffix == '.json' and (path.name in ('solution.json', 'solution_result.json', 'solver_result.json', 'result.json', 'execution_report.json', 'container_result.json')
                 or 'solver_context' in name or 'verified_instance_context' in name)
             if is_report or is_codegen or is_numerical:
                 add(path, base + path.relative_to(run).as_posix())
+        # Keep all saved repair candidates/materializations; report absent references
+        # without creating or regenerating any source file.
+        referenced = set()
+        def find_sources(value):
+            if isinstance(value, dict):
+                for item in value.values(): find_sources(item)
+            elif isinstance(value, list):
+                for item in value: find_sources(item)
+            elif isinstance(value, str) and value.endswith('.py'):
+                parts = Path(value).parts
+                if run.name in parts:
+                    relative = Path(*parts[parts.index(run.name) + 1:])
+                    if not relative.is_absolute() and '..' not in relative.parts:
+                        referenced.add(relative.as_posix())
+        find_sources(result)
+        for state_file in (run / 'state').glob('*.json'):
+            find_sources(l.read(state_file))
+        for relative in sorted(referenced):
+            source = run / relative
+            if source.is_file():
+                if run.resolve() not in source.resolve().parents:
+                    raise ValueError('Candidate reference escapes its run')
+                add(source, base + relative)
+        source_inventory = {
+            'available': [{'path': name[len(base):], 'sha256': hashlib.sha256(raw).hexdigest()}
+                          for name, raw in sorted(selected.items())
+                          if name.startswith(base) and name.endswith('.py')],
+            'missing_referenced_sources': sorted(relative for relative in referenced if base + relative not in selected),
+            'source_regenerated': False,
+        }
         review_count = 0
         for name in ('COMPLETE_MANIFEST.json', 'FEEDBACK_MANIFEST.json'):
             for path in (l.WORK / 'reviews').rglob(name):
@@ -111,7 +143,7 @@ def export():
                         'failure_classification': result.get('failure_classification'),
                         'run_result_sha256': hashlib.sha256(selected[base + 'run_result.json']).hexdigest(),
                         'run_spec_sha256': ident['spec_sha256'], 'review_bundles': review_count,
-                        'qualification_reports': qrecords, 'included_in_published_results': False})
+                        'qualification_reports': qrecords, 'candidate_source_inventory': source_inventory, 'included_in_published_results': False})
     if not records:
         raise ValueError('No completed fresh reviewer runs available to export')
     manifest = {'scope': 'fresh local qualification evidence, separate from published campaign',
