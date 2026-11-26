@@ -11,3 +11,12 @@
 - Left all Phase 1 tracked source/evidence bytes, approvals and frozen inventories unchanged.
 - No new provider or licensed solver execution was performed during development.
 - End-to-end live and platform qualification remains required before final release.
+
+## Active qualification continuation correction
+
+- Persist replacement qualification bindings for subsequent review resumes,
+  feedback submissions and recoveries, without rewriting original run identities.
+- Retain a hash-linked promotion history and reject missing/altered active
+  bindings instead of silently falling back to a retired worker.
+- Add recover → review pause → resume regression coverage with isolated
+  external collaborators; real live qualification remains separate.

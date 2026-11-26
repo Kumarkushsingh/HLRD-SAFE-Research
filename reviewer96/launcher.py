@@ -242,6 +242,8 @@ def execute(run, ident, decision=None):
     system = ident['system']
     from .continuation import preserve_attempt
     preserve_attempt(run, 'engine_invocation')
+    from .qualification_binding import effective_identity
+    ident = effective_identity(run, ident)
     env = child_env(system)
     q = Path(ident['qualification'])
     if sha(q) != ident['qualification_sha256']: raise ValueError('Qualification changed')
@@ -261,6 +263,8 @@ def execute(run, ident, decision=None):
     result = read(run / 'run_result.json')
     output = {k: result.get(k) for k in ('run_id', 'status', 'next_action', 'validated_feasible', 'failure_classification')}
     output['run_directory'] = str(run)
+    output['execution_qualification_sha256'] = ident['qualification_sha256']
+    output['active_qualification_binding_sha256'] = ident.get('active_qualification_binding_sha256')
     if result.get('next_action') == 'await_human_repair_feedback': output['feedback_instruction'] = 'Run reviewer.py review for a guidance-only bundle, then reviewer.py feedback --feedback-file PATH --live'
     if result.get('status') == 'AWAITING_RETRY': output['recovery_instruction'] = 'Use reviewer.py recover --run-dir RUN --live; previous attempt evidence will be preserved'
     if result.get('next_action') == 'await_hitl_review': output['review_command'] = 'python reviewer.py review --run-dir "' + str(run) + '"'

@@ -155,16 +155,20 @@ def recover(a):
     code='from hlrd_safe.pipeline.state import HLRDSafeState; import sys; s=HLRDSafeState.load_json(sys.argv[1]); assert s.run_id==sys.argv[2]'
     l.call([l.python_path(),'-c',code,state_path,run.name],cwd=l.engine(ident['system']),env=l.child_env(ident['system']))
     before=l.sha(state_path);snapshot=preserve_attempt(run,'recover:'+classification)
-    invocation=copy.deepcopy(ident)
+    from .qualification_binding import promote, effective_identity
+    promotion=None
     if a.use_current_qualification:
         q=Path(l.read(l.WORK/('settings_'+ident['system']+'.json'))['qualification'])
-        invocation.update(qualification=str(q),qualification_sha256=l.sha(q))
+        promotion=promote(run,ident,q,reason='explicit recovery requalification: '+classification)
+    invocation=effective_identity(run,ident)
     receipt=run/('recovery_'+uuid.uuid4().hex+'.json')
     l.write_new(receipt,{'classification':classification,'snapshot':str(snapshot),'state_sha256':before,
         'repair_counts_before':counts(state),'original_qualification_sha256':ident['qualification_sha256'],
-        'invocation_qualification_sha256':invocation['qualification_sha256'],'state_edited':False})
+        'invocation_qualification_sha256':invocation['qualification_sha256'],
+        'active_qualification_binding_sha256':invocation.get('active_qualification_binding_sha256'),
+        'qualification_promotion':promotion,'state_edited':False})
     if l.sha(state_path)!=before: raise ValueError('Checkpoint changed while preparing recovery')
-    output=l.execute(run,invocation)
+    output=l.execute(run,ident)
     after=counts(l.current_state(run))
     if any(after[k]<counts(state)[k] for k in after): raise ValueError('Engine repair history regressed; preserve evidence and inspect')
     output.update(recovery_classification=classification,preserved_attempt=str(snapshot))

@@ -190,8 +190,20 @@ edit checkpoint fields or reset repair histories. The original orchestrator
 closes interrupted transitions and validates its lifecycle before retrying.
 
 If setup produced a newly qualified worker, add
-`--use-current-qualification` explicitly. Original and invocation qualification
-hashes are recorded separately; the original run identity stays unchanged.
+`--use-current-qualification` explicitly. After the engine validates that report,
+recovery promotes it to the run's separate `active_qualification.json` binding.
+Each promotion appends a hash-linked record under `qualification_bindings/`,
+including the previous/new report hashes and the unchanged original run identity
+hash. The original `reviewer96_run.json` is never rewritten.
+
+Every later invocation, including approval resume, repair feedback and another
+recovery, resolves this active binding. A later change to global setup settings
+does not silently change it. Missing/changed active reports or inconsistent
+pointer/history records block continuation rather than falling back to the
+original worker. Qualification publication uses a local lock and atomic file
+replacement; an interrupted partial publication fails closed for inspection.
+Original, active and invocation qualification hashes remain auditable in the
+promotion chain and recovery receipts.
 No state means no supported checkpoint recovery. An interrupted provider request
 may have consumed tokens even if no result was saved; retained usage remains
 incomplete rather than being treated as zero.
