@@ -1,6 +1,6 @@
-# M2 MH3 demand sensitivity
+# Demand Sensitivity Analysis
 
-This experiment examines the effect of total demand on transportation cost and inter-hub vehicle allocation. Demand varies across W = 50, 75, 100, 125 and 150 tons, with p = 3, Ta = 7 hours and Th = 11 hours held fixed. Standard operation and the strict access policy are used. OD shares are preserved across the 90 ordered pairs, and route eligibility is regenerated for each demand level.
+We evaluate the sensitivity of transportation cost and inter-hub vehicle allocation to total demand using HLRD-SAFE (M2), with the MH3 baseline settings: p = 3, Ta = 7 h and Th = 11 h. Demand varies across W = 50, 75, 100, 125 and 150 tons. Standard operation and the strict access policy are used. OD shares are preserved across the 90 ordered pairs, and route eligibility is regenerated for each demand level.
 
 ## Results
 
@@ -36,7 +36,7 @@ Install matplotlib in an analysis environment and regenerate the PDF from the CS
 python experiments/demand_sensitivity/plot.py --output outputs/demand-sensitivity-figure
 ```
 
-**Caption:** Demand sensitivity of the M2 MH3 baseline configuration (p=3, Ta=7 h, Th=11 h). Transportation cost and allocated inter-hub vehicle counts are shown for five total-demand levels, holding OD shares fixed. Costs are feasible incumbents under a 1% solver-gap tolerance.
+**Caption:** Demand sensitivity analysis using HLRD-SAFE (M2) under the MH3 baseline settings (p=3, Ta=7 h, Th=11 h). Transportation cost and allocated inter-hub vehicle counts are shown for five total-demand levels, holding OD shares fixed. Costs are feasible incumbents under a 1% solver-gap tolerance.
 
 ## Run the experiment
 

@@ -63,9 +63,9 @@ it does not re-open all paired solver contexts or re-run the archived comparator
 FCVR uses saved terminal fields, not newly audited atomic-check counts.
 The new SVGs reproduce numerical summaries, not publication artwork.
 
-## Demand sensitivity (Figure 8)
+## Demand sensitivity analysis (Figure 8)
 
-The separate [M2 MH3 sensitivity study](../experiments/demand_sensitivity/README.md)
+The separate [demand sensitivity analysis](../experiments/demand_sensitivity/README.md)
 contains the selected five runs, compact evidence archive, independent numerical
 replay, full-precision CSV, vector figure. Reproduce offline:
 
@@ -107,7 +107,7 @@ results and historical acceptance policies are unchanged.
 | Figure 5. Formulation constraint-violation rates under standard operation, hub failure, and route blockage. | Per-record terminal `final_atomic_cvr_percent` and underlying frozen check-profile counts | The supporting command exports stored terminal FCVR macro-averages and a descriptive SVG. Full atomic-count reconstruction is not supplied; see coverage limitations. |
 | Figure 6. Mean absolute reference-objective deviation under standard operation, hub failure, and route blockage. | Validated comparable candidate/reference objectives in case records | The supporting command exports a descriptive SVG from unrounded objectives, with eligibility counts and M0 reported as N/A. |
 | Figure 7. Validated feasible-model rates under standard operation, hub failure, and route blockage. | `scenario_summary.csv` plus planned denominators | The supporting command exports a scenario SVG. M1 counts are 17/18, 16/18 and 18/18; exact publication artwork is separate. |
-| Figure 8. Objective cost and fleet size for the MH3 baseline profile under demand variation. | Five-point M2 MH3 study, W=50,75,100,125,150; saved solutions, approvals, costs, fleet and selected run IDs under `experiments/demand_sensitivity/` | `python experiments/demand_sensitivity/reproduce.py --output outputs/demand-sensitivity` replays all 13 feasibility families and costs; `plot.py --output outputs/demand-sensitivity-figure` regenerates the vector PDF with matplotlib. Run identities and source history are recorded separately. W=125 is 15,352.76. |
+| Figure 8. Objective cost and fleet size for the MH3 baseline profile under demand variation. | Demand sensitivity analysis using HLRD-SAFE (M2), MH3 baseline, W=50,75,100,125,150; saved solutions, approvals, costs, fleet and selected run IDs under `experiments/demand_sensitivity/` | `python experiments/demand_sensitivity/reproduce.py --output outputs/demand-sensitivity` replays all 13 feasibility families and costs; `plot.py --output outputs/demand-sensitivity-figure` regenerates the vector PDF with matplotlib. Run identities and source history are recorded separately. W=125 is 15,352.76. |
 
 ## Supplementary tables
 
