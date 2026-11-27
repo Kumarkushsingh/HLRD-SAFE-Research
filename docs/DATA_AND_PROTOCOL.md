@@ -91,6 +91,10 @@ Candidate solver configuration is TimeLimit=600 seconds, MIPGap=0.01 and Threads
 
 The current isolated reviewer pathway is qualified on the documented Mac/Docker/named-host-licence configuration. Windows/Linux offline CI is not live solver qualification. Keep historical dependency identities separate from the newer reviewer dependency environment. API keys and licence files must not be distributed in source, evidence or reports.
 
+## Network Design Results
+
+[Tables 8, 9 and A.14](../experiments/system_results/README.md) are generated from the 54 published M2 candidate solutions. Standard-operation costs are partitioned using unrounded native primal values and grounded coefficients. Disruption increases compare M2 incumbents with saved relaxed-normal objectives; baseline hubs and frozen disruption inputs are retained separately. Candidate objectives must not be replaced by the reference incumbents used in objective-deviation analysis.
+
 ## Evaluation Measures
 
 **VFMR (%):** 100 × validated-feasible outcomes / all planned main-campaign records in supported reference-feasible contexts. Success requires the intended formulation/implementation, legitimate solver outcome, independently validated primal and applicable workflow requirements. Failed/pending/unattempted records do not disappear from the denominator.
