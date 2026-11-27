@@ -1,20 +1,20 @@
-# Demand Sensitivity Analysis
+# M2 MH3 demand sensitivity
 
-We evaluate the sensitivity of transportation cost and inter-hub vehicle allocation to total demand using HLRD-SAFE (M2), with the MH3 baseline settings: p = 3, Ta = 7 h and Th = 11 h. Demand varies across W = 50, 75, 100, 125 and 150 tons. Standard operation and the strict access policy are used. OD shares are preserved across the 90 ordered pairs, and route eligibility is regenerated for each demand level.
+This experiment examines the effect of total demand on transportation cost and inter-hub vehicle allocation. Demand varies across W = 50, 75, 100, 125 and 150 tons, with p = 3, Ta = 7 hours and Th = 11 hours held fixed. Standard operation and the strict access policy are used. OD shares are preserved across the 90 ordered pairs, and route eligibility is regenerated for each demand level.
 
 ## Results
 
 | W | Total cost | Access cost | Inter-hub cost | Trucks | Trailers | Freight trains | Fleet |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 50 | 7130.224563 | 4010.892226 | 3119.332337 | 0 | 2 | 0 | 2 |
-| 75 | 9252.780971 | 5503.901976 | 3748.878995 | 1 | 2 | 0 | 3 |
-| 100 | 12718.352483 | 6482.009049 | 6236.343434 | 0 | 4 | 0 | 4 |
-| 125 | 15352.757348 | 6419.349160 | 8933.408188 | 2 | 2 | 2 | 6 |
-| 150 | 17347.732386 | 7193.412022 | 10154.320364 | 4 | 2 | 2 | 8 |
+| 50 | 7130.2 | 4010.9 | 3119.3 | 0 | 2 | 0 | 2 |
+| 75 | 9252.8 | 5503.9 | 3748.9 | 1 | 2 | 0 | 3 |
+| 100 | 12718.4 | 6482.0 | 6236.3 | 0 | 4 | 0 | 4 |
+| 125 | 15352.8 | 6419.3 | 8933.4 | 2 | 2 | 2 | 6 |
+| 150 | 17347.7 | 7193.4 | 10154.3 | 4 | 2 | 2 | 8 |
 
 Fleet counts are allocated inter-hub vehicles summed across routes and types; access vehicles are excluded. Vehicle-type costs form the inter-hub subtotal. Costs retain dataset units. The full-precision [results.csv](results.csv) includes hubs, solver times, achieved gaps and run identifiers.
 
-All five selected solutions pass numerical feasibility replay and cost reconciliation. Recorded solver gaps are 0%, 0%, 0.199750%, 0.630562% and 0.556735%, within the configured 1% tolerance.
+All five selected solutions pass numerical feasibility replay and cost reconciliation. Displayed solver gaps are 0.0%, 0.0%, 0.2%, 0.6% and 0.6%, within the configured 1% tolerance. The CSV retains unrounded values.
 
 ## Reproduce the results
 
@@ -36,7 +36,7 @@ Install matplotlib in an analysis environment and regenerate the PDF from the CS
 python experiments/demand_sensitivity/plot.py --output outputs/demand-sensitivity-figure
 ```
 
-**Caption:** Demand sensitivity analysis using HLRD-SAFE (M2) under the MH3 baseline settings (p=3, Ta=7 h, Th=11 h). Transportation cost and allocated inter-hub vehicle counts are shown for five total-demand levels, holding OD shares fixed. Costs are feasible incumbents under a 1% solver-gap tolerance.
+**Caption:** Demand sensitivity of the M2 MH3 baseline configuration (p=3, Ta=7 h, Th=11 h). Transportation cost and allocated inter-hub vehicle counts are shown for five total-demand levels, holding OD shares fixed. Costs are feasible incumbents under a 1% solver-gap tolerance.
 
 ## Run the experiment
 

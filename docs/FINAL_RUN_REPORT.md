@@ -43,3 +43,7 @@ Workflow time and native solver time are reported separately. Achieved MIP gaps 
 A report cannot supply missing source files or measurements. Report generation does not rerun numerical validation or execute generated code. A reporting/compilation failure leaves the saved scientific outcome unchanged. The original formulation-review dossier and approvals remain separate.
 
 [Evidence and interface history](provenance/REVIEWER_INTERFACE_HISTORY.md)
+
+## Numerical Presentation
+
+Human-readable result tables use one decimal place for costs, percentages and measured times. Counts and IDs remain integers. Solver settings and numerical tolerances retain the precision needed to state their exact values. CSV/JSON exports and verbatim evidence retain full precision; only presentation is rounded. See the [presentation convention](NUMERICAL_PRESENTATION.md).

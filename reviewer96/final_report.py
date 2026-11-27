@@ -466,8 +466,21 @@ def collect(run):
 def shown(value):
     if value is None: return 'N/A'
     if isinstance(value, (dict, list)): return json.dumps(value, ensure_ascii=True, default=str)
-    if isinstance(value, float): return format(value, '.10g')
+    if isinstance(value, float): return result_number(value)
     return str(value)
+
+
+def result_number(value):
+    if not number(value): return shown(value)
+    text = format(value, '.1f')
+    return '0.0' if text == '-0.0' else text
+
+
+def exact_setting(value):
+    """Keep technical settings exact when one decimal would change their value."""
+    if number(value) and float(result_number(value)) != value:
+        return str(value)
+    return result_number(value) if number(value) else shown(value)
 
 
 def tex(value):
@@ -557,7 +570,7 @@ def render_sources(data, output):
     if data['error']: lines.append(tex(data['error']))
     for note in data['unavailable']: lines.append(r'\textbf{Unavailable evidence: }' + tex(note))
     section('Cost summary')
-    table(['Component', 'Cost'], [('Total recorded objective', costs.get('recorded_total')), ('Total recomputed', costs.get('recomputed_total')), ('Access routes', costs.get('access')), ('Inter-hub vehicle subtotal', costs.get('inter_hub')), ('Truck (within inter-hub)', costs.get('truck')), ('Trailer (within inter-hub)', costs.get('trailer')), ('Rail (within inter-hub)', costs.get('rail')), ('Other vehicle types (within inter-hub)', costs.get('other'))], 'Xr')
+    table(['Component', 'Cost'], [(label, result_number(costs.get(key))) for label, key in [('Total recorded objective', 'recorded_total'), ('Total recomputed', 'recomputed_total'), ('Access routes', 'access'), ('Inter-hub vehicle subtotal', 'inter_hub'), ('Truck (within inter-hub)', 'truck'), ('Trailer (within inter-hub)', 'trailer'), ('Rail (within inter-hub)', 'rail'), ('Other vehicle types (within inter-hub)', 'other')]], 'Xr')
     lines.append('Vehicle-type costs partition the inter-hub subtotal. Do not add them to that subtotal again. Costs use recorded dataset units; no currency conversion is assumed.')
     lines.append('Cost reconciliation: ' + tex((decisions.get('cost_reconciliation') or {}).get('status')))
     for issue in decisions.get('issues', []): lines.append(tex(issue))
@@ -574,23 +587,27 @@ def render_sources(data, output):
     table(['Hub ID', 'Hub city', 'Cities served'], [(k[0], k[1], ', '.join(v)) for k, v in groups.items()])
     lines.append('Assignments are derived from selected access-route membership and hub endpoints, including each selected hub serving itself. Ambiguities remain unresolved.')
     section('Selected access routes')
-    table(['Route', 'Hub', 'Nodes', 'Cost'], [(r['route'], r['hub'], r['nodes'], r['cost']) for r in decisions.get('selected_access_routes', [])])
+    table(['Route', 'Hub', 'Nodes', 'Cost'], [(r['route'], r['hub'], r['nodes'], result_number(r['cost'])) for r in decisions.get('selected_access_routes', [])])
     section('Inter-hub routes and vehicle allocation')
-    table(['Route / nodes', 'Vehicle', 'Count', 'Unit cost', 'Cost'], [(r['route'] + ' / ' + shown(r['nodes']), r['vehicle'], r['count'], r['unit_cost'], r['cost']) for r in decisions.get('vehicle_allocations', [])])
+    table(['Route / nodes', 'Vehicle', 'Count', 'Unit cost', 'Cost'], [(r['route'] + ' / ' + shown(r['nodes']), r['vehicle'], int(round(r['count'])), result_number(r['unit_cost']), result_number(r['cost'])) for r in decisions.get('vehicle_allocations', [])])
     section('Solver execution')
     lines.append(tex(data['solver']['note']))
     metrics = data['solver']
-    pct = lambda key: format(metrics[key], '.4f') if number(metrics.get(key)) else None
+    pct = lambda key: result_number(metrics[key]) if number(metrics.get(key)) else None
     table(['Runtime or tolerance', 'Recorded value'], [
         ('Recorded workflow runtime (seconds)', metrics.get('workflow_runtime_seconds')),
         ('Native solver runtime (seconds)', metrics.get('native_solver_runtime_seconds')),
         ('Achieved MIP gap (percent)', pct('achieved_mip_gap_percent')),
-        ('Configured MIP gap tolerance (percent)', pct('configured_mip_gap_tolerance_percent'))], 'Xr')
+        ('Configured MIP gap tolerance (percent)', exact_setting(metrics.get('configured_mip_gap_tolerance_percent')))], 'Xr')
     lines.append('Workflow runtime and native solver runtime are distinct recorded measures. The achieved solver MIP gap is not reference-objective deviation.')
     metric_keys = {'workflow_runtime_seconds', 'native_solver_runtime_seconds', 'achieved_mip_gap_percent', 'configured_mip_gap_tolerance_percent'}
     table(['Field', 'Value'], [(k, v) for k, v in metrics.items() if k not in metric_keys | {'native_attributes', 'note'}], 'lX')
-    native_labels = {'Runtime': 'Runtime (native solver seconds)', 'MIPGap': 'Relative MIP gap (fraction)'}
-    table(['Native solver attribute', 'Recorded value'], [(native_labels.get(k, k), v) for k, v in (metrics.get('native_attributes') or {}).items()], 'lX')
+    native_labels = {'Runtime': 'Runtime (native solver seconds)', 'MIPGap': 'MIP gap (percent)'}
+    table(['Native solver attribute', 'Recorded value'], [(native_labels.get(k, k),
+          result_number(100 * v) if k == 'MIPGap' and number(v) else
+          exact_setting(v) if 'tol' in k.lower() else
+          int(v) if k in {'Status', 'SolCount', 'NodeCount', 'IterCount', 'BarIterCount'} and number(v) and v == round(v) else v)
+          for k, v in (metrics.get('native_attributes') or {}).items()], 'lX')
     section('Formulation and code history')
     table(['Count', 'Recorded value'], list(data['repair_counts'].items()), 'lX')
     lines.append('Every retained code file is indexed below. Only a matching accepted code hash plus recorded solver execution is labelled executed. Missing attempt sources are not reconstructed by an LLM.')

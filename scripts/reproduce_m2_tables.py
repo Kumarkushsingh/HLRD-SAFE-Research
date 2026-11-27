@@ -123,6 +123,7 @@ def collect(root):
     index = {row['path']: row for row in document['groups']['M2_final']['files']}
     tables = {'table8': [], 'table9': [], 'tableA14': []}
     audit = []
+    mh6 = None
     with zipfile.ZipFile(asset) as archive:
         used = {}
         def read(path):
@@ -199,6 +200,16 @@ def collect(root):
                     require(blocked and all(tuple(sorted(arc)) == link for arc in blocked), 'Blocked link binding differs')
                     row['Blocked link'] = '-'.join(map(str, link))
                     tables['tableA14'].append(row)
+                    if profile == 'MH6':
+                        closed = {link, link[::-1]}
+                        pool_arcs = [arc for arcs in context['route_arcs'].values() for arc in arcs]
+                        pool_arcs += [arc for arcs in context['access_route_arcs'].values() for arc in arcs]
+                        require(all(tuple(arc) not in closed for arc in pool_arcs), 'Closed link remains in MH6 route pool')
+                        mh6 = {**row, 'components': components,
+                               'routes': [{'nodes': context['route_nodes'][r['route']], **r} for r in solution['vehicle_assignments']],
+                               'closed_link_absent_from_access_and_hub_route_pools': True,
+                               'native_primal_validation': validation,
+                               'baseline_flow_comparison': 'Unavailable: the original relaxed-normal solution/context pair is not included in the pinned evidence archive. Cost equality does not establish that the baseline used or avoided the closed link.'}
             audit.append({'profile': profile, 'scenario': scenario, 'run_id': rid,
                           'recorded_result_sha256': record['recorded_result_sha256'],
                           'container_result_sha256': record['container_result_sha256'],
@@ -210,7 +221,7 @@ def collect(root):
                     'published_m2_sha256': hashlib.sha256(rows_raw).hexdigest(),
                     'baseline_source': baseline_source, 'artifacts_verified': len(used),
                     'artifact_index_sha256': hashlib.sha256(json.dumps(used, sort_keys=True, separators=(',', ':')).encode()).hexdigest(),
-                    'runs': audit,
+                    'runs': audit, 'mh6_route_blockage': mh6,
                     'cost_tolerance': {'relative': 1e-9, 'absolute': 1e-5},
                     'cost_method': 'Unrounded native primal values times grounded coefficients, matched to the executed model and variable identity. Displayed vehicle quantities alone are insufficient at full precision.',
                     'provider_calls': 0, 'solver_runs': 0, 'candidate_code_executed': False,
@@ -229,8 +240,8 @@ TITLES = {'table8': 'Table 8. Standard-operation M2 costs and selected hubs.',
 
 def display(value, key):
     if key == 'Cost increase (%)':
-        text = f'{value:.2f}'
-        return '0.00' if text == '-0.00' else text
+        text = f'{value:.1f}'
+        return '0.0' if text == '-0.0' else text
     if 'cost' in key.lower():
         return f'{value:.1f}'
     return f'{value:g}' if isinstance(value, (int, float)) else str(value)

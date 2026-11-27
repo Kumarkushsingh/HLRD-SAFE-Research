@@ -27,11 +27,11 @@ def plot(output):
                   markeredgecolor='#4477aa',markeredgewidth=1.3,label='Transportation cost')
     ax.set_xlim(40,160);ax.set_ylim(0,21000);right.set_ylim(0,12)
     ax.set_yticks(range(0,21001,3000));right.set_yticks(range(0,13,2));ax.set_xticks(x)
-    ax.yaxis.set_major_formatter(StrMethodFormatter('{x:,.0f}'))
+    ax.yaxis.set_major_formatter(StrMethodFormatter('{x:,.1f}'))
     ax.set_xlabel('Total demand, W (tons)');ax.set_ylabel('Transportation cost (dataset units)')
     right.set_ylabel('Allocated inter-hub vehicles')
     for w,c,offset in zip(x,cost,[(0,15),(7,-24),(-12,18),(8,-24),(-8,18)]):
-        ax.annotate(f'{c:,.2f}',(w,c),xytext=offset,textcoords='offset points',ha='center',fontsize=9,
+        ax.annotate(f'{c:,.1f}',(w,c),xytext=offset,textcoords='offset points',ha='center',fontsize=9,
                     arrowprops={'arrowstyle':'-','color':'#777777','linewidth':.6})
     fig.legend([line,bars],['Transportation cost','Inter-hub vehicles'],loc='lower center',
                bbox_to_anchor=(.5,.005),ncol=2,frameon=True,fontsize=10)

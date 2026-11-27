@@ -130,3 +130,7 @@ read-only reproduction command. The later blockage audit explicitly identifies
 unverified original scoring-solution provenance and positive scoring routes
 inconsistent with some reported relaxed-normal hub sets. The frozen disruption targets are confirmed inputs; their scoring-flow provenance
 is separately qualified. See [reproduction coverage and limitations](PAPER_REPRODUCTION.md#reproduction-coverage-and-limitations).
+
+## Numerical Presentation
+
+Displayed result tables and figure annotations use one decimal place. Counts and IDs remain integers; calculations, source exports and exact solver settings retain their necessary precision. See [Numerical Presentation](NUMERICAL_PRESENTATION.md).

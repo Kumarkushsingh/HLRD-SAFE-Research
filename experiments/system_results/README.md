@@ -26,4 +26,6 @@ Table 8 reports M2 candidate solutions. Reference incumbents used for objective-
 
 Disruption percentages use saved relaxed-normal costs as denominators. The baseline hubs are cross-checked against frozen hub-failure selection metadata. These baselines are separate from the 54 M2 campaign runs. Blocked links and failed hubs are read from retained scenario inputs. The original route-exposure scoring-solution provenance qualification remains documented in the [experimental protocol](../../docs/DATA_AND_PROTOCOL.md).
 
-Costs retain dataset units. Truck, trailer and freight-train costs partition inter-hub cost; they are not additional to it. Displayed costs are rounded to one decimal and percentages to two decimals; rounding can prevent displayed cells from summing exactly. The CSVs retain full precision and run IDs. The solutions are feasible incumbents under the recorded solver settings, not new exact-optimum claims.
+Costs retain dataset units. Truck, trailer and freight-train costs partition inter-hub cost; they are not additional to it. Displayed costs are rounded to one decimal and percentages to one decimal; rounding can prevent displayed cells from summing exactly. The CSVs retain full precision and run IDs. The solutions are feasible incumbents under the recorded solver settings, not new exact-optimum claims.
+
+[Why MH6 has a 0.0% route-blockage cost increase](MH6_ROUTE_BLOCKAGE.md).

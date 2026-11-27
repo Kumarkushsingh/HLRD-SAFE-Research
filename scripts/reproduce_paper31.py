@@ -161,7 +161,7 @@ def chart(path, title, rows, value_key):
     for i, row in enumerate(rows):
         y = 55 + i * 35
         value = row[value_key]
-        text = 'N/A' if value is None else f'{value:.6g}'
+        text = 'N/A' if value is None else f'{value:.1f}'
         width = 0 if value is None else 450 * value / maximum
         label = html.escape(row['system'] + ' / ' + row['scenario'])
         available = row['fcvr_available_records'] if value_key == 'terminal_fcvr_recorded_mean_percent' else row['eligible_records']
