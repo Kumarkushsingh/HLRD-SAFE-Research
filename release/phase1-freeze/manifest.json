@@ -323,6 +323,24 @@
         "sha256": "9bf0afdfcb81c260527d759e96a3b4829cdc3bb19bf0fb1684dc64b63835c9f9",
         "git_blob_sha": "83cd49859ac08416e878e6592c1e40156de166ea"
       }
+    },
+    {
+      "path": "README.md",
+      "reason": "REVIEWER_ENTRY_POINTS_AND_QUALIFICATION_SCOPE",
+      "changed_in_commit": "07a730ab5f125374ea11778d132f90daf347ac01",
+      "authorization_basis": "Author requested reviewer-facing reproduction guidance separated from internal development/closeout notes, retaining coverage limitations and scientific evidence.",
+      "previous": {
+        "path": "README.md",
+        "size_bytes": 8756,
+        "sha256": "9bf0afdfcb81c260527d759e96a3b4829cdc3bb19bf0fb1684dc64b63835c9f9",
+        "git_blob_sha": "83cd49859ac08416e878e6592c1e40156de166ea"
+      },
+      "replacement": {
+        "path": "README.md",
+        "size_bytes": 8760,
+        "sha256": "434e107f029d7862ba9fbc52f7ea1127101a644256ffacf2e03dae376854633e",
+        "git_blob_sha": "228de8183367347d734a0b6f14e6fe5db1a7505b"
+      }
     }
   ],
   "source_relocations": [
