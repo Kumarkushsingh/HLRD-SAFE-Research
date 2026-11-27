@@ -188,3 +188,54 @@ class DocumentationRevisionTests(unittest.TestCase):
         report = module.verify(ROOT)
         self.assertEqual(report['documentation_revisions_verified'][0]['current_sha256'],
                          revision['replacement']['sha256'])
+
+
+class M1RelocationTests(unittest.TestCase):
+    def move(self):
+        return dict(
+            **{'from': 'results/published/M1/M1_original.jsonl',
+               'to': 'historical/M1/M1_original.jsonl'},
+            reason='AUTHOR_REQUESTED_SINGLE_PRIMARY_M1_FILE',
+            authorization_basis='Author requested a single primary M1 file.',
+            source_identity=dict(path='results/published/M1/M1_original.jsonl',
+                                 size_bytes=3, sha256=hashlib.sha256(b'old').hexdigest(),
+                                 git_blob_sha=hashlib.sha1(b'blob 3'+bytes([0])+b'old').hexdigest()))
+
+    def test_relocation_preserves_identity_and_detects_changed_bytes(self):
+        move = self.move()
+        old = move['source_identity'].copy()
+        row = module.apply_source_relocations([old], [move])[0]
+        self.assertEqual(row['path'], move['to'])
+        self.assertEqual(row['sha256'], old['sha256'])
+        self.assertEqual(old['path'], move['from'])
+        self.assertFalse(module.verify_source(b'old', row))
+        with self.assertRaisesRegex(ValueError, 'FREEZE_SOURCE_BYTES_CHANGED'):
+            module.verify_source(b'new', row)
+
+    def test_unbound_or_scientific_relocation_refused(self):
+        move = self.move()
+        move['source_identity'] = dict(move['source_identity'], sha256='a'*64)
+        with self.assertRaisesRegex(ValueError, 'SOURCE_RELOCATION_BINDING_MISMATCH'):
+            module.apply_source_relocations([self.move()['source_identity']], [move])
+        move = self.move()
+        move['to'] = 'src/engine.py'
+        with self.assertRaisesRegex(ValueError, 'UNAUTHORIZED_SOURCE_RELOCATION'):
+            module.apply_source_relocations([move['source_identity']], [move])
+
+    def test_published_m1_is_one_final_dataset_with_preserved_history(self):
+        directory = ROOT/'results/published/M1'
+        self.assertEqual(sorted(p.name for p in directory.glob('*.jsonl')), ['M1.jsonl'])
+        published = (directory/'M1.jsonl').read_bytes()
+        original = (ROOT/'historical/M1/M1_original.jsonl').read_bytes()
+        self.assertEqual(hashlib.sha256(published).hexdigest(),
+                         '2b007aa5e2b0342e669125a0e14c4b804fcf337135e9cbbf7e68c4396eeb9f87')
+        self.assertEqual(hashlib.sha256(original).hexdigest(),
+                         '758687252df336ab49497dd4f9af11ab9ae5f13e8747060784143a83d239b807')
+        records = [json.loads(line) for line in published.splitlines()]
+        self.assertEqual(len(records), 54)
+        self.assertEqual(len({r['case_id'] for r in records}), 54)
+        self.assertEqual(sum(r['validated_feasible'] is True for r in records), 51)
+        from hlrd_safe.registry import load_results
+        self.assertEqual(load_results('M1'), records)
+        report = module.verify(ROOT)
+        self.assertEqual(len(report['source_relocations_verified']), 2)

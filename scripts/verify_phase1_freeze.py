@@ -115,6 +115,29 @@ def apply_documentation_revisions(rows, revisions):
     return [expected[r['path']] for r in rows]
 
 
+def apply_source_relocations(rows, relocations):
+    """Relocate the two M1 reporting files without accepting any changed bytes."""
+    expected = {r['path']: r for r in rows}
+    allowed = {
+        'results/published/M1/M1_original.jsonl': 'historical/M1/M1_original.jsonl',
+        'results/published/M1/M1_reconciled.jsonl': 'results/published/M1/M1.jsonl',
+    }
+    seen = set()
+    for move in relocations:
+        source, destination = move['from'], move['to']
+        if (source in seen or source not in expected
+                or allowed.get(source) != destination
+                or destination in expected
+                or move.get('reason') != 'AUTHOR_REQUESTED_SINGLE_PRIMARY_M1_FILE'
+                or not move.get('authorization_basis')):
+            raise ValueError('UNAUTHORIZED_SOURCE_RELOCATION')
+        if move.get('source_identity') != expected[source]:
+            raise ValueError('SOURCE_RELOCATION_BINDING_MISMATCH')
+        expected[source] = dict(expected[source], path=destination)
+        seen.add(source)
+    return [expected[r['path']] for r in rows]
+
+
 def verify(root, require_final=False):
     root = Path(root).resolve()
     m = json.loads((root/'release/phase1-freeze/manifest.json').read_text())
@@ -133,6 +156,12 @@ def verify(root, require_final=False):
         rows = apply_author_metadata(rows, updates, author_decisions)
     revisions = m.get('documentation_revisions', [])
     rows = apply_documentation_revisions(rows, revisions)
+    relocations = m.get('source_relocations', [])
+    rows = apply_source_relocations(rows, relocations)
+    for move in relocations:
+        old_path = relative(root, move['from'])
+        if old_path.exists():
+            raise ValueError('SOURCE_RELOCATION_OLD_PATH_REMAINS:' + move['from'])
     attrs = git_text_attributes(root, [r['path'] for r in rows])
     normalized = []
     for row in rows:
@@ -152,6 +181,7 @@ def verify(root, require_final=False):
     return dict(status='VERIFIED_DRAFT_NOT_FROZEN' if m['status'] != 'FROZEN' or pending else 'OFFLINE_METADATA_VERIFIED_REQUIRES_REMOTE_RELEASE_REVIEW',
                 source_baseline_commit=m['source_baseline_commit'], source_files_verified=len(rows), authorized_metadata_updates=[u['path'] for u in updates], checkout_text_line_endings_normalized=normalized,
                 documentation_revisions_verified=[dict(path=r['path'], changed_in_commit=r['changed_in_commit'], previous_sha256=r['previous']['sha256'], current_sha256=r['replacement']['sha256']) for r in revisions],
+                source_relocations_verified=[dict(source=r['from'], destination=r['to'], sha256=r['source_identity']['sha256']) for r in relocations],
                 asset_identities_recorded=len(m['historical_release']['assets']),
                 release_asset_bytes_freshly_downloaded=False, pending_author_decisions=pending,
                 final_target_commit=m['final_target_commit'], final_tag=m['final_tag'],

@@ -18,3 +18,21 @@ No archived run, solver outcome, repair policy or result digest is rewritten.
 
 M2 includes additional code-acceptance gates beyond M1, so this comparison does
 not isolate the effect of HITL alone. The paired ablation remains a separate study.
+
+## One reviewer-facing M1 file
+
+The canonical published file is
+[`results/published/M1/M1.jsonl`](../results/published/M1/M1.jsonl):
+54 cases and 51 validated-feasible outcomes, including the three preserved
+S4 executions. It is byte-identical to the former `M1_reconciled.jsonl`;
+no records are recomputed or relabelled as original executions.
+
+The earlier 48/54 file is preserved at
+[`historical/M1/M1_original.jsonl`](../historical/M1/M1_original.jsonl).
+Its bytes are unchanged. The freeze manifest records both relocations against
+the unchanged original inventory, including the source hashes.
+
+The package's internal dataset keys and explicit `--view original` option
+remain compatible for audits. The default loader and reproduced `M1_cases.csv`
+already use the same final 51/54 records. Internal audit data are not additional
+headline systems.

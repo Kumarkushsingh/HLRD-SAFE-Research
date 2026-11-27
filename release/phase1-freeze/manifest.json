@@ -306,5 +306,31 @@
         "git_blob_sha": "033b89cd0990c18e5571bf55a82553a7b279b2a7"
       }
     }
+  ],
+  "source_relocations": [
+    {
+      "from": "results/published/M1/M1_original.jsonl",
+      "to": "historical/M1/M1_original.jsonl",
+      "reason": "AUTHOR_REQUESTED_SINGLE_PRIMARY_M1_FILE",
+      "authorization_basis": "Author requested one combined M1 result containing the three separately preserved successful executions; previous endpoints remain historical provenance.",
+      "source_identity": {
+        "path": "results/published/M1/M1_original.jsonl",
+        "size_bytes": 101604,
+        "sha256": "758687252df336ab49497dd4f9af11ab9ae5f13e8747060784143a83d239b807",
+        "git_blob_sha": "3f80e157110cedd246e26d538e0e9b41e7ad4662"
+      }
+    },
+    {
+      "from": "results/published/M1/M1_reconciled.jsonl",
+      "to": "results/published/M1/M1.jsonl",
+      "reason": "AUTHOR_REQUESTED_SINGLE_PRIMARY_M1_FILE",
+      "authorization_basis": "Author requested one combined M1 result containing the three separately preserved successful executions; previous endpoints remain historical provenance.",
+      "source_identity": {
+        "path": "results/published/M1/M1_reconciled.jsonl",
+        "size_bytes": 102348,
+        "sha256": "2b007aa5e2b0342e669125a0e14c4b804fcf337135e9cbbf7e68c4396eeb9f87",
+        "git_blob_sha": "26196abe04a1302e2697c415cb6549d6a55ea067"
+      }
+    }
   ]
 }
