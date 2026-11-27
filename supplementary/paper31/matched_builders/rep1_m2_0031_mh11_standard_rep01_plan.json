@@ -1,0 +1,155 @@
+{
+  "run_id": "rep1_m2_0031_mh11_standard_rep01",
+  "selected_hubs": [
+    1,
+    6,
+    7
+  ],
+  "access_routes": [
+    {
+      "id": "rho_0001",
+      "nodes": [
+        2,
+        1
+      ],
+      "vehicle": "trailer",
+      "cost": 1278.0989962799777
+    },
+    {
+      "id": "rho_0002",
+      "nodes": [
+        4,
+        1
+      ],
+      "vehicle": "truck",
+      "cost": 498.08720035270886
+    },
+    {
+      "id": "rho_0016",
+      "nodes": [
+        3,
+        6
+      ],
+      "vehicle": "trailer",
+      "cost": 1289.5501460209568
+    },
+    {
+      "id": "rho_0017",
+      "nodes": [
+        5,
+        6
+      ],
+      "vehicle": "trailer",
+      "cost": 1381.984517679626
+    },
+    {
+      "id": "rho_0018",
+      "nodes": [
+        9,
+        6
+      ],
+      "vehicle": "trailer",
+      "cost": 1254.8614301457424
+    },
+    {
+      "id": "rho_0019",
+      "nodes": [
+        10,
+        6
+      ],
+      "vehicle": "trailer",
+      "cost": 1349.7070810212024
+    },
+    {
+      "id": "rho_0021",
+      "nodes": [
+        8,
+        7
+      ],
+      "vehicle": "truck",
+      "cost": 544.2907281261196
+    }
+  ],
+  "assigned_nodes_by_hub": {
+    "1": [
+      1,
+      2,
+      4
+    ],
+    "6": [
+      3,
+      5,
+      6,
+      9,
+      10
+    ],
+    "7": [
+      7,
+      8
+    ]
+  },
+  "interhub_flows": [
+    {
+      "origin_hub": "1",
+      "destination_hub": "6",
+      "route": "pi_0005",
+      "flow_tonnes": 22.167453012042596,
+      "vehicle": "freight_train",
+      "vehicle_count": 1,
+      "cost": 2266.2841439782264
+    },
+    {
+      "origin_hub": "1",
+      "destination_hub": "7",
+      "route": "pi_0006",
+      "flow_tonnes": 5.872367677095307,
+      "vehicle": "truck",
+      "vehicle_count": 1,
+      "cost": 610.4560882077087
+    },
+    {
+      "origin_hub": "6",
+      "destination_hub": "1",
+      "route": "pi_0046",
+      "flow_tonnes": 22.578703770796096,
+      "vehicle": "freight_train",
+      "vehicle_count": 1,
+      "cost": 2266.2841439782264
+    },
+    {
+      "origin_hub": "6",
+      "destination_hub": "7",
+      "route": "pi_0051",
+      "flow_tonnes": 14.373163315023685,
+      "vehicle": "trailer",
+      "vehicle_count": 1,
+      "cost": 1589.9638618067945
+    },
+    {
+      "origin_hub": "7",
+      "destination_hub": "1",
+      "route": "pi_0055",
+      "flow_tonnes": 5.889911057366725,
+      "vehicle": "truck",
+      "vehicle_count": 1,
+      "cost": 610.4560882077087
+    },
+    {
+      "origin_hub": "7",
+      "destination_hub": "6",
+      "route": "pi_0060",
+      "flow_tonnes": 14.160033830790953,
+      "vehicle": "trailer",
+      "vehicle_count": 1,
+      "cost": 1589.9638618067945
+    }
+  ],
+  "same_hub_tonnes": 39.958367336884635,
+  "cost": {
+    "access_route_selection_cost": 7596.580099626333,
+    "hub_route_vehicle_cost": 8933.40818798546
+  },
+  "objective": 16529.98828761179,
+  "solver_status": "OPTIMAL",
+  "solution_validation": "PASS"
+}

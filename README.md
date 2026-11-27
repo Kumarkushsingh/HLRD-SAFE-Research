@@ -22,6 +22,24 @@ The comparison evaluates progressively stronger assurance workflows; M2 also
 has additional acceptance gates, so it does not isolate the effect of human
 review alone.
 
+## Reproduce this manuscript's tables and figures
+
+See [the paper-to-artifact map](docs/PAPER_REPRODUCTION.md) and
+[the dataset/protocol guide](docs/DATA_AND_PROTOCOL.md). They identify exact
+PDF (31) captions, source records, commands and remaining reproduction gaps.
+Previously supplied supporting analyses are preserved under
+[supplementary/paper31](supplementary/paper31/README.md).
+
+```sh
+python scripts/reproduce_paper31.py --output paper31-support
+```
+
+This command checks saved analysis identities and arithmetic, exports stage,
+paired-objective, resource, matched-builder and blockage summaries, and draws
+new descriptive Figures 5–7 variants. It makes no provider or solver call and
+never executes archived generated code. It does not recreate every typeset
+figure, certify reference optimality or fill missing sensitivity measurements.
+
 ## Choose your reviewer workflow
 
 | Goal | Start here | Requirements |

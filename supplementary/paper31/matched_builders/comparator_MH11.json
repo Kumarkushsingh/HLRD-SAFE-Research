@@ -1,0 +1,193 @@
+{
+  "case": "rep1_m2_0031_mh11_standard_rep01",
+  "backend": "SciPy milp / HiGHS",
+  "scipy": "1.17.0",
+  "parameters": {
+    "TimeLimit": 120,
+    "MIPGap": 0.01,
+    "Threads": 4,
+    "OutputFlag": 0
+  },
+  "archived_model_reconstruction": "PASS",
+  "coefficient_and_nontrivial_row_multiset_equivalence": "PASS",
+  "generated_extra_tautological_rows": 10,
+  "deterministic_rows": 6029,
+  "variables": 11441,
+  "generated_rows": 6039,
+  "repetitions": 5,
+  "warm_up_per_path": 1,
+  "summary": {
+    "deterministic": {
+      "median_build_wall_s": 0.1021026509999956,
+      "median_solve_wall_s": 0.0408871290001116,
+      "median_incumbent": 16529.98828761179,
+      "median_best_bound": 16430.863687119418,
+      "median_achieved_gap": 0.005996652796581951,
+      "validated_trials": 5,
+      "incumbent_range": [
+        16529.98828761179,
+        16529.98828761179
+      ],
+      "maximum_row_violation": 3.885780586188048e-15
+    },
+    "archived_generated": {
+      "median_build_wall_s": 0.11865755000007994,
+      "median_solve_wall_s": 0.03785932000005232,
+      "median_incumbent": 16529.98828761179,
+      "median_best_bound": 16420.822038836875,
+      "median_achieved_gap": 0.006604133461892994,
+      "validated_trials": 5,
+      "incumbent_range": [
+        16529.98828761179,
+        16529.98828761179
+      ],
+      "maximum_row_violation": 3.885780586188048e-15
+    }
+  },
+  "trials": {
+    "deterministic": [
+      {
+        "build_wall_s": 0.1021026509999956,
+        "solve_wall_s": 0.03770649500006584,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "incumbent": 16529.98828761179,
+        "best_bound": 16430.863687119418,
+        "achieved_gap": 0.005996652796581951,
+        "primal_validation": {
+          "status": "PASS",
+          "max_row_violation": 3.885780586188048e-15,
+          "tolerance": 1e-05
+        }
+      },
+      {
+        "build_wall_s": 0.12152246300001934,
+        "solve_wall_s": 0.041707525999981954,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "incumbent": 16529.98828761179,
+        "best_bound": 16430.863687119418,
+        "achieved_gap": 0.005996652796581951,
+        "primal_validation": {
+          "status": "PASS",
+          "max_row_violation": 3.885780586188048e-15,
+          "tolerance": 1e-05
+        }
+      },
+      {
+        "build_wall_s": 0.0679148910001004,
+        "solve_wall_s": 0.037722328999961974,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "incumbent": 16529.98828761179,
+        "best_bound": 16430.863687119418,
+        "achieved_gap": 0.005996652796581951,
+        "primal_validation": {
+          "status": "PASS",
+          "max_row_violation": 3.885780586188048e-15,
+          "tolerance": 1e-05
+        }
+      },
+      {
+        "build_wall_s": 0.115441133999866,
+        "solve_wall_s": 0.0408871290001116,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "incumbent": 16529.98828761179,
+        "best_bound": 16430.863687119418,
+        "achieved_gap": 0.005996652796581951,
+        "primal_validation": {
+          "status": "PASS",
+          "max_row_violation": 3.885780586188048e-15,
+          "tolerance": 1e-05
+        }
+      },
+      {
+        "build_wall_s": 0.07860640300009436,
+        "solve_wall_s": 0.04579622599999311,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "incumbent": 16529.98828761179,
+        "best_bound": 16430.863687119418,
+        "achieved_gap": 0.005996652796581951,
+        "primal_validation": {
+          "status": "PASS",
+          "max_row_violation": 3.885780586188048e-15,
+          "tolerance": 1e-05
+        }
+      }
+    ],
+    "archived_generated": [
+      {
+        "build_wall_s": 0.06600501999992048,
+        "solve_wall_s": 0.03498441800002183,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "incumbent": 16529.98828761179,
+        "best_bound": 16420.822038836875,
+        "achieved_gap": 0.006604133461892994,
+        "primal_validation": {
+          "status": "PASS",
+          "max_row_violation": 3.885780586188048e-15,
+          "tolerance": 1e-05
+        }
+      },
+      {
+        "build_wall_s": 0.11865755000007994,
+        "solve_wall_s": 0.047421387999975195,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "incumbent": 16529.98828761179,
+        "best_bound": 16420.822038836875,
+        "achieved_gap": 0.006604133461892994,
+        "primal_validation": {
+          "status": "PASS",
+          "max_row_violation": 3.885780586188048e-15,
+          "tolerance": 1e-05
+        }
+      },
+      {
+        "build_wall_s": 0.12793416900012744,
+        "solve_wall_s": 0.044224992999943424,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "incumbent": 16529.98828761179,
+        "best_bound": 16420.822038836875,
+        "achieved_gap": 0.006604133461892994,
+        "primal_validation": {
+          "status": "PASS",
+          "max_row_violation": 3.885780586188048e-15,
+          "tolerance": 1e-05
+        }
+      },
+      {
+        "build_wall_s": 0.07774120899989612,
+        "solve_wall_s": 0.03785932000005232,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "incumbent": 16529.98828761179,
+        "best_bound": 16420.822038836875,
+        "achieved_gap": 0.006604133461892994,
+        "primal_validation": {
+          "status": "PASS",
+          "max_row_violation": 3.885780586188048e-15,
+          "tolerance": 1e-05
+        }
+      },
+      {
+        "build_wall_s": 0.13373736299990924,
+        "solve_wall_s": 0.03597814099998686,
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "incumbent": 16529.98828761179,
+        "best_bound": 16420.822038836875,
+        "achieved_gap": 0.006604133461892994,
+        "primal_validation": {
+          "status": "PASS",
+          "max_row_violation": 3.885780586188048e-15,
+          "tolerance": 1e-05
+        }
+      }
+    ]
+  }
+}

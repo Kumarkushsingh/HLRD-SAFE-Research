@@ -184,10 +184,15 @@ class DocumentationRevisionTests(unittest.TestCase):
         self.assertEqual(baseline['sha256'], reporting['baseline_sha256'])
         self.assertEqual(revision['previous'], reporting['replacement'])
         current = (ROOT/'README.md').read_bytes()
-        self.assertTrue(module.source_matches(current, revision['replacement']))
+        revisions = manifest['documentation_revisions']
+        previous = reporting['replacement']
+        for item in revisions:
+            self.assertEqual(item['previous'], previous)
+            previous = item['replacement']
+        self.assertTrue(module.source_matches(current, previous))
         report = module.verify(ROOT)
-        self.assertEqual(report['documentation_revisions_verified'][0]['current_sha256'],
-                         revision['replacement']['sha256'])
+        self.assertEqual(report['documentation_revisions_verified'][-1]['current_sha256'],
+                         previous['sha256'])
 
 
 class M1RelocationTests(unittest.TestCase):
