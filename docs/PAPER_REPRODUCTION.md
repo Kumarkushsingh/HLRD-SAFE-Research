@@ -47,8 +47,9 @@ These commands print JSON reports. Saved-model replay checks retained rows, boun
 
 ## Supporting analysis
 
-Four supporting-analysis archives are preserved byte-for-byte under
-`supplementary/paper31/`, with archive/member hashes in its manifest. Run:
+Files extracted from four supporting-analysis archives are preserved under
+`supplementary/paper31/`; the manifest records the source-archive identities and
+extracted-member hashes. Run:
 
 ```sh
 python scripts/reproduce_paper31.py --output paper31-support
