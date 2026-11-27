@@ -2,8 +2,8 @@
 
 This release adds a reviewer launcher to the preserved offline research package.
 Historical source, evidence, prompts, repair budgets, and outcomes are retained.
-The original Phase 1 README and freeze describe that immutable foundation;
-this document describes the additive 5.42.96 interface.
+The historical Phase 1 freeze records that foundation; the root README provides
+the current reviewer entry points and this guide describes the 5.42.96 interface.
 
 ## Reproduce published summaries — no API key, solver or Docker
 
@@ -67,8 +67,9 @@ changing them does not claim exact historical LLM-output reproduction.
 Both the host licence and worker model creation are checked before the paid call.
 The historical prompt, controls and repair budgets come from the selected saved
 plan. Every new run has a new identity and is excluded from published results.
-M0 and M1 use the same command with their own `--system` value. M1 uses the
-original online engine; the three historical corrective M1 runs remain separate
+M0 and M1 use the same command with their own `--system` value. Fresh M1/M2
+execution restores the archived engine with the versioned prospective grounding
+check described below. The three historical corrective M1 runs remain separate
 provenance and are not silently applied to fresh runs.
 
 ## M2 review and resume
@@ -172,7 +173,10 @@ Feedback cannot contain an expert_decision or approve a failing formulation.
 It is bound to the exact state, candidate, repair history and retained files,
 then passed through the original engine's human-input slot. The engine retains
 the bounded repair policy and sends a revised candidate back through verification
-and a new review. Full live revision-sequence qualification remains pending.
+and a new review. The controlled representation-equivalent revision, verification
+and second-review sequence completed on the documented Mac configuration; see
+[execution qualification](docs/REVIEWER_EXECUTION_QUALIFICATION.md). This does not
+qualify correction of a residual mathematical defect or every feedback route.
 
 If PDF compilation fails, rerun `review` after fixing the compiler environment.
 Each request gets a new presentation directory; failed previews remain preserved.
@@ -199,14 +203,16 @@ restored working source supplies UID/GID 10001 on Windows, where getuid/getgid
 are unavailable; POSIX behavior is unchanged. Original bytes stay in the evidence
 asset and original/working hashes are recorded in each engine's local identity.
 
-The prior Mac run demonstrated the 5.42.95 complete dossier plus Gurobi 14 worker.
-It is **not** an end-to-end qualification of this new 5.42.96 installer.
-This workspace verified the offline package, source restoration, fixtures and
-adapter contracts. Docker, licensed solving and provider calls were unavailable
-here. Fresh execution on Windows/macOS/Linux and amd64/arm64 remains subject to
-successful local setup and end-to-end qualification. No universal-device claim
-is made. Images are built locally for the installed Docker platform; no
-prebuilt multi-architecture image is claimed published.
+The 5.42.96 local qualification records document fresh M0/M1/M2 examples and M2
+approval, controlled representation revision/second review, and interrupted-run
+recovery with replacement-qualification continuation on the tested Mac with
+Docker and a named host Gurobi licence. Offline CI passes on Windows, macOS and
+Linux; Windows/Linux live execution and additional CPU/licence configurations
+remain unqualified. Each new installation must pass local setup checks.
+The automatic viewer request did not visibly open the recovery dossier; manual
+opening worked. No universal-device claim is made. Images are built locally for
+the installed Docker platform; no prebuilt multi-architecture image is claimed
+published. See [execution qualification](docs/REVIEWER_EXECUTION_QUALIFICATION.md).
 
 ## Layout and preservation
 
@@ -216,8 +222,9 @@ version control: invocation logs and model outputs may contain user inputs.
 Do not copy licence files or API keys into the repository or release bundle.
 Historical results remain under `results/published/`. The offline wheel retains
 its own 0.1.0 version; 5.42.96 identifies this source-distribution integration.
-The release is a qualification candidate until live adapter/platform testing and
-the existing submission-freeze decisions are complete.
+The release remains a review candidate until the existing submission-freeze
+decisions are complete. Live support is limited to the documented tested
+configuration; untested platforms remain explicitly unqualified.
 
 ## Paired-ablation execution scope
 
@@ -270,13 +277,16 @@ incomplete rather than being treated as zero.
 
 ## Remaining execution-release qualification
 
-The new feedback, recovery and PDF-retry adapters need end-to-end qualification
-with the real provider, Docker and a compatible licence. Offline tests cover
-binding, routing, fail-closed classification and evidence retention. They do not
-establish successful live M0/M1 execution, the complete native M2 revision/review
-sequence, provider interruption recovery or compiled-PDF retry on every platform.
-The paired-ablation pathway remains evidence reproduction only as described
-above. Keep PR #1 draft until the execution qualification matrix is complete.
+The documented Mac qualification includes M0/M1/M2 examples, M2 approval,
+representation-equivalent revision with second review, interrupted-invocation
+recovery with persistent replacement qualification, and PDF retry after the
+compiler dependency fix. M0's formulation rejection is a recorded scientific
+outcome, not a solver-path qualification. These checks do not qualify every
+guidance-only pause, transport failure, licence type or operating system.
+Offline tests cover binding, routing, fail-closed classification and evidence
+retention. Windows/Linux live execution remains unqualified. The paired-ablation
+pathway remains evidence reproduction only. Keep PR #1 draft until closeout
+review and the required author decisions are complete.
 
 
 ## Prospective route-arc copy correction — r5
@@ -332,7 +342,8 @@ against both archived and corrected engines.
 
 See [execution qualification](docs/REVIEWER_EXECUTION_QUALIFICATION.md) for the
 105-program corrected-grounding-check replay, local evidence export, the
-artifact-verified live qualification summary and the outstanding revision/recovery sequence.
+artifact-verified live qualification summary, completed controlled revision/recovery
+sequences and remaining platform/failure-class limits.
 Run `python reviewer.py export-qualification` to create an allowlisted archive
 of new completed reviewer runs. It does not modify published results, upload
 files, or start provider/solver calls.
