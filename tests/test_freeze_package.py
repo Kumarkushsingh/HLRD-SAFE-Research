@@ -130,3 +130,61 @@ class EvidenceRightsAndCitationTests(unittest.TestCase):
         self.assertEqual(details['paper_status'], 'Manuscript in preparation')
         self.assertIsNone(details['paper_doi'])
         self.assertIsNone(details['final_release_tag'])
+
+
+class DocumentationRevisionTests(unittest.TestCase):
+    def row(self, data, path='README.md'):
+        return dict(path=path, size_bytes=len(data), sha256=hashlib.sha256(data).hexdigest(),
+                    git_blob_sha=hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest())
+
+    def revision(self):
+        return dict(path='README.md', reason='REVIEWER_ENTRY_POINTS_AND_QUALIFICATION_SCOPE',
+                    changed_in_commit='30544c372107cb8d1ec11d6c74c4b88ec18037c5',
+                    authorization_basis='Author requested reviewer entry points and explicit freeze reconciliation.',
+                    previous=self.row(b'previous'), replacement=self.row(b'current'))
+
+    def test_revision_preserves_prior_identity_and_checks_new_bytes(self):
+        old = self.row(b'previous')
+        revision = self.revision()
+        rows = module.apply_documentation_revisions([old], [revision])
+        self.assertEqual(old, self.row(b'previous'))
+        self.assertEqual(revision['previous'], old)
+        self.assertFalse(module.verify_source(b'current', rows[0]))
+        with self.assertRaisesRegex(ValueError, 'FREEZE_SOURCE_BYTES_CHANGED'):
+            module.verify_source(b'tampered', rows[0])
+
+    def test_wrong_predecessor_refused(self):
+        revision = self.revision()
+        revision['previous']['sha256'] = 'a'*64
+        with self.assertRaisesRegex(ValueError, 'DOCUMENTATION_REVISION_BINDING_MISMATCH'):
+            module.apply_documentation_revisions([self.row(b'previous')], [revision])
+
+    def test_scientific_source_revision_refused(self):
+        revision = self.revision()
+        revision['path'] = 'src/engine.py'
+        with self.assertRaisesRegex(ValueError, 'UNAUTHORIZED_DOCUMENTATION_REVISION'):
+            module.apply_documentation_revisions([self.row(b'previous', 'src/engine.py')], [revision])
+
+    def test_wrong_reason_or_missing_provenance_refused(self):
+        revision = self.revision()
+        revision['reason'] = 'ARBITRARY_UPDATE'
+        with self.assertRaisesRegex(ValueError, 'UNAUTHORIZED_DOCUMENTATION_REVISION'):
+            module.apply_documentation_revisions([self.row(b'previous')], [revision])
+        revision = self.revision()
+        revision['changed_in_commit'] = ''
+        with self.assertRaisesRegex(ValueError, 'DOCUMENTATION_REVISION_PROVENANCE_MISSING'):
+            module.apply_documentation_revisions([self.row(b'previous')], [revision])
+
+    def test_real_manifest_keeps_original_readme_and_reporting_update(self):
+        manifest = json.loads((ROOT/'release/phase1-freeze/manifest.json').read_text())
+        inventory = json.loads((ROOT/manifest['source_inventory_file']).read_text())
+        baseline = next(r for r in inventory['files'] if r['path'] == 'README.md')
+        reporting = next(r for r in manifest['authorized_metadata_updates'] if r['path'] == 'README.md')
+        revision = manifest['documentation_revisions'][0]
+        self.assertEqual(baseline['sha256'], reporting['baseline_sha256'])
+        self.assertEqual(revision['previous'], reporting['replacement'])
+        current = (ROOT/'README.md').read_bytes()
+        self.assertTrue(module.source_matches(current, revision['replacement']))
+        report = module.verify(ROOT)
+        self.assertEqual(report['documentation_revisions_verified'][0]['current_sha256'],
+                         revision['replacement']['sha256'])

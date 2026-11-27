@@ -144,3 +144,21 @@ views and the regenerated `historical/` folder. The manifest records the
 authorized reporting-only code, tests and documentation changes against the
 unchanged baseline inventory. No historical result, scientific engine or
 acceptance policy is changed. This does not approve the final freeze or merge.
+
+## Reviewer README revision chain
+
+The reviewer-entry-point revision in commit
+`30544c372107cb8d1ec11d6c74c4b88ec18037c5` is recorded separately under
+`documentation_revisions` in the manifest. The original 316-file source
+inventory and the earlier author-approved M1 reporting replacement are unchanged.
+
+Verification first checks the original inventory identity, then applies the
+existing author-approved metadata records, then validates the README revision
+against its complete predecessor identity. The new README size, SHA-256 and Git
+blob identity must all match. This narrowly scoped record accepts only the root
+README and the stated reviewer-documentation reason; it does not authorize
+changes to scientific source, results, prompts or evidence.
+
+The report exposes both predecessor and current SHA-256 values and the commit
+that introduced the documentation. An unrecorded subsequent README edit still
+fails checksum verification. Final-freeze and author-decision gates are unchanged.

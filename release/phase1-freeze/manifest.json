@@ -286,5 +286,25 @@
     "usage_disclosure": "DEFERRED_BY_AUTHOR",
     "controller_disclosure": "DEFERRED_BY_AUTHOR",
     "note": "The proposed disclosure text remains unchanged in author_decisions.json; neither decision is approved."
-  }
+  },
+  "documentation_revisions": [
+    {
+      "path": "README.md",
+      "reason": "REVIEWER_ENTRY_POINTS_AND_QUALIFICATION_SCOPE",
+      "changed_in_commit": "30544c372107cb8d1ec11d6c74c4b88ec18037c5",
+      "authorization_basis": "Author requested the reviewer-facing entry points and explicitly requested reconciliation of this documentation revision in the freeze mechanism.",
+      "previous": {
+        "path": "README.md",
+        "size_bytes": 5292,
+        "sha256": "27a2576b614fb5ada90396933873fdf24e85657d49fa81a1200b0e2588c7cd7a",
+        "git_blob_sha": "b9a2e17b39fdabd9ed73e684080054a70e10d859"
+      },
+      "replacement": {
+        "path": "README.md",
+        "size_bytes": 7906,
+        "sha256": "41d61c72c33f20904de541eec2f0c651da7ad0dfe4756d3fbe11286ef4818a7e",
+        "git_blob_sha": "033b89cd0990c18e5571bf55a82553a7b279b2a7"
+      }
+    }
+  ]
 }

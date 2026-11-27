@@ -91,6 +91,30 @@ def apply_author_metadata(rows, updates, decisions):
     return [expected[r['path']] for r in rows]
 
 
+def apply_documentation_revisions(rows, revisions):
+    """Apply a narrow, hash-linked README revision after baseline metadata updates."""
+    expected = {r['path']: r for r in rows}
+    for revision in revisions:
+        path = revision['path']
+        if (path != 'README.md' or path not in expected
+                or revision.get('reason') != 'REVIEWER_ENTRY_POINTS_AND_QUALIFICATION_SCOPE'):
+            raise ValueError('UNAUTHORIZED_DOCUMENTATION_REVISION')
+        if (not re.fullmatch('[0-9a-f]{40}', revision.get('changed_in_commit', ''))
+                or not revision.get('authorization_basis')):
+            raise ValueError('DOCUMENTATION_REVISION_PROVENANCE_MISSING')
+        if revision.get('previous') != expected[path]:
+            raise ValueError('DOCUMENTATION_REVISION_BINDING_MISMATCH')
+        replacement = revision['replacement']
+        if (replacement.get('path') != path
+                or not isinstance(replacement.get('size_bytes'), int)
+                or replacement['size_bytes'] < 0
+                or not re.fullmatch('[0-9a-f]{64}', replacement.get('sha256', ''))
+                or not re.fullmatch('[0-9a-f]{40}', replacement.get('git_blob_sha', ''))):
+            raise ValueError('INVALID_DOCUMENTATION_REVISION_IDENTITY')
+        expected[path] = replacement
+    return [expected[r['path']] for r in rows]
+
+
 def verify(root, require_final=False):
     root = Path(root).resolve()
     m = json.loads((root/'release/phase1-freeze/manifest.json').read_text())
@@ -107,6 +131,8 @@ def verify(root, require_final=False):
     if updates:
         author_decisions = json.loads(relative(root, m['decision_register']).read_text())['decisions']
         rows = apply_author_metadata(rows, updates, author_decisions)
+    revisions = m.get('documentation_revisions', [])
+    rows = apply_documentation_revisions(rows, revisions)
     attrs = git_text_attributes(root, [r['path'] for r in rows])
     normalized = []
     for row in rows:
@@ -125,6 +151,7 @@ def verify(root, require_final=False):
         raise ValueError('FINAL_FREEZE_NOT_APPROVED:' + ','.join(pending))
     return dict(status='VERIFIED_DRAFT_NOT_FROZEN' if m['status'] != 'FROZEN' or pending else 'OFFLINE_METADATA_VERIFIED_REQUIRES_REMOTE_RELEASE_REVIEW',
                 source_baseline_commit=m['source_baseline_commit'], source_files_verified=len(rows), authorized_metadata_updates=[u['path'] for u in updates], checkout_text_line_endings_normalized=normalized,
+                documentation_revisions_verified=[dict(path=r['path'], changed_in_commit=r['changed_in_commit'], previous_sha256=r['previous']['sha256'], current_sha256=r['replacement']['sha256']) for r in revisions],
                 asset_identities_recorded=len(m['historical_release']['assets']),
                 release_asset_bytes_freshly_downloaded=False, pending_author_decisions=pending,
                 final_target_commit=m['final_target_commit'], final_tag=m['final_tag'],
