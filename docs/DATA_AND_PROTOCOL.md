@@ -1,8 +1,8 @@
-# Data and experimental protocol
+# Data and Experimental Protocol
 
 This guide describes the recorded network, experimental settings and evaluation measures used in the paper. Exact frozen source/run artifacts are the authoritative records. Commands and output coverage are listed in [Reproducing the paper's results](PAPER_REPRODUCTION.md).
 
-## Network identity and units
+## Network and Units
 
 The dataset instance is `mh_10`, a ten-city analytical network in Maharashtra. MH1–MH18 are parameter profiles of this same network, not eighteen independent geographical instances. Names below follow saved dataset metadata; historical names/IDs must not be silently modernized.
 
@@ -23,7 +23,7 @@ These coordinates were checked in the retained MH9 Route Blockage grounded conte
 
 `W` is target total ordered-OD demand, physically interpreted as tonnes. The baseline OD matrix is proportionally scaled to W while preserving shares. Runtime schema may call the unit `native_demand_units`; this does not make W a vehicle capacity or route workload. `T_a` and `T_h` are access and inter-hub travel-time limits in hours. `p` is the exact number of selected hubs. Costs are recorded model cost units; no currency conversion is applied.
 
-## Profiles and campaign denominator
+## Experimental Profiles
 
 Profiles combine W in {100,125,150}, p in {3,4}, and time-limit pairs {(8,10),(7,11),(6,12)}. The table below follows the paper's profile order; frozen plan/control records remain authoritative.
 
@@ -50,7 +50,7 @@ Profiles combine W in {100,125,150}, p in {3,4}, and time-limit pairs {(8,10),(7
 
 The full campaign contains 18 profiles × 3 scenarios × 3 systems × 1 repetition = 162 planned records, 54 per system and 18 per system–scenario group. MH1 was used for development/qualification and was also included in the subsequent campaigns for all systems. The full campaign is not wholly previously unseen held-out evidence. Separate earlier development runs and supporting studies are not added to the denominator.
 
-## Scenarios and grounding
+## Operational Scenarios
 
 | Configuration | Access policy | Removed eligibility/routes | Demand and role |
 |---|---|---|---|
@@ -67,7 +67,7 @@ Exactly-p hub selection, route eligibility, vehicle compatibility and demand gro
 
 The frozen case specifications and manifests identify the failed hub, blocked connection, route counts, node controls and grounded context hashes. They are identical across M0/M1/M2 for each compared profile–scenario context.
 
-## Systems, repair budgets and provenance
+## Compared Systems and Repair Budgets
 
 | System | Automatic formulation repairs | Human-guided formulation repairs | Code repairs | Human approval |
 |---|---:|---:|---:|---|
@@ -81,7 +81,7 @@ The public M1 dataset is `results/published/M1/M1.jsonl`, 54 records with 51 suc
 
 Published M2 has 54 successes: 30 carried-forward results and 24 subsequent completions. Each case retains its recorded execution release. Historical engine identities are described in `historical/SOURCE_MAP.md`; source groups are indexed by `evidence/manifests/catalog.json`. The current reviewer interface restores versioned prospective M1/M2 recognition overlays. Fresh reviewer qualification is separate from historical campaign evidence.
 
-## Prompts, model, solver and execution
+## Model and Solver Settings
 
 The paper records model `gpt-5.6-terra`, medium reasoning effort and provider endpoint `https://api.scalemax.pro/token/v1`. No temperature was specified by the client. Actual request metadata are retained; fresh responses are not assumed deterministic. New provider/model settings create new configurations and need capability checks.
 
@@ -91,7 +91,7 @@ Candidate solver configuration is TimeLimit=600 seconds, MIPGap=0.01 and Threads
 
 The current isolated reviewer pathway is qualified on the documented Mac/Docker/named-host-licence configuration. Windows/Linux offline CI is not live solver qualification. Keep historical dependency identities separate from the newer reviewer dependency environment. API keys and licence files must not be distributed in source, evidence or reports.
 
-## Evaluation measures
+## Evaluation Measures
 
 **VFMR (%):** 100 × validated-feasible outcomes / all planned main-campaign records in supported reference-feasible contexts. Success requires the intended formulation/implementation, legitimate solver outcome, independently validated primal and applicable workflow requirements. Failed/pending/unattempted records do not disappear from the denominator.
 
@@ -103,7 +103,7 @@ For paired M1/M2 analysis, require the same profile/scenario, eligible validated
 
 Resource summaries distinguish workflow runtime, native solver runtime, reviewer time when recorded, provider requests/retries and token fields. Unknown or interrupted usage remains missing, not zero. Document rounding only at presentation time.
 
-## Supporting studies
+## Supporting Experiments
 
 - **Paired formulation ablation:** 27 paired sets, 135 dependent branch rows, 58 distinct completed author assessments. A0/A1 initial verdicts: 21 valid, 3 invalid, 3 representation-unresolved. A2/A2+/A3 terminal formulations: all 27 assessed valid. Acceptance: 24/27, 25/27, 27/27 respectively. A3 had 24 approval-only reviews and 3 representation-only revisions. Author review/adjudication is not independent; solver feasibility was not evaluated. Current package support is evidence reproduction, not fresh study execution.
 - **Verifier:** 90 offline fixtures; development MH1=30, designated held-out MH2/MH17=60. Agreement with fixture labels is not universal mathematical validity.
@@ -111,14 +111,14 @@ Resource summaries distinguish workflow runtime, native solver runtime, reviewer
 - **Sensitivity:** separate MH3 demand-variation study, not additional main-campaign cases.
 - **Matched builders:** separate deterministic/generated matrix comparison and 20 measured HiGHS trials; not a rerun of the historical Gurobi campaign.
 
-## Evidence and distribution
+## Data Access
 
 The full historical evidence pack is `artifacts/published-evidence.zip`, SHA-256 `1caea50a7a80efc763057517c2657dcc8f3ffcb0c3c2a80c742f6c8735711869`. Its content-addressed objects are resolved using `evidence/manifests/groups/*.json`; the ZIP does not expose every historical pathname directly. Byte verification, retrospective replay and fresh experiments are distinct workflows. Original review dossiers, immutable decisions and code hashes must remain intact.
 
 The [MIT software licence](../LICENSE) and [evidence-rights record](EVIDENCE_RIGHTS.md) describe separate scopes. Evidence distribution terms and final release metadata are pending; the repository currently provides private review access.
 
 
-## Integrated supporting-analysis scope
+## Supporting Analysis
 
 The byte-preserved paired-objective, two route-blockage audits and matched-builder
 records now reside under `supplementary/paper31/`, with member hashes and a

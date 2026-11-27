@@ -1,6 +1,4 @@
-# HLRD-SAFE Research
-
-**5.42.96 Integrated Reproducibility Release — review candidate**
+# HLRD-SAFE
 
 Research software for *A Multi-Agent Framework for Verified Optimization Modeling of Intermodal Hub Location, Routing, and Route Dimensioning*.
 
@@ -22,7 +20,7 @@ The comparison evaluates progressively stronger assurance workflows; M2 also
 has additional acceptance gates, so it does not isolate the effect of human
 review alone.
 
-## Reproduce this manuscript's tables and figures
+## Paper Reproduction
 
 See [the paper-to-artifact map](docs/PAPER_REPRODUCTION.md) and
 [the dataset/protocol guide](docs/DATA_AND_PROTOCOL.md). They identify exact
@@ -40,13 +38,13 @@ new descriptive Figures 5–7 variants. It makes no provider or solver call and
 never executes archived generated code. It does not recreate every typeset
 figure, certify reference optimality or fill missing sensitivity measurements.
 
-## Choose your reviewer workflow
+## Getting Started
 
 | Goal | Start here | Requirements |
 |---|---|---|
 | Reproduce published results | [Offline reproduction](#reproduce-published-results) | Python; full replay also needs the evidence asset |
-| Run a new experiment | [Fresh execution](#run-a-new-experiment) | Python 3.12, Docker, provider access and a compatible host Gurobi licence |
-| Inspect a completed run | [Final reports](#inspect-results) | Saved run artifacts; Docker for PDF compilation |
+| Run a new experiment | [Fresh execution](#run-an-experiment) | Python 3.12, Docker, provider access and a compatible host Gurobi licence |
+| Inspect a completed run | [Final reports](#final-run-reports) | Saved run artifacts; Docker for PDF compilation |
 
 The complete reviewer bundle includes `artifacts/published-evidence.zip`.
 A Git checkout or source-only bundle requires that asset separately. Its expected
@@ -54,7 +52,7 @@ size and SHA-256 are in [the asset manifest](artifacts/asset.json). While the
 repository remains private, download the asset with authenticated GitHub access
 and place it there. No credentials belong in the repository.
 
-## Reproduce published results
+## Reproduce Published Results
 
 From the unpacked repository root:
 
@@ -80,7 +78,7 @@ rerun the historical formulation/static acceptance checks, optimize a new model
 or establish global optimality. See [reproduction scope](docs/REPRODUCIBILITY.md)
 and [case inspection/export](docs/CASE_EXPORT.md).
 
-## Run a new experiment
+## Run an Experiment
 
 Use Python 3.12 and start Docker. Prepare one system:
 
@@ -125,12 +123,12 @@ resume paid execution. The PDF stays in its review folder; copy it when sharing.
 The viewer request uses the local application association; if it does not open,
 use the printed PDF path manually.
 
-See the [complete reviewer guide](REVIEWER_5.42.96.md) for revision, guidance-only
+See the [Reviewer Guide](REVIEWER_5.42.96.md) for revision, guidance-only
 feedback, checkpoint recovery, credentials and troubleshooting. M1/M2 fresh
 execution uses the documented prospective grounding-check overlay; archived
 engines and published outcomes remain preserved.
 
-## Inspect results
+## Final Run Reports
 
 Completed fresh runs produce a separate final report from saved artifacts.
 To generate or reopen a report for an existing run:
@@ -147,7 +145,7 @@ accompany the PDF. Missing measurements or sources are identified explicitly.
 Report generation makes no provider call or solver run and does not change
 the run outcome. See [final-report contents and accounting](docs/FINAL_RUN_REPORT.md).
 
-## Qualification and supported scope
+## Supported Platforms
 
 | Environment | Evidence available |
 |---|---|
@@ -165,13 +163,17 @@ See [execution qualification](docs/REVIEWER_EXECUTION_QUALIFICATION.md) and
 [recorded local qualification](reproducibility/qualification/reported_local_runs.json).
 Published evidence, fresh qualification records and local outputs are separate.
 
-## Supporting studies and development
+## Supporting Experiments
 
-- [Paired ablation](docs/ABLATION_AUDIT.md): 135 branch rows and 58 completed author
+- [Paired Formulation Ablation](experiments/paired_ablation/README.md): 135 branch rows and 58 completed author
   assessments. The reviewer bundle supports **evidence reproduction only**;
   [recovered source](docs/ABLATION_SOURCE_BUNDLE.md) is distributed separately.
-- [Offline assurance](REVIEWER_5.42.96.md#offline-assurance-suites): 90 verifier
+- [Verifier Benchmark and Equation Firewall](experiments/assurance/README.md): 90 verifier
   fixtures (30 development / 60 held-out) and 36 firewall fixtures.
+- [Demand Sensitivity Analysis](experiments/demand_sensitivity/README.md): five demand levels, saved solutions, cost and vehicle-allocation results.
+
+## Documentation
+
 - [Source map](historical/SOURCE_MAP.md), [audit qualifications](docs/QUALIFICATIONS.md)
   and [freeze readiness](docs/SUBMISSION_FREEZE_READINESS.md) retain historical
   details, including earlier M1 records and M2 execution provenance.
@@ -186,7 +188,6 @@ python -m pip install -e .
 python -m unittest discover -s tests -v
 ~~~
 
-The offline Python package retains version 0.1.0; 5.42.96 identifies the integrated
-source distribution. PR #1 remains draft pending closeout. The final reviewed
-package is intended for `main` and a fixed release tag after approval.
-No final merge, tag or publication is implied by this README.
+Distribution identities, interface history and qualification records are retained in
+[provenance](docs/provenance/REVIEWER_INTERFACE_HISTORY.md). Software citation,
+evidence rights and submission-freeze decisions are documented separately.

@@ -1,4 +1,4 @@
-# Reproducing the paper's results
+# Paper Reproduction
 
 This guide links the tables and figures in *A Multi-Agent Framework for Verified Optimization Modeling of Intermodal Hub Location, Routing, and Route Dimensioning* (Kumar Kush Singh and Rony Mitra) to packaged data, commands and outputs. Use table/figure numbers and captions to locate a result.
 
@@ -13,7 +13,7 @@ See [Data and experimental protocol](DATA_AND_PROTOCOL.md) for network inputs, u
 
 The commands below operate on saved data. They make no provider calls or new optimization runs.
 
-## Existing commands and exact outputs
+## Reproduction Commands
 
 Run from the repository root in an isolated Python environment:
 
@@ -45,7 +45,7 @@ hlrd-safe audit-ablation --repository .
 
 These commands print JSON reports. Saved-model replay checks retained rows, bounds, integrality and objectives; it does not execute archived generated Python, re-prove the intended formulation, optimize a new model or establish exact optimality.
 
-## Supporting analysis
+## Supporting Analysis
 
 Files extracted from four supporting-analysis archives are preserved under
 `supplementary/paper31/`; the manifest records the source-archive identities and
@@ -78,7 +78,7 @@ W=150 replacement has a fresh approval and consistent extracted subtotals. The
 preceding attempt stays outside the main series in provenance. Published campaign
 results and historical acceptance policies are unchanged.
 
-## Main tables
+## Main Tables
 
 | Paper item and exact caption | Evidence inputs | Existing command/output | Reproduction coverage |
 |---|---|---|---|
@@ -109,7 +109,7 @@ results and historical acceptance policies are unchanged.
 | Figure 7. Validated feasible-model rates under standard operation, hub failure, and route blockage. | `scenario_summary.csv` plus planned denominators | The supporting command exports a scenario SVG. M1 counts are 17/18, 16/18 and 18/18; exact publication artwork is separate. |
 | Figure 8. Objective cost and fleet size for the MH3 baseline profile under demand variation. | Demand sensitivity analysis using HLRD-SAFE (M2), MH3 baseline, W=50,75,100,125,150; saved solutions, approvals, costs, fleet and selected run IDs under `experiments/demand_sensitivity/` | `python experiments/demand_sensitivity/reproduce.py --output outputs/demand-sensitivity` replays all 13 feasibility families and costs; `plot.py --output outputs/demand-sensitivity-figure` regenerates the vector PDF with matplotlib. Run identities and source history are recorded separately. W=125 is 15,352.76. |
 
-## Supplementary tables
+## Supplementary Tables
 
 | Paper item and exact caption | Source and command | Reproduction status |
 |---|---|---|
@@ -125,7 +125,7 @@ results and historical acceptance policies are unchanged.
 | Table S9. M2 code-generation and repair progression. | M2 candidate histories, failed checks and accepted source identities | Exact case exports; dedicated progression/check-count aggregation needed. Later reviewer r8 reports are not the paper campaign. |
 | Table S10. M2 solver outcomes and computational cost. | `results/published/M2/M2.jsonl` and raw native/usage records | `M2_cases.csv` supplies headline columns; raw evidence supplies bound/gap and detailed usage. Preserve 30 carried plus 24 subsequent completions. |
 
-## Worked example and prompt appendix
+## Worked Example and Prompts
 
 Section 6.6's example is **MH9 Route Blockage**, not the fresh MH1 reviewer recovery run used to demonstrate final-report generation:
 

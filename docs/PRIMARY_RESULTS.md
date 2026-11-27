@@ -1,38 +1,31 @@
-# Primary system comparison
+# System Comparison
 
-| System | Validated feasible |
-|---|---:|
-| M0 — Standalone LLM | 0/54 |
-| M1 — LLM + Verification & Repair | 51/54 (94.4%) |
-| M2 — HLRD-SAFE | 54/54 |
+We compare three systems on the same 18 profiles and three operational scenarios, giving 54 cases per system.
 
-M1 appears once and uses the final reconciled dataset, including three preserved
-S4 corrective executions. Earlier M1 endpoints remain archived for audit; they
-are not a fourth system or a second primary M1 result.
+| System | Validated feasible | Rate |
+|---|---:|---:|
+| M0 — Standalone LLM | 0/54 | 0.0% |
+| M1 — LLM + Verification & Repair | 51/54 | 94.4% |
+| M2 — HLRD-SAFE | 54/54 | 100.0% |
 
-`hlrd-safe show-results --system M1` defaults to this final dataset.
-`hlrd-safe reproduce-results` generates the three-system table, scenario summary,
-chart and `M1_cases.csv`. Its `historical/` directory preserves the original M1
-case export. Explicit `--view original` is retained for provenance inspection.
-No archived run, solver outcome, repair policy or result digest is rewritten.
+M1 is presented once, using the final [M1 dataset](../results/published/M1/M1.jsonl). Earlier records and execution lineage are retained in [system provenance](SYSTEMS_AND_PROVENANCE.md) and [historical M1 records](../historical/M1/).
 
-M2 includes additional code-acceptance gates beyond M1, so this comparison does
-not isolate the effect of HITL alone. The paired ablation remains a separate study.
+## Reproduce the Comparison
 
-## One reviewer-facing M1 file
+```sh
+python reviewer.py offline
+```
 
-The canonical published file is
-[`results/published/M1/M1.jsonl`](../results/published/M1/M1.jsonl):
-54 cases and 51 validated-feasible outcomes, including the three preserved
-S4 executions. It is byte-identical to the former `M1_reconciled.jsonl`;
-no records are recomputed or relabelled as original executions.
+The output includes system and scenario summaries and case-level exports. To inspect one system:
 
-The earlier 48/54 file is preserved at
-[`historical/M1/M1_original.jsonl`](../historical/M1/M1_original.jsonl).
-Its bytes are unchanged. The freeze manifest records both relocations against
-the unchanged original inventory, including the source hashes.
+```sh
+hlrd-safe show-results --system M1
+```
 
-The package's internal dataset keys and explicit `--view original` option
-remain compatible for audits. The default loader and reproduced `M1_cases.csv`
-already use the same final 51/54 records. Internal audit data are not additional
-headline systems.
+For table/figure-specific commands, see [Paper Reproduction](PAPER_REPRODUCTION.md).
+
+## Interpretation
+
+Validated feasibility combines the applicable formulation, implementation, solver and numerical-validation requirements. M2 applies additional acceptance gates beyond M1, so the main comparison does not isolate the contribution of human review alone. The [Paired Formulation Ablation](../experiments/paired_ablation/README.md) examines intervention pathways separately.
+
+Fresh reviewer experiments and supporting studies have their own run identities and are excluded from these main-campaign totals.
