@@ -264,6 +264,9 @@ def reproduce(root, output):
         tex = ['\\begin{tabular}{' + 'l' * len(fields) + '}', '\\hline', ' & '.join(k.replace('%', r'\%') for k in fields) + r' \\', r'\hline']
         tex.extend(' & '.join(display(row[k], k) for k in fields) + r' \\' for row in rows)
         tex.extend([r'\hline', r'\end{tabular}'])
+        if name == 'tableA14':
+            markdown.extend(['Note. MH6 retains the same cost to reported precision after closure of link 1–6.', ''])
+            tex.append(r'\par\smallskip\noindent\textit{Note.} MH6 retains the same cost to reported precision after closure of link 1--6.')
         (output / (name + '.tex')).write_text('\n'.join(tex) + '\n', encoding='utf-8')
     markdown.extend(['Costs retain dataset units. Vehicle-type costs partition the inter-hub subtotal. Rounded cells may not sum exactly.', '', 'Disruption cost increases use the saved relaxed-normal objectives, not strict standard-operation costs. Blocked links close both traversal directions; frozen target-selection qualifications remain in the protocol guide.', ''])
     (output / 'TABLES.md').write_text('\n'.join(markdown), encoding='utf-8')

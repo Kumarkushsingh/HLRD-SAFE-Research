@@ -18,7 +18,7 @@ Place the pinned `published-evidence.zip` in `artifacts/`, as described in the [
 python scripts/reproduce_m2_tables.py --output outputs/m2-paper-tables
 ```
 
-The exporter verifies archive and artifact hashes, published-run and executed-model bindings, native variable identities and all 54 saved primal solutions. Costs use unrounded native primal values multiplied by grounded cost coefficients; rounded integer vehicle exports alone can lose precision. It writes CSV, LaTeX, readable Markdown and an [audit record](tables/AUDIT.json). Existing output directories are refused. No provider calls, solver runs or generated-code execution are made.
+The exporter verifies archive and artifact hashes, published-run and executed-model bindings, native variable identities and all 54 saved primal solutions. Costs use unrounded native primal values multiplied by grounded cost coefficients; rounded integer vehicle exports alone can lose precision. It writes CSV, LaTeX, readable Markdown and an [audit record](tables/AUDIT.json). [Provenance notes](PROVENANCE.md) document the retained evidence scope. Existing output directories are refused. No provider calls, solver runs or generated-code execution are made.
 
 ## Interpretation
 
@@ -28,4 +28,3 @@ Disruption percentages use saved relaxed-normal costs as denominators. The basel
 
 Costs retain dataset units. Truck, trailer and freight-train costs partition inter-hub cost; they are not additional to it. Displayed costs are rounded to one decimal and percentages to one decimal; rounding can prevent displayed cells from summing exactly. The CSVs retain full precision and run IDs. The solutions are feasible incumbents under the recorded solver settings, not new exact-optimum claims.
 
-[Why MH6 has a 0.0% route-blockage cost increase](MH6_ROUTE_BLOCKAGE.md).
