@@ -19,6 +19,8 @@ jobs:
       - run: python reviewer.py offline
       - name: Reproduce saved paper (31) supporting analyses without provider or solver
         run: python scripts/reproduce_paper31.py --output outputs/paper31-support
+      - name: Replay selected MH3 sensitivity evidence without provider or solver
+        run: python experiments/demand_sensitivity/reproduce.py --output outputs/demand-sensitivity
       - run: python scripts/verify_phase1_freeze.py --repository .
       - uses: actions/upload-artifact@v4
         with:
@@ -26,6 +28,7 @@ jobs:
           path: |
             outputs/reviewer96/analysis/
             outputs/paper31-support/
+            outputs/demand-sensitivity/
 
   renderer:
     runs-on: ubuntu-latest

@@ -63,6 +63,21 @@ it does not re-open all paired solver contexts or re-run the archived comparator
 FCVR uses saved terminal fields, not newly audited atomic-check counts.
 The new SVGs reproduce numerical summaries, not publication artwork.
 
+## Demand sensitivity (Figure 8)
+
+The separate [M2 MH3 sensitivity study](../experiments/demand_sensitivity/README.md)
+contains the selected five runs, compact evidence archive, independent numerical
+replay, full-precision CSV, vector figure and true 1200-DPI PNG. Reproduce offline:
+
+```sh
+python experiments/demand_sensitivity/reproduce.py --output outputs/demand-sensitivity
+```
+
+It needs only Python; optional publication plotting uses matplotlib. The selected
+W=150 replacement has a fresh approval and consistent extracted subtotals. The
+preceding attempt stays outside the main series in provenance. Published campaign
+results and historical acceptance policies are unchanged.
+
 ## Main tables
 
 | Paper item and exact caption | Evidence inputs | Existing command/output | Reproduction coverage |
@@ -92,7 +107,7 @@ The new SVGs reproduce numerical summaries, not publication artwork.
 | Figure 5. Formulation constraint-violation rates under standard operation, hub failure, and route blockage. | Per-record terminal `final_atomic_cvr_percent` and underlying frozen check-profile counts | The supporting command exports stored terminal FCVR macro-averages and a descriptive SVG. Full atomic-count reconstruction is not supplied; see coverage limitations. |
 | Figure 6. Mean absolute reference-objective deviation under standard operation, hub failure, and route blockage. | Validated comparable candidate/reference objectives in case records | The supporting command exports a descriptive SVG from unrounded objectives, with eligibility counts and M0 reported as N/A. |
 | Figure 7. Validated feasible-model rates under standard operation, hub failure, and route blockage. | `scenario_summary.csv` plus planned denominators | The supporting command exports a scenario SVG. M1 counts are 17/18, 16/18 and 18/18; exact publication artwork is separate. |
-| Figure 8. Objective cost and fleet size for the MH3 baseline profile under demand variation. | Separate MH3 demand-sensitivity series and saved solutions, including W=50 | MH3 sensitivity records and plotting source are not packaged. The main campaign does not supply the complete sensitivity series. |
+| Figure 8. Objective cost and fleet size for the MH3 baseline profile under demand variation. | New five-point M2 MH3 study, W=50,75,100,125,150; saved solutions, approvals, costs, fleet and selected run IDs under `experiments/demand_sensitivity/` | `python experiments/demand_sensitivity/reproduce.py --output outputs/demand-sensitivity` replays all 13 feasibility families and costs; `plot.py --output outputs/demand-sensitivity-figure` regenerates vector PDF/PNG with matplotlib. New 5.42.96 runs, not recovered historical measurements. W=125 is 15,352.76. |
 
 ## Supplementary tables
 
@@ -130,7 +145,7 @@ Appendix B is the M2 prompt specification. Match builders/templates to recorded 
 - **Reference costs and targets:** Tables 8–9 do not yet have complete packaged reference-cost exports. Table A.14 has saved costs/ranking evidence, with unresolved original scoring-solution provenance, including positive scoring routes inconsistent with some reported relaxed-normal hub sets. Frozen disruption targets are retained as inputs; their presence does not resolve the scoring-flow provenance.
 - **Paired objectives:** the supporting command checks canonical outcomes and saved arithmetic. It does not repeat every grounded-input/reference-identity comparison. Seven flagged references, the MH8 Standard discrepancy and Appendix A.1 sensitivity exclusions remain recorded in the supplied analysis.
 - **FCVR and repair progression:** Figure 5 uses saved terminal percentage fields. Independent reconstruction of all required failed/non-evaluable atomic counts and dedicated exports of every intermediate repair table remain incomplete.
-- **Sensitivity and artwork:** Figure 8's MH3 sensitivity series is not packaged. Descriptive SVGs for Figures 5–7 reproduce summary values, not exact publication artwork. External-data graphics, conceptual figures and editable illustration sources are separate.
+- **Sensitivity and artwork:** A new independently replayed five-point MH3 M2 sensitivity series is packaged in `experiments/demand_sensitivity/`, with explicit selected run IDs and a reproducible figure. It supplies new supporting evidence; it does not restore the original historical Figure 8 records. The corrected artwork uses 15,352.76 at W=125, distinct from the older 15,348.12 reference value. Descriptive SVGs for Figures 5–7 are numerical reproductions rather than exact publication artwork. Other external-data and conceptual figure sources remain separate.
 - **Matched builders and replay:** Table 13 uses retained trials and exported medians; this command does not run the comparator. Saved-model feasibility replay does not constitute a fresh solve, a new formulation-fidelity assessment or a new proof of reference optimality.
 
 These coverage limits concern packaged artifacts and reproduction paths. Missing measurements are left unavailable; reproduction does not replace them with new experimental results.
