@@ -21,7 +21,7 @@ class DemandSensitivityTests(unittest.TestCase):
             audit=json.loads((out/'AUDIT.json').read_text())
             self.assertEqual(audit['indexed_files_verified'],239)
             self.assertTrue(all(r['primal_replay']['aggregate']['failed_constraint_families']==0 for r in audit['sensitivity_runs']))
-            self.assertTrue((out/'sensitivity.svg').is_file())
+            self.assertFalse((out/'sensitivity.svg').exists())
             self.assertNotEqual(subprocess.run(cmd,capture_output=True,text=True).returncode,0)
     def test_changed_archive_blocks_before_output(self):
         with tempfile.TemporaryDirectory() as tmp:

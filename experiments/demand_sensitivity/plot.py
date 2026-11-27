@@ -37,8 +37,6 @@ def plot(output):
                bbox_to_anchor=(.5,.005),ncol=2,frameon=True,fontsize=10)
     fig.tight_layout(rect=(0,.10,1,1))
     fig.savefig(output/'figure8.pdf')
-    fig.savefig(output/'figure8.svg')
-    fig.savefig(output/'figure8_1200dpi.png',dpi=1200)
     plt.close(fig)
     return output
 

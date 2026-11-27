@@ -167,23 +167,6 @@ report={'audit_status':'PASS','archive_sha256':sha(archive.read_bytes()),
         'selection_note':'Final five-point series uses the four original W=50..125 runs and the explicitly identified W=150 replacement. Prior W=150 attempt is retained outside the primary series.',
         'limitation':'Saved-primal residual replay checks 13 feasibility families. It does not independently rerun every formulation/code gate, solve the MILP or certify global optimality. Diagnostic subtotal arithmetic is checked separately.',
         'provider_calls':0,'solver_runs':0,'generated_code_executed':False,'original_evidence_modified':False,'source_export_sha256':idx['source_archive_sha256'],'published_results_modified':False}
-# Deterministic SVG from recomputed rows, without importing plotting libraries.
-svg=['<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360">',
-     '<rect width="900" height="360" fill="white"/>',
-     '<text x="450" y="25" text-anchor="middle" font-size="16">M2 demand sensitivity: p=3, Ta=7 h, Th=11 h</text>']
-for left,key,maximum,title in [(65,'total_cost',21000,'Transportation cost (dataset units)'),(515,'fleet',10,'Allocated inter-hub vehicles')]:
- svg.append(f'<rect x="{left}" y="55" width="330" height="225" fill="none" stroke="black"/>')
- points=[]
- for row in rows:
-  x=left+20+(row['W']-50)/100*290;y=280-row[key]/maximum*210
-  points.append(f'{x},{y}')
-  svg.append(f'<circle cx="{x}" cy="{y}" r="4" fill="#4477aa"/><text x="{x}" y="{y-9}" text-anchor="middle" font-size="12">{row[key]:,.2f}</text>')
-  svg.append(f'<text x="{x}" y="300" text-anchor="middle" font-size="12">{row["W"]:g}</text>')
- svg.append('<polyline points="'+' '.join(points)+'" fill="none" stroke="#4477aa" stroke-width="2"/>')
- svg.append(f'<text x="{left+165}" y="45" text-anchor="middle" font-size="13">{title}</text>')
- svg.append(f'<text x="{left+165}" y="330" text-anchor="middle" font-size="13">Total OD demand W (tons)</text>')
-svg.append('</svg>')
-(out/'sensitivity.svg').write_text(''.join(svg))
 (out/'AUDIT.json').write_text(json.dumps(report,indent=2)+'\n')
 with (out/'sensitivity.csv').open('w',newline='') as f:
  writer=csv.DictWriter(f,fieldnames=list(rows[0]));writer.writeheader();writer.writerows(rows)

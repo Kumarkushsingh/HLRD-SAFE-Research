@@ -4,11 +4,9 @@
     "selected-evidence.zip": "792fcc2212182cb926d449597ac4a426d625a3e5c65bab9543eda5dd4257a942",
     "results.csv": "b669efa6efeb56bbdd0b61679aeeb264cbff8bd69b4f0903cc2a252eb4145499",
     "selection.json": "839654e85fc0337d0363a4867fd1cc46f3f917748aa213b8011f5c8207bc3ed0",
-    "protocol.json": "8982a3b052e978dca65a9dcccb27e803e57978b6cea25a87394dfaf69c53fa2d",
+    "protocol.json": "96c0f0dab6bf1f2ee49bb43facc0508f1633dc294534848eb0bcb6fba979e8cf",
     "archived_residual_validator.py": "49aec47c7aa94970af467a5f02c03a094526406678de2f16ec9d5be045f5501c",
-    "figures/figure8_author.png": "79e703c92d7e80c04459eba5124c5ed2831948d83e1adc95dd1d436e06d617ee",
-    "figures/figure8.pdf": "40031e6d530b8406b2cdc0d25762d99635278161a69c14fab7cb4c0ff53a0b7b",
-    "figures/figure8_1200dpi.png": "46c20f8b99922f6d61e6f7f9e58dcc610d3dd7636a1d59b896212584b821e5f5"
+    "figures/figure8.pdf": "40031e6d530b8406b2cdc0d25762d99635278161a69c14fab7cb4c0ff53a0b7b"
   },
   "source_archive_sha256": "71219d5c8aa45fb75845cce6846650ff5b7330f0fbff5f59dea966de5ab2541d"
 }
