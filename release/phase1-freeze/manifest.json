@@ -305,6 +305,24 @@
         "sha256": "41d61c72c33f20904de541eec2f0c651da7ad0dfe4756d3fbe11286ef4818a7e",
         "git_blob_sha": "033b89cd0990c18e5571bf55a82553a7b279b2a7"
       }
+    },
+    {
+      "path": "README.md",
+      "reason": "REVIEWER_ENTRY_POINTS_AND_QUALIFICATION_SCOPE",
+      "changed_in_commit": "8f88dfba6a11a021db2c387d698dc27cbfe098b4",
+      "authorization_basis": "Author explicitly requested validation and GitHub integration of the paper (31) guides with README links and available supporting analyses on 27 November 2026; merge and final distribution remain unapproved.",
+      "previous": {
+        "path": "README.md",
+        "size_bytes": 7906,
+        "sha256": "41d61c72c33f20904de541eec2f0c651da7ad0dfe4756d3fbe11286ef4818a7e",
+        "git_blob_sha": "033b89cd0990c18e5571bf55a82553a7b279b2a7"
+      },
+      "replacement": {
+        "path": "README.md",
+        "size_bytes": 8756,
+        "sha256": "9bf0afdfcb81c260527d759e96a3b4829cdc3bb19bf0fb1684dc64b63835c9f9",
+        "git_blob_sha": "83cd49859ac08416e878e6592c1e40156de166ea"
+      }
     }
   ],
   "source_relocations": [
