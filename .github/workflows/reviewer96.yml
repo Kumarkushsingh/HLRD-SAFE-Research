@@ -52,6 +52,23 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Compile Unicode Sigma in complete dossier presentation
+        run: |
+          python - <<'SIGMA'
+          from pathlib import Path
+          from reviewer96.dossier54295 import COMPLETE_PREAMBLE, dossier_to_tex
+          markdown = '# Review\n\nThe literal Greek letter is Σ; the summation operator is ∑.\n\n'
+          markdown += '```json\n{"note": "Σ appears in saved review evidence"}\n```\n'
+          body, counts = dossier_to_tex(markdown)
+          assert r'\ensuremath{\Sigma}' in body
+          assert r'\ensuremath{\sum}' in body
+          assert counts['literal_appendices'] == 1
+          out = Path('renderer-smoke/sigma')
+          out.mkdir()
+          (out / 'sigma.tex').write_text(COMPLETE_PREAMBLE + body + '\n\\end{document}\n', encoding='utf-8')
+          SIGMA
+          docker run --rm --network none --mount "type=bind,source=$PWD/renderer-smoke/sigma,target=/work" hlrd-safe-review-pdf:5.42.96 -interaction=nonstopmode -halt-on-error -no-shell-escape sigma.tex
+          test -s renderer-smoke/sigma/sigma.pdf
       - name: Compile full final-report fixture including code and escaping
         run: |
           python - <<'REPORT'

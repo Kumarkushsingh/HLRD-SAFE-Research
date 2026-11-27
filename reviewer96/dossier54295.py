@@ -138,6 +138,7 @@ def _plain(value):
         '∑':r'\ensuremath{\sum}', '×':r'\ensuremath{\times}',
         '→':r'\ensuremath{\rightarrow}', '✓':r'\ensuremath{\checkmark}',
         'π':r'\ensuremath{\pi}', 'ρ':r'\ensuremath{\rho}',
+        'Σ':r'\ensuremath{\Sigma}',
         'Π':r'\ensuremath{\Pi}', 'α':r'\ensuremath{\alpha}',
         'β':r'\ensuremath{\beta}', 'λ':r'\ensuremath{\lambda}',
         'θ':r'\ensuremath{\theta}', '∅':r'\ensuremath{\emptyset}',
