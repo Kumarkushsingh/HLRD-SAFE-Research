@@ -26,7 +26,7 @@ review alone.
 
 See [the paper-to-artifact map](docs/PAPER_REPRODUCTION.md) and
 [the dataset/protocol guide](docs/DATA_AND_PROTOCOL.md). They identify exact
-PDF (31) captions, source records, commands and remaining reproduction gaps.
+paper table/figure captions, source records, commands and reproduction coverage.
 Previously supplied supporting analyses are preserved under
 [supplementary/paper31](supplementary/paper31/README.md).
 
