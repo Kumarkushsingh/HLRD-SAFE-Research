@@ -7,7 +7,7 @@ python scripts/verify_paired_inputs.py --output outputs/paired-identity
 ```
 
 Place the checksum-verified `published-evidence.zip` in `artifacts/` first (see
-[Reviewer Guide](../../REVIEWER_5.42.96.md)). The command needs Python only;
+[Reviewer Guide](../../docs/REVIEWER_GUIDE.md)). The command needs Python only;
 it makes no provider calls, executes no generated program and runs no optimizer.
 Choose a new output directory.
 
