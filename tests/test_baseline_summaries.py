@@ -58,6 +58,16 @@ class BaselineSummaryTests(unittest.TestCase):
             self.assertEqual(result['tables'], ['tableS4', 'tableS7'])
             self.assertFalse((out / 'tableS5.csv').exists())
             self.assertEqual(summary.shown(1, 'Code repairs used'), '1')
+            self.assertEqual(summary.shown(100 / 60, 'Initial FCVR (%)'), '1.67')
+            self.assertEqual(summary.shown(109.456, 'Runtime (s)'), '109.46')
+            self.assertEqual(summary.shown(11891, 'Total tokens'), '11,891')
+            import csv
+            with (out / 'tableS4.csv').open() as stream:
+                first = next(csv.DictReader(stream))
+            self.assertEqual(first['FCVR (%)'], '15.00')
+            self.assertEqual(first['Runtime (s)'], '109.46')
+            self.assertEqual(first['Total tokens'], '11891')
+            self.assertTrue((out / 'tableS4_full_precision.csv').is_file())
             self.assertEqual(summary.shown(-1e-12, 'Deviation (%)'), '0.00')
 
     def test_archive_histories_reproduce_all_four_committed_tables(self):
@@ -71,7 +81,7 @@ class BaselineSummaryTests(unittest.TestCase):
             self.assertEqual(len(audit['stages']), 282)
             self.assertEqual(audit['provider_calls'], 0)
             for source in (ROOT / 'experiments/system_results/supplementary').iterdir():
-                if source.name in {f'tableS{i}.{ext}' for i in range(4, 8) for ext in ('csv', 'tex')} or source.name in ('tableS7_full_precision.csv', 'TABLES.md', 'AUDIT.json'):
+                if source.name in {f'tableS{i}.{ext}' for i in range(4, 8) for ext in ('csv', 'tex')} or source.name in ('tableS4_full_precision.csv', 'tableS5_full_precision.csv', 'tableS7_full_precision.csv', 'TABLES.md', 'AUDIT.json'):
                     self.assertEqual(source.read_bytes(), (out / source.name).read_bytes(), source.name)
             s5, s6, _ = history.collect_history(ROOT, {s: summary.records(ROOT, s) for s in ('M0', 'M1')})
             def row(rows, case, scenario):

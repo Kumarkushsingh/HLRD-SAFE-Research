@@ -6,8 +6,8 @@ source, primary results, old evidence shards and release assets are preserved.
 
 ## Verified packaging and scientific records
 
-The four views remain M0 0/54, original M1 48/54, reconciled M1 51/54 and M2
-54/54. M2 records 30 carried cases and 24 subsequent completions; recorded
+The primary comparison is M0 0/54, final M1 51/54 and M2 54/54. Earlier
+M1 records remain historical provenance, not a second primary system. M2 records 30 carried cases and 24 subsequent completions; recorded
 execution-release labels are not rewritten. All 58 author mathematical
 assessments and 135 linked ablation rows are integrated. Three
 representation-unresolved verdicts are complete outcomes. The assessments are
@@ -72,9 +72,11 @@ available records reconcile while the stated gaps remain open.
 
 ## Author decisions and final freeze
 
-Before a final submission tag, record the chosen software licence and rights
-holder, approved author/citation metadata and any paper identifier. These are
-author decisions; the package does not invent them. Confirm the manuscript
+The MIT software licence and rights holder (Kumar Kush Singh), sole software
+author and paper author list are approved. Before a final submission tag,
+finalize evidence access/redistribution terms, the deferred usage/controller
+disclosures and release-specific citation metadata. No DOI is assigned; do not
+invent one. These remaining decisions require author review. Confirm the manuscript
 carries the qualifications above, the intermediate case-54 checkpoint and the
 M1/M2 acceptance-policy distinction. Then identify the exact reviewed commit,
 final assets and their checksums in release notes. Existing pinned assets remain

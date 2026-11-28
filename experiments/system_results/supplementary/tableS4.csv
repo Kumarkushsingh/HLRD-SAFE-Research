@@ -1,55 +1,55 @@
 Case,Scenario,FCVR (%),Final outcome,Validated feasible,Runtime (s),Total tokens,Run ID
-MH1,Standard,15.0,Invalid formulation,No,109.45884520800246,11891,rep1_m0_0001_mh1_standard_rep01
-MH1,Hub Failure,12.9,Invalid formulation,No,135.07951904100264,12737,rep1_m0_0002_mh1_hub_failure_rep01
-MH1,Route Blockage,9.84,Invalid formulation,No,122.6231451249987,12343,rep1_m0_0003_mh1_route_blockage_rep01
-MH2,Standard,13.33,Invalid formulation,No,120.41430112500166,12247,rep1_m0_0004_mh2_standard_rep01
-MH2,Hub Failure,9.68,Invalid formulation,No,126.34815808299754,12746,rep1_m0_0005_mh2_hub_failure_rep01
-MH2,Route Blockage,6.56,Invalid formulation,No,120.74997979199907,12294,rep1_m0_0006_mh2_route_blockage_rep01
-MH3,Standard,8.33,Invalid formulation,No,125.87865049999891,12560,rep1_m0_0007_mh3_standard_rep01
-MH3,Hub Failure,8.06,Invalid formulation,No,247.19830733300114,12940,rep1_m0_0008_mh3_hub_failure_rep01
-MH3,Route Blockage,6.56,Invalid formulation,No,169.00328558299952,13308,rep1_m0_0009_mh3_route_blockage_rep01
-MH4,Standard,6.67,Invalid formulation,No,134.93619337500058,12470,rep1_m0_0010_mh4_standard_rep01
-MH4,Hub Failure,11.29,Invalid formulation,No,161.42535166699963,13245,rep1_m0_0011_mh4_hub_failure_rep01
-MH4,Route Blockage,6.56,Invalid formulation,No,138.07161741600066,12902,rep1_m0_0012_mh4_route_blockage_rep01
-MH5,Standard,8.33,Invalid formulation,No,145.66162779200022,12943,rep1_m0_0013_mh5_standard_rep01
-MH5,Hub Failure,8.06,Invalid formulation,No,120.18226925000272,12206,rep1_m0_0014_mh5_hub_failure_rep01
-MH5,Route Blockage,6.56,Invalid formulation,No,113.01088850000087,12188,rep1_m0_0015_mh5_route_blockage_rep01
-MH6,Standard,10.0,Invalid formulation,No,152.61139162499967,12987,rep1_m0_0016_mh6_standard_rep01
-MH6,Hub Failure,11.29,Invalid formulation,No,183.41880704099822,13787,rep1_m0_0017_mh6_hub_failure_rep01
-MH6,Route Blockage,9.84,Invalid formulation,No,141.83906520800156,12897,rep1_m0_0018_mh6_route_blockage_rep01
-MH7,Standard,10.0,Invalid formulation,No,130.91955037500156,12427,rep1_m0_0019_mh7_standard_rep01
-MH7,Hub Failure,11.29,Invalid formulation,No,143.29301266699986,12799,rep1_m0_0020_mh7_hub_failure_rep01
-MH7,Route Blockage,11.48,Invalid formulation,No,138.35259620799843,12733,rep1_m0_0021_mh7_route_blockage_rep01
-MH8,Standard,8.33,Invalid formulation,No,116.42092679199777,12006,rep1_m0_0022_mh8_standard_rep01
-MH8,Hub Failure,8.06,Invalid formulation,No,135.09162941600152,12714,rep1_m0_0023_mh8_hub_failure_rep01
-MH8,Route Blockage,8.2,Invalid formulation,No,128.27973562499756,12429,rep1_m0_0024_mh8_route_blockage_rep01
-MH9,Standard,6.67,Invalid formulation,No,134.5045624580016,12567,rep1_m0_0025_mh9_standard_rep01
-MH9,Hub Failure,6.45,Invalid formulation,No,124.43902920800247,12341,rep1_m0_0026_mh9_hub_failure_rep01
-MH9,Route Blockage,9.84,Invalid formulation,No,127.26856487500118,12462,rep1_m0_0027_mh9_route_blockage_rep01
-MH10,Standard,11.67,Invalid formulation,No,128.54936016600186,12362,rep1_m0_0028_mh10_standard_rep01
-MH10,Hub Failure,6.45,Invalid formulation,No,126.78464145899852,12400,rep1_m0_0029_mh10_hub_failure_rep01
-MH10,Route Blockage,8.2,Invalid formulation,No,136.4400381250016,12683,rep1_m0_0030_mh10_route_blockage_rep01
-MH11,Standard,8.33,Invalid formulation,No,121.69983129200045,12127,rep1_m0_0031_mh11_standard_rep01
-MH11,Hub Failure,8.06,Invalid formulation,No,141.0002777080008,12640,rep1_m0_0032_mh11_hub_failure_rep01
-MH11,Route Blockage,8.2,Invalid formulation,No,147.53853433399854,12807,rep1_m0_0033_mh11_route_blockage_rep01
-MH12,Standard,6.67,Invalid formulation,No,134.2268482920008,12422,rep1_m0_0034_mh12_standard_rep01
-MH12,Hub Failure,6.45,Invalid formulation,No,136.26564770799814,12544,rep1_m0_0035_mh12_hub_failure_rep01
-MH12,Route Blockage,8.2,Invalid formulation,No,152.77578899999935,12984,rep1_m0_0036_mh12_route_blockage_rep01
-MH13,Standard,8.33,Invalid formulation,No,88.24047904200052,12156,rep1_m0_0037_mh13_standard_rep01
-MH13,Hub Failure,6.45,Invalid formulation,No,97.63468275000196,12374,rep1_m0_0038_mh13_hub_failure_rep01
-MH13,Route Blockage,6.56,Invalid formulation,No,142.60385820800002,12950,rep1_m0_0039_mh13_route_blockage_rep01
-MH14,Standard,6.67,Invalid formulation,No,161.2425472089999,13464,rep1_m0_0040_mh14_standard_rep01
-MH14,Hub Failure,8.06,Invalid formulation,No,105.59739845799777,12555,rep1_m0_0041_mh14_hub_failure_rep01
-MH14,Route Blockage,9.84,Invalid formulation,No,122.33308033300273,13440,rep1_m0_0042_mh14_route_blockage_rep01
-MH15,Standard,8.33,Invalid formulation,No,115.47715620799863,11984,rep1_m0_0043_mh15_standard_rep01
-MH15,Hub Failure,11.29,Invalid formulation,No,125.2963670829995,12309,rep1_m0_0044_mh15_hub_failure_rep01
-MH15,Route Blockage,8.2,Invalid formulation,No,139.8922913330025,12762,rep1_m0_0045_mh15_route_blockage_rep01
-MH16,Standard,18.33,Invalid formulation,No,154.8769257089989,12892,rep1_m0_0046_mh16_standard_rep01
-MH16,Hub Failure,8.06,Invalid formulation,No,119.7203735419971,12166,rep1_m0_0047_mh16_hub_failure_rep01
-MH16,Route Blockage,11.48,Invalid formulation,No,129.2153245829977,12388,rep1_m0_0048_mh16_route_blockage_rep01
-MH17,Standard,6.67,Invalid formulation,No,129.25217787499423,12474,rep1_m0_0049_mh17_standard_rep01
-MH17,Hub Failure,8.06,Invalid formulation,No,123.41588650000631,12302,rep1_m0_0050_mh17_hub_failure_rep01
-MH17,Route Blockage,9.84,Invalid formulation,No,130.98172070799774,12494,rep1_m0_0051_mh17_route_blockage_rep01
-MH18,Standard,6.67,Invalid formulation,No,117.7159939589983,13206,rep1_m0_0052_mh18_standard_rep01
-MH18,Hub Failure,4.84,Invalid formulation,No,94.73039437499392,12683,rep1_m0_0053_mh18_hub_failure_rep01
-MH18,Route Blockage,11.48,Invalid formulation,No,79.06067379199521,12188,rep1_m0_0054_mh18_route_blockage_rep01
+MH1,Standard,15.00,Invalid formulation,No,109.46,11891,rep1_m0_0001_mh1_standard_rep01
+MH1,Hub Failure,12.90,Invalid formulation,No,135.08,12737,rep1_m0_0002_mh1_hub_failure_rep01
+MH1,Route Blockage,9.84,Invalid formulation,No,122.62,12343,rep1_m0_0003_mh1_route_blockage_rep01
+MH2,Standard,13.33,Invalid formulation,No,120.41,12247,rep1_m0_0004_mh2_standard_rep01
+MH2,Hub Failure,9.68,Invalid formulation,No,126.35,12746,rep1_m0_0005_mh2_hub_failure_rep01
+MH2,Route Blockage,6.56,Invalid formulation,No,120.75,12294,rep1_m0_0006_mh2_route_blockage_rep01
+MH3,Standard,8.33,Invalid formulation,No,125.88,12560,rep1_m0_0007_mh3_standard_rep01
+MH3,Hub Failure,8.06,Invalid formulation,No,247.20,12940,rep1_m0_0008_mh3_hub_failure_rep01
+MH3,Route Blockage,6.56,Invalid formulation,No,169.00,13308,rep1_m0_0009_mh3_route_blockage_rep01
+MH4,Standard,6.67,Invalid formulation,No,134.94,12470,rep1_m0_0010_mh4_standard_rep01
+MH4,Hub Failure,11.29,Invalid formulation,No,161.43,13245,rep1_m0_0011_mh4_hub_failure_rep01
+MH4,Route Blockage,6.56,Invalid formulation,No,138.07,12902,rep1_m0_0012_mh4_route_blockage_rep01
+MH5,Standard,8.33,Invalid formulation,No,145.66,12943,rep1_m0_0013_mh5_standard_rep01
+MH5,Hub Failure,8.06,Invalid formulation,No,120.18,12206,rep1_m0_0014_mh5_hub_failure_rep01
+MH5,Route Blockage,6.56,Invalid formulation,No,113.01,12188,rep1_m0_0015_mh5_route_blockage_rep01
+MH6,Standard,10.00,Invalid formulation,No,152.61,12987,rep1_m0_0016_mh6_standard_rep01
+MH6,Hub Failure,11.29,Invalid formulation,No,183.42,13787,rep1_m0_0017_mh6_hub_failure_rep01
+MH6,Route Blockage,9.84,Invalid formulation,No,141.84,12897,rep1_m0_0018_mh6_route_blockage_rep01
+MH7,Standard,10.00,Invalid formulation,No,130.92,12427,rep1_m0_0019_mh7_standard_rep01
+MH7,Hub Failure,11.29,Invalid formulation,No,143.29,12799,rep1_m0_0020_mh7_hub_failure_rep01
+MH7,Route Blockage,11.48,Invalid formulation,No,138.35,12733,rep1_m0_0021_mh7_route_blockage_rep01
+MH8,Standard,8.33,Invalid formulation,No,116.42,12006,rep1_m0_0022_mh8_standard_rep01
+MH8,Hub Failure,8.06,Invalid formulation,No,135.09,12714,rep1_m0_0023_mh8_hub_failure_rep01
+MH8,Route Blockage,8.20,Invalid formulation,No,128.28,12429,rep1_m0_0024_mh8_route_blockage_rep01
+MH9,Standard,6.67,Invalid formulation,No,134.50,12567,rep1_m0_0025_mh9_standard_rep01
+MH9,Hub Failure,6.45,Invalid formulation,No,124.44,12341,rep1_m0_0026_mh9_hub_failure_rep01
+MH9,Route Blockage,9.84,Invalid formulation,No,127.27,12462,rep1_m0_0027_mh9_route_blockage_rep01
+MH10,Standard,11.67,Invalid formulation,No,128.55,12362,rep1_m0_0028_mh10_standard_rep01
+MH10,Hub Failure,6.45,Invalid formulation,No,126.78,12400,rep1_m0_0029_mh10_hub_failure_rep01
+MH10,Route Blockage,8.20,Invalid formulation,No,136.44,12683,rep1_m0_0030_mh10_route_blockage_rep01
+MH11,Standard,8.33,Invalid formulation,No,121.70,12127,rep1_m0_0031_mh11_standard_rep01
+MH11,Hub Failure,8.06,Invalid formulation,No,141.00,12640,rep1_m0_0032_mh11_hub_failure_rep01
+MH11,Route Blockage,8.20,Invalid formulation,No,147.54,12807,rep1_m0_0033_mh11_route_blockage_rep01
+MH12,Standard,6.67,Invalid formulation,No,134.23,12422,rep1_m0_0034_mh12_standard_rep01
+MH12,Hub Failure,6.45,Invalid formulation,No,136.27,12544,rep1_m0_0035_mh12_hub_failure_rep01
+MH12,Route Blockage,8.20,Invalid formulation,No,152.78,12984,rep1_m0_0036_mh12_route_blockage_rep01
+MH13,Standard,8.33,Invalid formulation,No,88.24,12156,rep1_m0_0037_mh13_standard_rep01
+MH13,Hub Failure,6.45,Invalid formulation,No,97.63,12374,rep1_m0_0038_mh13_hub_failure_rep01
+MH13,Route Blockage,6.56,Invalid formulation,No,142.60,12950,rep1_m0_0039_mh13_route_blockage_rep01
+MH14,Standard,6.67,Invalid formulation,No,161.24,13464,rep1_m0_0040_mh14_standard_rep01
+MH14,Hub Failure,8.06,Invalid formulation,No,105.60,12555,rep1_m0_0041_mh14_hub_failure_rep01
+MH14,Route Blockage,9.84,Invalid formulation,No,122.33,13440,rep1_m0_0042_mh14_route_blockage_rep01
+MH15,Standard,8.33,Invalid formulation,No,115.48,11984,rep1_m0_0043_mh15_standard_rep01
+MH15,Hub Failure,11.29,Invalid formulation,No,125.30,12309,rep1_m0_0044_mh15_hub_failure_rep01
+MH15,Route Blockage,8.20,Invalid formulation,No,139.89,12762,rep1_m0_0045_mh15_route_blockage_rep01
+MH16,Standard,18.33,Invalid formulation,No,154.88,12892,rep1_m0_0046_mh16_standard_rep01
+MH16,Hub Failure,8.06,Invalid formulation,No,119.72,12166,rep1_m0_0047_mh16_hub_failure_rep01
+MH16,Route Blockage,11.48,Invalid formulation,No,129.22,12388,rep1_m0_0048_mh16_route_blockage_rep01
+MH17,Standard,6.67,Invalid formulation,No,129.25,12474,rep1_m0_0049_mh17_standard_rep01
+MH17,Hub Failure,8.06,Invalid formulation,No,123.42,12302,rep1_m0_0050_mh17_hub_failure_rep01
+MH17,Route Blockage,9.84,Invalid formulation,No,130.98,12494,rep1_m0_0051_mh17_route_blockage_rep01
+MH18,Standard,6.67,Invalid formulation,No,117.72,13206,rep1_m0_0052_mh18_standard_rep01
+MH18,Hub Failure,4.84,Invalid formulation,No,94.73,12683,rep1_m0_0053_mh18_hub_failure_rep01
+MH18,Route Blockage,11.48,Invalid formulation,No,79.06,12188,rep1_m0_0054_mh18_route_blockage_rep01

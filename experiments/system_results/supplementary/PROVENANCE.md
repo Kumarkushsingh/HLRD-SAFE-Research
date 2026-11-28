@@ -6,9 +6,9 @@ The exporter follows the final published M1 run identity for every row. The thre
 
 | Table | Case | Field | Supplied display | Verified display |
 |---|---|---|---|---|
-| S5 | MH12 Standard | Initial FCVR (%) | 3.3 | 6.7 |
-| S5 | MH16 Route Blockage | Initial FCVR (%) | 8.2 | 1.6 |
-| S5 | MH18 Standard | Initial FCVR (%) | 3.3 | 1.7 |
+| S5 | MH12 Standard | Initial FCVR (%) | 3.33 | 6.67 |
+| S5 | MH16 Route Blockage | Initial FCVR (%) | 8.20 | 1.64 |
+| S5 | MH18 Standard | Initial FCVR (%) | 3.33 | 1.67 |
 | S6 | MH12 Standard | Initial code validation | — | FAIL (3) |
 | S6 | MH18 Standard | Initial code validation | — | FAIL (3) |
 

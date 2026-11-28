@@ -2,23 +2,24 @@
 
 This document links each published reporting view to its recorded execution path,
 policy descriptor, prompts, solver settings and archived evidence. It is a
-provenance guide, not a claim that the historical engines are currently runnable
-from this portable package.
+provenance guide. Fresh execution uses the separate reviewer adapters and
+qualified setup described in [the reviewer guide](../REVIEWER_5.42.96.md).
 
 ## 1. Scientific systems and budgets
 
 | System/view | Recorded configuration | Formulation repairs | HITL-guided repairs | Code repairs | HITL |
 |---|---|---:|---:|---:|---|
 | M0 — Standalone LLM | standalone_llm | 0 | 0 | 0 | No |
-| M1 — Original | llm_plus_verification | 2 | 0 | 3 | No |
-| M1 — S4-reconciled | M1 policy plus separately recorded S4 corrective replacements | 2 | 0; corrective replacements remain separately identified and are not M2 HITL repairs | 3 under the recorded M1 code policy | No |
+| M1 — LLM + Verification & Repair | Final M1 dataset, including three traceable corrective replacements | 2 | 0 | 3 | No |
 | M2 — HLRD-SAFE | hlrd_safe_agentic | 2 | 1 | 3 | Required |
 
 The canonical descriptors are configs/systems/M0.json, M1.json and M2.json;
 the portable registry copy is src/hlrd_safe/_data/policies.json. Each records
 solver settings TimeLimit=600, MIPGap=0.01, Threads=4 and OutputFlag=1. All
 three descriptors currently set live_execution_enabled to false. These are
-historical configuration records, not an enabled solver backend in this package.
+historical configuration records. Fresh reviewer execution is provided by
+`reviewer.py` and its qualified adapters; these archived flags do not describe
+the availability of that separate interface.
 
 provider_transport_retries is a delivery-recovery allowance, not a scientific
 formulation or code repair. Do not add it to the published repair totals.
@@ -38,14 +39,18 @@ separate from the recorded historical repair trajectory. The M2 wrapper's
 current plan/source metadata must not relabel all 30 carried successes as
 5.42.95 executions.
 
-## 3. Four published result views
+## 3. Three published systems
 
-| Reporting key | Embedded result file | Cases | Validated feasible | Interpretation |
-|---|---|---:|---:|---|
-| M0 | _data/results/M0.jsonl | 54 | 0 | Standalone LLM; no repair |
-| M1 original | _data/results/M1_original.jsonl | 54 | 48 | Original recorded M1 campaign |
-| M1 reconciled | _data/results/M1_reconciled.jsonl | 54 | 51 | Original M1 view with three separately recorded S4 corrective replacements |
-| M2 | _data/results/M2.jsonl | 54 | 54 | Final reporting view; 30 carried results and 24 subsequent completions |
+| System | Canonical result file | Cases | Validated feasible |
+|---|---|---:|---:|
+| M0 | `results/published/M0/M0.jsonl` | 54 | 0 |
+| M1 | `results/published/M1/M1.jsonl` | 54 | 51 |
+| M2 | `results/published/M2/M2.jsonl` | 54 | 54 |
+
+M1 is presented once. Earlier results remain under `historical/M1/` for
+provenance. The package retains internal historical view identifiers for audit
+compatibility; they are not additional primary systems. M2 retains 30 carried
+results and 24 subsequent completions with their recorded execution identities.
 
 The case IDs remain the logical comparison keys. A corrective replacement has
 its own run_id, recorded result path and digest. In particular, the MH12
@@ -78,18 +83,23 @@ identity; it must not replace the prompt attached to a published result.
 The paired formulation study is separate from M0/M1/M2 main-campaign views.
 Its five branches are A0, A1, A2, A2+ and A3, with 27 initial candidates and
 135 dependent branch evaluations. The operational acceptance outcomes are
-reported separately from mathematical adjudication. Formal adjudication of
-58 distinct formulation artifacts and recovery of the separate execution
-runner remain unresolved; the package does not present operational acceptance
-as proof of mathematical superiority.
+reported separately from mathematical adjudication. All 58 distinct formulation assessments and their 135 branch links are
+integrated, including three completed representation-unresolved outcomes.
+The source launcher and engine archives are recovered and hash-verified.
+Assessments were performed by the author, who also performed A3 reviews;
+they are not independent. Solver feasibility was not evaluated. Fresh paired-
+ablation execution is not implemented in the reviewer interface.
 
 ## 6. Offline package boundary
 
-The portable package can inspect the four views, regenerate descriptive
+The offline commands inspect the three published systems and historical audit
+records, regenerate descriptive
 tables/figures, verify archived bytes, replay the saved native primal records
 within the documented scope, materialize selected evidence groups and export
-one exact case. It does not start M0/M1/M2 engines, call a model provider, run a
-new optimization, or qualify Docker/native/licensed solver execution.
+one exact case. Those offline commands do not call a provider or solve a new model.
+Separate reviewer commands support fresh M0/M1/M2 execution and genuine M2
+review, revision, resume and recovery. Live qualification is limited to the
+documented Mac setup; Windows/Linux offline CI is not live qualification.
 
 See docs/QUALIFICATIONS.md, docs/REPRODUCIBILITY.md and
 docs/PHASE_1_STATUS.md for the limits carried forward from the scientific

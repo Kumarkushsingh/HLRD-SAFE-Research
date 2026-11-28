@@ -92,11 +92,13 @@ def apply_author_metadata(rows, updates, decisions):
 
 
 def apply_documentation_revisions(rows, revisions):
-    """Apply a narrow, hash-linked README revision after baseline metadata updates."""
+    """Apply allowlisted, hash-linked reader documentation revisions."""
     expected = {r['path']: r for r in rows}
     for revision in revisions:
         path = revision['path']
-        if (path != 'README.md' or path not in expected
+        if (path not in {'README.md', 'docs/PHASE_1_STATUS.md',
+                         'docs/QUALIFICATIONS.md', 'docs/SUBMISSION_FREEZE_READINESS.md',
+                         'docs/SYSTEMS_AND_PROVENANCE.md'} or path not in expected
                 or revision.get('reason') != 'REVIEWER_ENTRY_POINTS_AND_QUALIFICATION_SCOPE'):
             raise ValueError('UNAUTHORIZED_DOCUMENTATION_REVISION')
         if (not re.fullmatch('[0-9a-f]{40}', revision.get('changed_in_commit', ''))

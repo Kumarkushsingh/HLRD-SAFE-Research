@@ -153,6 +153,21 @@ class DocumentationRevisionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'FREEZE_SOURCE_BYTES_CHANGED'):
             module.verify_source(b'tampered', rows[0])
 
+    def test_status_document_revision_is_hash_bound_and_unlisted_docs_are_refused(self):
+        for path in ('docs/PHASE_1_STATUS.md', 'docs/QUALIFICATIONS.md',
+                     'docs/SUBMISSION_FREEZE_READINESS.md', 'docs/SYSTEMS_AND_PROVENANCE.md'):
+            revision = self.revision()
+            revision.update(path=path, previous=self.row(b'previous', path),
+                            replacement=self.row(b'current', path))
+            rows = module.apply_documentation_revisions([self.row(b'previous', path)], [revision])
+            self.assertFalse(module.verify_source(b'current', rows[0]))
+            with self.assertRaisesRegex(ValueError, 'FREEZE_SOURCE_BYTES_CHANGED'):
+                module.verify_source(b'tampered', rows[0])
+        revision = self.revision()
+        revision['path'] = 'docs/unreviewed.md'
+        with self.assertRaisesRegex(ValueError, 'UNAUTHORIZED_DOCUMENTATION_REVISION'):
+            module.apply_documentation_revisions([self.row(b'previous', revision['path'])], [revision])
+
     def test_wrong_predecessor_refused(self):
         revision = self.revision()
         revision['previous']['sha256'] = 'a'*64
@@ -184,14 +199,14 @@ class DocumentationRevisionTests(unittest.TestCase):
         self.assertEqual(baseline['sha256'], reporting['baseline_sha256'])
         self.assertEqual(revision['previous'], reporting['replacement'])
         current = (ROOT/'README.md').read_bytes()
-        revisions = manifest['documentation_revisions']
+        revisions = [r for r in manifest['documentation_revisions'] if r['path'] == 'README.md']
         previous = reporting['replacement']
         for item in revisions:
             self.assertEqual(item['previous'], previous)
             previous = item['replacement']
         self.assertTrue(module.source_matches(current, previous))
         report = module.verify(ROOT)
-        self.assertEqual(report['documentation_revisions_verified'][-1]['current_sha256'],
+        self.assertEqual([r for r in report['documentation_revisions_verified'] if r['path'] == 'README.md'][-1]['current_sha256'],
                          previous['sha256'])
 
 
