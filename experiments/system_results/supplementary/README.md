@@ -24,7 +24,7 @@ Without `--with-history`, the same command exports S4 and S7 from canonical reco
 
 The [verification notes](PROVENANCE.md) identify five corrections to the supplied manuscript table text. The final M1 dataset and its 51/54 validated-feasible outcomes are unchanged.
 
-Displayed results use one decimal; counts and IDs remain integers. CSV exports and calculations retain full precision. LaTeX tables use the `longtable` package.
+Tables S4–S7 display one decimal; Tables S8–S10 display two decimal places. Counts and IDs remain integers. CSV exports and calculations retain full precision. LaTeX tables use the `longtable` package.
 
 ## M2 Results
 
@@ -32,4 +32,4 @@ Displayed results use one decimal; counts and IDs remain integers. CSV exports a
 python scripts/reproduce_m2_summaries.py --output outputs/m2-supplementary
 ```
 
-The M2 exporter checks all 54 published records, reconstructs required atomic-check counts, verifies saved human approvals and code-validation counts, binds accepted code to execution records, and replays saved native solutions. Each displayed stage uses its final recorded verification outcome. Final FCVR is 0.0% and all 54 solutions are validated feasible. It writes CSV, LaTeX, Markdown and an [audit record](M2_AUDIT.json), using the same pinned evidence asset. No provider calls, solver runs or generated-code execution are made. Use a new output directory. Detailed source bindings are recorded in the [M2 verification notes](M2_PROVENANCE.md).
+The M2 exporter checks all 54 published records, reconstructs required atomic-check counts, verifies saved human approvals and code-validation counts, binds accepted code to execution records, and replays saved native solutions. Each displayed stage uses its final recorded verification outcome. Final FCVR is 0.00% and all 54 solutions are validated feasible. It writes CSV, LaTeX, Markdown and an [audit record](M2_AUDIT.json), using the same pinned evidence asset. No provider calls, solver runs or generated-code execution are made. Use a new output directory. Detailed source bindings are recorded in the [M2 verification notes](M2_PROVENANCE.md).

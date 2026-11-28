@@ -1,12 +1,12 @@
 # M2 Supplementary Verification
 
-Tables S8–S10 are derived from the 54 canonical M2 records and their exact hash-bound run artifacts in the pinned evidence archive. Source CSVs retain full precision and run IDs; displayed values use one decimal. The exporter neither imports nor executes generated programs.
+Tables S8–S10 are derived from the 54 canonical M2 records and their exact hash-bound run artifacts in the pinned evidence archive. Source CSVs retain full precision and run IDs; displayed values use two decimal places. The exporter neither imports nor executes generated programs.
 
 ## Verification Scope
 
 The exporter reconstructs unique required atomic-check counts from each formulation verification report, including non-evaluable required checks in the numerator. It verifies initial/final FCVR against canonical records, repair budgets, saved final human approval, code-validation check counts, accepted candidate bytes, execution/container/model identities, and native-primal feasibility. Objective deviations are recomputed as absolute percentages. Workflow time and token totals are checked against saved run results.
 
-Each displayed stage uses its final recorded verification outcome. Earlier observations and same-candidate re-verifications remain in the machine-readable audit, without adding repair stages or changing raw evidence. For MH11 Standard, the final human-repaired candidate has FCVR 0.0% after two automatic repairs and one human-guided repair.
+Each displayed stage uses its final recorded verification outcome. Earlier observations and same-candidate re-verifications remain in the machine-readable audit, without adding repair stages or changing raw evidence. For MH11 Standard, the final human-repaired candidate has FCVR 0.00% after two automatic repairs and one human-guided repair.
 
 ## Source Comparison
 
