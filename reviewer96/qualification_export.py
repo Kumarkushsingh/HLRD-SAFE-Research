@@ -5,6 +5,7 @@ from pathlib import Path
 import uuid
 import zipfile
 from . import launcher as l
+from .qualification_clarification import path_has_link
 
 SECRET_KEYS = {'api_key', 'openai_api_key', 'access_token', 'password', 'wlssecret',
                'wlsaccessid', 'authorization', 'provider_api_key'}
@@ -32,8 +33,7 @@ def export():
 
     def add(path, logical):
         path = Path(path)
-        if (path.is_symlink() or not path.is_file() or l.WORK.resolve() not in path.resolve().parents
-                or any(parent.is_symlink() for parent in path.parents)):
+        if (path_has_link(path) or not path.is_file() or l.WORK.resolve() not in path.resolve().parents):
             raise ValueError('Missing or linked qualification evidence: ' + logical)
         raw = path.read_bytes()
         if path.suffix == '.json':

@@ -5,12 +5,21 @@ from . import launcher as l
 from .clarification import IMMUTABLE
 
 
+def path_has_link(path):
+    # macOS /var -> /private/var is an OS alias above the workspace, not an
+    # evidence link. Reject links at/below WORK in either lexical spelling.
+    roots={l.WORK.absolute(),l.WORK.resolve()}
+    path=Path(path).absolute()
+    return any(p.is_symlink() for p in (path,*path.parents)
+               if any(p==root or root in p.parents for root in roots))
+
+
 def child(folder, name):
     if (not isinstance(name, str) or not name or name in ('.', '..')
             or any(c in name for c in '/\\:')):
         raise ValueError('Unsafe clarification/report inventory path')
     path=folder/name
-    if folder.is_symlink() or any(p.is_symlink() for p in folder.parents) or path.is_symlink():
+    if path_has_link(path):
         raise ValueError('Linked clarification/report evidence')
     return path
 

@@ -55,6 +55,16 @@ class ClarificationExportTests(unittest.TestCase):
                     self.assertEqual(hashlib.sha256(z.read(row['path'])).hexdigest(),row['sha256'])
             self.assertTrue(all(p.read_bytes()==raw for p,raw in before.items()))
 
+    def test_os_alias_above_work_is_supported_but_evidence_links_are_not(self):
+        with tempfile.TemporaryDirectory() as t:
+            root=Path(t);physical=root/'physical';physical.mkdir();alias=root/'os_alias';alias.symlink_to(physical,target_is_directory=True)
+            work,run,saved=self.fixture(alias)
+            result=self.do_export(work)
+            with zipfile.ZipFile(result['output']) as z:
+                inv=json.loads(z.read('QUALIFICATION_INDEX.json'))['records'][0]['clarification_inventory']
+                self.assertEqual(inv['checkpoints'],1)
+                self.assertEqual(inv['missing_referenced_files'],[])
+
     def test_missing_checkpoint_is_inventory_gap_not_synthetic_evidence(self):
         with tempfile.TemporaryDirectory() as t:
             work,run,saved=self.fixture(Path(t),checkpoint=False)
