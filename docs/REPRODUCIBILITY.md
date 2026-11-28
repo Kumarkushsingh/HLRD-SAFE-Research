@@ -1,14 +1,19 @@
 # Reproduction guide
 
-Start with README installation in an isolated environment. Use hlrd-safe doctor
-to validate embedded dataset coverage. show-results --cases emits the normalized
-case records (full original JSON is retained in the evidence asset) and reporting
-annotations as JSON. reproduce-results creates a new output directory and
-refuses to overwrite a prior output.
+Installation and live execution are documented once in the
+[reviewer guide](REVIEWER_GUIDE.md). This page covers the installed package's
+offline outputs and evidence checks. The [paper map](PAPER_REPRODUCTION.md)
+identifies table/figure-specific commands.
 
-For a wheel-based review, run python -m pip install . from the checkout, then
-run hlrd-safe doctor and hlrd-safe reproduce-results from another directory.
-The installed package includes the data needed by both commands.
+After installing the package in an isolated environment:
+
+```sh
+hlrd-safe doctor
+hlrd-safe reproduce-results --output reproduced-results
+```
+
+These commands can run away from the source checkout because the wheel carries
+the required summary data. Regeneration refuses an existing output directory.
 
 The main output contains three 54-case CSVs (M0, final M1 and M2), a three-system
 summary, scenario summary,
@@ -50,7 +55,7 @@ Then run hlrd-safe verify-case-export --archive case.zip. The case export is a
 self-contained data-only packet containing that exact archived run directory,
 the normalized result, policy/source metadata, and an exact-run prompt when
 available. It does not execute archived code or establish mathematical
-validity/optimality. See docs/CASE_EXPORT.md.
+validity/optimality. See [Case inspection and export](CASE_EXPORT.md).
 
 Groups available for restoration are in evidence/manifests/catalog.json:
 M0_source, M1_original_source, M1_S4_source, M2_source, each campaign,

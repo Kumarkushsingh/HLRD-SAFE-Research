@@ -98,7 +98,8 @@ def apply_documentation_revisions(rows, revisions):
         path = revision['path']
         if (path not in {'README.md', 'docs/PHASE_1_STATUS.md',
                          'docs/QUALIFICATIONS.md', 'docs/SUBMISSION_FREEZE_READINESS.md',
-                         'docs/SYSTEMS_AND_PROVENANCE.md'} or path not in expected
+                         'docs/SYSTEMS_AND_PROVENANCE.md', 'docs/ARCHITECTURE.md',
+                         'docs/PUBLICATION_STATUS.md', 'docs/REPRODUCIBILITY.md'} or path not in expected
                 or revision.get('reason') != 'REVIEWER_ENTRY_POINTS_AND_QUALIFICATION_SCOPE'):
             raise ValueError('UNAUTHORIZED_DOCUMENTATION_REVISION')
         if (not re.fullmatch('[0-9a-f]{40}', revision.get('changed_in_commit', ''))

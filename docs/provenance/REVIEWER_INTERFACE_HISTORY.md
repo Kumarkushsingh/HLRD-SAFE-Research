@@ -1,6 +1,6 @@
 # Reviewer Interface History
 
-This record preserves earlier installation, qualification and reporting notes. Current instructions are in the [Reviewer Guide](../../REVIEWER_5.42.96.md) and [Final Run Reports](../FINAL_RUN_REPORT.md).
+This record preserves earlier installation, qualification and reporting notes. Current instructions are in the [Reviewer Guide](../REVIEWER_GUIDE.md) and [Final Run Reports](../FINAL_RUN_REPORT.md).
 
 # HLRD-SAFE 5.42.96 Integrated Reproducibility Release — qualification candidate
 
@@ -179,7 +179,7 @@ then passed through the original engine's human-input slot. The engine retains
 the bounded repair policy and sends a revised candidate back through verification
 and a new review. The controlled representation-equivalent revision, verification
 and second-review sequence completed on the documented Mac configuration; see
-[execution qualification](docs/REVIEWER_EXECUTION_QUALIFICATION.md). This does not
+[execution qualification](../REVIEWER_EXECUTION_QUALIFICATION.md). This does not
 qualify correction of a residual mathematical defect or every feedback route.
 
 If PDF compilation fails, rerun `review` after fixing the compiler environment.
@@ -216,7 +216,7 @@ remain unqualified. Each new installation must pass local setup checks.
 The automatic viewer request did not visibly open the recovery dossier; manual
 opening worked. No universal-device claim is made. Images are built locally for
 the installed Docker platform; no prebuilt multi-architecture image is claimed
-published. See [execution qualification](docs/REVIEWER_EXECUTION_QUALIFICATION.md).
+published. See [execution qualification](../REVIEWER_EXECUTION_QUALIFICATION.md).
 
 ## Layout and preservation
 
@@ -236,7 +236,7 @@ This candidate supports **ablation evidence reproduction only**: the 135 saved
 branch rows, 58 author assessments, integrity checks and derived summaries.
 It does not provide a fresh paired-ablation command. The separate recovered
 source bundle remains a versioned prerelease asset; see
-[ablation source bundle](docs/ABLATION_SOURCE_BUNDLE.md) for its checksums and
+[ablation source bundle](../ABLATION_SOURCE_BUNDLE.md) for its checksums and
 contents. It is not included in the complete reviewer ZIP, whose extra asset is
 only published-evidence.zip. Fresh ablation restoration/execution is a remaining
 integration task and must not be inferred from successful evidence audits.
@@ -344,7 +344,7 @@ against both archived and corrected engines.
 
 ## Qualification evidence and compatibility follow-up
 
-See [execution qualification](docs/REVIEWER_EXECUTION_QUALIFICATION.md) for the
+See [execution qualification](../REVIEWER_EXECUTION_QUALIFICATION.md) for the
 105-program corrected-grounding-check replay, local evidence export, the
 artifact-verified live qualification summary, completed controlled revision/recovery
 sequences and remaining platform/failure-class limits.
@@ -359,7 +359,7 @@ The case-level audits in `reproducibility/qualification/` now verify successful
 M1 numerical replay, M2 approval, controlled equivalent-representation revision
 and second review, and controlled interruption recovery with replacement-
 qualification continuation through review and completion on the tested Mac.
-See [qualification details](docs/REVIEWER_EXECUTION_QUALIFICATION.md) for exact
+See [qualification details](../REVIEWER_EXECUTION_QUALIFICATION.md) for exact
 hashes, evidence limits and platform scope. These fresh records do not change
 published results. Other failure branches and live platforms are not implied
 qualified. The automatic PDF-viewer request did not visibly open the recovery
@@ -377,7 +377,7 @@ scientific outcome. For existing completed runs:
 python reviewer.py report --run-dir RUN_DIRECTORY --open
 ```
 
-See [final report documentation](docs/FINAL_RUN_REPORT.md) for cost reconciliation,
+See [final report documentation](../FINAL_RUN_REPORT.md) for cost reconciliation,
 hub/city assignments, solver details, code/repair appendices, full JSON/CSV exports,
 missing-evidence rules and installation into an existing r6 folder. The original
 formulation-review dossier and all decisions/results remain unchanged. The
@@ -397,7 +397,7 @@ associated maps/manifests and progress records, plus existing primal payloads.
 Missing source references remain explicit; no source is regenerated and no
 experiment is rerun. Use INSTALL_REPORT_REFINEMENTS_54296.py for existing r6/r7
 folders, then regenerate reports and export-qualification from existing runs.
-See [report details](docs/FINAL_RUN_REPORT.md). Historical outcomes stay unchanged.
+See [report details](../FINAL_RUN_REPORT.md). Historical outcomes stay unchanged.
 
 
 ---

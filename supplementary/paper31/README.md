@@ -1,6 +1,6 @@
-# Saved supporting analyses for manuscript PDF (31)
+# Supporting Analyses
 
-These are byte-preserved files from four previously supplied author analysis archives. `manifest.json` records each archive and member hash. They are separate from primary M0/M1/M2 outcomes, original evidence archives and fresh reviewer qualification. MIT software licensing is not a blanket grant for these materials; see `docs/EVIDENCE_RIGHTS.md`. Publication/distribution decisions remain pending.
+These are byte-preserved files from four previously supplied author analysis archives. `manifest.json` records each archive and member hash. They are separate from primary M0/M1/M2 outcomes, original evidence archives and fresh reviewer qualification. MIT software licensing is not a blanket grant for these materials; see the [approved evidence terms](../../docs/EVIDENCE_RIGHTS.md). The final release remains pending.
 
 | Directory | Scope |
 |---|---|
@@ -9,7 +9,7 @@ These are byte-preserved files from four previously supplied author analysis arc
 | `route_blockage_previous/` | Earlier audit retained separately, including reference context hashes and unresolved raw-artifact locators |
 | `matched_builders/` | Saved MH9/MH11 trial records, comparator source, worked-example plans and branch gate audit |
 
-Some archived READMEs refer to older table numbers (for example A.11) or the former GitHub owner. They are preserved verbatim as historical analysis documentation. Use `docs/PAPER_REPRODUCTION.md` for PDF (31)'s current numbering and scope.
+Some archived READMEs refer to older table numbers (for example A.11) or the former GitHub owner. They are preserved verbatim as historical analysis documentation. Use the [paper reproduction map](../../docs/PAPER_REPRODUCTION.md) for current numbering and scope.
 
 ```sh
 python scripts/reproduce_paper31.py --output paper31-support
@@ -21,4 +21,16 @@ The command does not re-open every pair's grounded solver input, re-run source a
 
 `matched_builders/comparator.py` is archived research source, not part of this read-only reproduction command. Its historical execution loads generated source and solves through SciPy. Do not execute it as an ordinary offline evidence check or treat these uploads as a newly qualified local execution pathway.
 
-Remaining gaps: complete deterministic cost-component/hub-failure reference packaging for Tables 8/9; MH3 demand-sensitivity records for Figure 8; exact publication artwork; repair-by-repair supplementary exporters. No new measurements have been generated here.
+## Related Reproduction Paths
+
+This command's arithmetic-only scope is distinct from the newer checks:
+
+- [System results](../../experiments/system_results/README.md) provide Tables 8–9, A.14 and S4–S10 exporters.
+- [Demand sensitivity](../../experiments/demand_sensitivity/README.md) supplies the new five-point study and vector Figure 8.
+- [Paired input/reference verification](../../reproducibility/paired_identity/README.md) checks the shared M1/M2 executed inputs and frozen references.
+- The [figure index](../../figures/README.md) identifies canonical publication artwork; saved-data regeneration is not necessarily identical artwork.
+
+The [coverage and limitations](../../docs/PAPER_REPRODUCTION.md#reproduction-coverage-and-limitations)
+remain authoritative for reference qualifications, original blockage scoring-flow
+provenance and fresh matched-builder execution. Preserved archive members are
+unchanged; this landing page does not extend the arithmetic command's scope.

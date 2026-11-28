@@ -10,7 +10,7 @@ From the repository root, with Python 3.10 or newer:
 python reviewer.py offline
 ```
 
-Outputs include the M0, M1 and M2 summaries, scenario breakdowns, descriptive charts and paired-ablation exports. No API key, Docker or Gurobi is required. See [Paper Reproduction](docs/PAPER_REPRODUCTION.md) for individual tables and figures.
+Outputs include the M0, M1 and M2 summaries, scenario breakdowns, descriptive charts and paired-ablation exports. No API key, Docker or Gurobi is required. See [Paper Reproduction](PAPER_REPRODUCTION.md) for individual tables and figures.
 
 For full retained-evidence replay, place the checksum-verified `published-evidence.zip` in `artifacts/`, then:
 
@@ -19,7 +19,7 @@ python -m pip install .
 hlrd-safe replay-evidence --repository .
 ```
 
-The complete bundle includes this asset. For a private repository, download it through authenticated GitHub access; `python reviewer.py fetch-evidence` is intended for public access. Expected size and checksum are recorded in `artifacts/asset.json`. Saved-model replay verifies retained rows, bounds, integrality, objectives and evidence bindings; it does not optimize again or prove global optimality.
+The complete bundle includes this asset. The repository is public. Run `python reviewer.py fetch-evidence` to retrieve and verify the asset, or use the complete reviewer bundle. Expected size and checksum are recorded in `artifacts/asset.json`. Saved-model replay verifies retained rows, bounds, integrality, objectives and evidence bindings; it does not optimize again or prove global optimality.
 
 ## Set Up an Experiment
 
@@ -32,7 +32,7 @@ python reviewer.py setup --system M2
 Setup creates an isolated Python environment, installs pinned dependencies, restores the chosen system and prepares the worker and PDF compiler. It performs small solver/licence qualification tests but no provider calls. Repeat setup for M0 or M1 before using that system. No host LaTeX installation or editor extension is required.
 
 For the narrowly scoped capacity-domain recognition correction and existing-run
-compatibility, see [Arc-Capacity Rendering](docs/ARC_CAPACITY_RENDERING.md). New M2
+compatibility, see [Arc-Capacity Rendering](ARC_CAPACITY_RENDERING.md). New M2
 source requires fresh setup; existing runs keep their original engine binding.
 
 ## Run One Case
@@ -43,7 +43,26 @@ python reviewer.py run --system M2 --profile MH1 --scenario standard --model gpt
 
 The licence path and API key are entered privately and are not saved. Provider/model settings, profile, scenario and budgets are recorded with the run. Explicit overrides identify a new configuration. Fresh stochastic outputs may differ from historical outcomes. Each run receives a separate identity and does not change published totals. Use `--system M0` or `--system M1` after setup for that system.
 
-For a demand sweep, see [Demand Sensitivity Analysis](experiments/demand_sensitivity/README.md).
+For a demand sweep, see [Demand Sensitivity Analysis](../experiments/demand_sensitivity/README.md).
+
+## Answer a Clarification
+
+At `await_human_clarification`, use the terminal questionnaire:
+
+```sh
+python reviewer.py clarify --run-dir RUN_DIRECTORY
+```
+
+Read the actual question, enter the requested information, check the preview and
+SAVE. Saving does not approve a formulation or resume execution. Continue with:
+
+```sh
+python reviewer.py clarify --run-dir RUN_DIRECTORY --live
+```
+
+The engine returns through grounding and alignment. A later formulation still
+requires separate verification and approval. See [Problem Clarification](CLARIFICATION.md)
+for supported question types and the structured-file interface.
 
 ## Review and Resume
 
@@ -77,10 +96,10 @@ python reviewer.py resume --run-dir RUN_DIRECTORY --decision-file PATH_TO_DECISI
 
 ### Repair Guidance
 
-A distinct `await_human_repair_feedback` pause accepts guidance only. Run `review` to obtain its guidance dossier and template, then submit:
+A distinct `await_human_repair_feedback` pause accepts guidance only. Run `review` to read the guidance dossier, then `decide` to record scoped feedback. SAVE records guidance only; continue separately with:
 
 ```sh
-python reviewer.py feedback --run-dir RUN_DIRECTORY --feedback-file PATH_TO_SUBMITTED_FEEDBACK.json --live
+python reviewer.py feedback --run-dir RUN_DIRECTORY --live
 ```
 
 Guidance cannot approve a failing formulation or contain an approval decision. It remains candidate-bound; the engine preserves repair budgets and verifies the revised candidate before another review.
@@ -93,7 +112,7 @@ Completed runs attempt to create a separate final report. To generate or reopen 
 python reviewer.py report --run-dir RUN_DIRECTORY --open
 ```
 
-The PDF includes costs, hubs, city assignments, routes, solver details and repair/code history. CSV/JSON exports accompany it. Reporting uses saved artifacts and makes no provider call or solver run. See [Final Run Reports](docs/FINAL_RUN_REPORT.md).
+The PDF includes costs, hubs, city assignments, routes, solver details and repair/code history. CSV/JSON exports accompany it. Reporting uses saved artifacts and makes no provider call or solver run. See [Final Run Reports](FINAL_RUN_REPORT.md).
 
 ## Assurance Checks
 
@@ -104,7 +123,7 @@ python reviewer.py setup --system M2 --offline
 python reviewer.py assurance
 ```
 
-The benchmark has 90 fixtures with a 30/60 development/held-out split. The firewall suite has 36 fixtures. These checks use local saved fixtures, not external provider transmission. See [Verification and Firewall Evaluation](experiments/assurance/README.md).
+The benchmark has 90 fixtures with a 30/60 development/held-out split. The firewall suite has 36 fixtures. These checks use local saved fixtures, not external provider transmission. See [Verification and Firewall Evaluation](../experiments/assurance/README.md).
 
 ## Recover an Interrupted Run
 
@@ -140,4 +159,19 @@ M0's recorded formulation rejection does not qualify its downstream solver path.
 
 New runtime files are under `outputs/reviewer96/`; keep private inputs, credentials and licence files out of shared artifacts. Published results remain separate. The current M1/M2 interface uses documented prospective recognition overlays; archived source and published outcomes retain their own identities.
 
-[Paired Formulation Ablation](experiments/paired_ablation/README.md) supports saved-evidence reproduction. Fresh paired-ablation execution is not integrated. Historical bundle identities, interface changes, compatibility replay and prior qualification records are retained in [interface history](docs/provenance/REVIEWER_INTERFACE_HISTORY.md) and [execution qualification](docs/REVIEWER_EXECUTION_QUALIFICATION.md).
+[Paired Formulation Ablation](../experiments/paired_ablation/README.md) supports saved-evidence reproduction. Fresh paired-ablation execution is not integrated. Historical bundle identities, interface changes, compatibility replay and prior qualification records are retained in [interface history](provenance/REVIEWER_INTERFACE_HISTORY.md) and [execution qualification](REVIEWER_EXECUTION_QUALIFICATION.md).
+
+
+## Where Files Go
+
+| Location | Contents |
+|---|---|
+| `outputs/reviewer96/runs/` | Fresh run specifications, saved states, results and retained artifacts |
+| `outputs/reviewer96/reviews/` | Candidate-bound dossiers, decisions, feedback and clarification responses |
+| `outputs/reviewer96/reports/` | Final PDF/JSON/CSV reports and their manifests |
+| `outputs/reviewer96/qualification_exports/` | Explicitly requested portable qualification exports |
+| `results/published/` | Canonical paper records; fresh runs are not added here automatically |
+
+Run commands from the repository root even though this guide is in `docs/`.
+Old incremental installers are [archived separately](../historical/interface_updates/README.md).
+New installations use the complete package and the setup command above.

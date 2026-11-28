@@ -2,10 +2,10 @@
 
 Research software for *A Multi-Agent Framework for Verified Optimization Modeling of Intermodal Hub Location, Routing, and Route Dimensioning*.
 
-HLRD-SAFE supports LLM-based formulation, verification and bounded repair,
-human review, code generation, isolated execution and numerical validation for
-intermodal freight-network design. This repository provides M0, M1 and M2,
-the retained paper evidence, and a common reviewer launcher.
+HLRD-SAFE converts natural-language freight-planning requirements into grounded
+formulations, verified implementations and numerically validated solutions.
+The workflow combines deterministic verification, bounded repair, human approval
+and isolated model-building execution.
 
 | System | Validated feasible |
 |---|---:|
@@ -13,181 +13,76 @@ the retained paper evidence, and a common reviewer launcher.
 | M1 — LLM + Verification & Repair | 51/54 |
 | M2 — HLRD-SAFE | 54/54 |
 
-These are the published campaign outcomes. New reviewer runs have separate
-identities and never alter these totals. See [primary results](docs/PRIMARY_RESULTS.md)
-and [system policies and provenance](docs/SYSTEMS_AND_PROVENANCE.md).
-The comparison evaluates progressively stronger assurance workflows; M2 also
-has additional acceptance gates, so it does not isolate the effect of human
-review alone.
+These are the recorded campaign outcomes across 18 parameter profiles and three
+scenarios. Fresh runs receive separate identities. M2 has additional acceptance
+gates, so this comparison does not isolate human review alone.
 
-## Paper Reproduction
+## Start Here
 
-See [the paper-to-artifact map](docs/PAPER_REPRODUCTION.md) and
-[the dataset/protocol guide](docs/DATA_AND_PROTOCOL.md). They identify exact
-paper table/figure captions, source records, commands and reproduction coverage.
-Previously supplied supporting analyses are preserved under
-[supplementary/paper31](supplementary/paper31/README.md).
+| Goal | Guide |
+|---|---|
+| Reproduce paper tables and figures | [Paper reproduction map](docs/PAPER_REPRODUCTION.md) and [paper outputs](experiments/system_results/README.md) |
+| Set up and run M0, M1 or M2 | [Reviewer guide](docs/REVIEWER_GUIDE.md) |
+| Inspect or export a saved case | [Case inspection and export](docs/CASE_EXPORT.md) |
+| Understand the data and experiment settings | [Data and experimental protocol](docs/DATA_AND_PROTOCOL.md) |
+
+### Offline Reproduction
+
+From the repository root, with Python 3.10 or newer:
 
 ```sh
-python scripts/reproduce_paper31.py --output paper31-support
+python reviewer.py offline
 ```
 
-This command checks saved analysis identities and arithmetic, exports stage,
-paired-objective, resource, matched-builder and blockage summaries, and draws
-new descriptive Figures 5–7 variants. It makes no provider or solver call and
-never executes archived generated code. It does not recreate every typeset
-figure, certify reference optimality or fill missing sensitivity measurements.
+This regenerates summaries from retained records without a provider key, Docker
+or Gurobi. [Full evidence replay](docs/REPRODUCIBILITY.md) additionally needs the
+pinned evidence asset. The complete reviewer bundle includes it; source-only
+users can retrieve it with `python reviewer.py fetch-evidence`.
 
-## Getting Started
+### Fresh Execution
 
-| Goal | Start here | Requirements |
-|---|---|---|
-| Reproduce published results | [Offline reproduction](#reproduce-published-results) | Python; full replay also needs the evidence asset |
-| Run a new experiment | [Fresh execution](#run-an-experiment) | Python 3.12, Docker, provider access and a compatible host Gurobi licence |
-| Inspect a completed run | [Final reports](#final-run-reports) | Saved run artifacts; Docker for PDF compilation |
+With Python 3.12, Docker, provider access and a compatible host named-user Gurobi
+licence, start with:
 
-The complete reviewer bundle includes `artifacts/published-evidence.zip`.
-A Git checkout or source-only bundle requires that asset separately. Its expected
-size and SHA-256 are in [the asset manifest](artifacts/asset.json). While the
-repository remains private, download the asset with authenticated GitHub access
-and place it there. No credentials belong in the repository.
-
-## Reproduce Published Results
-
-From the unpacked repository root:
-
-~~~sh
-python reviewer.py offline
-~~~
-
-This regenerates the system/scenario summaries, descriptive comparison SVG and
-paired-ablation exports from retained records. It makes no provider call or solver
-run and needs no API key, Docker or Gurobi. The SVG is a descriptive export,
-not a reproduction of every typeset manuscript figure.
-
-For full retained-evidence replay, with the evidence asset present:
-
-~~~sh
-python -m pip install .
-hlrd-safe replay-evidence --repository .
-~~~
-
-Replay checks stored-byte integrity, result bindings and primal feasibility
-against saved linear models. It does not execute archived generated Python,
-rerun the historical formulation/static acceptance checks, optimize a new model
-or establish global optimality. See [reproduction scope](docs/REPRODUCIBILITY.md)
-and [case inspection/export](docs/CASE_EXPORT.md).
-
-## Run an Experiment
-
-Use Python 3.12 and start Docker. Prepare one system:
-
-~~~sh
+```sh
 python reviewer.py setup --system M2
-~~~
+```
 
-Setup installs the pinned live dependencies, restores the selected engine,
-builds its worker and the PDF compiler, and runs local backend/licence checks
-before any paid provider call. It prompts for a compatible **host named-user
-Gurobi licence**. WLS is not configured or qualified by this launcher.
+Follow the [reviewer guide](docs/REVIEWER_GUIDE.md) for one case, clarification,
+human review, revision, resume and final reports. Setup performs backend/licence
+checks; live runs require an explicit `--live`. Historical results are preserved.
 
-Then start one case with your own provider API key, entered privately:
+## Experiments
 
-~~~sh
-python reviewer.py run --system M2 --profile MH1 --scenario standard --model gpt-5.6-terra --endpoint https://api.scalemax.pro/token/v1 --live
-~~~
+- [System results and paper tables](experiments/system_results/README.md)
+- [Paired formulation ablation](experiments/paired_ablation/README.md)
+- [Verifier benchmark and Equation Firewall](experiments/assurance/README.md)
+- [Demand sensitivity analysis](experiments/demand_sensitivity/README.md)
 
-The command shows the recorded provider/model configuration. Explicit model or
-endpoint overrides are supported for new experiments; the selected settings
-are recorded, and fresh stochastic output need not match historical output.
-Use `--system M0` or `--system M1` after running setup for that system.
-A legitimate fresh outcome may be a validated solution or a recorded failure.
+See the [experiment index](experiments/README.md) for each study's inputs,
+commands and outputs, and the [figure index](figures/README.md) for publication
+artwork and plotting sources.
 
-M2 pauses for genuine human review. Replace `RUN_DIRECTORY` with the printed
-run directory and keep reading and decision entry separate:
+## Support and Reproducibility
 
-~~~sh
-python reviewer.py review --run-dir RUN_DIRECTORY --open
-~~~
+Live examples are qualified on the documented Mac/Docker/host-licence setup.
+Windows and Linux have offline CI coverage; live execution there remains
+unqualified. Saved-solution replay verifies retained evidence and feasibility;
+it does not rerun historical generation or establish a new global-optimality proof.
 
-Read the complete dossier, then:
+[Coverage and limitations](docs/PAPER_REPRODUCTION.md#reproduction-coverage-and-limitations),
+[provenance](docs/provenance/README.md) and [submission status](docs/STATUS.md)
+describe the exact scope. The final submission release remains pending.
 
-~~~sh
-python reviewer.py decide --run-dir RUN_DIRECTORY
-python reviewer.py resume --run-dir RUN_DIRECTORY --live
-~~~
+## Citation and Access
 
-The questionnaire labels required fields, adds the UTC timestamp, validates
-candidate/PDF bindings and saves the decision automatically. Saving does not
-resume paid execution. The PDF stays in its review folder; copy it when sharing.
-The viewer request uses the local application association; if it does not open,
-use the printed PDF path manually.
+Software: **HLRD-SAFE Research**, Kumar Kush Singh, version **0.1.0**.
+Use [CITATION.cff](CITATION.cff) for citation metadata. The paper is a manuscript
+in preparation by Kumar Kush Singh and Rony Mitra; no DOI is assigned.
 
-See the [Reviewer Guide](REVIEWER_5.42.96.md) for revision, guidance-only
-feedback, checkpoint recovery, credentials and troubleshooting. M1/M2 fresh
-execution uses the documented prospective grounding-check overlay; archived
-engines and published outcomes remain preserved.
+The [MIT licence](LICENSE) covers author-owned software. Research evidence is
+publicly accessible for inspection and reproduction under the
+[separate evidence terms](docs/EVIDENCE_RIGHTS.md); applicable third-party
+permissions remain in force.
 
-## Final Run Reports
-
-Completed fresh runs produce a separate final report from saved artifacts.
-To generate or reopen a report for an existing run:
-
-~~~sh
-python reviewer.py report --run-dir RUN_DIRECTORY --open
-~~~
-
-The report includes total/access/inter-hub and vehicle costs, selected hubs and
-city assignments, routes, solver status/runtime/gap, formulation and code-repair
-history, and retained candidate code. CSV/JSON exports and a hash manifest
-accompany the PDF. Missing measurements or sources are identified explicitly.
-
-Report generation makes no provider call or solver run and does not change
-the run outcome. See [final-report contents and accounting](docs/FINAL_RUN_REPORT.md).
-
-## Supported Platforms
-
-| Environment | Evidence available |
-|---|---|
-| macOS, documented Mac/Docker/host-licence configuration | Fresh M0/M1/M2 examples; M2 approval, controlled representation revision and replacement-qualification recovery |
-| Windows and Linux | Offline CI passed; live execution unqualified |
-| Other CPU/licence configurations | Live execution unqualified |
-
-The controlled revision tests representation-equivalent revision, verification
-and second review; it is not evidence of correcting a residual mathematical
-defect. Recovery qualification covers the documented interrupted M2 invocation
-and replacement-qualification continuation, not every failure class.
-Automatic PDF opening remains dependent on the local viewer association.
-
-See [execution qualification](docs/REVIEWER_EXECUTION_QUALIFICATION.md) and
-[recorded local qualification](reproducibility/qualification/reported_local_runs.json).
-Published evidence, fresh qualification records and local outputs are separate.
-
-## Supporting Experiments
-
-- [Paired Formulation Ablation](experiments/paired_ablation/README.md): 135 branch rows and 58 completed author
-  assessments. The reviewer bundle supports **evidence reproduction only**;
-  [recovered source](docs/ABLATION_SOURCE_BUNDLE.md) is distributed separately.
-- [Verifier Benchmark and Equation Firewall](experiments/assurance/README.md): 90 verifier
-  fixtures (30 development / 60 held-out) and 36 firewall fixtures.
-- [Demand Sensitivity Analysis](experiments/demand_sensitivity/README.md): five demand levels, saved solutions, cost and vehicle-allocation results.
-
-## Documentation
-
-- [Source map](historical/SOURCE_MAP.md), [audit qualifications](docs/QUALIFICATIONS.md)
-  and [freeze readiness](docs/SUBMISSION_FREEZE_READINESS.md) retain historical
-  details, including earlier M1 records and M2 execution provenance.
-- [Software citation](CITATION.cff), [MIT software licence](LICENSE) and
-  [separate evidence-rights terms](docs/EVIDENCE_RIGHTS.md).
-
-For package development, install into a fresh virtual environment to avoid
-collisions with historical packages also named `hlrd_safe`:
-
-~~~sh
-python -m pip install -e .
-python -m unittest discover -s tests -v
-~~~
-
-Distribution identities, interface history and qualification records are retained in
-[provenance](docs/provenance/REVIEWER_INTERFACE_HISTORY.md). Software citation,
-evidence rights and submission-freeze decisions are documented separately.
+[Documentation index](docs/README.md) · [Development](docs/DEVELOPMENT.md)

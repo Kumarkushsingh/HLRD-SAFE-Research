@@ -84,7 +84,7 @@ def prepare(a):
         'source_template': source, 'points': specs, 'included_in_historical_results': False})
     l.write_new(folder / 'study_binding.json', {'sha256': l.sha(folder / 'study.json')})
     return {'status': 'PREPARED', 'study_directory': str(folder), 'provider_calls': 0, 'solver_runs': 0,
-            'next': 'Run one point with: python3.12 M2_SENSITIVITY_54296.py run --study-dir "' + str(folder) + '" --W 50 --live'}
+            'next': 'Run one point with: python3.12 scripts/demand_sensitivity.py run --study-dir "' + str(folder) + '" --W 50 --live'}
 
 
 def run_point(a):

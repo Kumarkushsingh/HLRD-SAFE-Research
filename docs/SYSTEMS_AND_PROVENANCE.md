@@ -3,7 +3,7 @@
 This document links each published reporting view to its recorded execution path,
 policy descriptor, prompts, solver settings and archived evidence. It is a
 provenance guide. Fresh execution uses the separate reviewer adapters and
-qualified setup described in [the reviewer guide](../REVIEWER_5.42.96.md).
+qualified setup described in [the reviewer guide](REVIEWER_GUIDE.md).
 
 ## 1. Scientific systems and budgets
 
