@@ -4,8 +4,13 @@
     {
       "id": "licence_and_rights",
       "topic": "Software/evidence licences and rights holder",
-      "status": "SOFTWARE_APPROVED_EVIDENCE_TERMS_PENDING",
-      "approved_value": null,
+      "status": "APPROVED",
+      "approved_value": {
+        "software_licence": "MIT",
+        "rights_holder": "Kumar Kush Singh",
+        "evidence_licence_or_terms": "Publicly accessible for inspection and reproduction; separate reuse permissions and existing third-party terms remain applicable.",
+        "historical_and_third_party_rights_scope": "The MIT approval applies only to HLRD-SAFE software and associated material for which Kumar Kush Singh has the relevant rights. It does not blanket-license historical source archives, prompts, provider responses, generated artifacts, run records, usage receipts, assessment uploads, datasets, manuscript content, or third-party material. Preserve original notices and upstream terms; Gurobi remains separately licensed and is not redistributed."
+      },
       "required_fields": [
         "software_licence",
         "rights_holder",
@@ -18,15 +23,15 @@
         "institutional_confirmation_pending": true,
         "software_licence": "MIT",
         "licence_guidance_requested": false,
-        "evidence_terms": "NO_SEPARATE_EVIDENCE_LICENCE_APPROVED_PENDING_RIGHTS_REVIEW; no public redistribution grant is made by the software MIT licence.",
+        "evidence_terms": "Publicly accessible for inspection and reproduction; separate reuse permissions and existing third-party terms remain applicable.",
         "ownership_status": "AUTHOR_CONFIRMED_IN_CHAT",
         "ownership_confirmation": "Author confirmed that the software belongs to Kumar Kush Singh.",
-        "evidence_licence_or_terms": "No separate evidence licence or public redistribution terms have been approved. Maintain private access pending item-level rights review.",
+        "evidence_licence_or_terms": "Publicly accessible for inspection and reproduction; separate reuse permissions and existing third-party terms remain applicable.",
         "historical_and_third_party_rights_scope": "The MIT approval applies only to HLRD-SAFE software and associated material for which Kumar Kush Singh has the relevant rights. It does not blanket-license historical source archives, prompts, provider responses, generated artifacts, run records, usage receipts, assessment uploads, datasets, manuscript content, or third-party material. Preserve original notices and upstream terms; Gurobi remains separately licensed and is not redistributed.",
         "evidence_rights_record": "docs/EVIDENCE_RIGHTS.md",
-        "repository_visibility": "PRIVATE",
-        "public_evidence_distribution_approved": false,
-        "rights_review_status": "DOCUMENTED_PENDING_AUTHOR_REVIEW"
+        "repository_visibility": "PUBLIC",
+        "public_evidence_distribution_approved": true,
+        "rights_review_status": "AUTHOR_APPROVED_TERMS_NOT_ITEM_LEVEL_RIGHTS_CLEARANCE"
       },
       "software_licence_decision": {
         "status": "APPROVED",
@@ -34,13 +39,18 @@
         "rights_holder": "Kumar Kush Singh",
         "copyright_notice": "Copyright (c) 2026 Kumar Kush Singh",
         "approval_basis": "Explicit author instruction in chat: keep MIT License; Copyright (c) 2026 Kumar Kush Singh",
-        "scope": "Software owned by the named rights holder; separate evidence and third-party terms remain unresolved"
+        "scope": "Software owned by the named rights holder; evidence access is governed by the separately approved terms and applicable third-party rights."
+      },
+      "approval_record": {
+        "date": "2026-11-29",
+        "basis": "Explicit author approval in chat",
+        "statement": "I approve the evidence terms, both disclosures and citation metadata as listed, with `v0.1.0` as the proposed release tag. This does not authorize merging, tagging or publishing the final release."
       }
     },
     {
       "id": "citation",
       "topic": "Author and citation metadata",
-      "status": "AUTHOR_LISTS_APPROVED_METADATA_PENDING",
+      "status": "APPROVED",
       "approved_value": {
         "paper_authors_in_order": [
           "Kumar Kush Singh",
@@ -49,7 +59,12 @@
         "software_authors_in_order": [
           "Kumar Kush Singh"
         ],
-        "note": "Kumar Kush Singh is listed as an author of both the research paper and the software. Rony Mitra is listed as a co-author of the research paper only."
+        "note": "Kumar Kush Singh is listed as an author of both the research paper and the software. Rony Mitra is listed as a co-author of the research paper only.",
+        "software_title": "HLRD-SAFE Research",
+        "software_version": "0.1.0",
+        "repository_url": "https://github.com/Kumarkushsingh/HLRD-SAFE-Research",
+        "paper_status": "Manuscript in preparation",
+        "proposed_release_tag": "v0.1.0"
       },
       "required_fields": [
         "approved_author_list",
@@ -67,7 +82,7 @@
         "paper_status": "Manuscript in preparation",
         "doi": null,
         "doi_status": "Not assigned yet",
-        "software_title_and_release_metadata": "Software author list confirmed; remaining citation/release metadata pending.",
+        "software_title_and_release_metadata": "Author-approved citation metadata; v0.1.0 is proposed only, not created.",
         "software_authors_in_order": [
           "Kumar Kush Singh"
         ],
@@ -78,31 +93,47 @@
         "software_version_source": "pyproject.toml [project].version and CITATION.cff version",
         "software_citation_file": "CITATION.cff",
         "current_review_prerelease_tag": "v0.1.0-phase1-review",
-        "current_review_prerelease_visibility": "Private prerelease in the private repository; not the final release.",
+        "current_review_prerelease_visibility": "Public repository; existing review prerelease is not the final release.",
         "final_release_tag": null,
         "final_release_date": null,
         "software_doi": null,
         "paper_citation_status": "Manuscript in preparation; no published paper DOI has been assigned.",
         "paper_doi": null,
         "paper_doi_status": "Not assigned",
-        "citation_metadata_status": "Prepared from the current repository metadata and the author-approved author lists; final release identifier/date and any DOI remain pending."
+        "citation_metadata_status": "APPROVED; final commit/date and release execution remain unapproved.",
+        "proposed_release_tag": "v0.1.0"
+      },
+      "approval_record": {
+        "date": "2026-11-29",
+        "basis": "Explicit author approval in chat",
+        "statement": "I approve the evidence terms, both disclosures and citation metadata as listed, with `v0.1.0` as the proposed release tag. This does not authorize merging, tagging or publishing the final release."
       }
     },
     {
       "id": "usage_disclosure",
       "topic": "Approve incomplete measured-usage disclosure",
-      "status": "DEFERRED_BY_AUTHOR",
-      "approved_value": null,
+      "status": "APPROVED",
+      "approved_value": "Measured terminal usage is 1,280,027 tokens across 101 requests and 102 provider attempts. One failed streamed attempt has no measured usage in the preserved records; complete measured usage remains unknown. The 1,567,617 accounted tokens are operational reservations, not measured billing or a proven billing upper bound.",
       "proposed_text": "Measured terminal usage is 1,280,027 tokens across 101 requests and 102 provider attempts. One failed streamed attempt has no measured usage in the preserved records; complete measured usage remains unknown. The 1,567,617 accounted tokens are operational reservations, not measured billing or a proven billing upper bound.",
-      "author_note": "Author deferred this disclosure decision for later review; no approval given."
+      "author_note": "Author approved retaining this qualification in linked provenance documentation; no missing measurement or historical identity is inferred.",
+      "approval_record": {
+        "date": "2026-11-29",
+        "basis": "Explicit author approval in chat",
+        "statement": "I approve the evidence terms, both disclosures and citation metadata as listed, with `v0.1.0` as the proposed release tag. This does not authorize merging, tagging or publishing the final release."
+      }
     },
     {
       "id": "controller_disclosure",
       "topic": "Approve historical controller-provenance qualification",
-      "status": "DEFERRED_BY_AUTHOR",
-      "approved_value": null,
+      "status": "APPROVED",
+      "approved_value": "M2 preserves 30 carried results and 24 subsequent completions with recorded execution-release labels. Current controller bytes match the recorded current freeze; complete earlier controller-to-execution linkage for the carried cases remains unresolved. Current replay or source compatibility is not proof of historical execution identity.",
       "proposed_text": "M2 preserves 30 carried results and 24 subsequent completions with recorded execution-release labels. Current controller bytes match the recorded current freeze; complete earlier controller-to-execution linkage for the carried cases remains unresolved. Current replay or source compatibility is not proof of historical execution identity.",
-      "author_note": "Author deferred this disclosure decision for later review; no approval given."
+      "author_note": "Author approved retaining this qualification in linked provenance documentation; no missing measurement or historical identity is inferred.",
+      "approval_record": {
+        "date": "2026-11-29",
+        "basis": "Explicit author approval in chat",
+        "statement": "I approve the evidence terms, both disclosures and citation metadata as listed, with `v0.1.0` as the proposed release tag. This does not authorize merging, tagging or publishing the final release."
+      }
     },
     {
       "id": "final_freeze",
@@ -132,7 +163,11 @@
         "scope": "Omit one process note in current assessment copies and retain the provenance in the manifests.",
         "approval_basis": "Explicit request to update the current GitHub copies directly.",
         "original_repository_commit": "d4aa9820c2edecde42f65d0bdfaef8a8729d47cd"
-      }
+      },
+      "proposed_tag": "v0.1.0",
+      "merge_authorized": false,
+      "tagging_authorized": false,
+      "publication_authorized": false
     }
   ],
   "decision_policy": "Draft proposals are not author approvals; no licence or citation is invented."

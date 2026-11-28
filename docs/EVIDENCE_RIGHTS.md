@@ -1,64 +1,40 @@
-# Evidence rights and distribution scope
+# Evidence access and reuse terms
 
-**Status: documented for author review; no separate evidence licence or public redistribution grant has been approved.**
+**Status: approved by the author on 29 November 2026.** The repository is public. Evidence is publicly accessible for inspection and reproduction; separate reuse permissions and existing third-party terms remain applicable.
 
-This record separates the MIT licence selected for the HLRD-SAFE software from the rights and terms that may apply to historical research evidence. It is a technical provenance and release-control record, not a legal opinion or a determination of ownership for every archived item.
+## Software
 
-## 1. Governing distinction
-
-The author approved the MIT License for HLRD-SAFE software for which Kumar Kush Singh holds the relevant rights, with this notice:
+The MIT License applies to HLRD-SAFE software and associated documentation for which Kumar Kush Singh holds the relevant rights:
 
 ```
 Copyright (c) 2026 Kumar Kush Singh
 ```
 
-That approval does **not** place every file in the research repository or its evidence archives under MIT. In particular, it does not grant blanket rights over historical source archives, prompts, model/provider responses, generated code, solver records, usage receipts, assessment uploads, third-party software, datasets, or the manuscript. Existing third-party notices and applicable terms remain in force.
+This does not place every file in the research repository or its evidence archives under MIT. No separate evidence licence is granted by the software licence.
 
-## 2. Evidence classes and current treatment
+## Research evidence
 
-| Material | Current rights treatment | Release handling |
-|---|---|---|
-| HLRD-SAFE software package and author-owned implementation material | MIT approved for material the named rights holder is entitled to license | Retain the root `LICENSE` and copyright notice |
-| Historical source archives and controller snapshots | No new blanket licence; preserve original notices and archive provenance | Do not relicense or strip notices |
-| Run directories, plans, checkpoints, solver logs/results, generated programs and validation records | No separate evidence licence approved by this record | Retain in the private research repository pending item-level review |
-| Prompts, model/provider responses, transport records and usage receipts | Rights and provider-contract terms have not been separately cleared here | Do not treat MIT as permission to publish or redistribute them |
-| Human assessment and adjudication records | Preserved with their source-upload and formulation-hash provenance; separate distribution terms are not approved here | Keep within the private evidence package pending review |
-| Third-party packages, tools and solver components | Governed by their own licences and terms | Preserve notices; do not imply that MIT replaces upstream terms |
-| Research manuscript and supplementary material | Separate scholarly authorship and publication rights; not licensed by the software decision | Follow the paper's own author and publisher arrangements |
+Published run records, validation records, assessment records and supporting artifacts are available for inspection and reproduction under their applicable terms. Public access does not itself grant a blanket right to redistribute or relicense the evidence.
 
-Gurobi remains separately licensed and is not redistributed by this portable package. The software licence decision does not grant a Gurobi licence or permission to redistribute Gurobi components.
+| Material | Applicable treatment |
+|---|---|
+| Author-owned HLRD-SAFE software | MIT; retain the licence and copyright notice |
+| Historical source and controller archives | Preserve original notices and source provenance; applicable original licences remain in force |
+| Run records, generated artifacts, prompts, provider responses, transport and usage records | Inspection and reproduction remain subject to applicable provider contracts, original terms and separate reuse permissions |
+| Human assessment records | Retain source and formulation provenance; no blanket relicensing is implied |
+| Third-party software, datasets and components | Their own licences and permissions apply |
+| Manuscript and supplementary material | Separate scholarly authorship and publication arrangements apply |
 
-## 3. Existing evidence assets
+Gurobi remains separately licensed and is not redistributed by this package.
 
-The following identities are recorded in the Phase 1 freeze manifest. Their hashes establish byte identity, not copyright ownership or permission to redistribute.
+The author approval records an access and reuse policy, not an item-by-item determination of ownership or third-party rights clearance. It does not certify institutional clearance. Existing restrictions and notices remain applicable.
 
-| Asset | Recorded size | SHA-256 (prefix) | Current status |
-|---|---:|---|---|
-| `published-evidence.zip` | 151,168,689 bytes | `1caea50a7a80efc` | Attached to the private `v0.1.0-phase1-review` prerelease |
-| `HLRD_SAFE_PairedAblation_SourceBundle_v1.zip` | 17,399,412 bytes | `6b54b38038d3b3e1` | Attached to the private review prerelease |
-| `HLRD_SAFE_PairedAblation_SourceBundle_v1.zip.sha256` | 111 bytes | `93fdd09242ec1e4d` | Integrity sidecar for the source bundle |
-| `HLRD_SAFE_Phase1_Repository.zip` | 1,294,885 bytes | `37a6d80cf2b9155b` | Historical repository snapshot for commit `14d9461`; not the current review-branch snapshot |
+## Evidence identities
 
-The evidence catalog records 9,740 unique content-addressed objects. The inventory and replay checks support provenance and integrity within their documented scope; they are not an item-by-item legal rights clearance. The repository is currently private. The existing prerelease is therefore a private review distribution, not a public-release authorization.
+The historical asset identities remain recorded in [the freeze manifest](../release/phase1-freeze/manifest.json). Hashes establish byte identity, not copyright ownership or permission to redistribute. Historical assets are not rewritten by this approval.
 
-## 4. Conditions before public evidence distribution
+## Disclosures and release boundary
 
-Before any evidence asset is made public or assigned separate reuse terms, complete and record the following:
+The approved usage and historical-controller qualifications are retained in [Research provenance disclosures](RESEARCH_DISCLOSURES.md). Their approval does not resolve the recorded limitations.
 
-1. Review the archived source and controller files for third-party code, retained notices and any additional licence obligations.
-2. Review prompt/response and provider-transport material against the applicable provider terms and any contractual restrictions.
-3. Confirm the rights and permitted uses for run records, generated artifacts, assessment uploads and supplementary evidence; distinguish author-created material from material supplied by other parties.
-4. Inspect the full evidence payload for secrets, credentials, personal data or other restricted content and redact or exclude any such material before public distribution.
-5. Confirm whether any institutional or supervisor policy applies. The current record says no specific university licence requirement has been communicated; institutional confirmation remains pending.
-6. Only then decide whether evidence should remain private, be distributed under a separate terms document, or be split into public and restricted subsets. Do not infer an evidence licence from the software's MIT licence.
-
-Until these checks and a separate author decision are complete, the safe release state is: **software MIT approved; evidence terms pending; no public evidence redistribution approved**.
-
-## 5. Decisions intentionally unaffected
-
-This document does not approve either deferred disclosure in `release/phase1-freeze/author_decisions.json`:
-
-- measured-usage disclosure — remains `DEFERRED_BY_AUTHOR`;
-- historical-controller provenance qualification — remains `DEFERRED_BY_AUTHOR`.
-
-It also does not approve a final release tag, public publication, or merging PR #1. Those actions require separate author approval.
+Software citation metadata are approved. The proposed final release tag is `v0.1.0`; its commit and release date remain unset. This decision does not authorize merging PR #1, creating a tag or publishing the final release.

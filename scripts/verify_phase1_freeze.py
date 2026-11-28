@@ -79,7 +79,7 @@ def apply_author_metadata(rows, updates, decisions):
         if reason == 'AUTHOR_APPROVED_PRIMARY_M1_REPORTING' and (reporting.get('status') != 'APPROVED' or reporting.get('system') != 'M1' or reporting.get('view') != 'reconciled' or reporting.get('validated_feasible') != 51):
             raise ValueError('PRIMARY_M1_REPORTING_APPROVAL_MISSING')
         if reason == 'AUTHOR_APPROVED_SOFTWARE_AUTHORSHIP' and (
-            citation.get('status') != 'AUTHOR_LISTS_APPROVED_METADATA_PENDING'
+            citation.get('status') not in {'AUTHOR_LISTS_APPROVED_METADATA_PENDING', 'APPROVED'}
             or citation.get('approved_value', {}).get('paper_authors_in_order') != ['Kumar Kush Singh', 'Rony Mitra']
             or citation.get('approved_value', {}).get('software_authors_in_order') != ['Kumar Kush Singh']
         ):

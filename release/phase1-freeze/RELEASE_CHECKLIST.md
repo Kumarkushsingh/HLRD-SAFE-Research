@@ -1,63 +1,42 @@
 # Final release checklist
 
-## Verified baseline and preserved records
+## Approved terms and metadata
 
-- [x] Exact scientific baseline and Git tree recorded.
-- [x] All 316 baseline files inventoried by byte size, SHA-256 and Git blob.
-- [x] Four historical release assets recorded by size, SHA-256 and release URL.
-- [x] Original repository ZIP distinguished from the newer review branch.
-- [x] M0, original M1, reconciled M1 and M2 remain separate.
-- [x] Completed author assessments retain raw provenance and branch bindings.
-- [x] Incomplete usage, earlier controller linkage, metadata differences and
-  intermediate checkpoint remain disclosed.
-- [x] Offline qualification distinguished from live execution qualification.
-- [x] MIT software licence and software rights holder recorded as approved.
-- [x] Evidence-rights boundary documented separately from the software licence.
-- [x] Paper and software author lists recorded in their distinct roles.
-- [x] Existing review-prerelease assets and their recorded checksums preserved.
+- [x] Software: MIT, Copyright (c) 2026 Kumar Kush Singh.
+- [x] Evidence: publicly accessible for inspection and reproduction; separate reuse permissions and existing third-party terms remain applicable.
+- [x] Software citation: HLRD-SAFE Research, Kumar Kush Singh, version 0.1.0 and repository URL.
+- [x] Paper authors: Kumar Kush Singh and Rony Mitra; manuscript in preparation; no DOI assigned.
+- [x] Measured-usage disclosure approved and retained in linked provenance documentation.
+- [x] Historical-controller provenance qualification approved and retained in linked provenance documentation.
+- [x] Proposed final release tag: `v0.1.0`. No tag creation is authorized.
 
-## Rights and citation decisions
+The author approved these decisions on 29 November 2026. See
+[the approval register](author_decisions.json),
+[evidence terms](../../docs/EVIDENCE_RIGHTS.md) and
+[research provenance disclosures](../../docs/RESEARCH_DISCLOSURES.md).
+The access policy does not certify item-level third-party or institutional rights clearance.
 
-- [x] Software licence: MIT, Copyright (c) 2026 Kumar Kush Singh.
-- [x] Software rights holder: Kumar Kush Singh, as confirmed by the author.
-- [ ] Evidence licence or redistribution terms: not approved; item-level rights
-  review and separate author decision remain required.
-- [ ] Historical and third-party rights review: verify original notices, provider
-  terms, upstream licences, restricted content and institutional requirements
-  before any public evidence distribution.
-- [x] Software author list: Kumar Kush Singh.
-- [x] Paper author list: Kumar Kush Singh and Rony Mitra.
-- [x] Software title/package/version recorded as HLRD-SAFE Research /
-  `hlrd-safe-research` / `0.1.0`.
-- [x] Paper title and current status recorded as manuscript in preparation;
-  no paper DOI has been assigned.
-- [ ] Final software release tag/date and any software DOI: pending author
-  confirmation and final release approval.
+## Preserved scientific records
 
-## Deferred disclosures — not approved
+- [x] Earlier scientific baseline and its 316-file inventory remain unchanged.
+- [x] Historical assets and their recorded identities remain unchanged.
+- [x] Primary system results remain M0 0/54, M1 51/54 and M2 54/54.
+- [x] Earlier M1 records and M2 continuation history remain separate provenance.
+- [x] Completed author assessments and their bindings are retained.
+- [x] Missing measurements, earlier controller linkage and other recorded qualifications remain disclosed.
+- [x] Offline verification is distinguished from live execution qualification.
 
-- [ ] Measured-usage disclosure: `DEFERRED_BY_AUTHOR`; proposed wording is
-  preserved without approval.
-- [ ] Historical-controller provenance qualification:
-  `DEFERRED_BY_AUTHOR`; proposed wording is preserved without approval.
+## Final bundle review and release execution
 
-## Final execution of the release process
+- [ ] Review the complete final diff and confirm historical scientific bytes are unchanged.
+- [ ] Verify installation, package tests and evidence audits for the exact final commit; no scientific rerun is required.
+- [ ] Verify all GitHub workflows for that commit.
+- [ ] Identify the exact submission source and complete bundles; verify ZIP integrity, sizes and SHA-256 checksums.
+- [ ] Check manuscript, supplement, repository and release qualifications agree.
+- [ ] Obtain approval of the exact final commit and bundle manifest.
+- [ ] Obtain separate explicit authorization to merge PR #1.
+- [ ] Obtain separate explicit authorization to create `v0.1.0` and publish the final release.
 
-- [ ] Record the remaining evidence-rights and citation decisions with approved
-  values; prepared metadata and draft proposals do not count as approval.
-- [ ] Review the full diff and confirm historical scientific bytes are unchanged.
-- [ ] Run clean installation, all package tests and qualified evidence audits
-  for the exact reviewed commit. No scientific rerun is required.
-- [ ] Verify live GitHub workflow results for the exact final reviewed commit.
-- [ ] Build or identify the final source archive for that commit; check its size,
-  SHA-256 and ZIP integrity. Do not call the earlier repository ZIP current.
-- [ ] Verify all final release asset bytes and their uploaded GitHub identities.
-- [ ] Confirm manuscript, supplementary material and repository qualifications agree.
-- [ ] Obtain separate explicit approval before merging PR #1 into `main`.
-- [ ] Publish the approved tag/release with its source/evidence manifest and notes.
-
-Preparing this checklist performs none of its unchecked actions. Resolving absent
-historical measurements is not a condition that can be satisfied by inventing
-values or rerunning the experiments. Disclosed qualifications require author
-review, not silent deletion. Evidence hashes establish integrity, not reuse
-permission. The existing private review prerelease is not public-release approval.
+The final target commit, final tag and release date remain unset. The existing
+review prerelease is not the final release. Approval of terms, disclosures and
+citation metadata does not authorize merging, tagging or final publication.

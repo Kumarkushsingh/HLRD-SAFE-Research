@@ -15,7 +15,7 @@ class FreezePackageTests(unittest.TestCase):
     def test_actual_candidate_is_verified_but_not_final(self):
         report = module.verify(ROOT)
         self.assertEqual(report['source_files_verified'], 316)
-        self.assertEqual(len(report['pending_author_decisions']), 5)
+        self.assertEqual(report['pending_author_decisions'], ['final_freeze'])
         self.assertEqual(report['status'], 'VERIFIED_DRAFT_NOT_FROZEN')
         self.assertFalse(report['release_asset_bytes_freshly_downloaded'])
 
@@ -101,19 +101,19 @@ class EvidenceRightsAndCitationTests(unittest.TestCase):
         rights = next(d for d in decisions['decisions'] if d['id'] == 'licence_and_rights')
         self.assertEqual(rights['software_licence_decision']['status'], 'APPROVED')
         self.assertEqual(rights['software_licence_decision']['licence'], 'MIT')
-        self.assertEqual(rights['status'], 'SOFTWARE_APPROVED_EVIDENCE_TERMS_PENDING')
-        self.assertFalse(rights['provided_details']['public_evidence_distribution_approved'])
+        self.assertEqual(rights['status'], 'APPROVED')
+        self.assertTrue(rights['provided_details']['public_evidence_distribution_approved'])
         policy = (ROOT / 'docs/EVIDENCE_RIGHTS.md').read_text(encoding='utf-8').lower()
         self.assertIn('place every file in the research repository', policy)
         self.assertIn('no separate evidence licence', policy)
         self.assertIn('hashes establish byte identity, not copyright ownership', policy)
 
-    def test_both_disclosures_remain_deferred(self):
+    def test_both_disclosures_are_approved_without_final_release_authority(self):
         decisions = json.loads((ROOT / 'release/phase1-freeze/author_decisions.json').read_text(encoding='utf-8'))
         for decision_id in ('usage_disclosure', 'controller_disclosure'):
             record = next(d for d in decisions['decisions'] if d['id'] == decision_id)
-            self.assertEqual(record['status'], 'DEFERRED_BY_AUTHOR')
-            self.assertIsNone(record['approved_value'])
+            self.assertEqual(record['status'], 'APPROVED')
+            self.assertEqual(record['approved_value'], record['proposed_text'])
             self.assertTrue(record['proposed_text'])
 
     def test_prepared_citation_metadata_matches_package_and_cff(self):
@@ -130,6 +130,14 @@ class EvidenceRightsAndCitationTests(unittest.TestCase):
         self.assertEqual(details['paper_status'], 'Manuscript in preparation')
         self.assertIsNone(details['paper_doi'])
         self.assertIsNone(details['final_release_tag'])
+        self.assertEqual(details['proposed_release_tag'], 'v0.1.0')
+        self.assertIn('repository-code: "https://github.com/Kumarkushsingh/HLRD-SAFE-Research"', cff)
+        final = next(d for d in decisions['decisions'] if d['id'] == 'final_freeze')
+        self.assertEqual(final['status'], 'PENDING_AUTHOR_DECISION')
+        self.assertIsNone(final['approved_value'])
+        for action in ('merge_authorized', 'tagging_authorized', 'publication_authorized'):
+            self.assertIs(final[action], False)
+
 
 
 class DocumentationRevisionTests(unittest.TestCase):

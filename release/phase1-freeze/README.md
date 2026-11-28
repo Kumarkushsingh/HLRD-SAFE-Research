@@ -2,13 +2,14 @@
 
 **Status: verified draft, not a final freeze.** This consolidates the handover
 from scientific reconstruction to platform development. It creates no final
-release, public evidence licence, tag or merge approval.
+release, tag or merge approval. Author-approved evidence terms, disclosures and
+citation metadata are recorded below.
 
 | Record | Purpose |
 |---|---|
 | `manifest.json` | Pins source baseline, historical release assets, result views, rights scope and prepared citation metadata |
 | `source_inventory.json` | Exact size, SHA-256 and Git blob identity of all 316 baseline files |
-| `author_decisions.json` | Records approved, prepared, pending and deferred author decisions |
+| `author_decisions.json` | Records approved terms and disclosures separately from pending final-release approval |
 | `RELEASE_CHECKLIST.md` | Checks and approvals needed for a final submission release |
 | `docs/EVIDENCE_RIGHTS.md` | Separates the software MIT grant from historical and third-party evidence rights |
 
@@ -56,15 +57,13 @@ not grant a blanket licence over historical archives, prompts, provider
 responses, run records, generated artifacts, assessment uploads, datasets,
 manuscript material or third-party components.
 
-The evidence-rights boundary is documented in
-[`docs/EVIDENCE_RIGHTS.md`](../../docs/EVIDENCE_RIGHTS.md). Separate evidence
-terms are **not approved**. The repository is private, and the evidence assets
-remain restricted to private review pending item-level rights checks and a
-separate author decision. Hashes establish byte identity, not redistribution
-permission. Existing notices and upstream terms must be preserved; Gurobi is
-separately licensed and is not redistributed by the portable package.
+Evidence is publicly accessible for inspection and reproduction under the
+author-approved [evidence terms](../../docs/EVIDENCE_RIGHTS.md). Separate reuse
+permissions and existing third-party terms remain applicable. The repository
+is public. Hashes establish identity, not ownership or blanket redistribution
+permission. Gurobi is separately licensed and is not redistributed.
 
-## Citation and release metadata prepared
+## Approved citation metadata
 
 The current software citation identifies:
 
@@ -78,16 +77,16 @@ The paper record identifies *A Multi-Agent Framework for Verified Optimization
 Modeling of Intermodal Hub Location, Routing, and Route Dimensioning*, by
 Kumar Kush Singh and Rony Mitra, as a manuscript in preparation. No paper DOI
 has been assigned. No software DOI, final release date or final release tag has
-been assigned. The existing `v0.1.0-phase1-review` is a private review
-prerelease, not the final release identifier.
+been assigned. The proposed tag is `v0.1.0`. The existing
+`v0.1.0-phase1-review` review prerelease is not the final release.
 
-The author-approved author lists are recorded separately from the prepared
-metadata. Final citation/release details remain pending author approval; no
-DOI, publication date or final tag is invented.
+The author approved the citation metadata on 29 November 2026. The repository
+URL is included in `CITATION.cff`. Final commit, date, merge, tag creation and
+publication remain subject to separate approval.
 
 ## Existing review prerelease versus final source snapshot
 
-The manifest records four assets on the existing private
+The manifest records four assets on the existing
 `v0.1.0-phase1-review` prerelease. GitHub API size and digest metadata were
 checked on 22 November 2026. This is distinct from a fresh download/CRC check;
 the existing source-bundle CI provides those byte checks separately.
@@ -98,17 +97,16 @@ or retag historical assets. A final release must name its exact reviewed commit
 and identify a new source snapshot or explicitly use GitHub's source archive for
 that commit alongside the preserved evidence assets.
 
-## Deferred disclosures and approval boundaries
+## Approved disclosures and release boundaries
 
-Both disclosure decisions remain exactly as deferred in
-`author_decisions.json`:
+The author approved both disclosures on 29 November 2026. Their complete
+wording is retained in [Research provenance disclosures](../../docs/RESEARCH_DISCLOSURES.md):
 
-- measured-usage disclosure — `DEFERRED_BY_AUTHOR`;
-- historical-controller provenance qualification — `DEFERRED_BY_AUTHOR`.
+- incomplete measured usage for one historical streamed attempt;
+- incomplete earlier controller-to-execution linkage.
 
-Their proposed wording remains preserved for later review. This documentation
-does not approve either disclosure. It also does not approve final tagging,
-public evidence distribution, public publication or merging PR #1.
+These approvals do not resolve missing evidence. They do not authorize merging
+PR #1, creating a tag or publishing the final release.
 
 ## Validate this draft
 
@@ -128,8 +126,8 @@ The stricter command must currently fail:
 python scripts/verify_phase1_freeze.py --repository . --require-final
 ```
 
-That failure means the remaining rights/citation decisions and final commit/tag
-approval are open; it is not a scientific result failure.
+That failure means the final commit, bundles and release execution have not been
+approved; it is not a scientific result failure.
 
 The baseline inventory is never rewritten to make a later licence appear
 historical. Only explicitly bound licence/packaging, reporting and citation

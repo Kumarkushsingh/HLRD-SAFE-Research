@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "status": "DRAFT_NOT_FROZEN",
-  "repository": "Singhkrkush/HLRD-SAFE-Research",
+  "repository": "Kumarkushsingh/HLRD-SAFE-Research",
   "review_branch": "phase-1/research-package",
   "pull_request": 1,
   "source_baseline_commit": "164017b0581ae5402a33690c0dee8a8bca344dd1",
@@ -168,10 +168,18 @@
       "baseline_sha256": "48826ada17f6ce78d8a0a868b557bd7ea462a2602aed0cea6069c4368a00f7c8",
       "replacement": {
         "path": "CITATION.cff",
+        "size_bytes": 471,
+        "sha256": "46ba12176242c666407892ae2a62743f7e6e6e8d40120d404960ab10c62d702d",
+        "git_blob_sha": "f62144e6ce3019e25de9ee8d6de91cc0add5d906"
+      },
+      "approval_basis": "I approve the evidence terms, both disclosures and citation metadata as listed, with `v0.1.0` as the proposed release tag. This does not authorize merging, tagging or publishing the final release.",
+      "previous_replacement": {
+        "path": "CITATION.cff",
         "size_bytes": 297,
         "sha256": "1d41ebba32c126251701dadf478c92c119db74d73a3fec8705a01764980751d2",
         "git_blob_sha": "4c210aeeb24f7816fdcf3ac4ad02fe9de5d3ae31"
-      }
+      },
+      "metadata_revision_date": "2026-11-29"
     },
     {
       "path": "results/published/ablation/adjudications/0abd9e3e541361b586179a8fc338b669e04429ea0cc2c96b2d04fab815843165.json",
@@ -253,13 +261,15 @@
   ],
   "evidence_rights_record": {
     "path": "docs/EVIDENCE_RIGHTS.md",
-    "status": "DOCUMENTED_PENDING_AUTHOR_REVIEW",
+    "status": "APPROVED",
     "software_licence": "MIT",
     "software_rights_holder": "Kumar Kush Singh",
-    "evidence_licence_or_terms": "NONE_APPROVED",
-    "public_evidence_distribution_approved": false,
-    "repository_visibility": "PRIVATE",
-    "note": "The software MIT grant does not blanket-license historical evidence, prompts, provider responses, generated artifacts, assessment uploads, datasets, manuscript material or third-party content. Preserve original notices and upstream terms."
+    "evidence_licence_or_terms": "Publicly accessible for inspection and reproduction; separate reuse permissions and existing third-party terms remain applicable.",
+    "public_evidence_distribution_approved": true,
+    "repository_visibility": "PUBLIC",
+    "note": "The software MIT grant does not blanket-license historical evidence, prompts, provider responses, generated artifacts, assessment uploads, datasets, manuscript material or third-party content. Preserve original notices and upstream terms.",
+    "approval_date": "2026-11-29",
+    "rights_clearance_scope": "Author-approved terms; not item-level third-party or institutional rights clearance."
   },
   "citation_metadata": {
     "software_title": "HLRD-SAFE Research",
@@ -277,15 +287,12 @@
     "paper_doi": null,
     "software_doi": null,
     "current_review_prerelease_tag": "v0.1.0-phase1-review",
-    "current_review_prerelease_visibility": "PRIVATE",
+    "current_review_prerelease_visibility": "PUBLIC_REPOSITORY_REVIEW_PRERELEASE",
     "final_release_tag": null,
     "final_release_date": null,
-    "status": "PREPARED_METADATA_PENDING_FINAL_AUTHOR_APPROVAL"
-  },
-  "deferred_disclosures": {
-    "usage_disclosure": "DEFERRED_BY_AUTHOR",
-    "controller_disclosure": "DEFERRED_BY_AUTHOR",
-    "note": "The proposed disclosure text remains unchanged in author_decisions.json; neither decision is approved."
+    "status": "APPROVED_RELEASE_EXECUTION_PENDING",
+    "proposed_release_tag": "v0.1.0",
+    "repository_url": "https://github.com/Kumarkushsingh/HLRD-SAFE-Research"
   },
   "documentation_revisions": [
     {
@@ -482,5 +489,18 @@
         "git_blob_sha": "fb7ecba5fa78cb50f30f32a91e647a0d62bd9d00"
       }
     }
-  ]
+  ],
+  "approved_disclosures": {
+    "usage_disclosure": "APPROVED",
+    "controller_disclosure": "APPROVED",
+    "approval_date": "2026-11-29",
+    "path": "docs/RESEARCH_DISCLOSURES.md",
+    "note": "Qualifications retained; missing historical measurements or execution identities remain unresolved."
+  },
+  "release_authorization": {
+    "proposed_tag": "v0.1.0",
+    "merge_authorized": false,
+    "tagging_authorized": false,
+    "publication_authorized": false
+  }
 }
