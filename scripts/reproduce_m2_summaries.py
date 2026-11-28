@@ -13,7 +13,7 @@ def present(value, key):
         return '—'
     if key == 'Total tokens':
         return f'{value:,}'
-    if key.endswith('repairs used'):
+    if key.endswith('repairs used') or key == 'Code repairs (final path)':
         return str(value)
     if isinstance(value, (int, float)):
         text = f'{value:.2f}'
@@ -30,7 +30,7 @@ def reproduce(root, output):
               'tableS9': 'Table S9. M2 Code-generation and Repair Progression',
               'tableS10': 'Table S10. M2 Solver Outcomes and Computational Cost'}
     notes = {'tableS8': 'FCVR counts failed or non-evaluable required checks against the frozen scenario denominator. Approval denotes no human-guided repair; Repair requested denotes guidance followed by repair and final approval. Each stage shows its final recorded verification outcome. A dash marks an unattempted stage.',
-             'tableS9': 'Entries give saved deterministic code-validation status and failed-check count. Invalid JSON and Hash mismatch denote rejection before validation. A validation PASS does not by itself establish final executable acceptance. A dash marks an unattempted repair.',
+             'tableS9': 'Entries give saved deterministic code-validation status and failed-check count. Invalid JSON and Hash mismatch denote rejection before validation. A validation PASS does not by itself establish final executable acceptance. Stages and repair counts follow the final accepted path; a dash marks a stage outside that path.',
              'tableS10': 'Deviation is 100 × |objective − reference objective| / |reference objective|. Runtime is the recorded workflow time, not native solver time. All 54 cases were validated feasible. Display uses two decimal places; full-precision CSVs retain small nonzero deviations. OPTIMAL is subject to recorded solver tolerances.'}
     lines = ['# M2 Supplementary Results', '']
     for name, rows in tables.items():

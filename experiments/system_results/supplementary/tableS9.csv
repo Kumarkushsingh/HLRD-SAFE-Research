@@ -1,4 +1,4 @@
-Case,Scenario,Initial,Repair 1,Repair 2,Repair 3,Code repairs used,Accepted candidate,Run ID
+Case,Scenario,Initial,Repair 1,Repair 2,Repair 3,Code repairs (final path),Accepted candidate,Run ID
 MH1,Standard,FAIL (2),PASS (0),,,1,llm_repair_1,rep1_m2_0001_mh1_standard_rep01
 MH1,Hub Failure,FAIL (4),PASS (0),,,1,llm_repair_1,rep1_m2_0002_mh1_hub_failure_rep01
 MH1,Route Blockage,FAIL (3),FAIL (1),PASS (0),,2,llm_repair_2,rep1_m2_0003_mh1_route_blockage_rep01
@@ -24,10 +24,10 @@ MH8,Standard,FAIL (1),PASS (0),,,1,llm_repair_1,rep1_m2_0022_mh8_standard_rep01
 MH8,Hub Failure,FAIL (2),FAIL (1),PASS (0),,2,llm_repair_2,rep1_m2_0023_mh8_hub_failure_rep01
 MH8,Route Blockage,FAIL (2),PASS (0),,,1,llm_repair_1,rep1_m2_0024_mh8_route_blockage_rep01
 MH9,Standard,FAIL (4),PASS (0),,,1,llm_repair_1,rep1_m2_0025_mh9_standard_rep01
-MH9,Hub Failure,FAIL (3),PASS (0),FAIL (1),FAIL (1),3,llm_repair_1,rep1_m2_0026_mh9_hub_failure_rep01
+MH9,Hub Failure,FAIL (3),PASS (0),,,1,llm_repair_1,rep1_m2_0026_mh9_hub_failure_rep01
 MH9,Route Blockage,FAIL (4),Hash mismatch,PASS (0),,2,llm_repair_2,rep1_m2_0027_mh9_route_blockage_rep01
 MH10,Standard,FAIL (4),FAIL (2),FAIL (1),PASS (0),3,llm_repair_3,rep1_m2_0028_mh10_standard_rep01
-MH10,Hub Failure,FAIL (2),PASS (0),FAIL (1),FAIL (2),3,llm_repair_1,rep1_m2_0029_mh10_hub_failure_rep01
+MH10,Hub Failure,FAIL (2),PASS (0),,,1,llm_repair_1,rep1_m2_0029_mh10_hub_failure_rep01
 MH10,Route Blockage,FAIL (3),Invalid JSON,PASS (0),,2,llm_repair_2,rep1_m2_0030_mh10_route_blockage_rep01
 MH11,Standard,FAIL (2),PASS (0),,,1,llm_repair_1,rep1_m2_0031_mh11_standard_rep01
 MH11,Hub Failure,FAIL (2),PASS (0),,,1,llm_repair_1,rep1_m2_0032_mh11_hub_failure_rep01

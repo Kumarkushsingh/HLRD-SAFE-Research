@@ -64,11 +64,28 @@ class M2SummaryTests(unittest.TestCase):
             self.assertEqual((human['Automatic repairs used'], human['HITL repairs used']), ('2', '1'))
             for case in ('MH9', 'MH10'):
                 r = row('tableS9', case, 'Hub Failure')
-                self.assertEqual((r['Code repairs used'], r['Accepted candidate'], r['Repair 1']), ('3', 'llm_repair_1', 'PASS (0)'))
+                self.assertEqual((r['Code repairs (final path)'], r['Accepted candidate'], r['Repair 1']), ('1', 'llm_repair_1', 'PASS (0)'))
+                self.assertEqual((r['Repair 2'], r['Repair 3']), ('', ''))
+            selected = [r for r in audit['runs'] if r['reported_final_path_code_repairs'] != r['code_repairs']]
+            self.assertEqual(len(selected), 2)
+            self.assertTrue(all(r['code_repairs'] == 3 and r['reported_final_path_code_repairs'] == 1 for r in selected))
             self.assertEqual(row('tableS9', 'MH4', 'Standard')['Repair 2'], 'Invalid JSON')
             self.assertEqual(row('tableS9', 'MH9', 'Route Blockage')['Repair 1'], 'Hash mismatch')
             with self.assertRaisesRegex(ValueError, 'new output directory'):
                 summary.reproduce(ROOT, out)
+
+    def test_accepted_ordinal_alone_cannot_erase_recorded_attempts(self):
+        provenance = {'repair_ordinal': 1, 'candidate_source': 'llm_repair_1', 'generated_solver_sha256': 'a' * 64}
+        with self.assertRaisesRegex(ValueError, 'matching corrective continuation'):
+            history.final_path_repairs(3, provenance, [])
+        event = {'event': 'action_completed', 'action': 'reconcile_pir_stage_boundary',
+                 'details': {'capacity_revalidation': {'corrective_revalidation': True,
+                    'counters_reset': False, 'provider_calls_started': False, 'active_code_sha256': 'a' * 64,
+                    'source_proof': {'active_candidate_source': 'llm_repair_1', 'code_repairs_preserved': 3}}}}
+        self.assertEqual(history.final_path_repairs(3, provenance, [event]), 1)
+        event['details']['capacity_revalidation']['active_code_sha256'] = 'b' * 64
+        with self.assertRaisesRegex(ValueError, 'matching corrective continuation'):
+            history.final_path_repairs(3, provenance, [event])
 
     def test_published_field_tampering_is_rejected_before_output(self):
         if not (ROOT / 'artifacts/published-evidence.zip').is_file():

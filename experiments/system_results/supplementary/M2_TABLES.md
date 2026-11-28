@@ -63,7 +63,7 @@ FCVR counts failed or non-evaluable required checks against the frozen scenario 
 
 ## Table S9. M2 Code-generation and Repair Progression
 
-| Case | Scenario | Initial | Repair 1 | Repair 2 | Repair 3 | Code repairs used | Accepted candidate |
+| Case | Scenario | Initial | Repair 1 | Repair 2 | Repair 3 | Code repairs (final path) | Accepted candidate |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | MH1 | Standard | FAIL (2) | PASS (0) | — | — | 1 | llm_repair_1 |
 | MH1 | Hub Failure | FAIL (4) | PASS (0) | — | — | 1 | llm_repair_1 |
@@ -90,10 +90,10 @@ FCVR counts failed or non-evaluable required checks against the frozen scenario 
 | MH8 | Hub Failure | FAIL (2) | FAIL (1) | PASS (0) | — | 2 | llm_repair_2 |
 | MH8 | Route Blockage | FAIL (2) | PASS (0) | — | — | 1 | llm_repair_1 |
 | MH9 | Standard | FAIL (4) | PASS (0) | — | — | 1 | llm_repair_1 |
-| MH9 | Hub Failure | FAIL (3) | PASS (0) | FAIL (1) | FAIL (1) | 3 | llm_repair_1 |
+| MH9 | Hub Failure | FAIL (3) | PASS (0) | — | — | 1 | llm_repair_1 |
 | MH9 | Route Blockage | FAIL (4) | Hash mismatch | PASS (0) | — | 2 | llm_repair_2 |
 | MH10 | Standard | FAIL (4) | FAIL (2) | FAIL (1) | PASS (0) | 3 | llm_repair_3 |
-| MH10 | Hub Failure | FAIL (2) | PASS (0) | FAIL (1) | FAIL (2) | 3 | llm_repair_1 |
+| MH10 | Hub Failure | FAIL (2) | PASS (0) | — | — | 1 | llm_repair_1 |
 | MH10 | Route Blockage | FAIL (3) | Invalid JSON | PASS (0) | — | 2 | llm_repair_2 |
 | MH11 | Standard | FAIL (2) | PASS (0) | — | — | 1 | llm_repair_1 |
 | MH11 | Hub Failure | FAIL (2) | PASS (0) | — | — | 1 | llm_repair_1 |
@@ -120,7 +120,7 @@ FCVR counts failed or non-evaluable required checks against the frozen scenario 
 | MH18 | Hub Failure | FAIL (3) | PASS (0) | — | — | 1 | llm_repair_1 |
 | MH18 | Route Blockage | FAIL (1) | PASS (0) | — | — | 1 | llm_repair_1 |
 
-Entries give saved deterministic code-validation status and failed-check count. Invalid JSON and Hash mismatch denote rejection before validation. A validation PASS does not by itself establish final executable acceptance. A dash marks an unattempted repair.
+Entries give saved deterministic code-validation status and failed-check count. Invalid JSON and Hash mismatch denote rejection before validation. A validation PASS does not by itself establish final executable acceptance. Stages and repair counts follow the final accepted path; a dash marks a stage outside that path.
 
 ## Table S10. M2 Solver Outcomes and Computational Cost
 

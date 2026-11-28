@@ -8,8 +8,10 @@ The exporter reconstructs unique required atomic-check counts from each formulat
 
 Each displayed stage uses its final recorded verification outcome. Earlier observations and same-candidate re-verifications remain in the machine-readable audit, without adding repair stages or changing raw evidence. For MH11 Standard, the final human-repaired candidate has FCVR 0.00% after two automatic repairs and one human-guided repair.
 
-## Source Comparison
+## Final-path Reporting
 
-All 54 supplied S8 rows and all 54 S10 rows agree with the retained records at the supplied precision. In S9, MH9 Hub Failure and MH10 Hub Failure each record three code-repair attempts, with `llm_repair_1` ultimately accepted after re-verification. Their second and third attempts remain recorded as failed. Repairs used therefore remains three; it is distinct from the ordinal of the accepted candidate. Other supplied S9 entries agree.
+S9 presents the final accepted candidate path under the final checker. MH9 Hub Failure and MH10 Hub Failure each end at `llm_repair_1`, so their final-path count is one and Repair 2/3 columns are dashes. The exporter requires a hash-bound corrective-continuation event matching the accepted source and executed code before applying this selection. It does not infer the count solely from a candidate name.
+
+This final-path count is distinct from cumulative historical attempts. The source results and event logs retain those attempts unchanged; the audit records both cumulative and reported final-path counts. No new code generation or counter reset is claimed. Runtime and token totals in S10 retain their recorded workflow scope.
 
 [M2_AUDIT.json](M2_AUDIT.json) retains source hashes, counted stages, final bindings and same-candidate re-verification records. The underlying campaign records, source archive and scientific engines remain unchanged. These checks do not constitute fresh optimization, historical validator execution or independent mathematical adjudication.

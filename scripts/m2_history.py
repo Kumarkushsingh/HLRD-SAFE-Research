@@ -33,6 +33,27 @@ def gate_counts(report):
     return {'status': report['status'], 'failed_checks': len(failures), 'failed_check_ids': sorted(failures)}
 
 
+def final_path_repairs(recorded_count, provenance, events):
+    """Count the accepted path only when a saved corrective continuation proves it."""
+    ordinal = provenance['repair_ordinal']
+    require(1 <= ordinal <= recorded_count, 'Accepted repair ordinal exceeds recorded count')
+    if ordinal == recorded_count:
+        return ordinal
+    for event in events:
+        correction = event.get('details', {}).get('capacity_revalidation') or {}
+        proof = correction.get('source_proof') or {}
+        if (event.get('event') == 'action_completed' and
+                event.get('action') == 'reconcile_pir_stage_boundary' and
+                correction.get('corrective_revalidation') is True and
+                correction.get('counters_reset') is False and
+                correction.get('provider_calls_started') is False and
+                correction.get('active_code_sha256') == provenance['generated_solver_sha256'] and
+                proof.get('active_candidate_source') == provenance['candidate_source'] and
+                proof.get('code_repairs_preserved') == recorded_count):
+            return ordinal
+    raise ValueError('Final-path selection lacks a matching corrective continuation')
+
+
 def collect_history(root, records):
     root = Path(root)
     catalog_doc = catalog(root)
@@ -40,13 +61,16 @@ def collect_history(root, records):
     index = {r['path']: r for r in catalog_doc['groups']['M2_final']['files']}
     used, stages, runs, s8, s9, s10, reverifications = {}, [], [], [], [], [], []
     with zipfile.ZipFile(root / catalog_doc['pack']) as archive:
-        def read(path):
+        def read_raw(path):
             entry = index[path]
             raw = archive.read('objects/' + entry['sha256'])
             require(len(raw) == entry['size_bytes'] and hashlib.sha256(raw).hexdigest() == entry['sha256'],
                     'Artifact identity differs: ' + path)
             used[path] = entry['sha256']
-            return json.loads(raw)
+            return raw
+
+        def read(path):
+            return json.loads(read_raw(path))
 
         for record in records:
             rid = record['run_id']
@@ -180,11 +204,15 @@ def collect_history(root, records):
                     'Native model binding differs')
             replay = primal_check(model, native)
             require(math_close(native['attributes']['ObjVal'], record['objective_value']), 'Native objective differs')
+            events = []
+            if accepted_ordinal != last:
+                events = [json.loads(line) for line in read_raw(prefix + 'artifacts/event_log.jsonl').splitlines() if line.strip()]
+            reported_repairs = final_path_repairs(last, provenance, events)
             row = dict(base)
             for ordinal, label in enumerate(('Initial', 'Repair 1', 'Repair 2', 'Repair 3')):
-                item = code.get(ordinal) if ordinal <= last else None
+                item = code.get(ordinal) if ordinal <= reported_repairs else None
                 row[label] = (f"{item['status']} ({item['failed_checks']})" if item['failed_checks'] is not None else item['status']) if item else None
-            row.update({'Code repairs used': last, 'Accepted candidate': record['accepted_codegen_source'], 'Run ID': rid})
+            row.update({'Code repairs (final path)': reported_repairs, 'Accepted candidate': record['accepted_codegen_source'], 'Run ID': rid})
             s9.append(row)
             require(record['validated_feasible'] and record['solution_validation_status'] == 'PASS', 'M2 final solution not validated')
             deviation = 100 * abs(record['objective_value'] - record['reference_objective']) / abs(record['reference_objective'])
@@ -196,6 +224,8 @@ def collect_history(root, records):
             runs.append({'run_id': rid, 'recorded_result_sha256': record['recorded_result_sha256'],
                          'formulation_verifications': len([x for x in stages if x['run_id'] == rid and x['kind'] == 'formulation']),
                          'automatic_repairs': auto, 'human_repairs': human, 'code_repairs': last,
+                         'reported_final_path_code_repairs': reported_repairs,
+                         'code_reporting_scope': 'final accepted corrective path' if reported_repairs != last else 'recorded path',
                          'container_result_sha256': binding['sha256'], 'accepted_code_sha256': code_hash,
                          'recorded_objective_gap_percent': record['objective_gap_percent'],
                          'absolute_reference_deviation_percent': deviation, 'saved_primal_validation': replay})
