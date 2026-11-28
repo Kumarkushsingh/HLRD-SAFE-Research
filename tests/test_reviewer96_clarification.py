@@ -51,7 +51,9 @@ class ClarificationTests(unittest.TestCase):
     def test_prepare_shows_actual_questions_and_makes_no_calls_or_state_edits(self):
         with tempfile.TemporaryDirectory() as t:
             work, run = self.fixture(Path(t)); before = (run / 'state/state.json').read_bytes()
-            with patch.object(l, 'WORK', work), patch.object(l, 'execute') as execute:
+            with patch.object(l, 'WORK', work), patch.object(l, 'execute') as execute, \
+                    patch.object(c.sys.stdin, 'isatty', return_value=False), \
+                    patch('builtins.input', side_effect=AssertionError('Read-only check must never request terminal input')):
                 result = c.clarify(argparse.Namespace(run_dir=run, live=False, clarification_file=None))
                 self.assertEqual(result['questions'], ['Confirm the number of hubs.'])
                 self.assertFalse(result['approval_permitted']); self.assertFalse(result['engine_invoked'])
@@ -127,7 +129,9 @@ class ClarificationTests(unittest.TestCase):
         from reviewer96 import questionnaire as q
         with tempfile.TemporaryDirectory() as t:
             work, run = self.fixture(Path(t))
-            with patch.object(l, 'WORK', work), patch.object(l, 'execute') as execute:
+            with patch.object(l, 'WORK', work), patch.object(l, 'execute') as execute, \
+                    patch.object(c.sys.stdin, 'isatty', return_value=False), \
+                    patch('builtins.input', side_effect=AssertionError('Read-only check must never request terminal input')):
                 self.assertEqual(l.review(argparse.Namespace(run_dir=run, open=False))['status'], 'CLARIFICATION_READY')
                 self.assertEqual(q.questionnaire(argparse.Namespace(run_dir=run, open=False))['status'], 'CLARIFICATION_READY')
             execute.assert_not_called()
