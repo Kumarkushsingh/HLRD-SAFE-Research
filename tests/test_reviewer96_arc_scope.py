@@ -3,6 +3,7 @@ import copy
 import hashlib
 import json
 import os
+import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -154,6 +155,16 @@ print(json.dumps({'phase':sys.argv[3],'status':'PASS','provider_calls':0,'solver
     def test_captured_alias_before_after_and_substantive_negative_controls(self):
         before = self.replay('before')
         self.assertEqual(before['status'], 'PASS')
+        # Reproduce the exact saved grounding-overlay identities without the
+        # later rendering patch; prospective setup still uses the default below.
+        with tempfile.TemporaryDirectory() as t:
+            compatibility_engine=Path(t)/'engine'
+            shutil.copytree(self.engine,compatibility_engine)
+            historical,_=apply(compatibility_engine,'M2',include_arc_scope_alias=False)
+            expected=json.loads((ROOT/'reproducibility/qualification/r5_grounding_compatibility.json').read_text())
+            expected_hashes=next(r['overlay_hashes'] for r in expected['records'] if r['system']=='M2')
+            self.assertEqual([{'path':r['path'],'sha256':r['working_sha256']} for r in historical],expected_hashes)
+            self.assertEqual((compatibility_engine/'src/hlrd_safe/formulation/representation_normalizer.py').read_bytes(),self.before_source)
         records, _ = apply(self.engine, 'M2')
         self.assertTrue(any(r['path'].endswith('representation_normalizer.py') for r in records))
         after = self.replay('after')

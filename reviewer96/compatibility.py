@@ -98,7 +98,10 @@ def replay(output):
 
                 before_digest = l.sha(engine / 'src/hlrd_safe/coding/codegen_validator.py')
                 before = check()
-                overlays, _ = apply(engine, selected[0]['system'])
+                # This record reproduces the frozen grounding-gate comparison.
+                # Later rendering-only overlays belong to prospective M2 setup,
+                # and must not change the historical source-identity inventory.
+                overlays, _ = apply(engine, selected[0]['system'], include_arc_scope_alias=False)
                 after = check()
                 for item in selected:
                     old, new = before[item['run_id']], after[item['run_id']]

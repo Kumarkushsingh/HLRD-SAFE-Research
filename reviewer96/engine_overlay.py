@@ -11,7 +11,7 @@ def revision(system):
 PROOF_PATH = 'src/hlrd_safe/coding/route_arc_copy_proof.py'
 
 
-def apply(root, system):
+def apply(root, system, *, include_arc_scope_alias=True):
     if system not in ('M1', 'M2'):
         return [], []
     root = Path(root)
@@ -48,7 +48,7 @@ def apply(root, system):
     replace('src/hlrd_safe/coding/code_repair_agent.py',
             '"Direct exact-key indexing, a proven local alias, a transparent raising accessor, or a pure one-argument key-normalization wrapper over an exact lookup are acceptable; context.get(key, default) is not.",',
             '"Prefer route_arcs = context[\'route_arcs\'] or a proven fail-closed accessor with a direct alias. A shallow builtin dict copy, including a single-return helper, is accepted only when the bounded copy proof verifies its exact source, unshadowed builtins, read-only aliases and shared arc lists, and unobserved outer identity. Unsupported wrappers remain rejected; use direct access rather than repeatedly renaming the same wrapper. context.get(key, default) is forbidden.",')
-    if system == 'M2':
+    if system == 'M2' and include_arc_scope_alias:
         rel = 'src/hlrd_safe/formulation/representation_normalizer.py'
         replace(rel,
                 '    token = _compact_words(str(value or "").replace("∈", " in "))',
