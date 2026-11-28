@@ -6,7 +6,9 @@ counts. PR #1 remains draft until the execution matrix and freeze are complete.
 
 ## Problem clarification
 
-When M2 returns `await_human_clarification`, run `python reviewer.py clarify --run-dir RUN_DIRECTORY` to display its questions and prepare a bound PIR response. Submit the completed response separately with `clarify --clarification-file PATH --live`. This routes to the preserved engine's clarification handler, followed by deterministic grounding and PIR–context alignment; it cannot approve a formulation or reset repair counters. See [Problem Clarification](CLARIFICATION.md) for the structured response contract. Offline boundary checks pass; a live clarification canary remains separately unqualified.
+When M2 returns `await_human_clarification`, run `python reviewer.py clarify --run-dir RUN_DIRECTORY` for the terminal questionnaire. Review the answers and SAVE, then continue separately with `clarify --live`. The structured-file route remains available for questions outside the typed control form. Clarification returns through grounding and PIR–context alignment and cannot approve a formulation or reset repair counters.
+
+The author-reported Mac canary `reviewer96_m2_20261128T124229Z_ca5e16d6aa` completed the terminal clarification, separate approval and solution-validation workflow with PASS under the corrected arc-domain engine. Its supplied logs/report text are recorded separately from independently audited ZIP evidence; full exported clarification-transition verification remains pending. See [Problem Clarification](CLARIFICATION.md) for scope and evidence-export instructions. Windows/Linux live execution remains unqualified.
 
 ## Default human-review sequence
 
@@ -66,7 +68,7 @@ python3.12 reviewer.py export-qualification
 The command reads completed fresh reviewer runs, including failures, and creates
 an indexed ZIP under outputs/reviewer96/qualification_exports. It retains
 result/spec/source identities, available qualification reports, validation
-reports, available numerical/context payloads, generated-code artifacts and review bindings/decisions. Selected files
+reports, available numerical/context payloads, generated-code artifacts, review bindings/decisions, clarification bundles/submissions/receipts, available original pause checkpoints and final-report outputs. Missing clarification references and report-input binding status are inventoried. Selected files
 are hashed; original files are not changed. Credentials, licence files,
 environment files, invocation logs and standalone raw provider payload files are excluded.
 Credential-bearing JSON fields cause export to stop rather than upload them.

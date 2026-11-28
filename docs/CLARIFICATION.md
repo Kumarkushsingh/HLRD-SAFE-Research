@@ -45,4 +45,18 @@ Before execution, the wrapper validates identity, state/specification/result bin
 
 ## Validation Scope
 
-Offline checks cover terminal answers, mirroring, invalid input, cancellation, stale/tampered responses, separate live continuation, preserved-engine PIR normalization and routing through grounding, compatibility and later human review. A new live terminal canary should use a fresh study directory after the current run finishes or pauses. Historical engines and campaign outcomes remain unchanged. Windows/Linux live execution remains unqualified.
+Offline checks cover terminal answers, mirroring, invalid input, cancellation, stale/tampered responses, separate live continuation, preserved-engine PIR normalization and routing through grounding, compatibility and later human review.
+
+The author supplied terminal logs and report text for a completed Mac terminal-questionnaire canary, `reviewer96_m2_20261128T124229Z_ca5e16d6aa`, using `route_copy_arc_scope_v2`. These record clarification of p=3, separate human approval, a validated-feasible PASS and cost reconciliation PASS. They record one automatic formulation repair, no human-guided formulation repair and one code repair. This is a controlled incomplete-request test outside the published campaign; it does not measure naturally occurring clarification frequency. The latest run's complete exported clarification bindings have not yet been independently audited. See [reported canary record](../reproducibility/qualification/clarification_terminal_canary_reported.json).
+
+Historical engines and campaign outcomes are unchanged. Windows/Linux live execution remains unqualified.
+
+## Retain Clarification Evidence
+
+```sh
+python3.12 reviewer.py export-qualification
+```
+
+For completed runs, the export now includes original clarification questions/PIR/template/dossier, saved terminal responses and receipts, sealed submitted responses and binding records. When retained pre-invocation snapshots are available, it copies the original clarification pause state, run specification and pause result. This checkpoint subset is for transition inspection; it is not a full recovery archive. Missing referenced records are listed explicitly in each run's `clarification_inventory`; no evidence is reconstructed.
+
+Final reports are included with their manifests and existing PDF, JSON, CSV and LaTeX outputs, preserving exact bytes and hashes. `final_report_inventory` distinguishes report inputs matching the current run from historical or unavailable input bindings. Report compilation logs, environment files, invocation logs and unrelated files are not selected. Export makes no provider calls or solver runs and does not submit an approval or modify the run.

@@ -32,7 +32,8 @@ def export():
 
     def add(path, logical):
         path = Path(path)
-        if path.is_symlink() or not path.is_file():
+        if (path.is_symlink() or not path.is_file() or l.WORK.resolve() not in path.resolve().parents
+                or any(parent.is_symlink() for parent in path.parents)):
             raise ValueError('Missing or linked qualification evidence: ' + logical)
         raw = path.read_bytes()
         if path.suffix == '.json':
@@ -119,6 +120,9 @@ def export():
                     for decision in path.parent.glob(pattern):
                         add(decision, prefix + decision.name)
                 review_count += 1
+        from .qualification_clarification import collect_clarification, collect_reports
+        clarification_inventory = collect_clarification(run, add)
+        report_inventory = collect_reports(run, add)
         qualifications = [{'path': ident['qualification'], 'sha256': ident['qualification_sha256']}]
         for path in (run / 'qualification_bindings').glob('*.json'):
             qualifications.append(l.read(path)['to_qualification'])
@@ -143,7 +147,9 @@ def export():
                         'failure_classification': result.get('failure_classification'),
                         'run_result_sha256': hashlib.sha256(selected[base + 'run_result.json']).hexdigest(),
                         'run_spec_sha256': ident['spec_sha256'], 'review_bundles': review_count,
-                        'qualification_reports': qrecords, 'candidate_source_inventory': source_inventory, 'included_in_published_results': False})
+                        'qualification_reports': qrecords, 'candidate_source_inventory': source_inventory,
+                        'clarification_inventory': clarification_inventory, 'final_report_inventory': report_inventory,
+                        'included_in_published_results': False})
     if not records:
         raise ValueError('No completed fresh reviewer runs available to export')
     manifest = {'scope': 'fresh local qualification evidence, separate from published campaign',

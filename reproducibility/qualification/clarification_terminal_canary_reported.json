@@ -1,0 +1,47 @@
+{
+  "scope": "Controlled Mac terminal-clarification canary; separate from historical campaign outcomes",
+  "evidence_status": "AUTHOR_REPORTED_FROM_SHARED_TRANSCRIPTS_AND_REPORT_TEXT",
+  "full_clarification_archive_independently_verified": false,
+  "run_id": "reviewer96_m2_20261128T124229Z_ca5e16d6aa",
+  "engine_revision": "route_copy_arc_scope_v2",
+  "qualification_file_sha256": "f1154caa74430d585931644138dfd40e5d5afcedb76c6777d0eec1e0e802ac66",
+  "reported_outcome": {
+    "status": "PASS",
+    "validated_feasible": true,
+    "cost_reconciliation": "PASS",
+    "total_cost": 12648.613396837904,
+    "selected_hubs": [
+      1,
+      6,
+      10
+    ],
+    "formulation_repairs": 1,
+    "human_guided_formulation_repairs": 0,
+    "code_repairs": 1,
+    "workflow_runtime_seconds": 603.030555541045,
+    "native_solver_runtime_seconds": 0.3022048473,
+    "achieved_mip_gap_fraction": 0
+  },
+  "human_roles": [
+    "problem clarification respondent",
+    "separate formulation approver"
+  ],
+  "source_texts": [
+    {
+      "name": "Pasted text(20261128-124159).txt",
+      "sha256": "beedd3fce869ce2fbe09b64130de5697e4b5e032159e168fe79c485c63c96a03",
+      "bytes": 17066
+    },
+    {
+      "name": "Pasted text(20261128-125103).txt",
+      "sha256": "cdccce14731e8c26a635022c7a51d79da585960d6bc7e655e6b5dc50b148085f",
+      "bytes": 215081
+    },
+    {
+      "name": "Pasted text(20261128-130010).txt",
+      "sha256": "52ac53fe6e58286bdcc4e761160940a9e23f7cb43ff9cf6471bfff12680b94db",
+      "bytes": 328792
+    }
+  ],
+  "limitation": "Shared terminal output and extracted report text support the reported completion. A new export containing original clarification state, submissions and receipts is needed for an independent transition-binding audit. No live rerun is required."
+}
