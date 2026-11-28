@@ -12,7 +12,7 @@ This study compares verification, automatic repair and human review using 27 pai
 | A2+ | Terminal A2 candidate with up to one additional automatic repair | 27 | 27 (100.0) | 0 | 0 | 25 (92.6) |
 | A3 | Human review of terminal A2 history with at most one guided revision | 27 | 27 (100.0) | 0 | 0 | 27 (100.0) |
 
-The initial assessments also identify three invalid and three representation-unresolved formulations. All 58 distinct artifact assessments are complete. A0 admission is not evidence of correctness. All terminal A2 candidates were assessed as mathematically valid; the observed human-review benefit concerned operational acceptance and representation barriers. Correction of residual mathematical defects was not evaluated.
+The initial assessments also identify three invalid and three representation-unresolved formulations. All 58 distinct artifact assessments are complete. A0 admission is not evidence of correctness. All terminal A2 candidates were assessed as mathematically valid; the observed human-review benefit concerned operational acceptance and representation barriers. No residual mathematical defects requiring human correction were identified in the reviewed A2 candidates. Therefore, correction of residual mathematical defects was not evaluated.
 
 ## Reproduce Results
 
