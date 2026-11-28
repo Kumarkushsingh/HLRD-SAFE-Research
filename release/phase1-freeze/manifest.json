@@ -385,6 +385,30 @@
         "sha256": "2b007aa5e2b0342e669125a0e14c4b804fcf337135e9cbbf7e68c4396eeb9f87",
         "git_blob_sha": "26196abe04a1302e2697c415cb6549d6a55ea067"
       }
+    },
+    {
+      "from": "docs/phase0/campaign_reconciliation/M1_original_54_results.csv",
+      "to": "historical/M1/campaign_reconciliation/M1_original_54_results.csv",
+      "reason": "AUTHOR_REQUESTED_SINGLE_PRIMARY_M1_FILE",
+      "authorization_basis": "Author requested one final M1 CSV in the Phase 0 campaign-reconciliation folder on 28 November 2026; preserve earlier records as historical provenance.",
+      "source_identity": {
+        "path": "docs/phase0/campaign_reconciliation/M1_original_54_results.csv",
+        "size_bytes": 12156,
+        "sha256": "19e1d38590e50cbee1dd13fffbb7671ed5ac9efae69095a8af4acb2f2d2021ed",
+        "git_blob_sha": "f9817fa03f5003c1f82258e1d56bf80e0a1ff21c"
+      }
+    },
+    {
+      "from": "docs/phase0/campaign_reconciliation/M1_reconciled_54_results.csv",
+      "to": "docs/phase0/campaign_reconciliation/M1.csv",
+      "reason": "AUTHOR_REQUESTED_SINGLE_PRIMARY_M1_FILE",
+      "authorization_basis": "Author requested one final M1 CSV in the Phase 0 campaign-reconciliation folder on 28 November 2026; preserve earlier records as historical provenance.",
+      "source_identity": {
+        "path": "docs/phase0/campaign_reconciliation/M1_reconciled_54_results.csv",
+        "size_bytes": 12549,
+        "sha256": "bd9e31b11107a420adfeb199c698963878e748f6ccf3e7aadc89a45084d907dc",
+        "git_blob_sha": "fb7ecba5fa78cb50f30f32a91e647a0d62bd9d00"
+      }
     }
   ]
 }

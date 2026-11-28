@@ -1,0 +1,20 @@
+{
+  "scope": "Byte-preserving current-path mapping for the unchanged historical bundle manifest.",
+  "original_manifest": "docs/phase0/bundle_manifest.json",
+  "relocations": [
+    {
+      "original_bundle_path": "campaign_reconciliation/M1_original_54_results.csv",
+      "current_repository_path": "historical/M1/campaign_reconciliation/M1_original_54_results.csv",
+      "size_bytes": 12156,
+      "sha256": "19e1d38590e50cbee1dd13fffbb7671ed5ac9efae69095a8af4acb2f2d2021ed",
+      "git_blob_sha": "f9817fa03f5003c1f82258e1d56bf80e0a1ff21c"
+    },
+    {
+      "original_bundle_path": "campaign_reconciliation/M1_reconciled_54_results.csv",
+      "current_repository_path": "docs/phase0/campaign_reconciliation/M1.csv",
+      "size_bytes": 12549,
+      "sha256": "bd9e31b11107a420adfeb199c698963878e748f6ccf3e7aadc89a45084d907dc",
+      "git_blob_sha": "fb7ecba5fa78cb50f30f32a91e647a0d62bd9d00"
+    }
+  ]
+}

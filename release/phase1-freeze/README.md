@@ -172,3 +172,12 @@ inventory entries. The verifier permits only these exact source/destination
 pairs, checks their full original identities, checks bytes at the new locations,
 and rejects duplicate old paths. The original inventory and result hashes
 are unchanged; no scientific data override is authorized.
+
+The same mechanism also binds the Phase 0 CSV layout: the earlier M1 export
+moves to `historical/M1/campaign_reconciliation/M1_original_54_results.csv`,
+and the final 54-case export is named
+`docs/phase0/campaign_reconciliation/M1.csv`. Its three corrective
+outcomes were already incorporated. The historical bundle manifest and source
+inventory remain unchanged; `docs/phase0/path_relocations.json` resolves the
+original bundle paths. The verifier permits only the exact recorded moves and
+still checks the original bytes at each destination.

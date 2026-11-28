@@ -116,11 +116,15 @@ def apply_documentation_revisions(rows, revisions):
 
 
 def apply_source_relocations(rows, relocations):
-    """Relocate the two M1 reporting files without accepting any changed bytes."""
+    """Relocate explicitly authorized M1 exports without changing their bytes."""
     expected = {r['path']: r for r in rows}
     allowed = {
         'results/published/M1/M1_original.jsonl': 'historical/M1/M1_original.jsonl',
         'results/published/M1/M1_reconciled.jsonl': 'results/published/M1/M1.jsonl',
+        'docs/phase0/campaign_reconciliation/M1_original_54_results.csv':
+            'historical/M1/campaign_reconciliation/M1_original_54_results.csv',
+        'docs/phase0/campaign_reconciliation/M1_reconciled_54_results.csv':
+            'docs/phase0/campaign_reconciliation/M1.csv',
     }
     seen = set()
     for move in relocations:

@@ -243,4 +243,35 @@ class M1RelocationTests(unittest.TestCase):
         from hlrd_safe.registry import load_results
         self.assertEqual(load_results('M1'), records)
         report = module.verify(ROOT)
-        self.assertEqual(len(report['source_relocations_verified']), 2)
+        self.assertEqual(len(report['source_relocations_verified']), 4)
+
+    def test_phase0_m1_export_is_one_final_54_case_dataset(self):
+        import csv
+        folder = ROOT/'docs/phase0/campaign_reconciliation'
+        result_names = {'M1.csv', 'M1_original_54_results.csv', 'M1_reconciled_54_results.csv'}
+        self.assertEqual(sorted(p.name for p in folder.iterdir() if p.name in result_names), ['M1.csv'])
+        final = folder/'M1.csv'
+        earlier = ROOT/'historical/M1/campaign_reconciliation/M1_original_54_results.csv'
+        self.assertEqual(hashlib.sha256(final.read_bytes()).hexdigest(),
+                         'bd9e31b11107a420adfeb199c698963878e748f6ccf3e7aadc89a45084d907dc')
+        self.assertEqual(hashlib.sha256(earlier.read_bytes()).hexdigest(),
+                         '19e1d38590e50cbee1dd13fffbb7671ed5ac9efae69095a8af4acb2f2d2021ed')
+        with final.open(newline='', encoding='utf-8') as stream:
+            rows = list(csv.DictReader(stream))
+        self.assertEqual(len(rows), 54)
+        self.assertEqual(len({r['run_id'] for r in rows}), 54)
+        self.assertEqual(sum(r['validated_feasible'] == 'True' for r in rows), 51)
+        canonical = {r['case_id']: r for r in
+                     (json.loads(line) for line in (ROOT/'results/published/M1/M1.jsonl').read_text().splitlines())}
+        for row in rows:
+            selected = canonical[row['run_id']]
+            self.assertEqual(row['corrective_run_id'] or row['run_id'], selected['run_id'])
+            self.assertEqual(row['validated_feasible'] == 'True', selected['validated_feasible'])
+        relocation_file = json.loads((ROOT/'docs/phase0/path_relocations.json').read_text())
+        original_manifest = json.loads((ROOT/'docs/phase0/bundle_manifest.json').read_text())
+        original_rows = {r['path']: r for r in original_manifest['files']}
+        for move in relocation_file['relocations']:
+            source = original_rows[move['original_bundle_path']]
+            raw = (ROOT/move['current_repository_path']).read_bytes()
+            self.assertEqual(len(raw), source['size'])
+            self.assertEqual(hashlib.sha256(raw).hexdigest(), source['sha256'])
