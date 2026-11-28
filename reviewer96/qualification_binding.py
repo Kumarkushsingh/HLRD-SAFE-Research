@@ -104,7 +104,8 @@ def promote(run, ident, qualification, *, reason):
         target = binding(q, l.sha(q))
         # The existing engine checks qualification integrity, status, source,
         # data and dependency bindings before we publish it for later calls.
-        l.qualification_env(ident['system'], q)
+        with l.bound_engine(ident):
+            l.qualification_env(ident['system'], q)
         if l.sha(q) != target['sha256']:
             raise ValueError('Replacement qualification changed during validation')
         if current == target:

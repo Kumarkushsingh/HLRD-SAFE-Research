@@ -3,6 +3,11 @@ import hashlib
 from pathlib import Path
 
 REVISION = 'route_copy_v1'
+M2_RENDER_REVISION = 'route_copy_arc_scope_v2'
+
+
+def revision(system):
+    return M2_RENDER_REVISION if system == 'M2' else REVISION
 PROOF_PATH = 'src/hlrd_safe/coding/route_arc_copy_proof.py'
 
 
@@ -43,6 +48,26 @@ def apply(root, system):
     replace('src/hlrd_safe/coding/code_repair_agent.py',
             '"Direct exact-key indexing, a proven local alias, a transparent raising accessor, or a pure one-argument key-normalization wrapper over an exact lookup are acceptable; context.get(key, default) is not.",',
             '"Prefer route_arcs = context[\'route_arcs\'] or a proven fail-closed accessor with a direct alias. A shallow builtin dict copy, including a single-return helper, is accepted only when the bounded copy proof verifies its exact source, unshadowed builtins, read-only aliases and shared arc lists, and unobserved outer identity. Unsupported wrappers remain rejected; use direct access rather than repeatedly renaming the same wrapper. context.get(key, default) is forbidden.",')
+    if system == 'M2':
+        rel = 'src/hlrd_safe/formulation/representation_normalizer.py'
+        replace(rel,
+                '    token = _compact_words(str(value or "").replace("∈", " in "))',
+                '    # Exact public A(pi) alias; the surrounding ID/family/helper/relation\n'
+                '    # and scope proof gates remain mandatory. No missing domain is inferred.\n'
+                '    binding = parse_outer_index_binding(value)\n'
+                '    if (binding is not None\n'
+                '            and re.fullmatch(r"\\(\\s*a\\s*,\\s*b\\s*\\)", binding.binder)\n'
+                '            and re.fullmatch(r"A\\(\\s*pi\\s*\\)", binding.domain)):\n'
+                '        return True\n'
+                '    token = _compact_words(str(value or "").replace("∈", " in "))')
+        replace(rel,
+                '"hlrd_safe_public_representation_normalization_v17"',
+                '"hlrd_safe_public_representation_normalization_v18_arc_scope_alias"')
+        for record in records:
+            if record['path'] == rel:
+                record['reason'] = ('Prospective exact A(pi) condition-alias recognition; '
+                                    'all mathematical proof gates retained, ' + M2_RENDER_REVISION)
+
     proof = Path(__file__).parent / 'overlays/route_arc_copy_proof.py'
     target = root / PROOF_PATH
     if target.exists():

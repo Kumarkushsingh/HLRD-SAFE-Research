@@ -1,0 +1,11 @@
+{
+  "source": "User-supplied terminal transcript Pasted text(20261128-112127).txt",
+  "source_sha256": "f68a994015fe7a313f0c94c47991fdf0a6094c855bcdc3724e248f2666dfa7a5",
+  "run_id": "reviewer96_m2_20261128T104622Z_a15cea46fc",
+  "captured_constraint_sha256": "b81e218e44563a95b34e49e93bed15fb620e67240ced9387b9f6e31b6964f0d3",
+  "scope": "Exact parsed constraint from supplied text; full paused state, package and installed engine identity were not supplied. Offline full-formulation tests combine this constraint with a separately hash-verified historical fixture.",
+  "recorded_error": "Outer index declaration is missing a domain: 'a'.",
+  "recorded_renderer_version": "hlrd_safe_human_readable_v10",
+  "provider_calls": 0,
+  "solver_runs": 0
+}

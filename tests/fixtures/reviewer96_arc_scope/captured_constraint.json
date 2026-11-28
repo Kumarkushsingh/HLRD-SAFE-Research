@@ -1,0 +1,76 @@
+{
+  "id": "REQ_ARC_CAPACITY",
+  "name": "Arc-wise route capacity",
+  "family": "arc_wise_route_capacity",
+  "expression": "flow_on_arc(pi,a,b) <= sum_{v in V_pi} Q_v u_v_pi",
+  "expression_ast": {
+    "type": "relation",
+    "operator": "le",
+    "left": {
+      "type": "function",
+      "name": "flow_on_arc",
+      "arguments": [
+        {
+          "type": "reference",
+          "symbol": "pi",
+          "indices": []
+        },
+        {
+          "type": "reference",
+          "symbol": "a",
+          "indices": []
+        },
+        {
+          "type": "reference",
+          "symbol": "b",
+          "indices": []
+        }
+      ]
+    },
+    "right": {
+      "type": "sum",
+      "index": "v",
+      "domain": "V_pi",
+      "body": {
+        "type": "product",
+        "factors": [
+          {
+            "type": "reference",
+            "symbol": "Q_v",
+            "indices": [
+              "v"
+            ]
+          },
+          {
+            "type": "reference",
+            "symbol": "u",
+            "indices": [
+              "v",
+              "pi"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "indices": [
+    "pi in Pi",
+    "a",
+    "b"
+  ],
+  "conditions": [
+    "(a,b) in A(pi)"
+  ],
+  "uses_sets": [
+    "Pi",
+    "V_pi"
+  ],
+  "uses_parameters": [
+    "Q_v"
+  ],
+  "uses_variables": [
+    "u"
+  ],
+  "meaning": "On every grounded directed arc of route pi, the aggregate flow carried on that arc is bounded by the capacity of compatible vehicles allocated to pi.",
+  "implementation_hint": "The approved flow_on_arc(pi,a,b) helper is used with its declared argument list; (a,b) is bound to a grounded directed arc of pi through A(pi)."
+}

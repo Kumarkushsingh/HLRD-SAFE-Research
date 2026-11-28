@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 from reviewer96 import launcher as l
-from reviewer96.engine_overlay import apply, REVISION
+from reviewer96.engine_overlay import apply, REVISION, M2_RENDER_REVISION
 from reviewer96.overlays.route_arc_copy_proof import expose_readonly_route_arc_copies
 
 BASE = '''
@@ -121,7 +121,7 @@ class RouteArcCopyTests(unittest.TestCase):
     def test_versioned_engine_directories_preserve_previous_engines(self):
         with tempfile.TemporaryDirectory() as t,patch.object(l,'WORK',Path(t)):
             self.assertEqual(l.engine('M1').name,'M1_'+REVISION)
-            self.assertEqual(l.engine('M2').name,'M2_'+REVISION)
+            self.assertEqual(l.engine('M2').name,'M2_'+M2_RENDER_REVISION)
             self.assertEqual(l.engine('M0').name,'M0')
 
     def test_archived_engines_and_uploaded_fixture_replayed_when_asset_available(self):

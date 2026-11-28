@@ -138,6 +138,12 @@ def check_contract(pir, spec):
 
 
 def preflight(run, response):
+    _, ident = l.checked_run(run)
+    with l.bound_engine(ident):
+        return _preflight(run, response)
+
+
+def _preflight(run, response):
     """Use the preserved engine's normalizer/schema without a provider or solver."""
     l.verify_engine('M2')
     code = ('import json,sys; from pathlib import Path; '

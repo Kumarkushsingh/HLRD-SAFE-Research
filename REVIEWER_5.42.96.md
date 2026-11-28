@@ -31,6 +31,10 @@ python reviewer.py setup --system M2
 
 Setup creates an isolated Python environment, installs pinned dependencies, restores the chosen system and prepares the worker and PDF compiler. It performs small solver/licence qualification tests but no provider calls. Repeat setup for M0 or M1 before using that system. No host LaTeX installation or editor extension is required.
 
+For the narrowly scoped capacity-domain recognition correction and existing-run
+compatibility, see [Arc-Capacity Rendering](docs/ARC_CAPACITY_RENDERING.md). New M2
+source requires fresh setup; existing runs keep their original engine binding.
+
 ## Run One Case
 
 ```sh

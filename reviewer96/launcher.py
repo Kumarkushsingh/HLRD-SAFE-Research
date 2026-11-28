@@ -1,6 +1,8 @@
 """Explicit setup / fresh execution / human review, separate from published data."""
 import argparse
 import copy
+from contextlib import contextmanager
+from contextvars import ContextVar
 import datetime as dt
 import getpass
 import gzip
@@ -53,10 +55,31 @@ def python_path():
     p = WORK / 'venv'
     return p / ('Scripts/python.exe' if os.name == 'nt' else 'bin/python')
 
+_BOUND_ENGINE_REVISION = ContextVar('reviewer_engine_revision', default=None)
+
+
+@contextmanager
+def bound_engine(ident):
+    """Keep old runs on their original engine; never silently change a qualification."""
+    from .engine_overlay import REVISION, M2_RENDER_REVISION
+    system = ident['system']
+    recorded = ident.get('engine_revision', REVISION if system in ('M1', 'M2') else 'archived')
+    allowed = {REVISION, M2_RENDER_REVISION} if system == 'M2' else {REVISION} if system == 'M1' else {'archived'}
+    if recorded not in allowed:
+        raise ValueError('Unknown run engine revision; no fallback')
+    token = _BOUND_ENGINE_REVISION.set((system, recorded))
+    try:
+        yield
+    finally:
+        _BOUND_ENGINE_REVISION.reset(token)
+
+
 def engine(system):
-    # Versioned directories preserve already-qualified archived working engines.
-    from .engine_overlay import REVISION
-    name = system + '_' + REVISION if system in ('M1', 'M2') else system
+    # New M2 runs use the corrected source; old runs retain their qualified source.
+    from .engine_overlay import revision
+    active = _BOUND_ENGINE_REVISION.get()
+    selected = active[1] if active and active[0] == system else revision(system)
+    name = system + '_' + selected if system in ('M1', 'M2') else system
     return WORK / 'engines' / name
 
 def child_env(system):
@@ -137,7 +160,7 @@ def restore(system):
         file.write_bytes(text.replace(old, new).encode())
         overlays.append({'path': rel, 'original_sha256': hashlib.sha256(original).hexdigest(),
                          'working_sha256': sha(file), 'reason': 'Windows lacks getuid/getgid; use worker UID/GID 10001 there. POSIX behavior unchanged.'})
-    from .engine_overlay import apply as apply_checker_overlay
+    from .engine_overlay import apply as apply_checker_overlay, revision as checker_revision
     checker_overlays, added = apply_checker_overlay(p, system)
     overlays.extend(checker_overlays)
     files = [{'path': rel, 'sha256': sha(p / rel)} for rel in added]
@@ -146,7 +169,7 @@ def restore(system):
         if f['path'].startswith('data/'): files.append({'path': f['path'], 'sha256': f['sha256']})
     record = {'version': '5.42.96', 'system': system, 'source_group': SYSTEMS[system][0],
               'overlays': overlays, 'files': files, 'historical_evidence_modified': False,
-              'checker_revision': 'route_copy_v1' if system in ('M1','M2') else 'archived'}
+              'checker_revision': checker_revision(system) if system in ('M1','M2') else 'archived'}
     write_new(p / 'reviewer96_identity.json', record)
     return record
 
@@ -246,6 +269,11 @@ def backend_probe(env):
 
 
 def execute(run, ident, decision=None):
+    with bound_engine(ident):
+        return _execute(run, ident, decision)
+
+
+def _execute(run, ident, decision=None):
     system = ident['system']
     from .continuation import preserve_attempt
     preserve_attempt(run, 'engine_invocation')
@@ -298,7 +326,8 @@ def start(a):
     write_new(run / 'run_spec.json', spec)
     ident = {'version': '5.42.96', 'system': system, 'run_id': spec['run_id'], 'source_run_id': source_id,
              'source_plan_sha256': plan_sha, 'spec_sha256': sha(run / 'run_spec.json'),
-             'qualification': str(q), 'qualification_sha256': sha(q), 'included_in_published_results': False}
+             'qualification': str(q), 'qualification_sha256': sha(q), 'included_in_published_results': False,
+             'engine_revision': read(engine(system) / 'reviewer96_identity.json')['checker_revision']}
     write_new(run / 'reviewer96_run.json', ident)
     return execute(run, ident)
 
@@ -363,6 +392,12 @@ def resume(a):
     return execute(run, ident, sealed)
 
 def review(a):
+    _, ident = checked_run(a.run_dir)
+    with bound_engine(ident):
+        return _review(a)
+
+
+def _review(a):
     run, ident = checked_run(a.run_dir)
     if ident['system'] != 'M2': raise ValueError('Human review applies to M2')
     if current_state(run).get('next_action') == 'await_human_clarification':

@@ -149,6 +149,13 @@ def recovery_classification(run,ident,state,result):
 
 def recover(a):
     if not a.live: raise ValueError('recover requires --live')
+    _, ident = l.checked_run(a.run_dir)
+    with l.bound_engine(ident):
+        return _recover(a)
+
+
+def _recover(a):
+    if not a.live: raise ValueError('recover requires --live')
     run,ident=l.checked_run(a.run_dir)
     state=l.current_state(run);state_path=next((run/'state').glob('*.json'))
     if state.get('run_id')!=run.name: raise ValueError('Checkpoint run identity differs')
