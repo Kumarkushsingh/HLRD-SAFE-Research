@@ -71,8 +71,6 @@ Generated from the 54 published M2 candidate runs. Costs are saved feasible incu
 | MH17 | 6 | 12 | 3 | 2,6,10 | 2-10 | 1,5,6 | 2.0 |
 | MH18 | 6 | 12 | 4 | 2,6,9,10 | 6-10 | 2,6,9,10 | 3.1 |
 
-Note. MH6 retains the same cost to reported precision after closure of link 1–6.
-
 Costs retain dataset units. Vehicle-type costs partition the inter-hub subtotal. Rounded cells may not sum exactly.
 
 Disruption cost increases use the saved relaxed-normal objectives, not strict standard-operation costs. Blocked links close both traversal directions; frozen target-selection qualifications remain in the protocol guide.

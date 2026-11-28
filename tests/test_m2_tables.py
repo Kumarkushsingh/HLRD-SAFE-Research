@@ -55,10 +55,6 @@ class M2TableTests(unittest.TestCase):
             out = Path(directory) / 'tables'
             result = m.reproduce(ROOT, out)
             self.assertEqual(len(result['runs']), 54)
-            mh6 = result['mh6_route_blockage']
-            self.assertTrue(mh6['closed_link_absent_from_access_and_hub_route_pools'])
-            self.assertAlmostEqual(mh6['M2 cost'], mh6['Relaxed-normal cost'])
-            self.assertEqual(m.display(mh6['Cost increase (%)'], 'Cost increase (%)'), '0.0')
             self.assertTrue(all(r['cost_reconciliation'] == 'PASS' for r in result['runs']))
             for source in (ROOT / 'experiments/system_results/tables').iterdir():
                 self.assertEqual(source.read_bytes(), (out / source.name).read_bytes(), source.name)

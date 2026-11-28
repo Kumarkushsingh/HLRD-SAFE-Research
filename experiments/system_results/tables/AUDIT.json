@@ -12,94 +12,14 @@
     "relative": 1e-09
   },
   "evidence_archive_sha256": "1caea50a7a80efc763057517c2657dcc8f3ffcb0c3c2a80c742f6c8735711869",
-  "mh6_route_blockage": {
-    "Blocked link": "1-6",
-    "Cost increase (%)": -1.5911476717847266e-14,
-    "M2 cost": 11431.933288162805,
-    "Profile": "MH6",
-    "Relaxed-normal cost": 11431.933288162807,
-    "Relaxed-normal hubs": "1,5,6,10",
-    "Reoptimised hubs": "1,5,6,10",
-    "Run ID": "rep1_m2_0018_mh6_route_blockage_rep01",
-    "Ta": 6.0,
-    "Th": 12.0,
-    "W": 100.0,
-    "baseline_flow_comparison": "Unavailable: the original relaxed-normal solution/context pair is not included in the pinned evidence archive. Cost equality does not establish that the baseline used or avoided the closed link.",
-    "closed_link_absent_from_access_and_hub_route_pools": true,
-    "components": {
-      "Access cost": 4866.087127928732,
-      "Inter-hub cost": 6565.846160234072,
-      "Rail cost": 4536.428412303471,
-      "Total cost": 11431.933288162805,
-      "Trailer cost": 0.0,
-      "Truck cost": 2029.4177479306004
-    },
-    "native_primal_validation": {
-      "maximum_row_violation": 2.4980018054066022e-15,
-      "rows": 6015,
-      "variables": 11442
-    },
-    "p": 4,
-    "routes": [
-      {
-        "count": 1,
-        "nodes": [
-          1,
-          5
-        ],
-        "route": "pi_0004",
-        "vehicle": "truck"
-      },
-      {
-        "count": 1,
-        "nodes": [
-          1,
-          10,
-          6
-        ],
-        "route": "pi_0119",
-        "vehicle": "freight_train"
-      },
-      {
-        "count": 1,
-        "nodes": [
-          5,
-          6,
-          10
-        ],
-        "route": "pi_0245",
-        "vehicle": "truck"
-      },
-      {
-        "count": 1,
-        "nodes": [
-          6,
-          5,
-          1
-        ],
-        "route": "pi_0278",
-        "vehicle": "freight_train"
-      },
-      {
-        "count": 1,
-        "nodes": [
-          10,
-          5,
-          1
-        ],
-        "route": "pi_0428",
-        "vehicle": "truck"
-      }
-    ]
-  },
   "outputs": {
-    "TABLES.md": "336df0effb70c5e7db5a2756516d234cb0335464501fecf5270062681fcc7c39",
+    "TABLES.md": "d8d0f3b23f1950bcca8d35903a44e77c73fbcf9096c0a13b2229c50e0cafcdc1",
     "table8.csv": "8acb5787eef3e384adfc788356031f6b25c5c4c52a3735c233383f3d02c5fa99",
     "table8.tex": "1670e4b5c527793838c74216e2279a972b6a19aa8b46670d3380c66d49bdf021",
     "table9.csv": "5926bf6b0d44728c293271098c7bd7519301f8e49bb09d36b467e67254185c7c",
     "table9.tex": "649e980eb88faf3bacfe1d11f3c00753cc0f1624fa94caa38d378ec72ba603af",
     "tableA14.csv": "1f3b1121848ec21a371598923bbefd9cdf1b204e3e6ef375b6775b4374f4d498",
-    "tableA14.tex": "2d7425fc9b06df735165b861519c6cc0d3989aff715b935c6d941bbcbe1ceddf"
+    "tableA14.tex": "6f159ece5cd7108be9711ce84a7a848f7e66e65940a53c225d2f774801a66470"
   },
   "provider_calls": 0,
   "published_m2_sha256": "58a4cf75fb1641320e3a45fbb7e6204f30df8a28f8931578c447d59feba3c661",
