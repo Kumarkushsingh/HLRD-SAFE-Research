@@ -22,7 +22,7 @@ The exporter verifies archive and artifact hashes, published-run and executed-mo
 
 ## Interpretation
 
-Table 8 reports M2 candidate solutions. Reference incumbents used for objective-deviation analysis remain separate and unchanged. This corrects the manually transcribed presentation, without changing any campaign result. Relative to the previously supplied table, total/access costs change for MH9, MH11 and MH17; the disruption tables agree at their reported precision.
+Table 8 presents standard-operation transportation costs and selected hubs. Tables 9 and A.14 present hub-failure and route-blockage reoptimisation results.
 
 Disruption percentages use saved relaxed-normal costs as denominators. The baseline hubs are cross-checked against frozen hub-failure selection metadata. These baselines are separate from the 54 M2 campaign runs. Blocked links and failed hubs are read from retained scenario inputs. The original route-exposure scoring-solution provenance qualification remains documented in the [experimental protocol](../../docs/DATA_AND_PROTOCOL.md).
 
