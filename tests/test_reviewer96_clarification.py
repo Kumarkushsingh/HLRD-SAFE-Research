@@ -132,6 +132,117 @@ class ClarificationTests(unittest.TestCase):
                 self.assertEqual(q.questionnaire(argparse.Namespace(run_dir=run, open=False))['status'], 'CLARIFICATION_READY')
             execute.assert_not_called()
 
+    def terminal(self, run, answers):
+        from contextlib import ExitStack
+        stack = ExitStack()
+        stack.enter_context(patch.object(c.sys.stdin, 'isatty', return_value=True))
+        stack.enter_context(patch('builtins.input', side_effect=answers))
+        stack.enter_context(patch.object(c, 'preflight', side_effect=lambda run, path: l.read(path)['clarified_pir']))
+        return stack
+
+    def test_terminal_saves_typed_hub_answer_without_execution(self):
+        with tempfile.TemporaryDirectory() as t:
+            work, run = self.fixture(Path(t)); before = (run / 'state/state.json').read_bytes()
+            with patch.object(l, 'WORK', work), patch.object(l, 'execute') as execute, self.terminal(run, ['Respondent', 'Researcher', '3', '', 'SAVE']):
+                result = c.clarify(argparse.Namespace(run_dir=run, live=False, clarification_file=None))
+                data = l.read(Path(result['file'])); pir = data['clarified_pir']
+                self.assertEqual(pir['control_parameters']['p'], 3)
+                self.assertEqual(pir['operational_specification']['number_of_hubs'], 3)
+                self.assertEqual(pir['missing_information'], [])
+                self.assertEqual(pir['clarification_questions'], [])
+                self.assertFalse(result['approval_recorded'])
+                self.assertEqual(c.saved_response(run, l.current_state(run)), Path(result['file']))
+            execute.assert_not_called(); self.assertEqual(before, (run / 'state/state.json').read_bytes())
+
+    def test_terminal_invalid_or_different_control_reprompts(self):
+        with tempfile.TemporaryDirectory() as t:
+            work, run = self.fixture(Path(t))
+            with patch.object(l, 'WORK', work), self.terminal(run, ['R', 'Researcher', '3.5', 'nan', '0', '-1', '4', '3', '', 'SAVE']):
+                out = c.questionnaire(argparse.Namespace(run_dir=run))
+                self.assertEqual(l.read(Path(out['file']))['clarified_pir']['control_parameters']['p'], 3)
+
+    def test_terminal_demand_and_time_controls_update_mirrors(self):
+        cases = [('W', '100', 'demand', 100), ('T_a', '8', 'access_route_time_limit', 8),
+                 ('T_h', '10', 'hub_route_time_limit', 10)]
+        for key, answer, field, expected in cases:
+            with self.subTest(key=key), tempfile.TemporaryDirectory() as t:
+                work,run=self.fixture(Path(t));state=l.current_state(run);pir=valid_pir()
+                pir.update(status='incomplete',missing_information=[key],clarification_questions=['Confirm '+key])
+                pir['control_parameters'][key]=None
+                state['pir']=pir;(run/'state/state.json').write_text(json.dumps(state))
+                template=run/'artifacts/template.json';data=l.read(template);data['clarified_pir']=pir;template.write_text(json.dumps(data))
+                with patch.object(l,'WORK',work),self.terminal(run,['R','Role',answer,'','SAVE']):
+                    result=c.questionnaire(argparse.Namespace(run_dir=run))
+                    response=l.read(Path(result['file']))['clarified_pir']
+                    self.assertEqual(response['control_parameters'][key],expected)
+                    self.assertEqual(response['operational_specification'][field]['value'],expected)
+
+    def test_terminal_cancellation_or_eof_never_saves_or_executes(self):
+        for answers in [[':cancel'], ['R', ':cancel'], ['R','Role',':cancel'], ['R','Role','3',':cancel'],
+                        ['R','Role','3','','no'], ['R','Role','3','',' :cancel'], [EOFError()]]:
+            with self.subTest(answers=answers), tempfile.TemporaryDirectory() as t:
+                work, run = self.fixture(Path(t))
+                with patch.object(l, 'WORK', work), patch.object(l, 'execute') as execute, self.terminal(run, answers):
+                    self.assertEqual(c.questionnaire(argparse.Namespace(run_dir=run))['status'], 'CANCELLED')
+                self.assertFalse(list(work.glob('reviews/*/SAVED_CLARIFICATION_*'))); execute.assert_not_called()
+
+    def test_terminal_unrecognised_question_is_not_cleared(self):
+        with tempfile.TemporaryDirectory() as t:
+            work, run = self.fixture(Path(t)); state=l.current_state(run)
+            state['pir']['clarification_questions'].append('Which unsupported transport mode is intended?')
+            (run/'state/state.json').write_text(json.dumps(state))
+            template=run/'artifacts/template.json'; data=l.read(template);data['clarified_pir']=state['pir'];template.write_text(json.dumps(data))
+            with patch.object(l,'WORK',work), patch.object(c.sys.stdin,'isatty',return_value=True), patch('builtins.input') as ask:
+                result=c.questionnaire(argparse.Namespace(run_dir=run))
+                self.assertEqual(result['terminal_questionnaire'],'UNSUPPORTED_QUESTION')
+                self.assertIn('Which unsupported transport mode is intended?',result['unresolved_questions'])
+            ask.assert_not_called()
+
+    def test_terminal_checks_binding_again_after_save_confirmation(self):
+        with tempfile.TemporaryDirectory() as t:
+            work,run=self.fixture(Path(t))
+            def changed():
+                state=l.current_state(run);state['extra']=True;(run/'state/state.json').write_text(json.dumps(state));return 'SAVE'
+            answers=iter(['R','Role','3','',changed])
+            def answer(prompt=''):
+                item=next(answers);return item() if callable(item) else item
+            with patch.object(l,'WORK',work), self.terminal(run,[]), patch('builtins.input',side_effect=answer), self.assertRaisesRegex(ValueError,'stale'):
+                c.questionnaire(argparse.Namespace(run_dir=run))
+            self.assertFalse(list(work.glob('reviews/*/SAVED_CLARIFICATION_*')))
+
+    def test_saved_terminal_response_tamper_blocks_live(self):
+        with tempfile.TemporaryDirectory() as t:
+            work,run=self.fixture(Path(t))
+            with patch.object(l,'WORK',work), self.terminal(run,['R','Role','3','','SAVE']):
+                result=c.questionnaire(argparse.Namespace(run_dir=run))
+            source=Path(result['file']);data=l.read(source);data['comments']='changed';source.write_text(json.dumps(data))
+            with patch.object(l,'WORK',work),patch.object(l,'execute') as execute,self.assertRaisesRegex(ValueError,'receipt changed'):
+                c.clarify(argparse.Namespace(run_dir=run,live=True,clarification_file=None))
+            execute.assert_not_called()
+
+    def test_saved_terminal_response_live_uses_separate_engine_call(self):
+        with tempfile.TemporaryDirectory() as t:
+            work,run=self.fixture(Path(t))
+            with patch.object(l,'WORK',work),self.terminal(run,['R','Role','3','','SAVE']):
+                c.questionnaire(argparse.Namespace(run_dir=run))
+            with patch.object(l,'WORK',work),patch.object(c,'preflight',return_value=valid_pir()),patch.object(l,'execute',return_value={'status':'AWAITING_HITL'}) as execute:
+                result=c.clarify(argparse.Namespace(run_dir=run,live=True,clarification_file=None))
+                self.assertTrue(result['clarification_submitted']);execute.assert_called_once()
+
+    def test_multi_control_question_requires_all_mentioned_controls(self):
+        self.assertFalse(c.control_issue('Confirm p and W', {'p'}))
+        self.assertTrue(c.control_issue('Confirm p and W', {'p','W'}))
+        self.assertFalse(c.control_issue('Explain the routing policy', {'p'}))
+
+    def test_terminal_answer_passes_real_preserved_schema(self):
+        engine=l.engine('M2')
+        if not engine.exists(): self.skipTest('Preserved engine not installed')
+        with tempfile.TemporaryDirectory() as t:
+            work,run=self.fixture(Path(t))
+            with patch.object(l,'WORK',work),patch.object(l,'engine',return_value=engine),patch.object(l,'python_path',return_value=Path(sys.executable)),patch.object(c.sys.stdin,'isatty',return_value=True),patch('builtins.input',side_effect=['R','Role','3','','SAVE']):
+                result=c.questionnaire(argparse.Namespace(run_dir=run))
+                self.assertEqual(c.preflight(run,Path(result['file']))['control_parameters']['p'],3)
+
     def test_preserved_engine_schema_and_router_boundaries(self):
         engine = l.engine('M2')
         if not engine.exists(): self.skipTest('Preserved engine not installed')

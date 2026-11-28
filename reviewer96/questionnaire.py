@@ -185,9 +185,8 @@ def questionnaire(a):
                         open_pdf(pdf)
             return {'status': 'READ_ONLY', 'run_directory': str(run), 'decision_saved': False}
         if state.get('next_action') == 'await_human_clarification':
-            from .clarification import prepare
-            print('PROBLEM CLARIFICATION — formulation approval is unavailable.')
-            return prepare(a)
+            from .clarification import questionnaire as clarify_questionnaire
+            return clarify_questionnaire(a)
         if not sys.stdin.isatty():
             raise ValueError('Questionnaire requires an interactive terminal; JSON-file submission remains available')
         action = state.get('next_action')

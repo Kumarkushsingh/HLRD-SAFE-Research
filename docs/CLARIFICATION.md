@@ -1,41 +1,48 @@
 # Problem Clarification
 
-M2 can pause at `await_human_clarification` when its PIR is incomplete, conflicting or unsupported, deterministic grounding needs clarification, or PIR–context compatibility fails. A clarification resolves the request interpretation; it does not approve a formulation.
+M2 pauses when a request needs clarification before formulation approval. Clarification supplies problem information; approval remains a separate later step.
 
-## Read the Questions
-
-For the run directory printed by the launcher:
+## Answer in the Terminal
 
 ```sh
-python reviewer.py clarify --run-dir RUN_DIRECTORY
+python3.12 reviewer.py clarify --run-dir RUN_DIRECTORY
 ```
 
-This command makes no provider calls or solver runs. It prints the actual questions, missing information and conflicts, and prepares a run-bound review folder. `review` and `decide` at this pause also route to the clarification presentation without offering approval.
+The questionnaire shows the actual questions and missing information, asks for your name and role, and collects typed answers. For example:
 
-Read `ORIGINAL_CLARIFICATION_DOSSIER.md`, `REQUEST.json`, `CURRENT_PIR.json` and `COMPATIBILITY_REPORT.json`. In `SUBMITTED_CLARIFICATION.json`:
+```text
+Question: What is the required hub count p?
+Respondent name — required: KUMAR KUSH SINGH
+Role — required: STUDENT RESEARCHER
+Required hub count p (integer) — required: 3
+Comments — optional
+...
+CLARIFICATION PREVIEW
+...
+Type SAVE to confirm; any other answer cancels: SAVE
+```
 
-- Fill `respondent_name` and `respondent_role`.
-- Correct the prefilled `clarified_pir`, including consistent controls and units in all affected fields.
-- Explicitly resolve its missing information, questions, conflicts and unsupported elements; supply `status: "complete"` only when appropriate.
-- Add explanatory `comments` where helpful. Do not add approval or formulation-decision fields.
+Answers are checked against the fixed experiment specification and the preserved engine's PIR schema. The preview shows the supplied controls and comments. `SAVE` writes a run-bound response and UTC receipt; it makes no provider call or solver run. `:cancel`, end of input or interruption stops without saving a response. `decide` at a clarification pause opens the same questionnaire. `review` remains read-only.
 
-This interface uses the original engine's structured PIR response contract. It does not interpret unrestricted free-text answers. The fixed profile, dataset, disruption targets and permissions remain binding. A different experiment requires a fresh run.
+The terminal form supports questions about hub count, total OD demand and access/inter-hub time limits, including their mirrored PIR values. It never supplies a hidden default. An answer that changes the fixed profile requires a fresh run. Unknown questions and unsupported elements remain unresolved; the form does not guess an interpretation or clear them. The structured-file interface remains available for other schema-supported clarifications.
 
-## Submit and Continue
+## Continue
 
-The preparation output prints the exact command and response path:
+After saving, run the separately printed command:
 
 ```sh
-python reviewer.py clarify --run-dir RUN_DIRECTORY \
+python3.12 reviewer.py clarify --run-dir RUN_DIRECTORY --live
+```
+
+This uses the latest saved terminal response with its verified receipt. Altered responses, stale run bindings or changed immutable dossier files block continuation. For a manually prepared bound response, the existing explicit interface also remains available:
+
+```sh
+python3.12 reviewer.py clarify --run-dir RUN_DIRECTORY \
   --clarification-file PATH/TO/SUBMITTED_CLARIFICATION.json --live
 ```
 
-Before requesting execution credentials, the wrapper checks the saved state/specification/result bindings, immutable presentation files, respondent fields and complete PIR using the preserved engine's normalizer/schema. It checks controls and scenario against the run specification. Invalid or stale submissions stop before provider or solver execution.
-
-The response is sealed with its hash and submission time, then passed to the original runner through its human-input slot. That runner validates the clarified PIR, clears downstream grounding/formulation/approval state and returns to deterministic grounding and PIR–context alignment. Unresolved compatibility returns to clarification. A generated formulation still needs semantic, structural and rendering checks and a separate real human approval. Repair counters and previous evidence remain retained.
-
-`resume` remains restricted to formulation-review decisions; `recover` cannot bypass clarification. Preparation alone never resumes paid execution.
+Before execution, the wrapper validates identity, state/specification/result bindings, immutable presentation files, respondent fields, the complete PIR and the fixed controls, scenario, targets and permissions. It seals the response and passes it to the original runner's human-input slot. That runner returns through grounding and PIR–context alignment. A later formulation still requires verification and separate human approval. Clarification never resets repair budgets or grants approval.
 
 ## Validation Scope
 
-Offline tests cover run/state binding, immutable-file checks, forbidden approval fields, fixed controls/targets, original-engine PIR normalization, the saved runner's clarification branch, and router boundaries through grounding, compatibility and later human review. They do not qualify a new live provider/solver clarification canary. Existing Mac execution/revision/recovery qualifications remain separate; historical campaigns and engines are unchanged.
+Offline checks cover terminal answers, mirroring, invalid input, cancellation, stale/tampered responses, separate live continuation, preserved-engine PIR normalization and routing through grounding, compatibility and later human review. A new live terminal canary should use a fresh study directory after the current run finishes or pauses. Historical engines and campaign outcomes remain unchanged. Windows/Linux live execution remains unqualified.

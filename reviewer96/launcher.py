@@ -274,7 +274,7 @@ def execute(run, ident, decision=None):
     output['active_qualification_binding_sha256'] = ident.get('active_qualification_binding_sha256')
     if result.get('next_action') == 'await_human_clarification':
         output['clarification_command'] = 'python reviewer.py clarify --run-dir ' + json.dumps(str(run))
-        output['clarification_instruction'] = 'Prepare the bound clarification bundle, complete its PIR response, then submit with clarify --clarification-file PATH --live; this does not approve a formulation'
+        output['clarification_instruction'] = 'Answer the terminal clarification questionnaire and SAVE, then use clarify --live to continue; this does not approve a formulation'
     if result.get('next_action') == 'await_human_repair_feedback': output['feedback_instruction'] = 'Run reviewer.py review for a guidance-only bundle, then reviewer.py feedback --feedback-file PATH --live'
     if result.get('status') == 'AWAITING_RETRY': output['recovery_instruction'] = 'Use reviewer.py recover --run-dir RUN --live; previous attempt evidence will be preserved'
     if result.get('next_action') in ('await_hitl_review', 'await_human_repair_feedback'):
