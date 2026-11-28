@@ -1,0 +1,54 @@
+{
+  "schema_version": "publication_figures_v1",
+  "scope": "Author-supplied publication artwork for Figures 5–7; renamed without altering PDF bytes. Numerical plotting scripts remain a separate reproduction path.",
+  "files": [
+    {
+      "figure": 5,
+      "path": "figures/figure5_formulation_constraint_violation.pdf",
+      "original_upload_name": "figure_final_atomic_cvr_TRE_1200dpi_boxed_1200dpi.pdf",
+      "size_bytes": 1113866,
+      "sha256": "e9d3c9bf55894058e2ee22a1ba68373ab46b57acd6e8309a58073d8fc53ff513",
+      "git_blob_sha": "af58796a0d47bf2c2e7ffbb4572da48578d6e198",
+      "pages": 1,
+      "pdf_content": "embedded raster artwork",
+      "image_dimensions_pixels": [
+        {
+          "width": 8213,
+          "height": 5204
+        }
+      ]
+    },
+    {
+      "figure": 6,
+      "path": "figures/figure6_reference_objective_deviation.pdf",
+      "original_upload_name": "figure_mean_objective_deviation_TRE_1200dpi_boxed_1200dpi.pdf",
+      "size_bytes": 1166808,
+      "sha256": "919dffbb61c14cf87a4692796b7309ccda0f889267bbbda9ca9e66ec5ef0cf75",
+      "git_blob_sha": "04588a3e53144e1b312465584955d75fcbb4a6ed",
+      "pages": 1,
+      "pdf_content": "embedded raster artwork",
+      "image_dimensions_pixels": [
+        {
+          "width": 8279,
+          "height": 5261
+        }
+      ]
+    },
+    {
+      "figure": 7,
+      "path": "figures/figure7_validated_feasible_rate.pdf",
+      "original_upload_name": "figure_validated_feasible_rate_TRE_1200dpi_boxed_1200dpi.pdf",
+      "size_bytes": 1180877,
+      "sha256": "da5c2f5e05555f827a64ecc7ff6586dc8eee3352adb5ab25908e7235bc51b66e",
+      "git_blob_sha": "ea72c796c752d887b4cca5b354466705546923df",
+      "pages": 1,
+      "pdf_content": "embedded raster artwork",
+      "image_dimensions_pixels": [
+        {
+          "width": 8309,
+          "height": 5204
+        }
+      ]
+    }
+  ]
+}
