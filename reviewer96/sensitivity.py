@@ -106,7 +106,8 @@ def run_point(a):
              'source_run_id': point['source_run_id'], 'source_plan_sha256': plan['source_plan_sha256'],
              'spec_sha256': l.sha(run / 'run_spec.json'), 'qualification': str(q),
              'qualification_sha256': l.sha(q), 'included_in_published_results': False,
-             'sensitivity_study': plan['study_id'], 'sensitivity_plan_sha256': l.sha(folder / 'study.json')}
+             'sensitivity_study': plan['study_id'], 'sensitivity_plan_sha256': l.sha(folder / 'study.json'),
+             'engine_revision': l.read(l.engine('M2') / 'reviewer96_identity.json')['checker_revision']}
     l.write_new(run / 'reviewer96_run.json', ident)
     l.write_new(binding, {'run_directory': str(run.resolve()), 'spec_sha256': ident['spec_sha256']})
     return l.execute(run, ident)
