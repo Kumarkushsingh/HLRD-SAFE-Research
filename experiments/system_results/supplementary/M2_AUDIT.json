@@ -685,9 +685,10 @@
   "evidence_archive_sha256": "1caea50a7a80efc763057517c2657dcc8f3ffcb0c3c2a80c742f6c8735711869",
   "generated_code_executed": false,
   "outputs": {
-    "M2_TABLES.md": "e7968738a2d71141022b069f82b07db9e1b43df4ae0f0626e910dd4c47d32d72",
-    "tableS10.csv": "3b131ca25b9c789268d0525e07ced36cb5a680945afcea6095e51e4a99cdcb28",
+    "M2_TABLES.md": "4091d48fadfead07d17f943f6886c47b7dd0a3e8f26ee2b9752aabc960f7c82d",
+    "tableS10.csv": "2cb3ea3d000e9116b1cfa9eb8bb03f6d28c4b76b683bede75959ff82f30bd396",
     "tableS10.tex": "72c5f54fd96bcec0822eef6152eaa39ef2c5ef216d4fd8c6798531222a5c4dab",
+    "tableS10_full_precision.csv": "3b131ca25b9c789268d0525e07ced36cb5a680945afcea6095e51e4a99cdcb28",
     "tableS8.csv": "aebed9a9535aba86e82a2765758e6d96269c63ec5fad0b6d4b87ce4ec741fa31",
     "tableS8.tex": "ece047bcc239ded6d220a8a278ec641ef3c4450dee092e70fe4fd5f3d415b4d0",
     "tableS9.csv": "969b430154726bed4a6307333e765faacbfe6d5231f94e5da1a96cb5dec952f9",

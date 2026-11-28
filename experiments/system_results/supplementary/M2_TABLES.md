@@ -181,4 +181,4 @@ Entries give saved deterministic code-validation status and failed-check count. 
 | MH18 | Hub Failure | OPTIMAL | PASS | Yes | 14127.35 | 14127.35 | 0.00 | 748.68 | 392,806 |
 | MH18 | Route Blockage | OPTIMAL | PASS | Yes | 14368.34 | 14368.34 | 0.00 | 557.89 | 466,309 |
 
-Deviation is 100 × |objective − reference objective| / |reference objective|. Runtime is the recorded workflow time, not native solver time. All 54 cases were validated feasible. Display uses two decimal places; full-precision CSVs retain small nonzero deviations. OPTIMAL is subject to recorded solver tolerances.
+Deviation is 100 × |objective − reference objective| / |reference objective|. Runtime is the recorded workflow time, not native solver time. All 54 cases were validated feasible. Display uses two decimal places; the separate full-precision CSV retains small nonzero deviations. OPTIMAL is subject to recorded solver tolerances.

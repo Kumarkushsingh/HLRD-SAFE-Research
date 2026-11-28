@@ -242,4 +242,4 @@ Entries give the saved code-validation status and failed-check count. A code-val
 | MH18 | Hub Failure | OPTIMAL | PASS | Yes | 14127.35 | 14127.35 | 0.00 |
 | MH18 | Route Blockage | OPTIMAL | PASS | Yes | 14368.34 | 14368.34 | 0.00 |
 
-Deviation is 100 × |objective − reference objective| / |reference objective|. NOT_RUN denotes an unreached solver or solution-validation stage; a dash denotes an unavailable value. Objective values, reference objectives and deviations use two decimal places. Small nonzero deviations can display as 0.00%; CSV data retain full precision. OPTIMAL is subject to recorded solver tolerances.
+Deviation is 100 × |objective − reference objective| / |reference objective|. NOT_RUN denotes an unreached solver or solution-validation stage; a dash denotes an unavailable value. Objective values, reference objectives and deviations use two decimal places. Small nonzero deviations can display as 0.00%; The separate full-precision CSV retains unrounded values. OPTIMAL is subject to recorded solver tolerances.

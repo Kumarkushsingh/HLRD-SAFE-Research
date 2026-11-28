@@ -64,6 +64,24 @@ def shown(value, key):
     return str(value)
 
 
+PUBLICATION_COLUMNS = ('Objective value', 'Reference objective', 'Deviation (%)')
+
+
+def write_csv(output, name, rows, publication=False):
+    def write(filename, data):
+        with (output / filename).open('x', newline='', encoding='utf-8') as stream:
+            writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator='\n')
+            writer.writeheader()
+            writer.writerows(data)
+    if publication:
+        write(name + '_full_precision.csv', rows)
+        displayed = [{k: shown(v, k) if k in PUBLICATION_COLUMNS and v is not None else v
+                      for k, v in row.items()} for row in rows]
+        write(name + '.csv', displayed)
+    else:
+        write(name + '.csv', rows)
+
+
 def tex(value):
     return str(value).replace('%', r'\%').replace('_', r'\_').replace('&', r'\&').replace('—', '--')
 
@@ -90,14 +108,11 @@ def reproduce(root, output, with_history=False):
         'tableS4': 'FCVR is measured on the unrepaired formulation; initial and final values coincide. All 54 recorded attempts terminate with the invalid-formulation classification. No formulation or code repairs were performed. Runtime and tokens cover each recorded attempt through termination. MH1 was previously used for development and qualification.',
         'tableS5': 'FCVR is reconstructed from required failed plus non-evaluable atomic checks, using frozen denominators of 60 (standard), 62 (hub failure) and 61 (route blockage). Each required check is counted once. A dash marks an unattempted repair. Rows follow the final published M1 run identities, including the three corrective executions; earlier histories are not spliced into those rows. CSV values retain full precision; display uses one decimal.',
         'tableS6': 'Entries give the saved code-validation status and failed-check count. A code-validation PASS can precede a downstream failure and another repair. Dashes mark stages not reached or repairs not attempted. Accepted candidates are bound to saved validation reports and executed-code identities. These are saved report checks, not a fresh code-validator execution.',
-        'tableS7': 'Deviation is 100 × |objective − reference objective| / |reference objective|. NOT_RUN denotes an unreached solver or solution-validation stage; a dash denotes an unavailable value. Objective values, reference objectives and deviations use two decimal places. Small nonzero deviations can display as 0.00%; CSV data retain full precision. OPTIMAL is subject to recorded solver tolerances.'}
+        'tableS7': 'Deviation is 100 × |objective − reference objective| / |reference objective|. NOT_RUN denotes an unreached solver or solution-validation stage; a dash denotes an unavailable value. Objective values, reference objectives and deviations use two decimal places. Small nonzero deviations can display as 0.00%; The separate full-precision CSV retains unrounded values. OPTIMAL is subject to recorded solver tolerances.'}
     markdown = ['# M0 and M1 Supplementary Results', '']
     for name, rows in tables.items():
         keys = [key for key in rows[0] if key != 'Run ID']
-        with (output / (name + '.csv')).open('x', newline='', encoding='utf-8') as stream:
-            writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator='\n')
-            writer.writeheader()
-            writer.writerows(rows)
+        write_csv(output, name, rows, publication=name == 'tableS7')
         markdown.extend(['## ' + titles[name], '', '| ' + ' | '.join(keys) + ' |',
                          '| ' + ' | '.join(['---'] * len(keys)) + ' |'])
         markdown.extend('| ' + ' | '.join(shown(r[k], k) for k in keys) + ' |' for r in rows)

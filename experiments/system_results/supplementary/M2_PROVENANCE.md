@@ -1,6 +1,6 @@
 # M2 Supplementary Verification
 
-Tables S8–S10 are derived from the 54 canonical M2 records and their exact hash-bound run artifacts in the pinned evidence archive. Source CSVs retain full precision and run IDs; displayed values use two decimal places. The exporter neither imports nor executes generated programs.
+Tables S8–S10 are derived from the 54 canonical M2 records and their exact hash-bound run artifacts in the pinned evidence archive. The separate full-precision CSV retains unrounded objectives/deviations and run IDs; displayed values use two decimal places. The exporter neither imports nor executes generated programs.
 
 ## Verification Scope
 
