@@ -113,6 +113,12 @@ jobs:
           python -m pip install .
           python -m pip install -r release/5.42.96/reviewer-test-requirements.txt
           python -m unittest discover -s tests -v
+      - name: Verify paired M1-M2 executed inputs and frozen references
+        run: python scripts/verify_paired_inputs.py --output outputs/paired-identity
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paired-input-reference-identity
+          path: outputs/paired-identity/
       - name: Reproduce M2 network-design tables from saved native solutions
         run: python scripts/reproduce_m2_tables.py --output outputs/m2-paper-tables
       - name: Reproduce M0 and M1 supplementary tables and verify retained stages
