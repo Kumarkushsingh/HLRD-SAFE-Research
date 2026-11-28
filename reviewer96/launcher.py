@@ -272,6 +272,9 @@ def execute(run, ident, decision=None):
     output['run_directory'] = str(run)
     output['execution_qualification_sha256'] = ident['qualification_sha256']
     output['active_qualification_binding_sha256'] = ident.get('active_qualification_binding_sha256')
+    if result.get('next_action') == 'await_human_clarification':
+        output['clarification_command'] = 'python reviewer.py clarify --run-dir ' + json.dumps(str(run))
+        output['clarification_instruction'] = 'Prepare the bound clarification bundle, complete its PIR response, then submit with clarify --clarification-file PATH --live; this does not approve a formulation'
     if result.get('next_action') == 'await_human_repair_feedback': output['feedback_instruction'] = 'Run reviewer.py review for a guidance-only bundle, then reviewer.py feedback --feedback-file PATH --live'
     if result.get('status') == 'AWAITING_RETRY': output['recovery_instruction'] = 'Use reviewer.py recover --run-dir RUN --live; previous attempt evidence will be preserved'
     if result.get('next_action') in ('await_hitl_review', 'await_human_repair_feedback'):
@@ -362,6 +365,9 @@ def resume(a):
 def review(a):
     run, ident = checked_run(a.run_dir)
     if ident['system'] != 'M2': raise ValueError('Human review applies to M2')
+    if current_state(run).get('next_action') == 'await_human_clarification':
+        from .clarification import prepare
+        return prepare(a)
     if current_state(run).get('next_action') == 'await_human_repair_feedback':
         from .continuation import feedback_view
         return feedback_view(a)
@@ -406,6 +412,10 @@ def main(argv=None):
     decide_p = sub.add_parser('decide', help='Interactive human review; finds the dossier and saves JSON automatically')
     decide_p.add_argument('--run-dir', type=Path)
     decide_p.add_argument('--open', action='store_true')
+    clarify_p = sub.add_parser('clarify', help='Prepare or submit bound M2 problem clarification; never formulation approval')
+    clarify_p.add_argument('--run-dir', type=Path, required=True)
+    clarify_p.add_argument('--clarification-file', type=Path)
+    clarify_p.add_argument('--live', action='store_true')
     for name in ('feedback', 'recover'):
         extra = sub.add_parser(name)
         extra.add_argument('--run-dir', type=Path, required=True)
@@ -447,12 +457,15 @@ def main(argv=None):
             from .final_report import generate
             result = generate(a.run_dir, pdf_engine=a.pdf_engine, open_view=a.open)
         elif a.action == 'assurance': result = assurance(a)
+        elif a.action == 'clarify':
+            from .clarification import clarify
+            result = clarify(a)
         elif a.action in ('feedback', 'recover'):
             from . import continuation
             result = getattr(continuation, a.action)(a)
         else:
             run, ident = checked_run(a.run_dir); result = read(run / 'run_result.json')
-        if a.action in ('run', 'resume', 'feedback', 'recover') and result.get('status') in ('PASS', 'FAIL') and result.get('run_directory'):
+        if a.action in ('run', 'resume', 'feedback', 'recover', 'clarify') and result.get('status') in ('PASS', 'FAIL') and result.get('run_directory'):
             result['report_command'] = 'python reviewer.py report --run-dir ' + json.dumps(result['run_directory']) + ' --open'
             try:
                 from .final_report import generate

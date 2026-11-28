@@ -60,7 +60,7 @@ def choose_run(path=None):
                 result = l.read(actual / 'run_result.json')
                 state = l.current_state(actual)
                 active = result.get('status') not in ('PASS', 'FAIL') and state.get('next_action') in (
-                    'await_hitl_review', 'await_human_repair_feedback')
+                    'await_hitl_review', 'await_human_repair_feedback', 'await_human_clarification')
                 rows.append((active, actual.stat().st_mtime_ns, actual, ident))
         except (ValueError, KeyError, OSError):
             continue
@@ -184,6 +184,10 @@ def questionnaire(a):
                     if a.open:
                         open_pdf(pdf)
             return {'status': 'READ_ONLY', 'run_directory': str(run), 'decision_saved': False}
+        if state.get('next_action') == 'await_human_clarification':
+            from .clarification import prepare
+            print('PROBLEM CLARIFICATION — formulation approval is unavailable.')
+            return prepare(a)
         if not sys.stdin.isatty():
             raise ValueError('Questionnaire requires an interactive terminal; JSON-file submission remains available')
         action = state.get('next_action')

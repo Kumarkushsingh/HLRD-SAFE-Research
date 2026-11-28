@@ -4,6 +4,10 @@ Published campaign results, offline compatibility checks and new live examples
 are three separate evidence sets. None is pooled into the paper's accuracy
 counts. PR #1 remains draft until the execution matrix and freeze are complete.
 
+## Problem clarification
+
+When M2 returns `await_human_clarification`, run `python reviewer.py clarify --run-dir RUN_DIRECTORY` to display its questions and prepare a bound PIR response. Submit the completed response separately with `clarify --clarification-file PATH --live`. This routes to the preserved engine's clarification handler, followed by deterministic grounding and PIR–context alignment; it cannot approve a formulation or reset repair counters. See [Problem Clarification](CLARIFICATION.md) for the structured response contract. Offline boundary checks pass; a live clarification canary remains separately unqualified.
+
 ## Default human-review sequence
 
 ```sh
