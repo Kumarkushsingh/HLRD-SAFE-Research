@@ -4,13 +4,13 @@ This study compares verification, automatic repair and human review using 27 pai
 
 ## Results
 
-| Branch | Intervention | Mathematically valid | Operationally accepted |
-|---|---|---:|---:|
-| A0 | Raw generation, no gate | 21/27 | 27/27 |
-| A1 | Verification without repair | 21/27 | 0/27 |
-| A2 | Up to two automatic repairs | 27/27 | 24/27 |
-| A2+ | One additional automatic repair | 27/27 | 25/27 |
-| A3 | Human review with at most one guided revision | 27/27 | 27/27 |
+| Branch | Verification and intervention | Evaluations (n) | Mathematically valid, n (%) | Invalid, n | Representation unresolved, n | Accepted, n (%) |
+|---|---|---:|---:|---:|---:|---:|
+| A0 | Raw generation; no acceptance gate | 27 | 21 (77.8) | 3 | 3 | 27 (100.0) |
+| A1 | Verification without repair | 27 | 21 (77.8) | 3 | 3 | 0 (0.0) |
+| A2 | Verification with up to two automatic repairs | 27 | 27 (100.0) | 0 | 0 | 24 (88.9) |
+| A2+ | Terminal A2 candidate with up to one additional automatic repair | 27 | 27 (100.0) | 0 | 0 | 25 (92.6) |
+| A3 | Human review of terminal A2 history with at most one guided revision | 27 | 27 (100.0) | 0 | 0 | 27 (100.0) |
 
 The initial assessments also identify three invalid and three representation-unresolved formulations. All 58 distinct artifact assessments are complete. A0 admission is not evidence of correctness. All terminal A2 candidates were assessed as mathematically valid; the observed human-review benefit concerned operational acceptance and representation barriers. Correction of residual mathematical defects was not evaluated.
 
