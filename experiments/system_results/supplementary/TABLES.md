@@ -61,6 +61,128 @@
 
 FCVR is measured on the unrepaired formulation; initial and final values coincide. All 54 recorded attempts terminate with the invalid-formulation classification. No formulation or code repairs were performed. Runtime and tokens cover each recorded attempt through termination. MH1 was previously used for development and qualification.
 
+## Table S5. M1 Formulation Verification and Repair Progression
+
+| Case | Scenario | Initial FCVR (%) | After repair 1 (%) | After repair 2 (%) | Formulation repairs used | Final FCVR (%) |
+| --- | --- | --- | --- | --- | --- | --- |
+| MH1 | Standard | 5.0 | 0.0 | — | 1 | 0.0 |
+| MH1 | Hub Failure | 1.6 | 0.0 | — | 1 | 0.0 |
+| MH1 | Route Blockage | 11.5 | 0.0 | — | 1 | 0.0 |
+| MH2 | Standard | 1.7 | 0.0 | — | 1 | 0.0 |
+| MH2 | Hub Failure | 1.6 | 0.0 | — | 1 | 0.0 |
+| MH2 | Route Blockage | 1.6 | 0.0 | — | 1 | 0.0 |
+| MH3 | Standard | 3.3 | 0.0 | — | 1 | 0.0 |
+| MH3 | Hub Failure | 3.2 | 1.6 | 3.2 | 2 | 3.2 |
+| MH3 | Route Blockage | 11.5 | 1.6 | 0.0 | 2 | 0.0 |
+| MH4 | Standard | 6.7 | 1.7 | 0.0 | 2 | 0.0 |
+| MH4 | Hub Failure | 11.3 | 0.0 | — | 1 | 0.0 |
+| MH4 | Route Blockage | 1.6 | 0.0 | — | 1 | 0.0 |
+| MH5 | Standard | 3.3 | 0.0 | — | 1 | 0.0 |
+| MH5 | Hub Failure | 4.8 | 0.0 | — | 1 | 0.0 |
+| MH5 | Route Blockage | 3.3 | 0.0 | — | 1 | 0.0 |
+| MH6 | Standard | 3.3 | 0.0 | — | 1 | 0.0 |
+| MH6 | Hub Failure | 1.6 | 0.0 | — | 1 | 0.0 |
+| MH6 | Route Blockage | 1.6 | 0.0 | — | 1 | 0.0 |
+| MH7 | Standard | 6.7 | 1.7 | 0.0 | 2 | 0.0 |
+| MH7 | Hub Failure | 3.2 | 1.6 | 0.0 | 2 | 0.0 |
+| MH7 | Route Blockage | 9.8 | 0.0 | — | 1 | 0.0 |
+| MH8 | Standard | 3.3 | 1.7 | 1.7 | 2 | 1.7 |
+| MH8 | Hub Failure | 11.3 | 1.6 | 1.6 | 2 | 1.6 |
+| MH8 | Route Blockage | 1.6 | 0.0 | — | 1 | 0.0 |
+| MH9 | Standard | 1.7 | 0.0 | — | 1 | 0.0 |
+| MH9 | Hub Failure | 1.6 | 0.0 | — | 1 | 0.0 |
+| MH9 | Route Blockage | 3.3 | 1.6 | 0.0 | 2 | 0.0 |
+| MH10 | Standard | 1.7 | 0.0 | — | 1 | 0.0 |
+| MH10 | Hub Failure | 1.6 | 0.0 | — | 1 | 0.0 |
+| MH10 | Route Blockage | 3.3 | 1.6 | 0.0 | 2 | 0.0 |
+| MH11 | Standard | 1.7 | 0.0 | — | 1 | 0.0 |
+| MH11 | Hub Failure | 6.5 | 0.0 | — | 1 | 0.0 |
+| MH11 | Route Blockage | 1.6 | 0.0 | — | 1 | 0.0 |
+| MH12 | Standard | 6.7 | 0.0 | — | 1 | 0.0 |
+| MH12 | Hub Failure | 1.6 | 0.0 | — | 1 | 0.0 |
+| MH12 | Route Blockage | 6.6 | 0.0 | — | 1 | 0.0 |
+| MH13 | Standard | 0.0 | — | — | 0 | 0.0 |
+| MH13 | Hub Failure | 1.6 | 0.0 | — | 1 | 0.0 |
+| MH13 | Route Blockage | 1.6 | 0.0 | — | 1 | 0.0 |
+| MH14 | Standard | 1.7 | 0.0 | — | 1 | 0.0 |
+| MH14 | Hub Failure | 4.8 | 0.0 | — | 1 | 0.0 |
+| MH14 | Route Blockage | 1.6 | 0.0 | — | 1 | 0.0 |
+| MH15 | Standard | 1.7 | 0.0 | — | 1 | 0.0 |
+| MH15 | Hub Failure | 1.6 | 0.0 | — | 1 | 0.0 |
+| MH15 | Route Blockage | 3.3 | 0.0 | — | 1 | 0.0 |
+| MH16 | Standard | 5.0 | 1.7 | 0.0 | 2 | 0.0 |
+| MH16 | Hub Failure | 3.2 | 0.0 | — | 1 | 0.0 |
+| MH16 | Route Blockage | 1.6 | 0.0 | — | 1 | 0.0 |
+| MH17 | Standard | 5.0 | 0.0 | — | 1 | 0.0 |
+| MH17 | Hub Failure | 1.6 | 0.0 | — | 1 | 0.0 |
+| MH17 | Route Blockage | 1.6 | 0.0 | — | 1 | 0.0 |
+| MH18 | Standard | 1.7 | 0.0 | — | 1 | 0.0 |
+| MH18 | Hub Failure | 1.6 | 0.0 | — | 1 | 0.0 |
+| MH18 | Route Blockage | 3.3 | 0.0 | — | 1 | 0.0 |
+
+FCVR is reconstructed from required failed plus non-evaluable atomic checks, using frozen denominators of 60 (standard), 62 (hub failure) and 61 (route blockage). Each required check is counted once. A dash marks an unattempted repair. Rows follow the final published M1 run identities, including the three corrective executions; earlier histories are not spliced into those rows. CSV values retain full precision; display uses one decimal.
+
+## Table S6. M1 Code-generation and Repair Progression
+
+| Case | Scenario | Initial | Repair 1 | Repair 2 | Repair 3 | Code repairs used | Accepted candidate |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| MH1 | Standard | FAIL (3) | PASS (0) | — | — | 1 | llm_repair_1 |
+| MH1 | Hub Failure | FAIL (3) | PASS (0) | — | — | 1 | llm_repair_1 |
+| MH1 | Route Blockage | FAIL (1) | PASS (0) | — | — | 1 | llm_repair_1 |
+| MH2 | Standard | FAIL (3) | PASS (0) | — | — | 1 | llm_repair_1 |
+| MH2 | Hub Failure | FAIL (2) | PASS (0) | FAIL (1) | PASS (0) | 3 | llm_repair_3 |
+| MH2 | Route Blockage | FAIL (2) | PASS (0) | — | — | 1 | llm_repair_1 |
+| MH3 | Standard | FAIL (2) | PASS (0) | — | — | 1 | llm_repair_1 |
+| MH3 | Hub Failure | — | — | — | — | 0 | — |
+| MH3 | Route Blockage | FAIL (3) | PASS (0) | — | — | 1 | llm_repair_1 |
+| MH4 | Standard | FAIL (2) | PASS (0) | — | — | 1 | llm_repair_1 |
+| MH4 | Hub Failure | FAIL (2) | PASS (0) | — | — | 1 | llm_repair_1 |
+| MH4 | Route Blockage | FAIL (2) | PASS (0) | — | — | 1 | llm_repair_1 |
+| MH5 | Standard | FAIL (3) | FAIL (2) | FAIL (1) | PASS (0) | 3 | llm_repair_3 |
+| MH5 | Hub Failure | FAIL (1) | PASS (0) | — | — | 1 | llm_repair_1 |
+| MH5 | Route Blockage | FAIL (2) | PASS (0) | — | — | 1 | llm_repair_1 |
+| MH6 | Standard | FAIL (2) | FAIL (1) | PASS (0) | — | 2 | llm_repair_2 |
+| MH6 | Hub Failure | FAIL (2) | PASS (0) | — | — | 1 | llm_repair_1 |
+| MH6 | Route Blockage | FAIL (2) | PASS (0) | — | — | 1 | llm_repair_1 |
+| MH7 | Standard | FAIL (2) | PASS (0) | — | — | 1 | llm_repair_1 |
+| MH7 | Hub Failure | FAIL (3) | PASS (0) | — | — | 1 | llm_repair_1 |
+| MH7 | Route Blockage | FAIL (1) | PASS (0) | — | — | 1 | llm_repair_1 |
+| MH8 | Standard | — | — | — | — | 0 | — |
+| MH8 | Hub Failure | — | — | — | — | 0 | — |
+| MH8 | Route Blockage | FAIL (2) | PASS (0) | — | — | 1 | llm_repair_1 |
+| MH9 | Standard | FAIL (2) | FAIL (1) | PASS (0) | — | 2 | llm_repair_2 |
+| MH9 | Hub Failure | FAIL (2) | PASS (0) | — | — | 1 | llm_repair_1 |
+| MH9 | Route Blockage | FAIL (3) | FAIL (1) | PASS (0) | — | 2 | llm_repair_2 |
+| MH10 | Standard | FAIL (2) | PASS (0) | — | — | 1 | llm_repair_1 |
+| MH10 | Hub Failure | FAIL (3) | PASS (0) | — | — | 1 | llm_repair_1 |
+| MH10 | Route Blockage | FAIL (2) | PASS (0) | — | — | 1 | llm_repair_1 |
+| MH11 | Standard | FAIL (2) | PASS (0) | PASS (0) | — | 2 | llm_repair_2 |
+| MH11 | Hub Failure | FAIL (2) | PASS (0) | — | — | 1 | llm_repair_1 |
+| MH11 | Route Blockage | FAIL (2) | PASS (0) | — | — | 1 | llm_repair_1 |
+| MH12 | Standard | FAIL (3) | PASS (0) | — | — | 1 | llm_repair_1 |
+| MH12 | Hub Failure | FAIL (2) | PASS (0) | — | — | 1 | llm_repair_1 |
+| MH12 | Route Blockage | FAIL (2) | PASS (0) | — | — | 1 | llm_repair_1 |
+| MH13 | Standard | FAIL (3) | PASS (0) | — | — | 1 | llm_repair_1 |
+| MH13 | Hub Failure | FAIL (2) | PASS (0) | — | — | 1 | llm_repair_1 |
+| MH13 | Route Blockage | FAIL (3) | PASS (0) | — | — | 1 | llm_repair_1 |
+| MH14 | Standard | FAIL (2) | PASS (0) | — | — | 1 | llm_repair_1 |
+| MH14 | Hub Failure | FAIL (2) | PASS (0) | — | — | 1 | llm_repair_1 |
+| MH14 | Route Blockage | FAIL (2) | PASS (0) | — | — | 1 | llm_repair_1 |
+| MH15 | Standard | FAIL (4) | FAIL (1) | PASS (0) | — | 2 | llm_repair_2 |
+| MH15 | Hub Failure | FAIL (2) | PASS (0) | — | — | 1 | llm_repair_1 |
+| MH15 | Route Blockage | FAIL (2) | PASS (0) | — | — | 1 | llm_repair_1 |
+| MH16 | Standard | FAIL (2) | PASS (0) | — | — | 1 | llm_repair_1 |
+| MH16 | Hub Failure | FAIL (2) | PASS (0) | — | — | 1 | llm_repair_1 |
+| MH16 | Route Blockage | FAIL (2) | PASS (0) | — | — | 1 | llm_repair_1 |
+| MH17 | Standard | FAIL (2) | PASS (0) | — | — | 1 | llm_repair_1 |
+| MH17 | Hub Failure | FAIL (2) | PASS (0) | — | — | 1 | llm_repair_1 |
+| MH17 | Route Blockage | FAIL (3) | PASS (0) | — | — | 1 | llm_repair_1 |
+| MH18 | Standard | FAIL (3) | PASS (0) | — | — | 1 | llm_repair_1 |
+| MH18 | Hub Failure | FAIL (2) | PASS (0) | — | — | 1 | llm_repair_1 |
+| MH18 | Route Blockage | FAIL (3) | PASS (0) | — | — | 1 | llm_repair_1 |
+
+Entries give the saved code-validation status and failed-check count. A code-validation PASS can precede a downstream failure and another repair. Dashes mark stages not reached or repairs not attempted. Accepted candidates are bound to saved validation reports and executed-code identities. These are saved report checks, not a fresh code-validator execution.
+
 ## Table S7. M1 Solver Outcomes and Final Validation
 
 | Case | Scenario | Solver status | Solution validation | Validated feasible | Objective value | Reference objective | Deviation (%) |

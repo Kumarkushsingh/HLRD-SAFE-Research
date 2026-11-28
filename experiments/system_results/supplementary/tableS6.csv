@@ -1,0 +1,55 @@
+Case,Scenario,Initial,Repair 1,Repair 2,Repair 3,Code repairs used,Accepted candidate,Run ID
+MH1,Standard,FAIL (3),PASS (0),,,1,llm_repair_1,rep1_m1_0001_mh1_standard_rep01
+MH1,Hub Failure,FAIL (3),PASS (0),,,1,llm_repair_1,rep1_m1_0002_mh1_hub_failure_rep01
+MH1,Route Blockage,FAIL (1),PASS (0),,,1,llm_repair_1,rep1_m1_0003_mh1_route_blockage_rep01
+MH2,Standard,FAIL (3),PASS (0),,,1,llm_repair_1,rep1_m1_0004_mh2_standard_rep01
+MH2,Hub Failure,FAIL (2),PASS (0),FAIL (1),PASS (0),3,llm_repair_3,rep1_m1_0005_mh2_hub_failure_rep01
+MH2,Route Blockage,FAIL (2),PASS (0),,,1,llm_repair_1,rep1_m1_0006_mh2_route_blockage_rep01
+MH3,Standard,FAIL (2),PASS (0),,,1,llm_repair_1,rep1_m1_0007_mh3_standard_rep01
+MH3,Hub Failure,,,,,0,,rep1_m1_0008_mh3_hub_failure_rep01
+MH3,Route Blockage,FAIL (3),PASS (0),,,1,llm_repair_1,rep1_m1_0009_mh3_route_blockage_rep01
+MH4,Standard,FAIL (2),PASS (0),,,1,llm_repair_1,rep1_m1_0010_mh4_standard_rep01
+MH4,Hub Failure,FAIL (2),PASS (0),,,1,llm_repair_1,rep1_m1_0011_mh4_hub_failure_rep01
+MH4,Route Blockage,FAIL (2),PASS (0),,,1,llm_repair_1,rep1_m1_0012_mh4_route_blockage_rep01
+MH5,Standard,FAIL (3),FAIL (2),FAIL (1),PASS (0),3,llm_repair_3,rep1_m1_0013_mh5_standard_rep01
+MH5,Hub Failure,FAIL (1),PASS (0),,,1,llm_repair_1,rep1_m1_0014_mh5_hub_failure_rep01
+MH5,Route Blockage,FAIL (2),PASS (0),,,1,llm_repair_1,rep1_m1_0015_mh5_route_blockage_rep01
+MH6,Standard,FAIL (2),FAIL (1),PASS (0),,2,llm_repair_2,rep1_m1_0016_mh6_standard_rep01
+MH6,Hub Failure,FAIL (2),PASS (0),,,1,llm_repair_1,rep1_m1_0017_mh6_hub_failure_rep01
+MH6,Route Blockage,FAIL (2),PASS (0),,,1,llm_repair_1,rep1_m1_0018_mh6_route_blockage_rep01
+MH7,Standard,FAIL (2),PASS (0),,,1,llm_repair_1,rep1_m1_0019_mh7_standard_rep01
+MH7,Hub Failure,FAIL (3),PASS (0),,,1,llm_repair_1,rep1_m1_0020_mh7_hub_failure_rep01
+MH7,Route Blockage,FAIL (1),PASS (0),,,1,llm_repair_1,rep1_m1_0021_mh7_route_blockage_rep01
+MH8,Standard,,,,,0,,rep1_m1_0022_mh8_standard_rep01
+MH8,Hub Failure,,,,,0,,rep1_m1_0023_mh8_hub_failure_rep01
+MH8,Route Blockage,FAIL (2),PASS (0),,,1,llm_repair_1,rep1_m1_0024_mh8_route_blockage_rep01
+MH9,Standard,FAIL (2),FAIL (1),PASS (0),,2,llm_repair_2,rep1_m1_0025_mh9_standard_rep01
+MH9,Hub Failure,FAIL (2),PASS (0),,,1,llm_repair_1,rep1_m1_0026_mh9_hub_failure_rep01
+MH9,Route Blockage,FAIL (3),FAIL (1),PASS (0),,2,llm_repair_2,rep1_m1_0027_mh9_route_blockage_rep01
+MH10,Standard,FAIL (2),PASS (0),,,1,llm_repair_1,rep1_m1_0028_mh10_standard_rep01
+MH10,Hub Failure,FAIL (3),PASS (0),,,1,llm_repair_1,rep1_m1_0029_mh10_hub_failure_rep01
+MH10,Route Blockage,FAIL (2),PASS (0),,,1,llm_repair_1,rep1_m1_0030_mh10_route_blockage_rep01
+MH11,Standard,FAIL (2),PASS (0),PASS (0),,2,llm_repair_2,rep1_m1_0031_mh11_standard_rep01
+MH11,Hub Failure,FAIL (2),PASS (0),,,1,llm_repair_1,rep1_m1_0032_mh11_hub_failure_rep01
+MH11,Route Blockage,FAIL (2),PASS (0),,,1,llm_repair_1,rep1_m1_0033_mh11_route_blockage_rep01
+MH12,Standard,FAIL (3),PASS (0),,,1,llm_repair_1,s4c54275_rep1_m1_0034_mh12_standard_rep01
+MH12,Hub Failure,FAIL (2),PASS (0),,,1,llm_repair_1,rep1_m1_0035_mh12_hub_failure_rep01
+MH12,Route Blockage,FAIL (2),PASS (0),,,1,llm_repair_1,rep1_m1_0036_mh12_route_blockage_rep01
+MH13,Standard,FAIL (3),PASS (0),,,1,llm_repair_1,rep1_m1_0037_mh13_standard_rep01
+MH13,Hub Failure,FAIL (2),PASS (0),,,1,llm_repair_1,rep1_m1_0038_mh13_hub_failure_rep01
+MH13,Route Blockage,FAIL (3),PASS (0),,,1,llm_repair_1,rep1_m1_0039_mh13_route_blockage_rep01
+MH14,Standard,FAIL (2),PASS (0),,,1,llm_repair_1,rep1_m1_0040_mh14_standard_rep01
+MH14,Hub Failure,FAIL (2),PASS (0),,,1,llm_repair_1,rep1_m1_0041_mh14_hub_failure_rep01
+MH14,Route Blockage,FAIL (2),PASS (0),,,1,llm_repair_1,rep1_m1_0042_mh14_route_blockage_rep01
+MH15,Standard,FAIL (4),FAIL (1),PASS (0),,2,llm_repair_2,rep1_m1_0043_mh15_standard_rep01
+MH15,Hub Failure,FAIL (2),PASS (0),,,1,llm_repair_1,rep1_m1_0044_mh15_hub_failure_rep01
+MH15,Route Blockage,FAIL (2),PASS (0),,,1,llm_repair_1,rep1_m1_0045_mh15_route_blockage_rep01
+MH16,Standard,FAIL (2),PASS (0),,,1,llm_repair_1,rep1_m1_0046_mh16_standard_rep01
+MH16,Hub Failure,FAIL (2),PASS (0),,,1,llm_repair_1,rep1_m1_0047_mh16_hub_failure_rep01
+MH16,Route Blockage,FAIL (2),PASS (0),,,1,llm_repair_1,s4c54275_rep1_m1_0048_mh16_route_blockage_rep01
+MH17,Standard,FAIL (2),PASS (0),,,1,llm_repair_1,rep1_m1_0049_mh17_standard_rep01
+MH17,Hub Failure,FAIL (2),PASS (0),,,1,llm_repair_1,rep1_m1_0050_mh17_hub_failure_rep01
+MH17,Route Blockage,FAIL (3),PASS (0),,,1,llm_repair_1,rep1_m1_0051_mh17_route_blockage_rep01
+MH18,Standard,FAIL (3),PASS (0),,,1,llm_repair_1,s4c54275_rep1_m1_0052_mh18_standard_rep01
+MH18,Hub Failure,FAIL (2),PASS (0),,,1,llm_repair_1,rep1_m1_0053_mh18_hub_failure_rep01
+MH18,Route Blockage,FAIL (3),PASS (0),,,1,llm_repair_1,rep1_m1_0054_mh18_route_blockage_rep01
