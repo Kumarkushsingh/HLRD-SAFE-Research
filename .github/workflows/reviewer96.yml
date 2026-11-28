@@ -117,6 +117,12 @@ jobs:
         run: python scripts/reproduce_m2_tables.py --output outputs/m2-paper-tables
       - name: Reproduce M0 and M1 supplementary tables and verify retained stages
         run: python scripts/reproduce_baseline_summaries.py --with-history --output outputs/baseline-summaries
+      - name: Reproduce M2 supplementary tables and verify retained stages
+        run: python scripts/reproduce_m2_summaries.py --output outputs/m2-supplementary
+      - uses: actions/upload-artifact@v4
+        with:
+          name: m2-supplementary-tables
+          path: outputs/m2-supplementary/
       - uses: actions/upload-artifact@v4
         with:
           name: m0-m1-supplementary-tables

@@ -71,7 +71,7 @@ class BaselineSummaryTests(unittest.TestCase):
             self.assertEqual(len(audit['stages']), 282)
             self.assertEqual(audit['provider_calls'], 0)
             for source in (ROOT / 'experiments/system_results/supplementary').iterdir():
-                if source.suffix in ('.csv', '.tex') or source.name in ('TABLES.md', 'AUDIT.json'):
+                if source.name in {f'tableS{i}.{ext}' for i in range(4, 8) for ext in ('csv', 'tex')} or source.name in ('TABLES.md', 'AUDIT.json'):
                     self.assertEqual(source.read_bytes(), (out / source.name).read_bytes(), source.name)
             s5, s6, _ = history.collect_history(ROOT, {s: summary.records(ROOT, s) for s in ('M0', 'M1')})
             def row(rows, case, scenario):

@@ -1,6 +1,6 @@
-# M0 and M1 Supplementary Results
+# Supplementary Results
 
-[Tables S4–S7](TABLES.md) report formulation outcomes, repair progression, recorded resources and solver results from the published M0 and final M1 datasets.
+[Tables S4–S7](TABLES.md) report formulation outcomes, repair progression, recorded resources and solver results from the published M0 and final M1 datasets. [Tables S8–S10](M2_TABLES.md) report M2 formulation/HITL progression, code validation and final solver outcomes.
 
 | Table | Contents | Full-precision data | LaTeX |
 |---|---|---|---|
@@ -8,6 +8,9 @@
 | S5 | M1 formulation verification and repair progression | [CSV](tableS5.csv) | [TeX](tableS5.tex) |
 | S6 | M1 code-generation and repair progression | [CSV](tableS6.csv) | [TeX](tableS6.tex) |
 | S7 | M1 solver outcomes and final validation | [CSV](tableS7.csv) | [TeX](tableS7.tex) |
+| S8 | M2 formulation verification and HITL progression | [CSV](tableS8.csv) | [TeX](tableS8.tex) |
+| S9 | M2 code-generation and repair progression | [CSV](tableS9.csv) | [TeX](tableS9.tex) |
+| S10 | M2 solver outcomes and computational cost | [CSV](tableS10.csv) | [TeX](tableS10.tex) |
 
 From the repository root:
 
@@ -22,3 +25,11 @@ Without `--with-history`, the same command exports S4 and S7 from canonical reco
 The [verification notes](PROVENANCE.md) identify five corrections to the supplied manuscript table text. The final M1 dataset and its 51/54 validated-feasible outcomes are unchanged.
 
 Displayed results use one decimal; counts and IDs remain integers. CSV exports and calculations retain full precision. LaTeX tables use the `longtable` package.
+
+## M2 Results
+
+```sh
+python scripts/reproduce_m2_summaries.py --output outputs/m2-supplementary
+```
+
+The M2 exporter checks all 54 published records, reconstructs required atomic-check counts, verifies saved human approvals and code-validation counts, binds accepted code to execution records, and replays saved native solutions. Each displayed stage uses its final recorded verification outcome. Final FCVR is 0.0% and all 54 solutions are validated feasible. It writes CSV, LaTeX, Markdown and an [audit record](M2_AUDIT.json), using the same pinned evidence asset. No provider calls, solver runs or generated-code execution are made. Use a new output directory. Detailed source bindings are recorded in the [M2 verification notes](M2_PROVENANCE.md).
