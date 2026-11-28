@@ -438,6 +438,132 @@
         "sha256": "ca5bf1e2c120b57adc9e07334fa13fd94bef26e488da0028478d38d354ae4273",
         "git_blob_sha": "6907a76d4297177f10de77b6a040731329de923b"
       }
+    },
+    {
+      "path": "README.md",
+      "reason": "REVIEWER_ENTRY_POINTS_AND_QUALIFICATION_SCOPE",
+      "changed_in_commit": "b10e422960c6cbeca31574e2af503992d97a3328",
+      "authorization_basis": "Author explicitly requested implementation of the focused presentation cleanup on the current branch on 29 November 2026, preserving engines, results and evidence and leaving PR #1 unmerged.",
+      "previous": {
+        "path": "README.md",
+        "size_bytes": 8753,
+        "sha256": "416d5112bc3aab00ebedd1fa4339b8ddf929d3f4477abde9ed6969b1dcc2e767",
+        "git_blob_sha": "ca5498777932c24b41f9ce7db8cadff06359aada"
+      },
+      "replacement": {
+        "path": "README.md",
+        "size_bytes": 3782,
+        "sha256": "eeb4721075297385b321d6cfffe42021691753ad40a5940a7b23041ce20e7730",
+        "git_blob_sha": "3bd652563e5702131338abbd87d6fa4d5143ee4a"
+      }
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "reason": "REVIEWER_ENTRY_POINTS_AND_QUALIFICATION_SCOPE",
+      "changed_in_commit": "b10e422960c6cbeca31574e2af503992d97a3328",
+      "authorization_basis": "Author explicitly requested implementation of the focused presentation cleanup on the current branch on 29 November 2026, preserving engines, results and evidence and leaving PR #1 unmerged.",
+      "previous": {
+        "path": "docs/ARCHITECTURE.md",
+        "size_bytes": 658,
+        "sha256": "e5a8d264376c443542ff5b1b87d773386a797e334fed176169634cec7dbd9376",
+        "git_blob_sha": "5b1251e1272ec0ffb4256dd2ad756e371e57c7e7"
+      },
+      "replacement": {
+        "path": "docs/ARCHITECTURE.md",
+        "size_bytes": 1906,
+        "sha256": "7a7c728ae49b08dc541e2fb4753ac99fe73c578e7879f00902e2dd66bdb9b9da",
+        "git_blob_sha": "31e321549e5579e9cf6794f8993d94e337fb099f"
+      }
+    },
+    {
+      "path": "docs/PHASE_1_STATUS.md",
+      "reason": "REVIEWER_ENTRY_POINTS_AND_QUALIFICATION_SCOPE",
+      "changed_in_commit": "b10e422960c6cbeca31574e2af503992d97a3328",
+      "authorization_basis": "Author explicitly requested implementation of the focused presentation cleanup on the current branch on 29 November 2026, preserving engines, results and evidence and leaving PR #1 unmerged.",
+      "previous": {
+        "path": "docs/PHASE_1_STATUS.md",
+        "size_bytes": 6992,
+        "sha256": "7c948e6463942683712d637b4c736f52fe0633391b38a1d6e7ef176602cca8d9",
+        "git_blob_sha": "9e4974aba850fdcaf21282cf1245b721b1c0d748"
+      },
+      "replacement": {
+        "path": "docs/PHASE_1_STATUS.md",
+        "size_bytes": 357,
+        "sha256": "0107bdabeead19365ea01bbd58b9f179182a1b99bcfffb96be41e1eca6515a35",
+        "git_blob_sha": "4d68e8725cf70666e7e3760e42910532aabbc965"
+      }
+    },
+    {
+      "path": "docs/PUBLICATION_STATUS.md",
+      "reason": "REVIEWER_ENTRY_POINTS_AND_QUALIFICATION_SCOPE",
+      "changed_in_commit": "b10e422960c6cbeca31574e2af503992d97a3328",
+      "authorization_basis": "Author explicitly requested implementation of the focused presentation cleanup on the current branch on 29 November 2026, preserving engines, results and evidence and leaving PR #1 unmerged.",
+      "previous": {
+        "path": "docs/PUBLICATION_STATUS.md",
+        "size_bytes": 559,
+        "sha256": "ec14eff6d62bed5a8872c13b77714d56970a6ce3380b9b95783d70dfe9830ce4",
+        "git_blob_sha": "60307f951a3f3dd22b963576717f77df4bfe8985"
+      },
+      "replacement": {
+        "path": "docs/PUBLICATION_STATUS.md",
+        "size_bytes": 431,
+        "sha256": "33293e58f39c501db63d8dde361d48267e8b45bdbd180f89e67e5a03547e44d1",
+        "git_blob_sha": "43feae02bacf6454a804f0cd2c02a6e494804f87"
+      }
+    },
+    {
+      "path": "docs/REPRODUCIBILITY.md",
+      "reason": "REVIEWER_ENTRY_POINTS_AND_QUALIFICATION_SCOPE",
+      "changed_in_commit": "b10e422960c6cbeca31574e2af503992d97a3328",
+      "authorization_basis": "Author explicitly requested implementation of the focused presentation cleanup on the current branch on 29 November 2026, preserving engines, results and evidence and leaving PR #1 unmerged.",
+      "previous": {
+        "path": "docs/REPRODUCIBILITY.md",
+        "size_bytes": 4127,
+        "sha256": "9600403038be9f9de47256f06f2fc62551426233968e5a2f6616328d088ae725",
+        "git_blob_sha": "a94156c9278bbe2a3d36b2d3bc4885b77adaa8bd"
+      },
+      "replacement": {
+        "path": "docs/REPRODUCIBILITY.md",
+        "size_bytes": 4133,
+        "sha256": "84035eb5173c466d1196c88c17b52f367ee99f68aac6e16a8d0dde1ee36590a2",
+        "git_blob_sha": "51fc196dbeba45ff0b17f206bedecec41babc50a"
+      }
+    },
+    {
+      "path": "docs/SUBMISSION_FREEZE_READINESS.md",
+      "reason": "REVIEWER_ENTRY_POINTS_AND_QUALIFICATION_SCOPE",
+      "changed_in_commit": "b10e422960c6cbeca31574e2af503992d97a3328",
+      "authorization_basis": "Author explicitly requested implementation of the focused presentation cleanup on the current branch on 29 November 2026, preserving engines, results and evidence and leaving PR #1 unmerged.",
+      "previous": {
+        "path": "docs/SUBMISSION_FREEZE_READINESS.md",
+        "size_bytes": 4749,
+        "sha256": "67c62feb11f59cd27a0fd5e3f9a5e5481acbe117bf5a2931134029e25ead8b22",
+        "git_blob_sha": "97135765208ffd4d922ff9ff2eca16c0771d0f12"
+      },
+      "replacement": {
+        "path": "docs/SUBMISSION_FREEZE_READINESS.md",
+        "size_bytes": 1007,
+        "sha256": "56c220ac7abd29926ea9c1c01c7b9caaebd083b777090bd659b57e4993db84ac",
+        "git_blob_sha": "38f07d139347509788053e5a89eb94e60250df58"
+      }
+    },
+    {
+      "path": "docs/SYSTEMS_AND_PROVENANCE.md",
+      "reason": "REVIEWER_ENTRY_POINTS_AND_QUALIFICATION_SCOPE",
+      "changed_in_commit": "b10e422960c6cbeca31574e2af503992d97a3328",
+      "authorization_basis": "Author explicitly requested implementation of the focused presentation cleanup on the current branch on 29 November 2026, preserving engines, results and evidence and leaving PR #1 unmerged.",
+      "previous": {
+        "path": "docs/SYSTEMS_AND_PROVENANCE.md",
+        "size_bytes": 6191,
+        "sha256": "ca5bf1e2c120b57adc9e07334fa13fd94bef26e488da0028478d38d354ae4273",
+        "git_blob_sha": "6907a76d4297177f10de77b6a040731329de923b"
+      },
+      "replacement": {
+        "path": "docs/SYSTEMS_AND_PROVENANCE.md",
+        "size_bytes": 6186,
+        "sha256": "b4e17d140df94daf803b3cbe8be3309c97bcb566f6dcd658912be538f5e53f5d",
+        "git_blob_sha": "8c8f9a76377ee4cc41c7498fcd176ce7d17a2eae"
+      }
     }
   ],
   "source_relocations": [
