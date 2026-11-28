@@ -4,7 +4,9 @@ import json
 from pathlib import Path
 import sys
 import urllib.parse
-sys.path.insert(0, str(Path(__file__).resolve().parent / 'src'))
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'src'))
+sys.path.insert(0, str(ROOT))
 from reviewer96 import launcher as l
 
 REQUEST = (
@@ -42,7 +44,7 @@ def prepare(a):
     return {'status': 'PREPARED', 'study_directory': str(folder), 'run_id': spec['run_id'],
         'model': a.model, 'endpoint': a.endpoint, 'intentionally_missing_control': 'p',
         'provider_calls': 0, 'solver_runs': 0,
-        'next_command': 'python3.12 M2_CLARIFICATION_CANARY.py run --study-dir ' + json.dumps(str(folder)) + ' --live'}
+        'next_command': 'python3.12 scripts/qualification/clarification_example.py run --study-dir ' + json.dumps(str(folder)) + ' --live'}
 
 
 def load(folder):

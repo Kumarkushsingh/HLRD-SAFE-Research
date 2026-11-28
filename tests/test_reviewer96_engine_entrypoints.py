@@ -13,7 +13,7 @@ ROOT=Path(__file__).resolve().parents[1]
 
 class FreshEntryPointBindingTests(unittest.TestCase):
     def test_canary_new_run_persists_qualified_engine_revision(self):
-        spec=importlib.util.spec_from_file_location('canary_helper',ROOT/'M2_CLARIFICATION_CANARY.py')
+        spec=importlib.util.spec_from_file_location('canary_helper',ROOT/'scripts/qualification/clarification_example.py')
         module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
         with tempfile.TemporaryDirectory() as t:
             root=Path(t);work=root/'work';study=root/'study';study.mkdir();engine=work/'engines'/('M2_'+M2_RENDER_REVISION);engine.mkdir(parents=True)

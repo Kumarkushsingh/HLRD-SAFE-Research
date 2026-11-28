@@ -14,6 +14,7 @@ This index groups evidence identities, qualifications and development history.
 | [Paired input/reference verification](../../reproducibility/paired_identity/README.md) | 51 shared pairs and frozen-reference identity checks |
 | [Ablation audit](../ABLATION_AUDIT.md) | Assessment seals, branch links and interpretation |
 | [Ablation source bundle](../ABLATION_SOURCE_BUNDLE.md) | Preserved source archive and integrity checks |
+| [Historical interface changelog](INTERFACE_CHANGELOG.md) | Earlier release-development notes; not current qualification status |
 | [Interface history](REVIEWER_INTERFACE_HISTORY.md) | Earlier update, review, qualification and report notes |
 | [Legacy update installers](../../historical/interface_updates/README.md) | Archived updater source; not the current installation path |
 | [Freeze review kit](../../release/phase1-freeze/README.md) | Scientific baseline, bound documentation changes and author decisions |

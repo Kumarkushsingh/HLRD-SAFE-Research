@@ -43,6 +43,24 @@ python3.12 reviewer.py clarify --run-dir RUN_DIRECTORY \
 
 Before execution, the wrapper validates identity, state/specification/result bindings, immutable presentation files, respondent fields, the complete PIR and the fixed controls, scenario, targets and permissions. It seals the response and passes it to the original runner's human-input slot. That runner returns through grounding and PIR–context alignment. A later formulation still requires verification and separate human approval. Clarification never resets repair budgets or grants approval.
 
+## Controlled Clarification Example
+
+The [qualification helper](../scripts/qualification/clarification_example.py) deliberately omits the hub count from its public request. This is a separate workflow test, not a campaign case or a measurement of naturally occurring clarification frequency.
+
+After the normal M2 setup, prepare the example from the repository root:
+
+```sh
+python3.12 scripts/qualification/clarification_example.py prepare --study-dir outputs/clarification-example --model gpt-5.6-terra --endpoint https://api.scalemax.pro/token/v1
+```
+
+Preparation makes no provider calls or solver runs. Start paid execution only when intended:
+
+```sh
+python3.12 scripts/qualification/clarification_example.py run --study-dir outputs/clarification-example --live
+```
+
+Continue using the printed run directory and the clarification/review/resume commands above. Existing studies keep their identities and saved bindings; do not prepare over an existing study directory.
+
 ## Validation Scope
 
 Offline checks cover terminal answers, mirroring, invalid input, cancellation, stale/tampered responses, separate live continuation, preserved-engine PIR normalization and routing through grounding, compatibility and later human review.
