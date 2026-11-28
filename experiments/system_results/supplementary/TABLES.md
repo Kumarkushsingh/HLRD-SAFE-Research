@@ -1,0 +1,123 @@
+# M0 and M1 Supplementary Results
+
+## Table S4. Standalone LLM (M0) Formulation Outcomes and Recorded Computational Cost
+
+| Case | Scenario | FCVR (%) | Final outcome | Validated feasible | Runtime (s) | Total tokens |
+| --- | --- | --- | --- | --- | --- | --- |
+| MH1 | Standard | 15.0 | Invalid formulation | No | 109.5 | 11,891 |
+| MH1 | Hub Failure | 12.9 | Invalid formulation | No | 135.1 | 12,737 |
+| MH1 | Route Blockage | 9.8 | Invalid formulation | No | 122.6 | 12,343 |
+| MH2 | Standard | 13.3 | Invalid formulation | No | 120.4 | 12,247 |
+| MH2 | Hub Failure | 9.7 | Invalid formulation | No | 126.3 | 12,746 |
+| MH2 | Route Blockage | 6.6 | Invalid formulation | No | 120.7 | 12,294 |
+| MH3 | Standard | 8.3 | Invalid formulation | No | 125.9 | 12,560 |
+| MH3 | Hub Failure | 8.1 | Invalid formulation | No | 247.2 | 12,940 |
+| MH3 | Route Blockage | 6.6 | Invalid formulation | No | 169.0 | 13,308 |
+| MH4 | Standard | 6.7 | Invalid formulation | No | 134.9 | 12,470 |
+| MH4 | Hub Failure | 11.3 | Invalid formulation | No | 161.4 | 13,245 |
+| MH4 | Route Blockage | 6.6 | Invalid formulation | No | 138.1 | 12,902 |
+| MH5 | Standard | 8.3 | Invalid formulation | No | 145.7 | 12,943 |
+| MH5 | Hub Failure | 8.1 | Invalid formulation | No | 120.2 | 12,206 |
+| MH5 | Route Blockage | 6.6 | Invalid formulation | No | 113.0 | 12,188 |
+| MH6 | Standard | 10.0 | Invalid formulation | No | 152.6 | 12,987 |
+| MH6 | Hub Failure | 11.3 | Invalid formulation | No | 183.4 | 13,787 |
+| MH6 | Route Blockage | 9.8 | Invalid formulation | No | 141.8 | 12,897 |
+| MH7 | Standard | 10.0 | Invalid formulation | No | 130.9 | 12,427 |
+| MH7 | Hub Failure | 11.3 | Invalid formulation | No | 143.3 | 12,799 |
+| MH7 | Route Blockage | 11.5 | Invalid formulation | No | 138.4 | 12,733 |
+| MH8 | Standard | 8.3 | Invalid formulation | No | 116.4 | 12,006 |
+| MH8 | Hub Failure | 8.1 | Invalid formulation | No | 135.1 | 12,714 |
+| MH8 | Route Blockage | 8.2 | Invalid formulation | No | 128.3 | 12,429 |
+| MH9 | Standard | 6.7 | Invalid formulation | No | 134.5 | 12,567 |
+| MH9 | Hub Failure | 6.5 | Invalid formulation | No | 124.4 | 12,341 |
+| MH9 | Route Blockage | 9.8 | Invalid formulation | No | 127.3 | 12,462 |
+| MH10 | Standard | 11.7 | Invalid formulation | No | 128.5 | 12,362 |
+| MH10 | Hub Failure | 6.5 | Invalid formulation | No | 126.8 | 12,400 |
+| MH10 | Route Blockage | 8.2 | Invalid formulation | No | 136.4 | 12,683 |
+| MH11 | Standard | 8.3 | Invalid formulation | No | 121.7 | 12,127 |
+| MH11 | Hub Failure | 8.1 | Invalid formulation | No | 141.0 | 12,640 |
+| MH11 | Route Blockage | 8.2 | Invalid formulation | No | 147.5 | 12,807 |
+| MH12 | Standard | 6.7 | Invalid formulation | No | 134.2 | 12,422 |
+| MH12 | Hub Failure | 6.5 | Invalid formulation | No | 136.3 | 12,544 |
+| MH12 | Route Blockage | 8.2 | Invalid formulation | No | 152.8 | 12,984 |
+| MH13 | Standard | 8.3 | Invalid formulation | No | 88.2 | 12,156 |
+| MH13 | Hub Failure | 6.5 | Invalid formulation | No | 97.6 | 12,374 |
+| MH13 | Route Blockage | 6.6 | Invalid formulation | No | 142.6 | 12,950 |
+| MH14 | Standard | 6.7 | Invalid formulation | No | 161.2 | 13,464 |
+| MH14 | Hub Failure | 8.1 | Invalid formulation | No | 105.6 | 12,555 |
+| MH14 | Route Blockage | 9.8 | Invalid formulation | No | 122.3 | 13,440 |
+| MH15 | Standard | 8.3 | Invalid formulation | No | 115.5 | 11,984 |
+| MH15 | Hub Failure | 11.3 | Invalid formulation | No | 125.3 | 12,309 |
+| MH15 | Route Blockage | 8.2 | Invalid formulation | No | 139.9 | 12,762 |
+| MH16 | Standard | 18.3 | Invalid formulation | No | 154.9 | 12,892 |
+| MH16 | Hub Failure | 8.1 | Invalid formulation | No | 119.7 | 12,166 |
+| MH16 | Route Blockage | 11.5 | Invalid formulation | No | 129.2 | 12,388 |
+| MH17 | Standard | 6.7 | Invalid formulation | No | 129.3 | 12,474 |
+| MH17 | Hub Failure | 8.1 | Invalid formulation | No | 123.4 | 12,302 |
+| MH17 | Route Blockage | 9.8 | Invalid formulation | No | 131.0 | 12,494 |
+| MH18 | Standard | 6.7 | Invalid formulation | No | 117.7 | 13,206 |
+| MH18 | Hub Failure | 4.8 | Invalid formulation | No | 94.7 | 12,683 |
+| MH18 | Route Blockage | 11.5 | Invalid formulation | No | 79.1 | 12,188 |
+
+FCVR is measured on the unrepaired formulation; initial and final values coincide. All 54 recorded attempts terminate with the invalid-formulation classification. No formulation or code repairs were performed. Runtime and tokens cover each recorded attempt through termination. MH1 was previously used for development and qualification.
+
+## Table S7. M1 Solver Outcomes and Final Validation
+
+| Case | Scenario | Solver status | Solution validation | Validated feasible | Objective value | Reference objective | Deviation (%) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| MH1 | Standard | OPTIMAL | PASS | Yes | 12648.6 | 12648.6 | 0.0 |
+| MH1 | Hub Failure | OPTIMAL | PASS | Yes | 10779.5 | 10779.5 | 0.0 |
+| MH1 | Route Blockage | OPTIMAL | PASS | Yes | 10709.2 | 10709.2 | 0.0 |
+| MH2 | Standard | OPTIMAL | PASS | Yes | 12332.0 | 12332.0 | 0.0 |
+| MH2 | Hub Failure | OPTIMAL | PASS | Yes | 11840.3 | 11840.3 | 0.0 |
+| MH2 | Route Blockage | OPTIMAL | PASS | Yes | 11123.9 | 11123.9 | 0.0 |
+| MH3 | Standard | OPTIMAL | PASS | Yes | 12718.4 | 12718.4 | 0.0 |
+| MH3 | Hub Failure | NOT_RUN | NOT_RUN | No | — | — | — |
+| MH3 | Route Blockage | OPTIMAL | PASS | Yes | 10540.9 | 10540.9 | 0.0 |
+| MH4 | Standard | OPTIMAL | PASS | Yes | 12221.4 | 12221.4 | 0.0 |
+| MH4 | Hub Failure | OPTIMAL | PASS | Yes | 11879.9 | 11879.9 | 0.0 |
+| MH4 | Route Blockage | OPTIMAL | PASS | Yes | 11575.6 | 11575.6 | 0.0 |
+| MH5 | Standard | OPTIMAL | PASS | Yes | 11315.4 | 11315.4 | 0.0 |
+| MH5 | Hub Failure | OPTIMAL | PASS | Yes | 10801.9 | 10801.9 | 0.0 |
+| MH5 | Route Blockage | OPTIMAL | PASS | Yes | 10801.9 | 10801.9 | 0.0 |
+| MH6 | Standard | OPTIMAL | PASS | Yes | 12065.3 | 12065.3 | 0.0 |
+| MH6 | Hub Failure | OPTIMAL | PASS | Yes | 11843.4 | 11843.4 | 0.0 |
+| MH6 | Route Blockage | OPTIMAL | PASS | Yes | 11431.9 | 11431.9 | 0.0 |
+| MH7 | Standard | OPTIMAL | PASS | Yes | 15358.1 | 15358.1 | 0.0 |
+| MH7 | Hub Failure | OPTIMAL | PASS | Yes | 12188.6 | 12188.6 | 0.0 |
+| MH7 | Route Blockage | OPTIMAL | PASS | Yes | 12040.9 | 12040.9 | 0.0 |
+| MH8 | Standard | NOT_RUN | NOT_RUN | No | — | — | — |
+| MH8 | Hub Failure | NOT_RUN | NOT_RUN | No | — | — | — |
+| MH8 | Route Blockage | OPTIMAL | PASS | Yes | 13261.7 | 13261.7 | 0.0 |
+| MH9 | Standard | OPTIMAL | PASS | Yes | 15352.8 | 15348.1 | 0.0 |
+| MH9 | Hub Failure | OPTIMAL | PASS | Yes | 12691.2 | 12691.2 | 0.0 |
+| MH9 | Route Blockage | OPTIMAL | PASS | Yes | 11730.8 | 11730.8 | 0.0 |
+| MH10 | Standard | OPTIMAL | PASS | Yes | 15988.5 | 15988.5 | 0.0 |
+| MH10 | Hub Failure | OPTIMAL | PASS | Yes | 13363.7 | 13363.7 | 0.0 |
+| MH10 | Route Blockage | OPTIMAL | PASS | Yes | 13157.1 | 13157.1 | 0.0 |
+| MH11 | Standard | OPTIMAL | PASS | Yes | 16530.0 | 16525.7 | 0.0 |
+| MH11 | Hub Failure | OPTIMAL | PASS | Yes | 12257.4 | 12257.4 | 0.0 |
+| MH11 | Route Blockage | OPTIMAL | PASS | Yes | 11230.3 | 11230.3 | 0.0 |
+| MH12 | Standard | OPTIMAL | PASS | Yes | 14401.3 | 14401.3 | 0.0 |
+| MH12 | Hub Failure | OPTIMAL | PASS | Yes | 13311.5 | 13311.5 | 0.0 |
+| MH12 | Route Blockage | OPTIMAL | PASS | Yes | 12286.7 | 12286.7 | 0.0 |
+| MH13 | Standard | OPTIMAL | PASS | Yes | 17510.7 | 17510.7 | 0.0 |
+| MH13 | Hub Failure | OPTIMAL | PASS | Yes | 14738.3 | 14738.3 | 0.0 |
+| MH13 | Route Blockage | OPTIMAL | PASS | Yes | 14738.3 | 14738.3 | 0.0 |
+| MH14 | Standard | OPTIMAL | PASS | Yes | 17815.8 | 17815.8 | 0.0 |
+| MH14 | Hub Failure | OPTIMAL | PASS | Yes | 14463.0 | 14463.0 | 0.0 |
+| MH14 | Route Blockage | OPTIMAL | PASS | Yes | 14463.0 | 14463.0 | 0.0 |
+| MH15 | Standard | OPTIMAL | PASS | Yes | 17347.7 | 17347.7 | 0.0 |
+| MH15 | Hub Failure | OPTIMAL | PASS | Yes | 14884.8 | 14884.8 | 0.0 |
+| MH15 | Route Blockage | OPTIMAL | PASS | Yes | 14982.3 | 14982.3 | 0.0 |
+| MH16 | Standard | OPTIMAL | PASS | Yes | 17592.3 | 17592.3 | 0.0 |
+| MH16 | Hub Failure | OPTIMAL | PASS | Yes | 14785.7 | 14785.7 | 0.0 |
+| MH16 | Route Blockage | OPTIMAL | PASS | Yes | 14202.1 | 14202.1 | 0.0 |
+| MH17 | Standard | OPTIMAL | PASS | Yes | 19959.4 | 19903.7 | 0.3 |
+| MH17 | Hub Failure | OPTIMAL | PASS | Yes | 14419.2 | 14419.2 | 0.0 |
+| MH17 | Route Blockage | OPTIMAL | PASS | Yes | 14419.2 | 14419.2 | 0.0 |
+| MH18 | Standard | OPTIMAL | PASS | Yes | 16475.6 | 16475.6 | 0.0 |
+| MH18 | Hub Failure | OPTIMAL | PASS | Yes | 14127.3 | 14127.3 | 0.0 |
+| MH18 | Route Blockage | OPTIMAL | PASS | Yes | 14368.3 | 14368.3 | 0.0 |
+
+Deviation is 100 × |objective − reference objective| / |reference objective|. NOT_RUN denotes an unreached solver or solution-validation stage; a dash denotes an unavailable value. Costs and percentages use one decimal for presentation. Small nonzero deviations can display as 0.0%; CSV data retain full precision. OPTIMAL is subject to recorded solver tolerances.

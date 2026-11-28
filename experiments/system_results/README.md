@@ -28,3 +28,6 @@ Disruption percentages use saved relaxed-normal costs as denominators. The basel
 
 Costs retain dataset units. Truck, trailer and freight-train costs partition inter-hub cost; they are not additional to it. Displayed costs are rounded to one decimal and percentages to one decimal; rounding can prevent displayed cells from summing exactly. The CSVs retain full precision and run IDs. The solutions are feasible incumbents under the recorded solver settings, not new exact-optimum claims.
 
+## Supplementary Results
+
+[M0 and M1 results](supplementary/README.md) provide Tables S4 and S7, with full-precision CSV and manuscript-ready LaTeX.
