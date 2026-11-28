@@ -359,6 +359,78 @@
         "sha256": "416d5112bc3aab00ebedd1fa4339b8ddf929d3f4477abde9ed6969b1dcc2e767",
         "git_blob_sha": "ca5498777932c24b41f9ce7db8cadff06359aada"
       }
+    },
+    {
+      "path": "docs/PHASE_1_STATUS.md",
+      "reason": "REVIEWER_ENTRY_POINTS_AND_QUALIFICATION_SCOPE",
+      "changed_in_commit": "cb3efb314d6683354413457a3a48c843453dad98",
+      "authorization_basis": "Author requested removal of stale unavailable-feature claims and one final primary M1 dataset; historical scientific records remain unchanged.",
+      "previous": {
+        "path": "docs/PHASE_1_STATUS.md",
+        "size_bytes": 6327,
+        "sha256": "f78b518166bdd82abd116941c364df502aac45730bd4e6aa4a2b3bfc91090432",
+        "git_blob_sha": "9d7116fa1d4bbb344c07024a56b539eed86ad3d8"
+      },
+      "replacement": {
+        "path": "docs/PHASE_1_STATUS.md",
+        "size_bytes": 6992,
+        "sha256": "7c948e6463942683712d637b4c736f52fe0633391b38a1d6e7ef176602cca8d9",
+        "git_blob_sha": "9e4974aba850fdcaf21282cf1245b721b1c0d748"
+      }
+    },
+    {
+      "path": "docs/QUALIFICATIONS.md",
+      "reason": "REVIEWER_ENTRY_POINTS_AND_QUALIFICATION_SCOPE",
+      "changed_in_commit": "cb3efb314d6683354413457a3a48c843453dad98",
+      "authorization_basis": "Author requested removal of stale unavailable-feature claims and one final primary M1 dataset; historical scientific records remain unchanged.",
+      "previous": {
+        "path": "docs/QUALIFICATIONS.md",
+        "size_bytes": 1737,
+        "sha256": "6ace305fda4bd97e37aa7343b9063df295950c63514971a134a5fdae67dbdfc5",
+        "git_blob_sha": "c07f9e83bac4d15355bb98cb48b47021a3e04bb6"
+      },
+      "replacement": {
+        "path": "docs/QUALIFICATIONS.md",
+        "size_bytes": 1925,
+        "sha256": "ac123c7a5453d1ba99ea008dba085ce4308a9385aceb83286991b89ffe307690",
+        "git_blob_sha": "7705e9624d5b100fe5f62d4a8762fb0904792289"
+      }
+    },
+    {
+      "path": "docs/SUBMISSION_FREEZE_READINESS.md",
+      "reason": "REVIEWER_ENTRY_POINTS_AND_QUALIFICATION_SCOPE",
+      "changed_in_commit": "cb3efb314d6683354413457a3a48c843453dad98",
+      "authorization_basis": "Author requested removal of stale unavailable-feature claims and one final primary M1 dataset; historical scientific records remain unchanged.",
+      "previous": {
+        "path": "docs/SUBMISSION_FREEZE_READINESS.md",
+        "size_bytes": 4530,
+        "sha256": "c601f5f0f0f20849c7041d05c93b48c3581bc148adc253a37000d2dfcc463285",
+        "git_blob_sha": "c921d47c3e70da9a3e411fab78adee5682c6e823"
+      },
+      "replacement": {
+        "path": "docs/SUBMISSION_FREEZE_READINESS.md",
+        "size_bytes": 4749,
+        "sha256": "67c62feb11f59cd27a0fd5e3f9a5e5481acbe117bf5a2931134029e25ead8b22",
+        "git_blob_sha": "97135765208ffd4d922ff9ff2eca16c0771d0f12"
+      }
+    },
+    {
+      "path": "docs/SYSTEMS_AND_PROVENANCE.md",
+      "reason": "REVIEWER_ENTRY_POINTS_AND_QUALIFICATION_SCOPE",
+      "changed_in_commit": "cb3efb314d6683354413457a3a48c843453dad98",
+      "authorization_basis": "Author requested removal of stale unavailable-feature claims and one final primary M1 dataset; historical scientific records remain unchanged.",
+      "previous": {
+        "path": "docs/SYSTEMS_AND_PROVENANCE.md",
+        "size_bytes": 5759,
+        "sha256": "c2de597a752200681d4718d4897cfdfe885818af76b280ee6e3135caf11aa4d2",
+        "git_blob_sha": "0afd4b032a4cc71adb76a76a6f24807717a6828e"
+      },
+      "replacement": {
+        "path": "docs/SYSTEMS_AND_PROVENANCE.md",
+        "size_bytes": 6191,
+        "sha256": "ca5bf1e2c120b57adc9e07334fa13fd94bef26e488da0028478d38d354ae4273",
+        "git_blob_sha": "6907a76d4297177f10de77b6a040731329de923b"
+      }
     }
   ],
   "source_relocations": [
