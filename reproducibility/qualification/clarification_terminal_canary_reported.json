@@ -1,6 +1,6 @@
 {
   "scope": "Controlled Mac terminal-clarification canary; separate from historical campaign outcomes",
-  "evidence_status": "AUTHOR_REPORTED_FROM_SHARED_TRANSCRIPTS_AND_REPORT_TEXT",
+  "evidence_status": "ARTIFACT_AUDITED_WITH_SUBMISSION_PROVENANCE_QUALIFICATION",
   "full_clarification_archive_independently_verified": false,
   "run_id": "reviewer96_m2_20261128T124229Z_ca5e16d6aa",
   "engine_revision": "route_copy_arc_scope_v2",
@@ -43,5 +43,19 @@
       "bytes": 328792
     }
   ],
-  "limitation": "Shared terminal output and extracted report text support the reported completion. A new export containing original clarification state, submissions and receipts is needed for an independent transition-binding audit. No live rerun is required."
+  "limitation": "The supplied export has been independently inspected. It contains no run-local sealed clarification response or submission-binding receipt. The saved answer/receipt and completed PIR/grounding agree, but exact invocation-input identity is not established. No missing response is reconstructed and no rerun is required. Final report outputs and core inputs match; four trusted-bridge source inputs per report are outside the export.",
+  "archive_inspection_completed": true,
+  "archive_integrity_independently_verified": true,
+  "exact_sealed_submission_binding_verified": false,
+  "export_archive_sha256": "e5827a45e1334ba34da4722f4939c911c634f43857d076fa179db83abc2b6958",
+  "audit_record": "reproducibility/qualification/clarification_export_20261128_audit.json",
+  "verified_evidence": [
+    "Original clarification questions, PIR, template and immutable manifest",
+    "Original clarification pause checkpoint and specification/result bindings",
+    "Saved terminal answer p=3 and matching UTC receipt",
+    "Answered controls, permissions and modelling fields agree with completed state; grounded p=3 and alignment PASS",
+    "Separate final formulation approval matches saved review and formulation binding",
+    "Saved primal passes all 13 residual families",
+    "Final PDF SHA-256 135f3a9dfca2eeb3114c1954892ee8a3644488334cd9f8c2299265c03a208728 matches report manifest"
+  ]
 }
