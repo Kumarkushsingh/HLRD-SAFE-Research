@@ -58,7 +58,7 @@ class BaselineSummaryTests(unittest.TestCase):
             self.assertEqual(result['tables'], ['tableS4', 'tableS7'])
             self.assertFalse((out / 'tableS5.csv').exists())
             self.assertEqual(summary.shown(1, 'Code repairs used'), '1')
-            self.assertEqual(summary.shown(-1e-12, 'Deviation (%)'), '0.0')
+            self.assertEqual(summary.shown(-1e-12, 'Deviation (%)'), '0.00')
 
     def test_archive_histories_reproduce_all_four_committed_tables(self):
         if not (ROOT / 'artifacts/published-evidence.zip').is_file():

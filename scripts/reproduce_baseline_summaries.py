@@ -58,8 +58,9 @@ def shown(value, key):
     if key in ('Formulation repairs used', 'Code repairs used'):
         return str(value)
     if isinstance(value, (int, float)):
-        text = f'{value:.1f}'
-        return '0.0' if text == '-0.0' else text
+        places = 2 if key in ('Objective value', 'Reference objective', 'Deviation (%)') else 1
+        text = f'{value:.{places}f}'
+        return f'{0:.{places}f}' if text.startswith('-') and float(text) == 0 else text
     return str(value)
 
 
@@ -89,7 +90,7 @@ def reproduce(root, output, with_history=False):
         'tableS4': 'FCVR is measured on the unrepaired formulation; initial and final values coincide. All 54 recorded attempts terminate with the invalid-formulation classification. No formulation or code repairs were performed. Runtime and tokens cover each recorded attempt through termination. MH1 was previously used for development and qualification.',
         'tableS5': 'FCVR is reconstructed from required failed plus non-evaluable atomic checks, using frozen denominators of 60 (standard), 62 (hub failure) and 61 (route blockage). Each required check is counted once. A dash marks an unattempted repair. Rows follow the final published M1 run identities, including the three corrective executions; earlier histories are not spliced into those rows. CSV values retain full precision; display uses one decimal.',
         'tableS6': 'Entries give the saved code-validation status and failed-check count. A code-validation PASS can precede a downstream failure and another repair. Dashes mark stages not reached or repairs not attempted. Accepted candidates are bound to saved validation reports and executed-code identities. These are saved report checks, not a fresh code-validator execution.',
-        'tableS7': 'Deviation is 100 × |objective − reference objective| / |reference objective|. NOT_RUN denotes an unreached solver or solution-validation stage; a dash denotes an unavailable value. Costs and percentages use one decimal for presentation. Small nonzero deviations can display as 0.0%; CSV data retain full precision. OPTIMAL is subject to recorded solver tolerances.'}
+        'tableS7': 'Deviation is 100 × |objective − reference objective| / |reference objective|. NOT_RUN denotes an unreached solver or solution-validation stage; a dash denotes an unavailable value. Objective values, reference objectives and deviations use two decimal places. Small nonzero deviations can display as 0.00%; CSV data retain full precision. OPTIMAL is subject to recorded solver tolerances.'}
     markdown = ['# M0 and M1 Supplementary Results', '']
     for name, rows in tables.items():
         keys = [key for key in rows[0] if key != 'Run ID']

@@ -24,7 +24,7 @@ Without `--with-history`, the same command exports S4 and S7 from canonical reco
 
 The [verification notes](PROVENANCE.md) identify five corrections to the supplied manuscript table text. The final M1 dataset and its 51/54 validated-feasible outcomes are unchanged.
 
-Tables S4–S7 display one decimal; Tables S8–S10 display two decimal places. Counts and IDs remain integers. CSV exports and calculations retain full precision. LaTeX tables use the `longtable` package.
+Tables S4–S6 display one decimal. Objective value, reference objective and deviation in S7, and numerical results in S8–S10, display two decimal places. Counts and IDs remain integers. CSV exports and calculations retain full precision. LaTeX tables use the `longtable` package.
 
 ## M2 Results
 

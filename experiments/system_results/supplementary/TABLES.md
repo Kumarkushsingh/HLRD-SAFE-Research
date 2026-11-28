@@ -187,59 +187,59 @@ Entries give the saved code-validation status and failed-check count. A code-val
 
 | Case | Scenario | Solver status | Solution validation | Validated feasible | Objective value | Reference objective | Deviation (%) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| MH1 | Standard | OPTIMAL | PASS | Yes | 12648.6 | 12648.6 | 0.0 |
-| MH1 | Hub Failure | OPTIMAL | PASS | Yes | 10779.5 | 10779.5 | 0.0 |
-| MH1 | Route Blockage | OPTIMAL | PASS | Yes | 10709.2 | 10709.2 | 0.0 |
-| MH2 | Standard | OPTIMAL | PASS | Yes | 12332.0 | 12332.0 | 0.0 |
-| MH2 | Hub Failure | OPTIMAL | PASS | Yes | 11840.3 | 11840.3 | 0.0 |
-| MH2 | Route Blockage | OPTIMAL | PASS | Yes | 11123.9 | 11123.9 | 0.0 |
-| MH3 | Standard | OPTIMAL | PASS | Yes | 12718.4 | 12718.4 | 0.0 |
+| MH1 | Standard | OPTIMAL | PASS | Yes | 12648.61 | 12648.61 | 0.00 |
+| MH1 | Hub Failure | OPTIMAL | PASS | Yes | 10779.47 | 10779.47 | 0.00 |
+| MH1 | Route Blockage | OPTIMAL | PASS | Yes | 10709.23 | 10709.23 | 0.00 |
+| MH2 | Standard | OPTIMAL | PASS | Yes | 12331.98 | 12331.98 | 0.00 |
+| MH2 | Hub Failure | OPTIMAL | PASS | Yes | 11840.30 | 11840.30 | 0.00 |
+| MH2 | Route Blockage | OPTIMAL | PASS | Yes | 11123.91 | 11123.91 | 0.00 |
+| MH3 | Standard | OPTIMAL | PASS | Yes | 12718.35 | 12718.35 | 0.00 |
 | MH3 | Hub Failure | NOT_RUN | NOT_RUN | No | — | — | — |
-| MH3 | Route Blockage | OPTIMAL | PASS | Yes | 10540.9 | 10540.9 | 0.0 |
-| MH4 | Standard | OPTIMAL | PASS | Yes | 12221.4 | 12221.4 | 0.0 |
-| MH4 | Hub Failure | OPTIMAL | PASS | Yes | 11879.9 | 11879.9 | 0.0 |
-| MH4 | Route Blockage | OPTIMAL | PASS | Yes | 11575.6 | 11575.6 | 0.0 |
-| MH5 | Standard | OPTIMAL | PASS | Yes | 11315.4 | 11315.4 | 0.0 |
-| MH5 | Hub Failure | OPTIMAL | PASS | Yes | 10801.9 | 10801.9 | 0.0 |
-| MH5 | Route Blockage | OPTIMAL | PASS | Yes | 10801.9 | 10801.9 | 0.0 |
-| MH6 | Standard | OPTIMAL | PASS | Yes | 12065.3 | 12065.3 | 0.0 |
-| MH6 | Hub Failure | OPTIMAL | PASS | Yes | 11843.4 | 11843.4 | 0.0 |
-| MH6 | Route Blockage | OPTIMAL | PASS | Yes | 11431.9 | 11431.9 | 0.0 |
-| MH7 | Standard | OPTIMAL | PASS | Yes | 15358.1 | 15358.1 | 0.0 |
-| MH7 | Hub Failure | OPTIMAL | PASS | Yes | 12188.6 | 12188.6 | 0.0 |
-| MH7 | Route Blockage | OPTIMAL | PASS | Yes | 12040.9 | 12040.9 | 0.0 |
+| MH3 | Route Blockage | OPTIMAL | PASS | Yes | 10540.93 | 10540.93 | 0.00 |
+| MH4 | Standard | OPTIMAL | PASS | Yes | 12221.37 | 12221.37 | 0.00 |
+| MH4 | Hub Failure | OPTIMAL | PASS | Yes | 11879.95 | 11879.95 | 0.00 |
+| MH4 | Route Blockage | OPTIMAL | PASS | Yes | 11575.57 | 11575.57 | 0.00 |
+| MH5 | Standard | OPTIMAL | PASS | Yes | 11315.38 | 11315.38 | 0.00 |
+| MH5 | Hub Failure | OPTIMAL | PASS | Yes | 10801.91 | 10801.91 | 0.00 |
+| MH5 | Route Blockage | OPTIMAL | PASS | Yes | 10801.91 | 10801.91 | 0.00 |
+| MH6 | Standard | OPTIMAL | PASS | Yes | 12065.30 | 12065.30 | 0.00 |
+| MH6 | Hub Failure | OPTIMAL | PASS | Yes | 11843.42 | 11843.42 | 0.00 |
+| MH6 | Route Blockage | OPTIMAL | PASS | Yes | 11431.93 | 11431.93 | 0.00 |
+| MH7 | Standard | OPTIMAL | PASS | Yes | 15358.12 | 15358.12 | 0.00 |
+| MH7 | Hub Failure | OPTIMAL | PASS | Yes | 12188.57 | 12188.57 | 0.00 |
+| MH7 | Route Blockage | OPTIMAL | PASS | Yes | 12040.94 | 12040.94 | 0.00 |
 | MH8 | Standard | NOT_RUN | NOT_RUN | No | — | — | — |
 | MH8 | Hub Failure | NOT_RUN | NOT_RUN | No | — | — | — |
-| MH8 | Route Blockage | OPTIMAL | PASS | Yes | 13261.7 | 13261.7 | 0.0 |
-| MH9 | Standard | OPTIMAL | PASS | Yes | 15352.8 | 15348.1 | 0.0 |
-| MH9 | Hub Failure | OPTIMAL | PASS | Yes | 12691.2 | 12691.2 | 0.0 |
-| MH9 | Route Blockage | OPTIMAL | PASS | Yes | 11730.8 | 11730.8 | 0.0 |
-| MH10 | Standard | OPTIMAL | PASS | Yes | 15988.5 | 15988.5 | 0.0 |
-| MH10 | Hub Failure | OPTIMAL | PASS | Yes | 13363.7 | 13363.7 | 0.0 |
-| MH10 | Route Blockage | OPTIMAL | PASS | Yes | 13157.1 | 13157.1 | 0.0 |
-| MH11 | Standard | OPTIMAL | PASS | Yes | 16530.0 | 16525.7 | 0.0 |
-| MH11 | Hub Failure | OPTIMAL | PASS | Yes | 12257.4 | 12257.4 | 0.0 |
-| MH11 | Route Blockage | OPTIMAL | PASS | Yes | 11230.3 | 11230.3 | 0.0 |
-| MH12 | Standard | OPTIMAL | PASS | Yes | 14401.3 | 14401.3 | 0.0 |
-| MH12 | Hub Failure | OPTIMAL | PASS | Yes | 13311.5 | 13311.5 | 0.0 |
-| MH12 | Route Blockage | OPTIMAL | PASS | Yes | 12286.7 | 12286.7 | 0.0 |
-| MH13 | Standard | OPTIMAL | PASS | Yes | 17510.7 | 17510.7 | 0.0 |
-| MH13 | Hub Failure | OPTIMAL | PASS | Yes | 14738.3 | 14738.3 | 0.0 |
-| MH13 | Route Blockage | OPTIMAL | PASS | Yes | 14738.3 | 14738.3 | 0.0 |
-| MH14 | Standard | OPTIMAL | PASS | Yes | 17815.8 | 17815.8 | 0.0 |
-| MH14 | Hub Failure | OPTIMAL | PASS | Yes | 14463.0 | 14463.0 | 0.0 |
-| MH14 | Route Blockage | OPTIMAL | PASS | Yes | 14463.0 | 14463.0 | 0.0 |
-| MH15 | Standard | OPTIMAL | PASS | Yes | 17347.7 | 17347.7 | 0.0 |
-| MH15 | Hub Failure | OPTIMAL | PASS | Yes | 14884.8 | 14884.8 | 0.0 |
-| MH15 | Route Blockage | OPTIMAL | PASS | Yes | 14982.3 | 14982.3 | 0.0 |
-| MH16 | Standard | OPTIMAL | PASS | Yes | 17592.3 | 17592.3 | 0.0 |
-| MH16 | Hub Failure | OPTIMAL | PASS | Yes | 14785.7 | 14785.7 | 0.0 |
-| MH16 | Route Blockage | OPTIMAL | PASS | Yes | 14202.1 | 14202.1 | 0.0 |
-| MH17 | Standard | OPTIMAL | PASS | Yes | 19959.4 | 19903.7 | 0.3 |
-| MH17 | Hub Failure | OPTIMAL | PASS | Yes | 14419.2 | 14419.2 | 0.0 |
-| MH17 | Route Blockage | OPTIMAL | PASS | Yes | 14419.2 | 14419.2 | 0.0 |
-| MH18 | Standard | OPTIMAL | PASS | Yes | 16475.6 | 16475.6 | 0.0 |
-| MH18 | Hub Failure | OPTIMAL | PASS | Yes | 14127.3 | 14127.3 | 0.0 |
-| MH18 | Route Blockage | OPTIMAL | PASS | Yes | 14368.3 | 14368.3 | 0.0 |
+| MH8 | Route Blockage | OPTIMAL | PASS | Yes | 13261.67 | 13261.67 | 0.00 |
+| MH9 | Standard | OPTIMAL | PASS | Yes | 15352.76 | 15348.12 | 0.03 |
+| MH9 | Hub Failure | OPTIMAL | PASS | Yes | 12691.21 | 12691.21 | 0.00 |
+| MH9 | Route Blockage | OPTIMAL | PASS | Yes | 11730.79 | 11730.79 | 0.00 |
+| MH10 | Standard | OPTIMAL | PASS | Yes | 15988.55 | 15988.55 | 0.00 |
+| MH10 | Hub Failure | OPTIMAL | PASS | Yes | 13363.68 | 13363.68 | 0.00 |
+| MH10 | Route Blockage | OPTIMAL | PASS | Yes | 13157.06 | 13157.06 | 0.00 |
+| MH11 | Standard | OPTIMAL | PASS | Yes | 16529.99 | 16525.69 | 0.03 |
+| MH11 | Hub Failure | OPTIMAL | PASS | Yes | 12257.44 | 12257.44 | 0.00 |
+| MH11 | Route Blockage | OPTIMAL | PASS | Yes | 11230.29 | 11230.29 | 0.00 |
+| MH12 | Standard | OPTIMAL | PASS | Yes | 14401.33 | 14401.33 | 0.00 |
+| MH12 | Hub Failure | OPTIMAL | PASS | Yes | 13311.46 | 13311.46 | 0.00 |
+| MH12 | Route Blockage | OPTIMAL | PASS | Yes | 12286.73 | 12286.73 | 0.00 |
+| MH13 | Standard | OPTIMAL | PASS | Yes | 17510.69 | 17510.69 | 0.00 |
+| MH13 | Hub Failure | OPTIMAL | PASS | Yes | 14738.27 | 14738.27 | 0.00 |
+| MH13 | Route Blockage | OPTIMAL | PASS | Yes | 14738.27 | 14738.27 | 0.00 |
+| MH14 | Standard | OPTIMAL | PASS | Yes | 17815.77 | 17815.77 | 0.00 |
+| MH14 | Hub Failure | OPTIMAL | PASS | Yes | 14463.04 | 14463.04 | 0.00 |
+| MH14 | Route Blockage | OPTIMAL | PASS | Yes | 14463.04 | 14463.04 | 0.00 |
+| MH15 | Standard | OPTIMAL | PASS | Yes | 17347.73 | 17347.73 | 0.00 |
+| MH15 | Hub Failure | OPTIMAL | PASS | Yes | 14884.75 | 14884.75 | 0.00 |
+| MH15 | Route Blockage | OPTIMAL | PASS | Yes | 14982.27 | 14982.27 | 0.00 |
+| MH16 | Standard | OPTIMAL | PASS | Yes | 17592.29 | 17592.29 | 0.00 |
+| MH16 | Hub Failure | OPTIMAL | PASS | Yes | 14785.71 | 14785.71 | 0.00 |
+| MH16 | Route Blockage | OPTIMAL | PASS | Yes | 14202.13 | 14202.13 | 0.00 |
+| MH17 | Standard | OPTIMAL | PASS | Yes | 19959.44 | 19903.65 | 0.28 |
+| MH17 | Hub Failure | OPTIMAL | PASS | Yes | 14419.15 | 14419.15 | 0.00 |
+| MH17 | Route Blockage | OPTIMAL | PASS | Yes | 14419.15 | 14419.15 | 0.00 |
+| MH18 | Standard | OPTIMAL | PASS | Yes | 16475.60 | 16475.60 | 0.00 |
+| MH18 | Hub Failure | OPTIMAL | PASS | Yes | 14127.35 | 14127.35 | 0.00 |
+| MH18 | Route Blockage | OPTIMAL | PASS | Yes | 14368.34 | 14368.34 | 0.00 |
 
-Deviation is 100 × |objective − reference objective| / |reference objective|. NOT_RUN denotes an unreached solver or solution-validation stage; a dash denotes an unavailable value. Costs and percentages use one decimal for presentation. Small nonzero deviations can display as 0.0%; CSV data retain full precision. OPTIMAL is subject to recorded solver tolerances.
+Deviation is 100 × |objective − reference objective| / |reference objective|. NOT_RUN denotes an unreached solver or solution-validation stage; a dash denotes an unavailable value. Objective values, reference objectives and deviations use two decimal places. Small nonzero deviations can display as 0.00%; CSV data retain full precision. OPTIMAL is subject to recorded solver tolerances.
