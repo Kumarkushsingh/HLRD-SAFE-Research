@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "DRAFT_NOT_FROZEN",
+  "status": "FROZEN",
   "repository": "Kumarkushsingh/HLRD-SAFE-Research",
   "review_branch": "phase-1/research-package",
   "pull_request": 1,
@@ -9,8 +9,8 @@
   "source_inventory_file": "release/phase1-freeze/source_inventory.json",
   "source_inventory_sha256": "feb826dd96956a0ce4540c91a8a16ba0350f89456bede040c920a5567291d6da",
   "source_inventory_files": 316,
-  "final_target_commit": null,
-  "final_tag": null,
+  "final_target_commit": "refs/tags/v0.1.0",
+  "final_tag": "v0.1.0",
   "decision_register": "release/phase1-freeze/author_decisions.json",
   "historical_release": {
     "tag": "v0.1.0-phase1-review",
@@ -168,9 +168,9 @@
       "baseline_sha256": "48826ada17f6ce78d8a0a868b557bd7ea462a2602aed0cea6069c4368a00f7c8",
       "replacement": {
         "path": "CITATION.cff",
-        "size_bytes": 471,
-        "sha256": "46ba12176242c666407892ae2a62743f7e6e6e8d40120d404960ab10c62d702d",
-        "git_blob_sha": "f62144e6ce3019e25de9ee8d6de91cc0add5d906"
+        "size_bytes": 517,
+        "sha256": "2e15caad02f476d298e0b3d7eaf409debf4c3e314cd55597d986fef64d017b9c",
+        "git_blob_sha": "c93ccea6b085c302761b84fd0ce2a6fea620cdb9"
       },
       "approval_basis": "I approve the evidence terms, both disclosures and citation metadata as listed, with `v0.1.0` as the proposed release tag. This does not authorize merging, tagging or publishing the final release.",
       "previous_replacement": {
@@ -179,7 +179,14 @@
         "sha256": "1d41ebba32c126251701dadf478c92c119db74d73a3fec8705a01764980751d2",
         "git_blob_sha": "4c210aeeb24f7816fdcf3ac4ad02fe9de5d3ae31"
       },
-      "metadata_revision_date": "2026-11-29"
+      "metadata_revision_date": "2026-11-29",
+      "prior_replacement": {
+        "path": "CITATION.cff",
+        "size_bytes": 471,
+        "sha256": "46ba12176242c666407892ae2a62743f7e6e6e8d40120d404960ab10c62d702d",
+        "git_blob_sha": "f62144e6ce3019e25de9ee8d6de91cc0add5d906"
+      },
+      "final_release_metadata_authorized_on": "2026-11-29"
     },
     {
       "path": "results/published/ablation/adjudications/0abd9e3e541361b586179a8fc338b669e04429ea0cc2c96b2d04fab815843165.json",
@@ -288,9 +295,9 @@
     "software_doi": null,
     "current_review_prerelease_tag": "v0.1.0-phase1-review",
     "current_review_prerelease_visibility": "PUBLIC_REPOSITORY_REVIEW_PRERELEASE",
-    "final_release_tag": null,
-    "final_release_date": null,
-    "status": "APPROVED_RELEASE_EXECUTION_PENDING",
+    "final_release_tag": "v0.1.0",
+    "final_release_date": "2026-11-29",
+    "status": "APPROVED_FINAL_RELEASE",
     "proposed_release_tag": "v0.1.0",
     "repository_url": "https://github.com/Kumarkushsingh/HLRD-SAFE-Research"
   },
@@ -564,6 +571,42 @@
         "sha256": "b4e17d140df94daf803b3cbe8be3309c97bcb566f6dcd658912be538f5e53f5d",
         "git_blob_sha": "8c8f9a76377ee4cc41c7498fcd176ce7d17a2eae"
       }
+    },
+    {
+      "path": "README.md",
+      "reason": "REVIEWER_ENTRY_POINTS_AND_QUALIFICATION_SCOPE",
+      "changed_in_commit": "61b796a23ac390327da7f0737cd279827e522318",
+      "authorization_basis": "Author approved final freeze, merge and v0.1.0 publication on 2026-11-29; release status and navigation only.",
+      "previous": {
+        "path": "README.md",
+        "size_bytes": 3782,
+        "sha256": "eeb4721075297385b321d6cfffe42021691753ad40a5940a7b23041ce20e7730",
+        "git_blob_sha": "3bd652563e5702131338abbd87d6fa4d5143ee4a"
+      },
+      "replacement": {
+        "path": "README.md",
+        "size_bytes": 3926,
+        "sha256": "f45d03e0b79d62fc519eb13a83ec36ed8d9b314007c2d7490ed5b44dbda71d42",
+        "git_blob_sha": "db3307e271a17d22e015c56ff3df7cc3de25b155"
+      }
+    },
+    {
+      "path": "docs/PUBLICATION_STATUS.md",
+      "reason": "REVIEWER_ENTRY_POINTS_AND_QUALIFICATION_SCOPE",
+      "changed_in_commit": "61b796a23ac390327da7f0737cd279827e522318",
+      "authorization_basis": "Author approved final freeze, merge and v0.1.0 publication on 2026-11-29; release status and navigation only.",
+      "previous": {
+        "path": "docs/PUBLICATION_STATUS.md",
+        "size_bytes": 431,
+        "sha256": "33293e58f39c501db63d8dde361d48267e8b45bdbd180f89e67e5a03547e44d1",
+        "git_blob_sha": "43feae02bacf6454a804f0cd2c02a6e494804f87"
+      },
+      "replacement": {
+        "path": "docs/PUBLICATION_STATUS.md",
+        "size_bytes": 642,
+        "sha256": "30e32c804d7c2fef5922b5a1dbfac539b742f842f959ead1176831bafddc4d8c",
+        "git_blob_sha": "cecaddbfab2ee2f6e0c154638e63331cba94f189"
+      }
     }
   ],
   "source_relocations": [
@@ -625,8 +668,13 @@
   },
   "release_authorization": {
     "proposed_tag": "v0.1.0",
-    "merge_authorized": false,
-    "tagging_authorized": false,
-    "publication_authorized": false
-  }
+    "merge_authorized": true,
+    "tagging_authorized": true,
+    "publication_authorized": true,
+    "approval_date": "2026-11-29",
+    "approval_statement": "I approve the final freeze, merge and publication of v0.1.0"
+  },
+  "release_date": "2026-11-29",
+  "reviewed_implementation_commit": "5bdac02359a65884ba22bd87e7841c377d241a44",
+  "final_asset_manifest": "Detached RELEASE_MANIFEST.json attached to v0.1.0 binds exact merged commit, tree, source files and bundle hashes."
 }
