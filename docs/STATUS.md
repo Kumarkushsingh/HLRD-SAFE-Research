@@ -1,7 +1,7 @@
 # Submission Status
 
-The repository is public and provides a submission candidate. The final release
-has not been frozen, merged or published.
+The repository is public. The author approved the final freeze, merge and
+publication of v0.1.0 on 29 November 2026.
 
 | Area | Current position |
 |---|---|
@@ -13,7 +13,7 @@ has not been frozen, merged or published.
 | Reviewer workflow | Setup, clarification, review, revision, recovery and final reports implemented |
 | Live qualification | Documented Mac/Docker/host-licence configuration; Windows/Linux offline coverage only |
 | Terms and citation | Evidence terms, both provenance disclosures and citation metadata approved |
-| Final release | Exact commit/bundles require review; `v0.1.0` is proposed only |
+| Final release | `v0.1.0` authorized; exact commit and bundle hashes are on the release page |
 
 The headline comparison has one M1 system and one final 54-case dataset.
 Earlier endpoints and M2 continuation history remain [provenance](provenance/README.md).
@@ -21,16 +21,14 @@ Representationally unresolved ablation assessments are completed outcomes, not
 missing assessments. Author adjudication is not independent and does not evaluate
 ablation solver feasibility.
 
-## Remaining Closeout
+## Release Verification
 
-Verify CI and the source/complete bundles for the exact final candidate, inspect
-their checksums, and obtain separate approval before merging, tagging or publishing.
-Approval of terms and disclosures does not authorize those actions.
-
-See the [release checklist](../release/phase1-freeze/RELEASE_CHECKLIST.md) and
-[decision register](../release/phase1-freeze/author_decisions.json). Current CI
-status must be read for the actual commit; this page does not declare future
-commits tested.
+The [v0.1.0 release](https://github.com/Kumarkushsingh/HLRD-SAFE-Research/releases/tag/v0.1.0)
+is published only after merged-commit CI and source/complete bundle verification.
+Its detached manifest records the exact commit and checksums. The
+[release checklist](../release/phase1-freeze/RELEASE_CHECKLIST.md) and
+[decision register](../release/phase1-freeze/author_decisions.json) record scope
+and authorization. CI status must be read for the actual commit.
 
 The [paper reproduction map](PAPER_REPRODUCTION.md#reproduction-coverage-and-limitations)
 retains output-specific limitations. The [provenance index](provenance/README.md)

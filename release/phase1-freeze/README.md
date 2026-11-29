@@ -1,181 +1,57 @@
-# Phase 1 Final Freeze Package — author-review draft
+# Submission Freeze
 
-**Status: verified draft, not a final freeze.** This consolidates the handover
-from scientific reconstruction to platform development. It creates no final
-release, tag or merge approval. Author-approved evidence terms, disclosures and
-citation metadata are recorded below.
+The author approved the final freeze, merge and publication of **v0.1.0** on
+29 November 2026. [The approval register](author_decisions.json) preserves the
+prior approvals and records this separate release authorization.
 
-| Record | Purpose |
-|---|---|
-| `manifest.json` | Pins source baseline, historical release assets, result views, rights scope and prepared citation metadata |
-| `source_inventory.json` | Exact size, SHA-256 and Git blob identity of all 316 baseline files |
-| `author_decisions.json` | Records approved terms and disclosures separately from pending final-release approval |
-| `RELEASE_CHECKLIST.md` | Checks and approvals needed for a final submission release |
-| `docs/EVIDENCE_RIGHTS.md` | Separates the software MIT grant from historical and third-party evidence rights |
+The [release page](https://github.com/Kumarkushsingh/HLRD-SAFE-Research/releases/tag/v0.1.0)
+provides source and complete bundles, checksum sidecars and `RELEASE_MANIFEST.json`.
+The detached manifest binds the exact merged commit, tree, every source file and
+both ZIP checksums. The tracked manifest uses `refs/tags/v0.1.0` as its final
+target to avoid embedding a commit's own hash inside itself.
 
-The scientific source baseline is commit
-`164017b0581ae5402a33690c0dee8a8bca344dd1`, tree
-`637f9ee62fb52edda159bf86426b6db5af3b6754`. The enclosing Git commit identifies
-the complete review kit. This avoids a self-referential checksum: the kit pins
-its earlier scientific baseline, while Git identifies the complete kit itself.
-The final target commit and tag remain unset until review is complete.
+## Preserved Records
 
-## Consolidated scientific readiness
+The original 316-file scientific baseline inventory remains unchanged. Explicit
+hash-linked metadata/documentation revisions and byte-preserving relocations
+are applied by the verifier. The reviewed implementation is
+`5bdac02359a65884ba22bd87e7841c377d241a44`; subsequent changes are restricted to
+release administration, documentation and its tests. Historical scientific
+engines, outcomes, approvals and evidence are unchanged.
 
-The four recorded views remain M0 0/54, original M1 48/54, reconciled M1 51/54
-and M2 54/54 (30 carried + 24 subsequent completions). All 58 author assessments
-and 135 linked ablation rows are integrated. Representation-unresolved verdicts
-are completed outcomes; author assessment is not independent and does not
-evaluate solver feasibility. M2's additional acceptance gates prevent attributing
-the M1/M2 comparison exclusively to HITL.
+Primary outcomes remain M0 0/54, M1 51/54 and M2 54/54. Original M1 endpoints
+and M2 continuation history remain provenance. The 58 author assessments are
+not independent mathematical adjudications and do not evaluate ablation solver
+feasibility. Missing historical measurements or execution identities are not
+inferred from current replay.
 
-The latest previously reviewed commit `8eca0c5` passed the freeze-draft and
-offline-package workflows. The offline package workflow completed its six
-Windows/macOS/Linux-Python matrix jobs and published-case-evidence audit; the
-Ubuntu 3.12 package job ran 72 tests. These checks establish offline packaging
-and evidence-audit capabilities within the tested environments, not live solver,
-Docker, licensing or fresh-provider qualification. Documentation and metadata
-changes in the current branch are subject to a fresh CI run before final review.
-
-Receipt reconciliation verifies 101 request/response bindings and 102 provider
-attempts. The measured terminal total is 1,280,027 tokens. One failed streamed
-attempt has no measured usage; the complete measured total remains unknown.
-Accounted reservations of 1,567,617 tokens are not measured billing or a proven
-upper bound.
-
-The current source comparison matches 2,140/2,142 files. Only the two disclosed
-generated packaging metadata files differ; all nine selected current controllers
-match. Complete earlier controller-to-execution linkage for the 30 carried cases
-remains unresolved. The case-54 checkpoint is intermediate. These qualifications
-are retained, not silently resolved by preparing this kit.
-
-## Software licence and evidence rights
-
-MIT is approved for HLRD-SAFE software for which Kumar Kush Singh has the
-relevant rights, with Copyright (c) 2026 Kumar Kush Singh. This approval does
-not grant a blanket licence over historical archives, prompts, provider
-responses, run records, generated artifacts, assessment uploads, datasets,
-manuscript material or third-party components.
-
-Evidence is publicly accessible for inspection and reproduction under the
-author-approved [evidence terms](../../docs/EVIDENCE_RIGHTS.md). Separate reuse
-permissions and existing third-party terms remain applicable. The repository
-is public. Hashes establish identity, not ownership or blanket redistribution
-permission. Gurobi is separately licensed and is not redistributed.
-
-## Approved citation metadata
-
-The current software citation identifies:
-
-- Software title: **HLRD-SAFE Research**
-- Package: `hlrd-safe-research`
-- Version: **0.1.0**
-- Software author: **Kumar Kush Singh**
-- Citation file: `CITATION.cff`
-
-The paper record identifies *A Multi-Agent Framework for Verified Optimization
-Modeling of Intermodal Hub Location, Routing, and Route Dimensioning*, by
-Kumar Kush Singh and Rony Mitra, as a manuscript in preparation. No paper DOI
-has been assigned. No software DOI, final release date or final release tag has
-been assigned. The proposed tag is `v0.1.0`. The existing
-`v0.1.0-phase1-review` review prerelease is not the final release.
-
-The author approved the citation metadata on 29 November 2026. The repository
-URL is included in `CITATION.cff`. Final commit, date, merge, tag creation and
-publication remain subject to separate approval.
-
-## Existing review prerelease versus final source snapshot
-
-The manifest records four assets on the existing
-`v0.1.0-phase1-review` prerelease. GitHub API size and digest metadata were
-checked on 22 November 2026. This is distinct from a fresh download/CRC check;
-the existing source-bundle CI provides those byte checks separately.
-
-The original repository ZIP corresponds to `14d9461`, not the current review
-branch. It must not be presented as the final source snapshot. Do not overwrite
-or retag historical assets. A final release must name its exact reviewed commit
-and identify a new source snapshot or explicitly use GitHub's source archive for
-that commit alongside the preserved evidence assets.
-
-## Approved disclosures and release boundaries
-
-The author approved both disclosures on 29 November 2026. Their complete
-wording is retained in [Research provenance disclosures](../../docs/RESEARCH_DISCLOSURES.md):
-
-- incomplete measured usage for one historical streamed attempt;
-- incomplete earlier controller-to-execution linkage.
-
-These approvals do not resolve missing evidence. They do not authorize merging
-PR #1, creating a tag or publishing the final release.
-
-## Validate this draft
+## Verification
 
 ```sh
 python scripts/verify_phase1_freeze.py --repository .
-```
-
-This verifies the pinned baseline Git bytes and reports the pending author
-decisions. In a Git checkout, CRLF-only conversions are allowed solely for Git
-text files and are reported explicitly. Files marked `-text`, including
-evidence JSON/CSV, require exact bytes. Outside a Git checkout, byte checking
-remains strict. It does not contact GitHub or redownload release assets.
-
-The stricter command must currently fail:
-
-```sh
+# In a checkout of the final release, after fetching its tag:
 python scripts/verify_phase1_freeze.py --repository . --require-final
 ```
 
-That failure means the final commit, bundles and release execution have not been
-approved; it is not a scientific result failure.
+Normal verification checks baseline bytes and approved metadata. The final gate
+also requires the release tag to resolve to the checked-out commit. Neither
+command publishes, merges, contacts a provider or runs a solver. Git text-file
+CRLF conversions are reported; evidence marked `-text` requires exact bytes.
 
-The baseline inventory is never rewritten to make a later licence appear
-historical. Only explicitly bound licence/packaging, reporting and citation
-metadata updates are accepted by the verifier; historical scientific source
-and evidence overrides are refused.
+The release workflow checks portable installation, saved-solution replay,
+rendering and source/complete ZIP identities before publication. See the
+[release checklist](RELEASE_CHECKLIST.md). Offline checks do not establish fresh
+live qualification beyond the documented Mac configuration.
 
-## Author-approved primary M1 presentation
+## Terms, Citation and Qualifications
 
-The main comparison shows three systems, with one M1 row: LLM +
-Verification & Repair, 51/54. Original M1 endpoints remain in explicit audit
-views and the regenerated `historical/` folder. The manifest records the
-authorized reporting-only code, tests and documentation changes against the
-unchanged baseline inventory. No historical result, scientific engine or
-acceptance policy is changed. This does not approve the final freeze or merge.
+MIT applies to author-owned software, not every evidence object. See
+[evidence rights](../../docs/EVIDENCE_RIGHTS.md) and
+[research disclosures](../../docs/RESEARCH_DISCLOSURES.md) for the approved
+access terms, incomplete measured usage and historical-controller linkage.
+Separate third-party terms remain applicable; Gurobi is not redistributed.
 
-## Reviewer README revision chain
-
-The reviewer-entry-point revision in commit
-`30544c372107cb8d1ec11d6c74c4b88ec18037c5` is recorded separately under
-`documentation_revisions` in the manifest. The original 316-file source
-inventory and the earlier author-approved M1 reporting replacement are unchanged.
-
-Verification first checks the original inventory identity, then applies the
-existing author-approved metadata records, then validates the README revision
-against its complete predecessor identity. The new README size, SHA-256 and Git
-blob identity must all match. This narrowly scoped record accepts only the root
-README and the stated reviewer-documentation reason; it does not authorize
-changes to scientific source, results, prompts or evidence.
-
-The report exposes both predecessor and current SHA-256 values and the commit
-that introduced the documentation. An unrecorded subsequent README edit still
-fails checksum verification. Final-freeze and author-decision gates are unchanged.
-
-## Single published M1 dataset
-
-The manifest's `source_relocations` moves the final M1 reporting file to
-`results/published/M1/M1.jsonl` and the earlier export to
-`historical/M1/M1_original.jsonl`. Both remain byte-identical to the original
-inventory entries. The verifier permits only these exact source/destination
-pairs, checks their full original identities, checks bytes at the new locations,
-and rejects duplicate old paths. The original inventory and result hashes
-are unchanged; no scientific data override is authorized.
-
-The same mechanism also binds the Phase 0 CSV layout: the earlier M1 export
-moves to `historical/M1/campaign_reconciliation/M1_original_54_results.csv`,
-and the final 54-case export is named
-`docs/phase0/campaign_reconciliation/M1.csv`. Its three corrective
-outcomes were already incorporated. The historical bundle manifest and source
-inventory remain unchanged; `docs/phase0/path_relocations.json` resolves the
-original bundle paths. The verifier permits only the exact recorded moves and
-still checks the original bytes at each destination.
+The software citation is HLRD-SAFE Research, Kumar Kush Singh, version 0.1.0.
+The paper by Kumar Kush Singh and Rony Mitra remains in preparation, without an
+assigned DOI. Existing review prerelease assets remain historical; they are not
+overwritten or relabelled as the final source snapshot.

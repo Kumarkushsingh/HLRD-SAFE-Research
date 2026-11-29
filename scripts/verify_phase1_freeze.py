@@ -1,4 +1,4 @@
-"""Validate the draft Phase 1 freeze kit offline; never tag, publish or merge."""
+"""Validate the approved Phase 1 freeze; never tag, publish or merge."""
 import argparse
 import hashlib
 import json
@@ -145,6 +145,22 @@ def apply_source_relocations(rows, relocations):
     return [expected[r['path']] for r in rows]
 
 
+def verify_final_target(root, manifest):
+    if manifest['final_target_commit'] != 'refs/tags/' + manifest['final_tag']:
+        raise ValueError('FINAL_TARGET_REFERENCE_MISMATCH')
+    try:
+        target = subprocess.run(['git', '-C', str(root), 'rev-parse', '--verify',
+            manifest['final_target_commit'] + '^{commit}'], check=True,
+            capture_output=True, text=True).stdout.strip()
+        head = subprocess.run(['git', '-C', str(root), 'rev-parse', 'HEAD'],
+            check=True, capture_output=True, text=True).stdout.strip()
+    except (OSError, subprocess.CalledProcessError) as exc:
+        raise ValueError('FINAL_TAG_NOT_AVAILABLE') from exc
+    if target != head:
+        raise ValueError('FINAL_TAG_DOES_NOT_MATCH_CHECKOUT')
+    return target
+
+
 def verify(root, require_final=False):
     root = Path(root).resolve()
     m = json.loads((root/'release/phase1-freeze/manifest.json').read_text())
@@ -185,6 +201,8 @@ def verify(root, require_final=False):
             raise ValueError('INVALID_RELEASE_ASSET_IDENTITY')
     if require_final and (pending or m['status'] != 'FROZEN' or not m['final_target_commit'] or not m['final_tag']):
         raise ValueError('FINAL_FREEZE_NOT_APPROVED:' + ','.join(pending))
+    if require_final:
+        verify_final_target(root, m)
     return dict(status='VERIFIED_DRAFT_NOT_FROZEN' if m['status'] != 'FROZEN' or pending else 'OFFLINE_METADATA_VERIFIED_REQUIRES_REMOTE_RELEASE_REVIEW',
                 source_baseline_commit=m['source_baseline_commit'], source_files_verified=len(rows), authorized_metadata_updates=[u['path'] for u in updates], checkout_text_line_endings_normalized=normalized,
                 documentation_revisions_verified=[dict(path=r['path'], changed_in_commit=r['changed_in_commit'], previous_sha256=r['previous']['sha256'], current_sha256=r['replacement']['sha256']) for r in revisions],

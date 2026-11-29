@@ -119,7 +119,7 @@ Resource summaries distinguish workflow runtime, native solver runtime, reviewer
 
 The full historical evidence pack is `artifacts/published-evidence.zip`, SHA-256 `1caea50a7a80efc763057517c2657dcc8f3ffcb0c3c2a80c742f6c8735711869`. Its content-addressed objects are resolved using `evidence/manifests/groups/*.json`; the ZIP does not expose every historical pathname directly. Byte verification, retrospective replay and fresh experiments are distinct workflows. Original review dossiers, immutable decisions and code hashes must remain intact.
 
-The [MIT software licence](../LICENSE) and [evidence-rights record](EVIDENCE_RIGHTS.md) describe separate scopes. Evidence access terms and citation metadata are approved; the repository is public. The exact final commit, bundles and release execution remain unapproved.
+The [MIT software licence](../LICENSE) and [evidence-rights record](EVIDENCE_RIGHTS.md) describe separate scopes. Evidence access terms and citation metadata are approved; the repository is public. Final freeze, merge and v0.1.0 publication were authorized on 29 November 2026; the release manifest records the exact source commit and verified bundles.
 
 
 ## Supporting Analysis

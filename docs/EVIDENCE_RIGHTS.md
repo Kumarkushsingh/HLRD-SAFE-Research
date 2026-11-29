@@ -37,4 +37,4 @@ The historical asset identities remain recorded in [the freeze manifest](../rele
 
 The approved usage and historical-controller qualifications are retained in [Research provenance disclosures](RESEARCH_DISCLOSURES.md). Their approval does not resolve the recorded limitations.
 
-Software citation metadata are approved. The proposed final release tag is `v0.1.0`; its commit and release date remain unset. This decision does not authorize merging PR #1, creating a tag or publishing the final release.
+Software citation metadata are approved. The author separately authorized the final freeze, merge and publication of `v0.1.0` on 29 November 2026. The release manifest binds the exact source commit and bundle checksums; this authorization does not expand third-party rights.

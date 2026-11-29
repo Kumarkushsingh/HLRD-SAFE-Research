@@ -3,6 +3,7 @@ import json
 import hashlib
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -15,13 +16,14 @@ class FreezePackageTests(unittest.TestCase):
     def test_actual_candidate_is_verified_but_not_final(self):
         report = module.verify(ROOT)
         self.assertEqual(report['source_files_verified'], 316)
-        self.assertEqual(report['pending_author_decisions'], ['final_freeze'])
-        self.assertEqual(report['status'], 'VERIFIED_DRAFT_NOT_FROZEN')
+        self.assertEqual(report['pending_author_decisions'], [])
+        self.assertEqual(report['status'], 'OFFLINE_METADATA_VERIFIED_REQUIRES_REMOTE_RELEASE_REVIEW')
         self.assertFalse(report['release_asset_bytes_freshly_downloaded'])
 
-    def test_final_gate_rejects_pending_author_decisions(self):
-        with self.assertRaisesRegex(ValueError, 'FINAL_FREEZE_NOT_APPROVED'):
-            module.verify(ROOT, require_final=True)
+    def test_final_gate_requires_resolved_tag(self):
+        with patch.object(module, 'verify_final_target', side_effect=ValueError('FINAL_TAG_NOT_AVAILABLE')):
+            with self.assertRaisesRegex(ValueError, 'FINAL_TAG_NOT_AVAILABLE'):
+                module.verify(ROOT, require_final=True)
 
     def test_changed_baseline_byte_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -129,14 +131,14 @@ class EvidenceRightsAndCitationTests(unittest.TestCase):
         self.assertIn('version = "0.1.0"', project)
         self.assertEqual(details['paper_status'], 'Manuscript in preparation')
         self.assertIsNone(details['paper_doi'])
-        self.assertIsNone(details['final_release_tag'])
+        self.assertEqual(details['final_release_tag'], 'v0.1.0')
         self.assertEqual(details['proposed_release_tag'], 'v0.1.0')
         self.assertIn('repository-code: "https://github.com/Kumarkushsingh/HLRD-SAFE-Research"', cff)
         final = next(d for d in decisions['decisions'] if d['id'] == 'final_freeze')
-        self.assertEqual(final['status'], 'PENDING_AUTHOR_DECISION')
-        self.assertIsNone(final['approved_value'])
+        self.assertEqual(final['status'], 'APPROVED')
+        self.assertEqual(final['approved_value']['final_tag'], 'v0.1.0')
         for action in ('merge_authorized', 'tagging_authorized', 'publication_authorized'):
-            self.assertIs(final[action], False)
+            self.assertIs(final[action], True)
 
 
 

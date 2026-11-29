@@ -72,7 +72,7 @@ it does not rerun historical generation or establish a new global-optimality pro
 
 [Coverage and limitations](docs/PAPER_REPRODUCTION.md#reproduction-coverage-and-limitations),
 [provenance](docs/provenance/README.md) and [submission status](docs/STATUS.md)
-describe the exact scope. The final submission release remains pending.
+describe the exact scope. The approved submission release is [v0.1.0](https://github.com/Kumarkushsingh/HLRD-SAFE-Research/releases/tag/v0.1.0); its release manifest identifies the exact commit and verified bundles.
 
 ## Citation and Access
 
