@@ -5,6 +5,7 @@ This index groups evidence identities, qualifications and development history.
 
 | Record | Purpose |
 |---|---|
+| [Post-merge file audit](POST_MERGE_AUDIT.md) | File-by-file inventory, documentation corrections and immutable-release CI handling |
 | [Systems and provenance](../SYSTEMS_AND_PROVENANCE.md) | Distinct policies, final datasets and historical execution boundaries |
 | [Source map](../../historical/SOURCE_MAP.md) | Recorded source-to-system entry points; also used by case export |
 | [Scientific qualifications](../QUALIFICATIONS.md) | Historical source/evidence and assessment limitations |

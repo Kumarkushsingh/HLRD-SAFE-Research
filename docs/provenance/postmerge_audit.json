@@ -1,0 +1,43 @@
+{
+  "source_commit": "c975a30cdab0ba87a07b34ee3b8967dbc88976d9",
+  "files": 528,
+  "formats": {
+    "text": 19,
+    "YAML": 5,
+    "documentation": 78,
+    "JSON": 252,
+    "identity/inventory": 16,
+    "CSV": 48,
+    "TOML": 5,
+    "compressed JSON": 2,
+    "Python": 97,
+    "PDF": 4,
+    "ZIP": 2
+  },
+  "format_errors": [],
+  "broken_markdown_file_links": [],
+  "scope": "File-by-file identity/format/reference audit, manual active-documentation and release-workflow review; not a new proof of all code semantics or mathematical validity.",
+  "provider_calls": 0,
+  "solver_runs": 0,
+  "published_release_unchanged": true,
+  "historical_note_copy": {
+    "path": "historical/documentation/phase0_qualifications_at_v0.1.0.md",
+    "sha256": "c617b615fa0007f68cf1a7b5f888111eefacda404dd80638aaf1a81b34adc6ec"
+  },
+  "file_inventory": "postmerge_file_audit.csv",
+  "corrections": [
+    "Single primary M1 presentation in current Phase 0 reader page; original copied unchanged to historical documentation.",
+    "Approved public evidence/software terms and published release status reflected in active guides.",
+    "Case export defaults to final M1; earlier reporting views are explicitly historical.",
+    "Pre-release wording corrected in qualification and supporting-analysis pages.",
+    "Later main CI validates source/evidence but skips rebuilding or publishing the existing v0.1.0 tag.",
+    "Baseline documentation revisions retain predecessor and replacement identities."
+  ],
+  "local_validation": {
+    "package_tests_passed": 250,
+    "skipped": 0,
+    "baseline_files_verified": 316,
+    "pending_author_decisions": [],
+    "remote_ci": "See enclosing correction commit; not predeclared."
+  }
+}

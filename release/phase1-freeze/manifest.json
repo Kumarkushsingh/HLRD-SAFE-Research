@@ -607,6 +607,96 @@
         "sha256": "30e32c804d7c2fef5922b5a1dbfac539b742f842f959ead1176831bafddc4d8c",
         "git_blob_sha": "cecaddbfab2ee2f6e0c154638e63331cba94f189"
       }
+    },
+    {
+      "path": "docs/phase-0-audit-qualifications.md",
+      "reason": "REVIEWER_ENTRY_POINTS_AND_QUALIFICATION_SCOPE",
+      "changed_in_commit": "2ae12d2a9868272c9a214330e24528a5ecf16d89",
+      "authorization_basis": "Author requested correction of the retained Phase 0 presentation and a file-by-file post-merge audit; preserve historical evidence and the published v0.1.0 release.",
+      "previous": {
+        "path": "docs/phase-0-audit-qualifications.md",
+        "size_bytes": 1193,
+        "sha256": "c617b615fa0007f68cf1a7b5f888111eefacda404dd80638aaf1a81b34adc6ec",
+        "git_blob_sha": "4e04f90dc372446c4b608bf2a509f53aeab47293"
+      },
+      "replacement": {
+        "path": "docs/phase-0-audit-qualifications.md",
+        "size_bytes": 1831,
+        "sha256": "cf7d433affd911f113db1e4d2ce4d063b0bdeaa7610e0116822710cb047d64e8",
+        "git_blob_sha": "360e5d175cfcf6d5bef6c7cec81aa612df3a8785"
+      }
+    },
+    {
+      "path": "docs/CASE_EXPORT.md",
+      "reason": "REVIEWER_ENTRY_POINTS_AND_QUALIFICATION_SCOPE",
+      "changed_in_commit": "2ae12d2a9868272c9a214330e24528a5ecf16d89",
+      "authorization_basis": "Author requested correction of the retained Phase 0 presentation and a file-by-file post-merge audit; preserve historical evidence and the published v0.1.0 release.",
+      "previous": {
+        "path": "docs/CASE_EXPORT.md",
+        "size_bytes": 1818,
+        "sha256": "c7f84b0e1979fab885cd4e2c8eb3d704e47965fd4fd20bbab378c55c91de25d0",
+        "git_blob_sha": "79f6f66a185f809fa449c01c1782a2a9d0d42833"
+      },
+      "replacement": {
+        "path": "docs/CASE_EXPORT.md",
+        "size_bytes": 1894,
+        "sha256": "3ad9b8924d9bfae405b3382a754baebc2b2cb405e953d6019296002ba60778fd",
+        "git_blob_sha": "0f450935650fc6f0467b0308c456864207eafc17"
+      }
+    },
+    {
+      "path": "docs/REPRODUCIBILITY.md",
+      "reason": "REVIEWER_ENTRY_POINTS_AND_QUALIFICATION_SCOPE",
+      "changed_in_commit": "2ae12d2a9868272c9a214330e24528a5ecf16d89",
+      "authorization_basis": "Author requested correction of the retained Phase 0 presentation and a file-by-file post-merge audit; preserve historical evidence and the published v0.1.0 release.",
+      "previous": {
+        "path": "docs/REPRODUCIBILITY.md",
+        "size_bytes": 4133,
+        "sha256": "84035eb5173c466d1196c88c17b52f367ee99f68aac6e16a8d0dde1ee36590a2",
+        "git_blob_sha": "51fc196dbeba45ff0b17f206bedecec41babc50a"
+      },
+      "replacement": {
+        "path": "docs/REPRODUCIBILITY.md",
+        "size_bytes": 4176,
+        "sha256": "fdbdd864eb13f1b1ee5a36256122726c537e6e787c8c2a50abb8ac01b6ea73e3",
+        "git_blob_sha": "9670e5dff2e17e18c08a190dcf3bed7defc04d58"
+      }
+    },
+    {
+      "path": "configs/protocols/published/README.md",
+      "reason": "REVIEWER_ENTRY_POINTS_AND_QUALIFICATION_SCOPE",
+      "changed_in_commit": "2ae12d2a9868272c9a214330e24528a5ecf16d89",
+      "authorization_basis": "Author requested correction of the retained Phase 0 presentation and a file-by-file post-merge audit; preserve historical evidence and the published v0.1.0 release.",
+      "previous": {
+        "path": "configs/protocols/published/README.md",
+        "size_bytes": 483,
+        "sha256": "339c9615d3330b2f12482197f1758284aa1b6e7730ee225c845bdf589b6f1167",
+        "git_blob_sha": "661a2d0114ad6561adb76f0c333d53680d2b9ae2"
+      },
+      "replacement": {
+        "path": "configs/protocols/published/README.md",
+        "size_bytes": 642,
+        "sha256": "a5ec9724d20efba60e7432c41b7421cf7950889984c953f4d6f758d84378fcf5",
+        "git_blob_sha": "fc41448c6a66302a241a803a0245eef37c209624"
+      }
+    },
+    {
+      "path": "results/published/README.md",
+      "reason": "REVIEWER_ENTRY_POINTS_AND_QUALIFICATION_SCOPE",
+      "changed_in_commit": "2ae12d2a9868272c9a214330e24528a5ecf16d89",
+      "authorization_basis": "Author requested correction of the retained Phase 0 presentation and a file-by-file post-merge audit; preserve historical evidence and the published v0.1.0 release.",
+      "previous": {
+        "path": "results/published/README.md",
+        "size_bytes": 1303,
+        "sha256": "552417ecb2a3746c41427790af14ae174cccef3214a731ee294e9aa59856f752",
+        "git_blob_sha": "d08f6c640f43c9f4e6289a526355e51ac4f47ef6"
+      },
+      "replacement": {
+        "path": "results/published/README.md",
+        "size_bytes": 1310,
+        "sha256": "f89b5ff1ed84ec2f08ac18c7c6ce010a0f416883d8177187bdf2572bb719c44c",
+        "git_blob_sha": "3364b9a4bdc72a47b831d3893e1258712c3c4728"
+      }
     }
   ],
   "source_relocations": [
@@ -676,5 +766,12 @@
   },
   "release_date": "2026-11-29",
   "reviewed_implementation_commit": "5bdac02359a65884ba22bd87e7841c377d241a44",
-  "final_asset_manifest": "Detached RELEASE_MANIFEST.json attached to v0.1.0 binds exact merged commit, tree, source files and bundle hashes."
+  "final_asset_manifest": "Detached RELEASE_MANIFEST.json attached to v0.1.0 binds exact merged commit, tree, source files and bundle hashes.",
+  "post_release_maintenance": {
+    "published_release_tag": "v0.1.0",
+    "published_release_commit": "c975a30cdab0ba87a07b34ee3b8967dbc88976d9",
+    "correction_commit": "2ae12d2a9868272c9a214330e24528a5ecf16d89",
+    "scope": "Reader documentation and CI routing only; published release tag and assets unchanged.",
+    "audit_record": "docs/provenance/POST_MERGE_AUDIT.md"
+  }
 }
