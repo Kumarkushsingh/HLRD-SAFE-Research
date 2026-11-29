@@ -1,6 +1,6 @@
 # Supporting Analyses
 
-These are byte-preserved files from four previously supplied author analysis archives. `manifest.json` records each archive and member hash. They are separate from primary M0/M1/M2 outcomes, original evidence archives and fresh reviewer qualification. MIT software licensing is not a blanket grant for these materials; see the [approved evidence terms](../../docs/EVIDENCE_RIGHTS.md). The final release remains pending.
+These are byte-preserved files from four previously supplied author analysis archives. `manifest.json` records each archive and member hash. They are separate from primary M0/M1/M2 outcomes, original evidence archives and fresh reviewer qualification. MIT software licensing is not a blanket grant for these materials; see the [approved evidence terms](../../docs/EVIDENCE_RIGHTS.md). The fixed [v0.1.0 release](https://github.com/Kumarkushsingh/HLRD-SAFE-Research/releases/tag/v0.1.0) is published; archived source records retain their original identities.
 
 | Directory | Scope |
 |---|---|

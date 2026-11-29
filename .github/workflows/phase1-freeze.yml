@@ -1,4 +1,4 @@
-name: Phase 1 freeze draft
+name: Source and provenance verification
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
@@ -10,9 +10,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Verify pinned scientific baseline and pending decision register
+      - name: Verify preserved baseline and recorded decisions
         run: python scripts/verify_phase1_freeze.py --repository .
-      - name: Upload author-review freeze kit (not a final release)
+      - name: Upload source-provenance verification records
         uses: actions/upload-artifact@v4
         with:
           name: HLRD-SAFE-Phase1-Freeze-Review-Kit

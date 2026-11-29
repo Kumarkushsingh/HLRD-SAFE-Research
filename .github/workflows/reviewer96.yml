@@ -96,6 +96,8 @@ jobs:
 
   bundles:
     needs: [portable, renderer]
+    outputs:
+      release_eligible: ${{ steps.release-target.outputs.release_eligible }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -166,12 +168,18 @@ jobs:
         with:
           name: retained-program-grounding-compatibility
           path: outputs/reviewer96/compatibility/ci.json
+      - name: Keep published release fixed on later commits
+        id: release-target
+        run: python scripts/check_release_target.py
       - name: Build approved submission bundles and verify every source file
+        if: steps.release-target.outputs.release_eligible == 'true'
         run: python scripts/build_submission_release.py --output candidate-bundles
       - name: Verify checksum sidecars independently
+        if: steps.release-target.outputs.release_eligible == 'true'
         working-directory: candidate-bundles
         run: sha256sum -c *.zip.sha256 RELEASE_MANIFEST.json.sha256
       - uses: actions/upload-artifact@v4
+        if: steps.release-target.outputs.release_eligible == 'true'
         with:
           name: reviewer96-candidate-r8-bundles
           path: candidate-bundles/
@@ -179,7 +187,7 @@ jobs:
 
   publish-release:
     needs: bundles
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.bundles.outputs.release_eligible == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: write

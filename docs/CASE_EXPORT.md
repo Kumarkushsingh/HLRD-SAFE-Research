@@ -9,12 +9,14 @@ without extracting the complete historical archive.
 hlrd-safe show-results --system M2 --case-id rep1_m2_0001_mh1_standard_rep01
 ~~~
 
-For M1, choose the reporting view explicitly:
+For the final M1 dataset (51/54 validated feasible), use the default view:
 
 ~~~bash
-hlrd-safe show-results --system M1 --view original --case-id <case-id>
-hlrd-safe show-results --system M1 --view reconciled --case-id <case-id>
+hlrd-safe show-results --system M1 --case-id <case-id>
 ~~~
+
+The optional `--view original` flag is reserved for historical audits. It does
+not introduce another primary system or change the default published dataset.
 
 ## Export and verify one case
 
@@ -34,9 +36,8 @@ The ZIP contains the normalized result record, exact archived run directory,
 system policy descriptor, source map, and the recorded first-user-request prompt
 when an exact run_id match exists. The case manifest separates the policy
 source-group label from the actual archive groups containing the selected run;
-this matters because M1 reconciled can select either an original M1 execution
-or one of the separately recorded S4 corrective executions. M1 original and reconciled are separate
-views. A missing prompt is declared; the exporter never borrows a prompt from
+the final M1 dataset uses the actual selected execution for each case, including
+three corrective executions whose earlier endpoints remain historical provenance. A missing prompt is declared; the exporter never borrows a prompt from
 another run that merely shares the logical case ID.
 
 The export is data-only. It does not execute archived code, contact a provider,

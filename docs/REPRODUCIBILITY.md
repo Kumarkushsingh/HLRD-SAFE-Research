@@ -46,8 +46,9 @@ checkout with a wheel installation.
 ## Inspect and export one case
 
 Use hlrd-safe show-results --system M2 --case-id <case-id> to inspect one
-normalized case record without printing the entire 54-case view. For M1, add
---view original or --view reconciled to select the scientific reporting view.
+normalized case record without printing the entire 54-case view. M1 defaults to
+the final published dataset. `--view original` is an optional historical-audit
+selection, not another primary system.
 
 With the repository checkout and full evidence asset available, use
 hlrd-safe export-case --system M2 --case-id <case-id> --output case.zip.

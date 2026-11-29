@@ -68,4 +68,4 @@ Do not declare the entire paper reproduced merely because `reproduce-results` re
 
 The two reviewer guides contain commands, output paths, table/figure numbers and a consolidated coverage section. The phrase “prepared for the existing PR branch” above is preserved only as historical preparation text. It is not a current statement that committed files await integration.
 
-PR #1 remains draft. Evidence-rights, author decisions, final release identity, merge and publication approvals remain governed by the existing closeout records. This documentation revision resolves none of those decisions.
+PR #1 was subsequently merged and v0.1.0 published on 29 November 2026. The earlier preparation statements above are retained as dated history, not current release status. See [Publication Status](../PUBLICATION_STATUS.md) and [Research Disclosures](../RESEARCH_DISCLOSURES.md) for the current position.

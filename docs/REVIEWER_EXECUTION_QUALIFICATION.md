@@ -2,7 +2,8 @@
 
 Published campaign results, offline compatibility checks and new live examples
 are three separate evidence sets. None is pooled into the paper's accuracy
-counts. PR #1 remains draft until the execution matrix and freeze are complete.
+counts. PR #1 is merged and v0.1.0 is published. The release does not expand
+the live qualification scope recorded below.
 
 ## Problem clarification
 
@@ -257,5 +258,6 @@ it does not qualify every provider-transport or licence-expiry branch. Interrupt
 streaming-request usage is incomplete unless recoverable provider accounting
 supports it; missing usage must not be treated as zero. Automatic viewer launch
 was not confirmed; the PDF compiled and the user used manual viewer commands
-before approval. Published campaign records remain unchanged and PR #1 stays
-draft until the remaining release-scope and freeze checks are resolved.
+before approval. Published campaign records remain unchanged. These scoped
+qualification records are retained with the published v0.1.0 release; later
+documentation maintenance does not extend their coverage.

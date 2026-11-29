@@ -34,3 +34,14 @@ updating package construction and testing a clean wheel installation.
 Generate paper tables through the [documented exporters](../experiments/system_results/README.md).
 Do not edit CSV, Markdown and LaTeX result views independently. Frozen scientific
 bytes and approved documentation revisions remain checked by the freeze verifier.
+
+## After the published release
+
+`v0.1.0` and its release ZIPs are immutable submission artifacts. Maintained
+`main` can contain later documentation corrections. CI validates later snapshots and retains audit/table artifacts without
+rebuilding or republishing v0.1.0.
+
+Use the ordinary freeze verifier for preserved baseline/documentation identities.
+`--require-final` additionally requires the checkout to be exactly the published
+tag; it is intentionally unsuitable for a later `main` commit. A future release
+requires its own authorization and version metadata.
