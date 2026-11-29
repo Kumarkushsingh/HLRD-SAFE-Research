@@ -1,30 +1,75 @@
-name: Python package checks
-
-on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
-
+name: Offline scientific package
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
 jobs:
-  test:
-    runs-on: ubuntu-latest
+  package:
     strategy:
+      fail-fast: false
       matrix:
-        python-version: ["3.11", "3.12", "3.13"]
+        os: [ubuntu-latest]
+        python: ['3.10', '3.11', '3.12', '3.13']
+        include:
+          - os: macos-latest
+            python: '3.12'
+          - os: windows-latest
+            python: '3.12'
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: ${{ matrix.python-version }}
-      - name: Install package and test runner
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install .
+      - run: python -m unittest discover -s tests -v
+      - run: hlrd-safe audit-adjudications
+      - run: hlrd-safe doctor
+        working-directory: ${{ runner.temp }}
+      - run: hlrd-safe reproduce-results --output ci-results
+        working-directory: ${{ runner.temp }}
+
+  published-case-evidence:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install .
+      - name: Download pinned published evidence asset
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          python -m pip install --upgrade pip
-          python -m pip install -e .
-          python -m pip install pytest
-      - name: Run tests
-        run: python -m pytest -q
-      - name: Check CLI
+          mkdir -p artifacts
+          gh release download v0.1.0-phase1-review --repo "$GITHUB_REPOSITORY" --pattern published-evidence.zip --dir artifacts
+      - name: Verify published asset and original/reconciled case exports
+        run: python scripts/verify_published_case_exports.py --repository "$GITHUB_WORKSPACE"
+      - name: Audit actual paired-ablation assessment evidence
+        run: hlrd-safe audit-ablation --repository "$GITHUB_WORKSPACE"
+      - name: Download published paired-ablation source bundle and checksum
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          hlrd-safe --help
-          hlrd-safe doctor
+          mkdir -p artifacts
+          gh release download v0.1.0-phase1-review --repo "$GITHUB_REPOSITORY" --pattern HLRD_SAFE_PairedAblation_SourceBundle_v1.zip --dir artifacts
+          gh release download v0.1.0-phase1-review --repo "$GITHUB_REPOSITORY" --pattern HLRD_SAFE_PairedAblation_SourceBundle_v1.zip.sha256 --dir artifacts
+      - name: Verify release bundle and embedded source archive checksums
+        run: |
+          python scripts/verify_ablation_release_bundle.py \
+            --bundle artifacts/HLRD_SAFE_PairedAblation_SourceBundle_v1.zip \
+            --sidecar artifacts/HLRD_SAFE_PairedAblation_SourceBundle_v1.zip.sha256 \
+            --repository "$GITHUB_WORKSPACE" \
+            --output-dir "$RUNNER_TEMP/ablation-source-archives"
+      - name: Audit full recovered paired-ablation launcher and engine archives
+        run: |
+          hlrd-safe audit-ablation-source \
+            --launcher-archive "$RUNNER_TEMP/ablation-source-archives/HLRD-SAFE-paired-ablation.zip" \
+            --engine-archive "$RUNNER_TEMP/ablation-source-archives/HLRD_54295_ablation_source.zip" \
+            --repository "$GITHUB_WORKSPACE"
+      - name: Reconcile historical usage and controller-source qualifications
+        run: hlrd-safe audit-research-records --launcher-archive "$RUNNER_TEMP/ablation-source-archives/HLRD-SAFE-paired-ablation.zip" --repository "$GITHUB_WORKSPACE"
+      - name: Restore hash-bound historical ablation engine without execution
+        run: hlrd-safe materialize-historical --group ablation_engine --repository "$GITHUB_WORKSPACE" --output "$RUNNER_TEMP/restored-ablation-engine"

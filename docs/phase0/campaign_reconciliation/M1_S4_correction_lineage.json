@@ -1,0 +1,52 @@
+{
+  "original_pass": 48,
+  "reconciled_pass": 51,
+  "superseded_interruption": [
+    {
+      "run_id": "rep1_m1_0018_mh6_route_blockage_rep01",
+      "old_status": "FAIL",
+      "later_status": "PASS",
+      "retained_in": "release_verification/5_42_75/replay_inputs/rep1_m1_s4_corrected_campaign_20261110T091941Z/results_long.csv"
+    }
+  ],
+  "corrections": [
+    {
+      "original_run_id": "rep1_m1_0034_mh12_standard_rep01",
+      "original_status": "FAIL",
+      "corrective_run_id": "s4c54275_rep1_m1_0034_mh12_standard_rep01",
+      "corrective_status": "PASS",
+      "solver_status": "OPTIMAL",
+      "solution_validation_status": "PASS",
+      "corrective_result_sha256": "5db606b86248af57cea131ec3ca5824e655225024dbdd4898e6580188f6f3de6",
+      "recorded_execution_release": "0.5.42.75",
+      "original_failure_preserved": true,
+      "corrective_artifact_count": 55
+    },
+    {
+      "original_run_id": "rep1_m1_0048_mh16_route_blockage_rep01",
+      "original_status": "FAIL",
+      "corrective_run_id": "s4c54275_rep1_m1_0048_mh16_route_blockage_rep01",
+      "corrective_status": "PASS",
+      "solver_status": "OPTIMAL",
+      "solution_validation_status": "PASS",
+      "corrective_result_sha256": "8286eb88c89ade8e287e43a90e164084a397cc6412602e9f325a6647077eee0f",
+      "recorded_execution_release": "0.5.42.75",
+      "original_failure_preserved": true,
+      "corrective_artifact_count": 56
+    },
+    {
+      "original_run_id": "rep1_m1_0052_mh18_standard_rep01",
+      "original_status": "FAIL",
+      "corrective_run_id": "s4c54275_rep1_m1_0052_mh18_standard_rep01",
+      "corrective_status": "PASS",
+      "solver_status": "OPTIMAL",
+      "solution_validation_status": "PASS",
+      "corrective_result_sha256": "683fe4a40097c52642ec6666123dcd2190fa7d8a9096cda995c1cad748fc3e4c",
+      "recorded_execution_release": "0.5.42.75",
+      "original_failure_preserved": true,
+      "corrective_artifact_count": 55
+    }
+  ],
+  "all_candidate_records": 111,
+  "final_candidates": 51
+}

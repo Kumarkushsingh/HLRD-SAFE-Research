@@ -1,0 +1,6 @@
+{
+  "TimeLimit": 600,
+  "MIPGap": 0.01,
+  "Threads": 4,
+  "OutputFlag": 1
+}

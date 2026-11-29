@@ -1,0 +1,3004 @@
+{
+  "files": [
+    {
+      "path": "tests/fixtures/sprint54181/hub_failure_formulation_package.json",
+      "size_bytes": 10808,
+      "sha256": "da905313db0a2b62b6c4ebdce48ac429acea1355d40c5e6aa0c05eec3e667531"
+    },
+    {
+      "path": "tests/fixtures/sprint54181/hub_failure_frozen_formulation.json",
+      "size_bytes": 20733,
+      "sha256": "9947bc4aa7ed195f45cbbff1836dfd436931e8c0be63615b24332b33c0c4cb63"
+    },
+    {
+      "path": "tests/fixtures/sprint54181/hub_failure_frozen_manifest.json",
+      "size_bytes": 25802,
+      "sha256": "4fc6fdefa73e2c84ef594dbbddadce598baf738f6e4c1465b3e7544d3ed9f2c0"
+    },
+    {
+      "path": "tests/fixtures/sprint54181/hub_failure_run_result.json",
+      "size_bytes": 47753,
+      "sha256": "bc617162029522b3747e00c71bf0beacf8e4a0b7114d009e68a9c415251ba017"
+    },
+    {
+      "path": "tests/fixtures/sprint54181/hub_failure_run_spec.json",
+      "size_bytes": 12158,
+      "sha256": "1f0bc08d42196c36d0cefd3407cd3739a9deeb40641ec09c4be90a8f2662442d"
+    },
+    {
+      "path": "tests/fixtures/sprint54181/hub_failure_verified_context.json",
+      "size_bytes": 146492,
+      "sha256": "44b1e315517bb7eb508d50d0034e5b567744e82c44af070f07e2c06af8f3c3a3"
+    },
+    {
+      "path": "tests/fixtures/sprint54181/hub_pre_candidate_failure.json",
+      "size_bytes": 5014,
+      "sha256": "032e75450f6f60b34ca88bd7bbe87115037e78cc12c32ef9ea6a621c71b5e858"
+    },
+    {
+      "path": "tests/fixtures/sprint54181/route_blockage_code_repair_1_candidate_codegen_manifest.json",
+      "size_bytes": 2151,
+      "sha256": "c69b4bfaad36b021a24d0401ca500afa158d62282c4b4315ec9a308b6a8aea65"
+    },
+    {
+      "path": "tests/fixtures/sprint54181/route_blockage_code_repair_1_candidate_generated_solver.py",
+      "size_bytes": 10179,
+      "sha256": "abda964afd023385a54b0233493371d8a5cbe6bbe773295b7c8f7c696edc14ed"
+    },
+    {
+      "path": "tests/fixtures/sprint54181/route_blockage_code_repair_1_candidate_repair_record.json",
+      "size_bytes": 6099,
+      "sha256": "46fbc64d2d09df3b4fa81a937e1c0ce927c8fd0effe2349bf9f690bd5f4302a7"
+    },
+    {
+      "path": "tests/fixtures/sprint54181/route_blockage_code_repair_1_candidate_variable_constraint_map.json",
+      "size_bytes": 5018,
+      "sha256": "f60fe1ac00ea3e19e11d3cd9cae0cba035127d729a23e315efd941b222a335e7"
+    },
+    {
+      "path": "tests/fixtures/sprint54181/route_blockage_container_result.json",
+      "size_bytes": 4213,
+      "sha256": "2559ca5cb5b17b6552db0210b3c0271f6cb1d6b424bce38f7d62b325c0780895"
+    },
+    {
+      "path": "tests/fixtures/sprint54181/route_blockage_formulation_package.json",
+      "size_bytes": 10843,
+      "sha256": "84203722c9cd0a485662c61a192be35a2c888cefdd05c6e1d45e2bde32f6352d"
+    },
+    {
+      "path": "tests/fixtures/sprint54181/route_blockage_frozen_formulation.json",
+      "size_bytes": 19263,
+      "sha256": "496f9d5cec40ac796cd223f792cdbee7a637172c0e8f3816b4f39bb6579e19ba"
+    },
+    {
+      "path": "tests/fixtures/sprint54181/route_blockage_frozen_manifest.json",
+      "size_bytes": 25523,
+      "sha256": "fcabceaec8f40d97feefa97f6d3d12ee67047e8639d0f1e1efc1802ca22392f3"
+    },
+    {
+      "path": "tests/fixtures/sprint54181/route_blockage_run_result.json",
+      "size_bytes": 36891,
+      "sha256": "87b95bbcf45e3776143fa362e5a90d0565e46a5925f4289b3615b54b25190819"
+    },
+    {
+      "path": "tests/fixtures/sprint54181/route_blockage_run_spec.json",
+      "size_bytes": 12339,
+      "sha256": "83c57f301a14bca97b545e62c169c95a242c5c53f083e5476beef0935765f009"
+    },
+    {
+      "path": "tests/fixtures/sprint54181/route_blockage_solution_validation.json",
+      "size_bytes": 5035,
+      "sha256": "25fa8d101c0a42a9669ee1a122be30875cc3384ca14fa61d5c87a78d3e3b2a88"
+    },
+    {
+      "path": "tests/fixtures/sprint54181/route_blockage_solver_context.json",
+      "size_bytes": 528296,
+      "sha256": "113b744187e31db7fb72ed03dbecc6c285a92c90cd9a39cc6ac6cbfc6f29f50e"
+    },
+    {
+      "path": "tests/fixtures/sprint54181/route_blockage_verified_context.json",
+      "size_bytes": 202659,
+      "sha256": "2c14daae9fe83aa656f6d0c6bc9924f90a2965f39547243538a7bdc0b6b1e315"
+    },
+    {
+      "path": "tests/fixtures/sprint54181/standard_code_repair_1_candidate_codegen_manifest.json",
+      "size_bytes": 2125,
+      "sha256": "872a8e6a220e138f93dcb35bdaaa0f9022d972d01d51597d7d04df40dda9d4fb"
+    },
+    {
+      "path": "tests/fixtures/sprint54181/standard_code_repair_1_candidate_generated_solver.py",
+      "size_bytes": 11020,
+      "sha256": "309a4e6c67b9cbb64341606b4901c6b93244f66ccc2c036f2b0abca35cf3ae12"
+    },
+    {
+      "path": "tests/fixtures/sprint54181/standard_code_repair_1_candidate_repair_record.json",
+      "size_bytes": 4692,
+      "sha256": "ba4f3f1328741b5ef87d70932573d521a3d157a9827f6cd98afbe123f7604cdc"
+    },
+    {
+      "path": "tests/fixtures/sprint54181/standard_code_repair_1_candidate_variable_constraint_map.json",
+      "size_bytes": 4364,
+      "sha256": "78126684668da38da0c988aff363bc2e8f5489a25a2ec4d5f9b477a3bfb47b48"
+    },
+    {
+      "path": "tests/fixtures/sprint54181/standard_code_repair_2_candidate_codegen_manifest.json",
+      "size_bytes": 2197,
+      "sha256": "f96319d264ed5ed5889a8778d68a3f20b3764a3c9100af292445996ede423b5d"
+    },
+    {
+      "path": "tests/fixtures/sprint54181/standard_code_repair_2_candidate_generated_solver.py",
+      "size_bytes": 11071,
+      "sha256": "c8c56a18c169a4fa0d8fa146b0677772de7fc7df92b459b68a4103310c736aff"
+    },
+    {
+      "path": "tests/fixtures/sprint54181/standard_code_repair_2_candidate_repair_record.json",
+      "size_bytes": 2297,
+      "sha256": "44a20a7deef821b809bd80bae801cc2fdbe35a0bdeb42de9d11ccd8ac49cb271"
+    },
+    {
+      "path": "tests/fixtures/sprint54181/standard_code_repair_2_candidate_variable_constraint_map.json",
+      "size_bytes": 3801,
+      "sha256": "0612258f3c99573c428974964a64d3a4a099968653046bb5b00f84a1d573b53a"
+    },
+    {
+      "path": "tests/fixtures/sprint54181/standard_code_repair_3_candidate_codegen_manifest.json",
+      "size_bytes": 2442,
+      "sha256": "6e7bed83cc92831c8fdaa7e7ec34378de7bfca7594183d0da7b8f06025f5a83d"
+    },
+    {
+      "path": "tests/fixtures/sprint54181/standard_code_repair_3_candidate_generated_solver.py",
+      "size_bytes": 11286,
+      "sha256": "16b36e024748e10b70f29f7ebadad8f4c6107257a41621cadfefce8edb2cd99f"
+    },
+    {
+      "path": "tests/fixtures/sprint54181/standard_code_repair_3_candidate_repair_record.json",
+      "size_bytes": 2403,
+      "sha256": "8a52e31f5124ca30b1cb1732cb8f504cda563b1f42d8bed01d376584341e586c"
+    },
+    {
+      "path": "tests/fixtures/sprint54181/standard_code_repair_3_candidate_variable_constraint_map.json",
+      "size_bytes": 3976,
+      "sha256": "2cb33ec0f00a07ab3d5c6fc9bb0e12adf4aab98c3977a4acacaf3c21ad2b2147"
+    },
+    {
+      "path": "tests/fixtures/sprint54181/standard_formulation_package.json",
+      "size_bytes": 10788,
+      "sha256": "5703f7faf8a91b8b2eb3925936275033ff730a13168341179a1b4694c677928a"
+    },
+    {
+      "path": "tests/fixtures/sprint54181/standard_frozen_formulation.json",
+      "size_bytes": 19762,
+      "sha256": "5aed452ce68b108e43992036521cbb7d3e7945374884f87080313b56b59138f5"
+    },
+    {
+      "path": "tests/fixtures/sprint54181/standard_frozen_manifest.json",
+      "size_bytes": 25094,
+      "sha256": "cbeefcc4fad4830d8ecca076ed9e82c289d1c699a7e8f342d2b32b06b2235126"
+    },
+    {
+      "path": "tests/fixtures/sprint54181/standard_run_result.json",
+      "size_bytes": 49231,
+      "sha256": "52b918bc99434ba52594beda06486043e7e6735236e8b4b14974cf5162a482df"
+    },
+    {
+      "path": "tests/fixtures/sprint54181/standard_run_spec.json",
+      "size_bytes": 11780,
+      "sha256": "f478a31d625e5c27c5dc0c9693b970a91536a7afd4e13e5d7d89ade798e81850"
+    },
+    {
+      "path": "tests/fixtures/sprint54181/standard_verified_context.json",
+      "size_bytes": 193717,
+      "sha256": "d9d1286c71f95e3a2ea2f897ff69c8247075e84f0b9a7738acaac0c5348b178b"
+    },
+    {
+      "path": "tests/fixtures/sprint54182/hub_failure_code_repair_1_candidate_codegen_manifest.json",
+      "size_bytes": 1409,
+      "sha256": "7b94f419b295af012f2f58b919261014e88b169b83d007a8f71c77e7acaef0a0"
+    },
+    {
+      "path": "tests/fixtures/sprint54182/hub_failure_code_repair_1_candidate_generated_solver.py",
+      "size_bytes": 9707,
+      "sha256": "11648d4c9eaf3281e79a5cce747f0fbdb785e18a4d92917fb1aea8a9ae75c88c"
+    },
+    {
+      "path": "tests/fixtures/sprint54182/hub_failure_code_repair_1_candidate_repair_record.json",
+      "size_bytes": 5033,
+      "sha256": "c98645d6b002ab3e9f08b743192b7d1752552add77bca89172b53f0d5721e8a7"
+    },
+    {
+      "path": "tests/fixtures/sprint54182/hub_failure_code_repair_1_candidate_variable_constraint_map.json",
+      "size_bytes": 4617,
+      "sha256": "ae262d45bed10a0a4093f5a0990449b2bcef218565b713ab32f1dbd352a53e3b"
+    },
+    {
+      "path": "tests/fixtures/sprint54182/hub_failure_code_repair_2_candidate_codegen_manifest.json",
+      "size_bytes": 1477,
+      "sha256": "53bc5350d07699d7519581e3a7758740e5cd3a0bcb953c13271b244c4c341204"
+    },
+    {
+      "path": "tests/fixtures/sprint54182/hub_failure_code_repair_2_candidate_generated_solver.py",
+      "size_bytes": 9340,
+      "sha256": "a42a5948b469da79128d0ed2441bb8d3110e437328c0d6f12dceda97fe74ec87"
+    },
+    {
+      "path": "tests/fixtures/sprint54182/hub_failure_code_repair_2_candidate_repair_record.json",
+      "size_bytes": 5687,
+      "sha256": "c16e297be40fd1dd968e18ebc39129d7a49939741edba2a7ee05b4d2db86e0ac"
+    },
+    {
+      "path": "tests/fixtures/sprint54182/hub_failure_code_repair_2_candidate_variable_constraint_map.json",
+      "size_bytes": 5444,
+      "sha256": "d2104787e27f106bc29fc8d123cae0f09067aa866665e750b9870ea9307ea436"
+    },
+    {
+      "path": "tests/fixtures/sprint54182/hub_failure_code_repair_3_candidate_codegen_manifest.json",
+      "size_bytes": 1536,
+      "sha256": "a70b0101e54b3dc718c160237ef7040751e21c44c16ad599c162fe7f62820871"
+    },
+    {
+      "path": "tests/fixtures/sprint54182/hub_failure_code_repair_3_candidate_generated_solver.py",
+      "size_bytes": 10586,
+      "sha256": "983b219b1bc5f84a625f1da65b7832f83cf6d8c2892efff2636a44d6c6f04c77"
+    },
+    {
+      "path": "tests/fixtures/sprint54182/hub_failure_code_repair_3_candidate_repair_record.json",
+      "size_bytes": 5877,
+      "sha256": "0e897c59d590bd41a30cbe707f0f1d2df10a7da16340cc23b88ddb71a43f7037"
+    },
+    {
+      "path": "tests/fixtures/sprint54182/hub_failure_code_repair_3_candidate_variable_constraint_map.json",
+      "size_bytes": 4926,
+      "sha256": "d92d8ebb1c918a0ce6d2c60dc8566de4b8ef4730f670e88c7262ba49500f94d7"
+    },
+    {
+      "path": "tests/fixtures/sprint54182/hub_failure_frozen_formulation.json",
+      "size_bytes": 20583,
+      "sha256": "6588371ea7ab3e234410c4dc4f49e3aa062771e617c384f72acf67e23df20236"
+    },
+    {
+      "path": "tests/fixtures/sprint54182/hub_failure_frozen_formulation_package.json",
+      "size_bytes": 10808,
+      "sha256": "dadb1fd7add285df8fe1d438efb393bbe7dfd17e59a3a0bef014508f2abe0d88"
+    },
+    {
+      "path": "tests/fixtures/sprint54182/hub_failure_frozen_manifest.json",
+      "size_bytes": 25802,
+      "sha256": "66cc7b51137e8d6fb2d3ee44f86f228011c40f0111e060a1b2a1b9228f975733"
+    },
+    {
+      "path": "tests/fixtures/sprint54182/hub_failure_historical_run_result.json",
+      "size_bytes": 85486,
+      "sha256": "d560fab2b19ba7a78335c91185219c854d19395a4767b069011dc4f5f3aaeacb"
+    },
+    {
+      "path": "tests/fixtures/sprint54182/hub_failure_verified_context.json",
+      "size_bytes": 146492,
+      "sha256": "de2f157fefee613f341a43e67b572bc747a312f75baf97ed58aaf970945b3643"
+    },
+    {
+      "path": "tests/fixtures/sprint54182/route_blockage_code_repair_1_candidate_codegen_manifest.json",
+      "size_bytes": 1036,
+      "sha256": "307ce0317c0977394bee06272a30075a893bac418667bcd0959483dfe25578ea"
+    },
+    {
+      "path": "tests/fixtures/sprint54182/route_blockage_code_repair_1_candidate_generated_solver.py",
+      "size_bytes": 8862,
+      "sha256": "ff8f59115863ca6b228803b2873dcd72391981c03e405e41ed051a3879e55fab"
+    },
+    {
+      "path": "tests/fixtures/sprint54182/route_blockage_code_repair_1_candidate_repair_record.json",
+      "size_bytes": 3288,
+      "sha256": "5bc1dc27d02965b769e454aa620d140522714e4105131e410cefafe349ea1307"
+    },
+    {
+      "path": "tests/fixtures/sprint54182/route_blockage_code_repair_1_candidate_variable_constraint_map.json",
+      "size_bytes": 3136,
+      "sha256": "688fbc9ef85a6d43bf6c9f0a17a977a3c21dd9c2cd405d74e3fe402c318a7204"
+    },
+    {
+      "path": "tests/fixtures/sprint54182/route_blockage_code_repair_2_candidate_codegen_manifest.json",
+      "size_bytes": 1199,
+      "sha256": "84269b99401a1086edfd3c9b5187b0c384ef9752646564e0c5e111284e9e6e61"
+    },
+    {
+      "path": "tests/fixtures/sprint54182/route_blockage_code_repair_2_candidate_generated_solver.py",
+      "size_bytes": 10402,
+      "sha256": "ef8f5e29a7e52990e21d9f40db2ce71a5c146a0b02c63e71f7737e595c84115b"
+    },
+    {
+      "path": "tests/fixtures/sprint54182/route_blockage_code_repair_2_candidate_repair_record.json",
+      "size_bytes": 3218,
+      "sha256": "947b35df190d44429f7b2c35203bf9c86f5170e330de277a378239ab3e66e2c1"
+    },
+    {
+      "path": "tests/fixtures/sprint54182/route_blockage_code_repair_2_candidate_variable_constraint_map.json",
+      "size_bytes": 3876,
+      "sha256": "6743eef2ab1cc01d1b9db06f8bccedc74a60492ac00a0c6ee8416d4aabc1821a"
+    },
+    {
+      "path": "tests/fixtures/sprint54182/route_blockage_code_repair_3_candidate_codegen_manifest.json",
+      "size_bytes": 1335,
+      "sha256": "27e7bb5af071c2777928a3a8d0acdab505f62d05f4de359fd13cac3d4a289535"
+    },
+    {
+      "path": "tests/fixtures/sprint54182/route_blockage_code_repair_3_candidate_generated_solver.py",
+      "size_bytes": 10353,
+      "sha256": "3bb2aa8041541dacd2286726cb0e0605d74dd3f3d0b0d3ce80b25a0eb25b0ec9"
+    },
+    {
+      "path": "tests/fixtures/sprint54182/route_blockage_code_repair_3_candidate_repair_record.json",
+      "size_bytes": 3530,
+      "sha256": "18ea06d03904c3d53c0fd52bf9be5d26b0b0ce693ea0881aa396d64417121ca7"
+    },
+    {
+      "path": "tests/fixtures/sprint54182/route_blockage_code_repair_3_candidate_variable_constraint_map.json",
+      "size_bytes": 4782,
+      "sha256": "ed59f942978876a66d1cfa2a067b18056a9ddb0a042382efc3b593500c4c0d6b"
+    },
+    {
+      "path": "tests/fixtures/sprint54182/route_blockage_frozen_formulation.json",
+      "size_bytes": 19872,
+      "sha256": "75b74781618eeaaa147968a73dd1c77c07632dca47900e491b6d5438d37d192a"
+    },
+    {
+      "path": "tests/fixtures/sprint54182/route_blockage_frozen_formulation_package.json",
+      "size_bytes": 10843,
+      "sha256": "20e61359ec2cae793f9d20474e1c62e762ddda7cf003c6fdfcdf7c8abda8ace4"
+    },
+    {
+      "path": "tests/fixtures/sprint54182/route_blockage_frozen_manifest.json",
+      "size_bytes": 25523,
+      "sha256": "52773098b68eb61c05031292b99d4a4e44c93c7955746c09115191d3fcba79b1"
+    },
+    {
+      "path": "tests/fixtures/sprint54182/route_blockage_historical_run_result.json",
+      "size_bytes": 48293,
+      "sha256": "0e840101caa3841dcbc6656950dbf535307328ab4f8b9d49d037d1096cc1f307"
+    },
+    {
+      "path": "tests/fixtures/sprint54182/route_blockage_verified_context.json",
+      "size_bytes": 202659,
+      "sha256": "97c5aa126cc860820005ba73bb9f235a9fd5238d582c44e0b4afc7eb82a15f32"
+    },
+    {
+      "path": "tests/fixtures/sprint54182/standard_code_repair_1_candidate_codegen_manifest.json",
+      "size_bytes": 3973,
+      "sha256": "92398f1be50c97d7f4d1d3fafc9eb831aea751c580b7076422c41ebb357c21ab"
+    },
+    {
+      "path": "tests/fixtures/sprint54182/standard_code_repair_1_candidate_generated_solver.py",
+      "size_bytes": 11618,
+      "sha256": "73c29c44a39abca0b817a511f06e5e60fa78d8d31a479b49854a08b60033ec88"
+    },
+    {
+      "path": "tests/fixtures/sprint54182/standard_code_repair_1_candidate_repair_record.json",
+      "size_bytes": 4129,
+      "sha256": "ef682cc9a53d940bd0370ab8977c7535c215e8f32577d7b4f0c03d78d6287ea0"
+    },
+    {
+      "path": "tests/fixtures/sprint54182/standard_code_repair_1_candidate_variable_constraint_map.json",
+      "size_bytes": 3869,
+      "sha256": "0c888901c782f39efa1a888650f2d0e865d5ac5e9c9181b4235995a1771f0872"
+    },
+    {
+      "path": "tests/fixtures/sprint54182/standard_code_repair_2_candidate_codegen_manifest.json",
+      "size_bytes": 2591,
+      "sha256": "29eedb0821cf040c735bc4d1db989a5a0af344ba479a9f7b0cc61db8696bcc0d"
+    },
+    {
+      "path": "tests/fixtures/sprint54182/standard_code_repair_2_candidate_generated_solver.py",
+      "size_bytes": 11887,
+      "sha256": "940156a894c123810887e7ed1d34c541a6b071ce61856c25b2803b377bcc0f75"
+    },
+    {
+      "path": "tests/fixtures/sprint54182/standard_code_repair_2_candidate_repair_record.json",
+      "size_bytes": 2712,
+      "sha256": "50dec77e64b3d3e6ac30971e233887179bb4b39933641f0bfa9106b0216f81e2"
+    },
+    {
+      "path": "tests/fixtures/sprint54182/standard_code_repair_2_candidate_variable_constraint_map.json",
+      "size_bytes": 3698,
+      "sha256": "8108b0f75d47964044c922e244666549169ebd510dd583a2f545d49e34dab648"
+    },
+    {
+      "path": "tests/fixtures/sprint54182/standard_code_repair_3_candidate_codegen_manifest.json",
+      "size_bytes": 4729,
+      "sha256": "e8d048d1278c91e9abe5cc4e7b29b64a2905f822ceb8df4821272b61e3197882"
+    },
+    {
+      "path": "tests/fixtures/sprint54182/standard_code_repair_3_candidate_generated_solver.py",
+      "size_bytes": 11867,
+      "sha256": "87a921fb59019172ae6e3235ba576f01787f47cc4043fdad38cf87c00e9c831e"
+    },
+    {
+      "path": "tests/fixtures/sprint54182/standard_code_repair_3_candidate_repair_record.json",
+      "size_bytes": 3464,
+      "sha256": "5e8998d67aa545d196b99311fea8ff5cf6b77b9c20ee207dcb13be2076deb99c"
+    },
+    {
+      "path": "tests/fixtures/sprint54182/standard_code_repair_3_candidate_variable_constraint_map.json",
+      "size_bytes": 4443,
+      "sha256": "f39a88470294e3f92a603fb83657ff3e7c16587ef74a034cd39c57f92b134075"
+    },
+    {
+      "path": "tests/fixtures/sprint54182/standard_frozen_formulation.json",
+      "size_bytes": 20520,
+      "sha256": "60df1d2c15983311c9358fcb25c2b1ff34d84a516e0c961766d39add52b6bc49"
+    },
+    {
+      "path": "tests/fixtures/sprint54182/standard_frozen_formulation_package.json",
+      "size_bytes": 10788,
+      "sha256": "988e2d99e0215530e2d440973bdfff0fd10445d697e95be07cb19e4cc5a4883b"
+    },
+    {
+      "path": "tests/fixtures/sprint54182/standard_frozen_manifest.json",
+      "size_bytes": 25094,
+      "sha256": "59857d5a0832ddafbf030004adc0a880e77f0e00807cf402f04fa53da9742c6a"
+    },
+    {
+      "path": "tests/fixtures/sprint54182/standard_historical_run_result.json",
+      "size_bytes": 49990,
+      "sha256": "94a8439ab8af151a28fa5f8f815f6eaeeccabe5b17d23fa56a709b238bfe6a6e"
+    },
+    {
+      "path": "tests/fixtures/sprint54182/standard_paused_clarification.json",
+      "size_bytes": 6703,
+      "sha256": "f951da870524fec09a35fb92fd4cbc84e73ae39563b6a2cd588f20c59e0d3cfc"
+    },
+    {
+      "path": "tests/fixtures/sprint54182/standard_verified_context.json",
+      "size_bytes": 193717,
+      "sha256": "bfd70ec28d28506bfae07fe368183f04e09e39365fa208f3387c9b80737e814b"
+    },
+    {
+      "path": "tests/fixtures/sprint54183/fixture_metadata.json",
+      "size_bytes": 647,
+      "sha256": "3a4bc09c54461b6a0aa1c83ea397ecb473a304f0a86c96542faebf52d3e8335d"
+    },
+    {
+      "path": "tests/fixtures/sprint54183/hub_failure_codegen_manifest.json",
+      "size_bytes": 2690,
+      "sha256": "b97901c32972b782a8433ca873ed73569b61445abf1eb5ef6ef2f23d07d39188"
+    },
+    {
+      "path": "tests/fixtures/sprint54183/hub_failure_frozen_formulation.json",
+      "size_bytes": 19697,
+      "sha256": "d01da9bc415ce9622a404723f3113392ef745590b37855663bc5fdc5b172109c"
+    },
+    {
+      "path": "tests/fixtures/sprint54183/hub_failure_generated_solver.py",
+      "size_bytes": 10066,
+      "sha256": "48a970a62690c13fbe7ae0c129076f811cfb1f6db53245b0a4dd850db3d4355a"
+    },
+    {
+      "path": "tests/fixtures/sprint54183/hub_failure_historical_run_result.json",
+      "size_bytes": 47048,
+      "sha256": "254c746f87021a3348e4389c791309dcf4470c5706a7df328a060bfebf01a311"
+    },
+    {
+      "path": "tests/fixtures/sprint54183/hub_failure_solver_context.json",
+      "size_bytes": 5,
+      "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+    },
+    {
+      "path": "tests/fixtures/sprint54183/hub_failure_variable_constraint_map.json",
+      "size_bytes": 3848,
+      "sha256": "770354e3b16a6a3313839d83d6075a05499ba663c03cc3ea155c8b7a1e04a5c5"
+    },
+    {
+      "path": "tests/fixtures/sprint54183/route_blockage_codegen_manifest.json",
+      "size_bytes": 2146,
+      "sha256": "e4a5f0e781d20eb1655078cf5b00e2ba8fb36a7b0ee7e07ab3989c9d1b513318"
+    },
+    {
+      "path": "tests/fixtures/sprint54183/route_blockage_frozen_formulation.json",
+      "size_bytes": 22565,
+      "sha256": "b3bd798ea50730e86c526ca1a72dba717ba0e17f740ccbea28c0edb393e37b3e"
+    },
+    {
+      "path": "tests/fixtures/sprint54183/route_blockage_generated_solver.py",
+      "size_bytes": 10021,
+      "sha256": "f9dbec26b69a57408566bb266bb101e3fd8b2049aee8e3edb8c60896169c107b"
+    },
+    {
+      "path": "tests/fixtures/sprint54183/route_blockage_historical_run_result.json",
+      "size_bytes": 62153,
+      "sha256": "02ed1633427149c1cb16e351dcabf42aa9b3422fc755e244ec6fb990b48e8362"
+    },
+    {
+      "path": "tests/fixtures/sprint54183/route_blockage_solver_context.json",
+      "size_bytes": 5,
+      "sha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+    },
+    {
+      "path": "tests/fixtures/sprint54183/route_blockage_variable_constraint_map.json",
+      "size_bytes": 4927,
+      "sha256": "d981b130fd9ce85435fba54999d6fd27c35c56560305a8bae54ce40ff70be979"
+    },
+    {
+      "path": "tests/fixtures/sprint54184/captured_solver_ready_context.json",
+      "size_bytes": 435464,
+      "sha256": "9c42d72f2eb84879dc7bb17812f583dd19aed5056e36d66d0ae02625dcbc96ac"
+    },
+    {
+      "path": "tests/fixtures/sprint54184/captured_sparse_mapping.json",
+      "size_bytes": 66394,
+      "sha256": "11f53191f36b91e5fdd7f677fad0389b6486fa075999c821e4da74623151eb06"
+    },
+    {
+      "path": "tests/fixtures/sprint54184/historical_hitl_queue.json",
+      "size_bytes": 871,
+      "sha256": "ad3d32457d658f78b12988652b085e8ece867c057f2344ff4831decf252ab2e8"
+    },
+    {
+      "path": "tests/fixtures/sprint54184/historical_standard_run_result.json",
+      "size_bytes": 17966,
+      "sha256": "42f865b130d09e7b1fd8eb4b0d0e58d1558f93f55bab68db541599b2873f01f9"
+    },
+    {
+      "path": "tests/fixtures/sprint54184/standard_unsafe_generated_solver.py",
+      "size_bytes": 9300,
+      "sha256": "efff1ac66136428db58293108ac3ef55bc2fb44d806bf0f9174d9858b8418c12"
+    },
+    {
+      "path": "tests/fixtures/sprint54184/variable_constraint_map.json",
+      "size_bytes": 4094,
+      "sha256": "ff92d627e99553eaa11d147068ba6285fc65e0ff432c86d3d0c4e4500ad08921"
+    },
+    {
+      "path": "tests/fixtures/sprint54185/02_strict_context.json",
+      "size_bytes": 193645,
+      "sha256": "122d3f07b6069585d0093f12c44cc782d5288b1a42ca28797f60234ca6f55d02"
+    },
+    {
+      "path": "tests/fixtures/sprint54185/approved_formulation.json",
+      "size_bytes": 20772,
+      "sha256": "31765aae5c869ecfbb3af6fe7dbc308a51126b3c108fb3c6e81915f8367bf941"
+    },
+    {
+      "path": "tests/fixtures/sprint54185/code_repair_1_candidate_generated_solver.py",
+      "size_bytes": 10733,
+      "sha256": "b16d77d560426322d72ff91a4166721cd2301638375d0b8ca7f9cac06c3dc526"
+    },
+    {
+      "path": "tests/fixtures/sprint54185/code_repair_1_candidate_variable_constraint_map.json",
+      "size_bytes": 4656,
+      "sha256": "8c7d9b5a629add9dca003a7d99897fae366a3ddd445a5fa6bb05564041bc0e73"
+    },
+    {
+      "path": "tests/fixtures/sprint54185/code_repair_1_post_validation.json",
+      "size_bytes": 38914,
+      "sha256": "06f1416330e9030483e7278036942e053ee0d04e19023e5b9997b238d296525a"
+    },
+    {
+      "path": "tests/fixtures/sprint54185/code_repair_2_candidate_generated_solver.py",
+      "size_bytes": 10527,
+      "sha256": "082b9da4bd8a8cdabffe5acdf7a0d21de2f02120a710553489606b412e3dfb7a"
+    },
+    {
+      "path": "tests/fixtures/sprint54185/code_repair_2_candidate_variable_constraint_map.json",
+      "size_bytes": 4712,
+      "sha256": "721c0a3b3923f0a0c85d3065807e4d99d52421c0e57450980e863c86e5def04d"
+    },
+    {
+      "path": "tests/fixtures/sprint54185/code_repair_2_post_validation.json",
+      "size_bytes": 38650,
+      "sha256": "2f3444b0a9e4e83f8bd1963d83b98d3c2eaff83f5b03bd47b41123e756b3ffe1"
+    },
+    {
+      "path": "tests/fixtures/sprint54185/code_repair_3_candidate_generated_solver.py",
+      "size_bytes": 10390,
+      "sha256": "59681f07660b7043f9ce6ad6635dae0bf91a988b1b746188f36dd98994f07211"
+    },
+    {
+      "path": "tests/fixtures/sprint54185/code_repair_3_candidate_variable_constraint_map.json",
+      "size_bytes": 3542,
+      "sha256": "507f9d0c7da2e76a7f096dbff7e17504019ae66ed7547d407b95f2cb2609bf8c"
+    },
+    {
+      "path": "tests/fixtures/sprint54185/code_repair_3_post_validation.json",
+      "size_bytes": 37907,
+      "sha256": "afb148fe8700f2d45efaa7046be8d54ce538e582631a9052be0929016de9a238"
+    },
+    {
+      "path": "tests/fixtures/sprint54185/llm_proposal_generated_solver.py",
+      "size_bytes": 10257,
+      "sha256": "f31e27ef2ac2298ecfdf9bc7b84db27e58478ccbbc5ea5d05f6ff9489fbe65cd"
+    },
+    {
+      "path": "tests/fixtures/sprint54185/llm_proposal_variable_constraint_map.json",
+      "size_bytes": 3554,
+      "sha256": "d3f0b0bbda8e3a7a570f97be79ea57498d9702c91c973c466abef8458faedb72"
+    },
+    {
+      "path": "tests/fixtures/sprint54186/02_strict_context.json",
+      "size_bytes": 202587,
+      "sha256": "733d5575f5ea1a27fdba31e6c8ef7fb3642d3c758ba07d22e151982a1749482b"
+    },
+    {
+      "path": "tests/fixtures/sprint54186/code_repair_1_candidate_generated_solver.py",
+      "size_bytes": 9855,
+      "sha256": "62bb9ed840d87a0455d39ef73fa3c1f02bdb74d4aae88881616040fb1baac3cf"
+    },
+    {
+      "path": "tests/fixtures/sprint54186/code_repair_2_candidate_generated_solver.py",
+      "size_bytes": 10940,
+      "sha256": "2173e33e2534f63f2881aac1f2a710e33288d39e24103e01d6706f8cd007aa16"
+    },
+    {
+      "path": "tests/fixtures/sprint54186/code_repair_3_candidate_generated_solver.py",
+      "size_bytes": 9591,
+      "sha256": "47925c96223a8d86312292af0bd9ac7551cbc51bd8345de31e49f2717f7ccdad"
+    },
+    {
+      "path": "tests/fixtures/sprint54187/02_strict_context.json",
+      "size_bytes": 193645,
+      "sha256": "8bab641680b5bfb3a45afea4a524636090b4ff208d6a6aac2c99f111b690b754"
+    },
+    {
+      "path": "tests/fixtures/sprint54187/approved_formulation.json",
+      "size_bytes": 20089,
+      "sha256": "50ec0c93971369a27d702cf8c19c811be1454bd2642775c8b7f89747d0ea0d57"
+    },
+    {
+      "path": "tests/fixtures/sprint54187/code_repair_1_candidate_codegen_manifest.json",
+      "size_bytes": 4602,
+      "sha256": "aaf9b32e82b8b35fbbde2252777b6add2ecabebdebf1b5f10dc7878161c527df"
+    },
+    {
+      "path": "tests/fixtures/sprint54187/code_repair_1_candidate_generated_solver.py",
+      "size_bytes": 10303,
+      "sha256": "357007b75da8cf1b49e301321c5f281b3a91060f4c136df042195467cec29039"
+    },
+    {
+      "path": "tests/fixtures/sprint54187/code_repair_1_candidate_repair_record.json",
+      "size_bytes": 4577,
+      "sha256": "1da81d67b3de92ee51a40f2cf1dae5aacfc4da6c9805a5818b192be4ddece3d9"
+    },
+    {
+      "path": "tests/fixtures/sprint54187/code_repair_1_candidate_variable_constraint_map.json",
+      "size_bytes": 4255,
+      "sha256": "1848a58f62470f26add4fbd50a39b53fadbda02051a5f0a93e1ee8a4a58618dc"
+    },
+    {
+      "path": "tests/fixtures/sprint54187/code_repair_2_candidate_codegen_manifest.json",
+      "size_bytes": 3412,
+      "sha256": "6f72f9172ea44ae8d24ad82fb28f50f2316c673a76808a7c0ad0d63646f2780e"
+    },
+    {
+      "path": "tests/fixtures/sprint54187/code_repair_2_candidate_generated_solver.py",
+      "size_bytes": 10288,
+      "sha256": "127b4d34e769bd0699a373bba965e24352da69f16fe7893cb376cb3184a7d7e4"
+    },
+    {
+      "path": "tests/fixtures/sprint54187/code_repair_2_candidate_repair_record.json",
+      "size_bytes": 3787,
+      "sha256": "ec62ad8783820ff8a635563f24c1bcfcff34f3827445b4066efab0f3dcee2c41"
+    },
+    {
+      "path": "tests/fixtures/sprint54187/code_repair_2_candidate_variable_constraint_map.json",
+      "size_bytes": 3525,
+      "sha256": "08a8cd8dd78b56229eab54e489e62ddf9b72b4ca185cf936a9b10f10ad0ebdca"
+    },
+    {
+      "path": "tests/fixtures/sprint54187/code_repair_3_candidate_codegen_manifest.json",
+      "size_bytes": 1780,
+      "sha256": "09cf57037bc81b4c626affc2acfd9a497e6035b15539fd14294e7bd8bd4e3ac6"
+    },
+    {
+      "path": "tests/fixtures/sprint54187/code_repair_3_candidate_generated_solver.py",
+      "size_bytes": 10353,
+      "sha256": "0626fa4bdcb4c7ed714e66593dee4b2a96a8762cea592d06369504a48b0450b9"
+    },
+    {
+      "path": "tests/fixtures/sprint54187/code_repair_3_candidate_repair_record.json",
+      "size_bytes": 4065,
+      "sha256": "269631ba981486c8320d89ed048411e5a98ab802e9799401dad0644be1b50ff0"
+    },
+    {
+      "path": "tests/fixtures/sprint54187/code_repair_3_candidate_variable_constraint_map.json",
+      "size_bytes": 4290,
+      "sha256": "632c9ce8f77392fb58da6f57ca7dec5188911d13e582a573ca8b6862a13d39cb"
+    },
+    {
+      "path": "tests/fixtures/sprint54188/5794576431d94a72aecb678736cee1c6.json",
+      "size_bytes": 16664,
+      "sha256": "1f407fe3590d5a8ec71a239e598a8b8d9149b740cfe074db4fdd1afc0a1faf73"
+    },
+    {
+      "path": "tests/fixtures/sprint54188/80e8b6b4ccd14a5480fe96152c0eba95.json",
+      "size_bytes": 16584,
+      "sha256": "2152c3ffc0480875053fd24ab1e50a857df37ffb9330575ebb965c1590cc2e7d"
+    },
+    {
+      "path": "tests/fixtures/sprint54188/after_preservation_historical.json",
+      "size_bytes": 266657,
+      "sha256": "a48928814624a6050762814033eaf9eace0419d35351161ce565729c756aa4a0"
+    },
+    {
+      "path": "tests/fixtures/sprint54188/before_repair.json",
+      "size_bytes": 310695,
+      "sha256": "4e1f1c9e986710d254f37c6baadfaf3ce528641d2eba4c6046b1ad0857f7ddbe"
+    },
+    {
+      "path": "tests/fixtures/sprint54188/c3654f9c8b0a4147ad837aeee05ea081.json",
+      "size_bytes": 16556,
+      "sha256": "3c3ccf26d874f6e901f3beff31d6c4ffba33445df969559a3ff8a71a16b3add3"
+    },
+    {
+      "path": "tests/fixtures/sprint54188/dbeea10689104053b222491154edca82.json",
+      "size_bytes": 16584,
+      "sha256": "2152c3ffc0480875053fd24ab1e50a857df37ffb9330575ebb965c1590cc2e7d"
+    },
+    {
+      "path": "tests/fixtures/sprint54188/historical_pending_queue.json",
+      "size_bytes": 903,
+      "sha256": "f8241b0c62b1629f5652fbc6be13a05b7f4853aa183293a8d3ac720a7124d64e"
+    },
+    {
+      "path": "tests/fixtures/sprint54188/historical_standard_result.json",
+      "size_bytes": 4239,
+      "sha256": "6029c2ac0802dfd41f1c4b7d4dbadca9854ee969f68e74506a93d91bc7acb452"
+    },
+    {
+      "path": "tests/fixtures/sprint54189/02_strict_context.json",
+      "size_bytes": 193645,
+      "sha256": "77c54eefbd5a2246bd017ee504e260113dc1b31974f405c7376d08d02027ef02"
+    },
+    {
+      "path": "tests/fixtures/sprint54189/approved_formulation.json",
+      "size_bytes": 20574,
+      "sha256": "ddab5e5eab7a154e5183aa84f42af66f714ca6ea93238272951b8631a00de239"
+    },
+    {
+      "path": "tests/fixtures/sprint54189/code_repair_1_candidate_codegen_manifest.json",
+      "size_bytes": 4159,
+      "sha256": "b0a6c37c425d45cfd243e9b9c31af3615e2d425f23251f40e2b4bc5fd47e3aba"
+    },
+    {
+      "path": "tests/fixtures/sprint54189/code_repair_1_candidate_generated_solver.py",
+      "size_bytes": 11099,
+      "sha256": "48409d692a32914a1aed5a4800022a0b9a923c65133d73f18fe46a845819f967"
+    },
+    {
+      "path": "tests/fixtures/sprint54189/code_repair_1_candidate_repair_record.json",
+      "size_bytes": 3146,
+      "sha256": "fce1b2d227afecfafaca8f19dc86fd15d7f34d884bfaf1b04d1f2eda1e6d9185"
+    },
+    {
+      "path": "tests/fixtures/sprint54189/code_repair_1_candidate_variable_constraint_map.json",
+      "size_bytes": 4231,
+      "sha256": "9a1c156f25a5b025608b921a7616b8a3fab2d96785aa405c393c028fb036a05a"
+    },
+    {
+      "path": "tests/fixtures/sprint54189/code_repair_2_candidate_codegen_manifest.json",
+      "size_bytes": 2413,
+      "sha256": "c88c3df7a4c6b615732929c7c3cc4050836ff184d61dc1c1225f72b0b48d2cdd"
+    },
+    {
+      "path": "tests/fixtures/sprint54189/code_repair_2_candidate_generated_solver.py",
+      "size_bytes": 11177,
+      "sha256": "aeb7601ca0e9926606bbf789238d4a8b92b9db485c5cb79436cbeff9b9674691"
+    },
+    {
+      "path": "tests/fixtures/sprint54189/code_repair_2_candidate_repair_record.json",
+      "size_bytes": 2435,
+      "sha256": "0791092c099f2aa211e0883acc835eb9fd547bef078fb82f805dc5c3d756139b"
+    },
+    {
+      "path": "tests/fixtures/sprint54189/code_repair_2_candidate_variable_constraint_map.json",
+      "size_bytes": 4077,
+      "sha256": "c2801ca12a09700d5dad692b1fe71946642bc36b1be88a4fb17ae0eeabd9a708"
+    },
+    {
+      "path": "tests/fixtures/sprint54189/code_repair_3_candidate_codegen_manifest.json",
+      "size_bytes": 2547,
+      "sha256": "b3c41e1d5cdbb49e88cc06ea66a16792283c41141e1c519be14482429c8e3638"
+    },
+    {
+      "path": "tests/fixtures/sprint54189/code_repair_3_candidate_generated_solver.py",
+      "size_bytes": 11088,
+      "sha256": "13c14d2a954d049dcdf58438e26e7073dbe2692c4960fa0a5246b2fe50198196"
+    },
+    {
+      "path": "tests/fixtures/sprint54189/code_repair_3_candidate_repair_record.json",
+      "size_bytes": 2563,
+      "sha256": "32ed3864fd1cff156b5d840c2f6be2ecf68439190554742af62bd44ef8a2db94"
+    },
+    {
+      "path": "tests/fixtures/sprint54189/code_repair_3_candidate_variable_constraint_map.json",
+      "size_bytes": 3853,
+      "sha256": "93d8520cc1b5f8128387b971ba8ed51e5c1ce7a39cf1d04676db6e12711f61fc"
+    },
+    {
+      "path": "tests/fixtures/sprint54189/hitl_queue.json",
+      "size_bytes": 903,
+      "sha256": "142fa042f29c2b3517aa6d3a1605b8a4294e683c9bdedc4047b516b1ed0a649e"
+    },
+    {
+      "path": "tests/fixtures/sprint54189/run_result.json",
+      "size_bytes": 46478,
+      "sha256": "76ef08dadc064dda69381dc8bc326ffd4c5630d91948784a31ab0720b9e81416"
+    },
+    {
+      "path": "tests/fixtures/sprint54190/02_strict_context.json",
+      "size_bytes": 193645,
+      "sha256": "8f989e48649f1009b4918c939c24ef6451977be0ac504519aabf66efeb848d5c"
+    },
+    {
+      "path": "tests/fixtures/sprint54190/approved_formulation.json",
+      "size_bytes": 21972,
+      "sha256": "bec57e9306efab3d7819c7ee156fb1272e0aa75025301f2fe31ab734f9c8dba0"
+    },
+    {
+      "path": "tests/fixtures/sprint54190/code_repair_1_candidate_codegen_manifest.json",
+      "size_bytes": 2247,
+      "sha256": "3dcba3e53ba664e85e168fe18de7512e8514c987bcc7a5dee6d729fc16c3e90e"
+    },
+    {
+      "path": "tests/fixtures/sprint54190/code_repair_1_candidate_generated_solver.py",
+      "size_bytes": 10789,
+      "sha256": "a5b3324a978dd1b54bc2c897b4931a2c262ea00443d5ae8738e2bb01c7827220"
+    },
+    {
+      "path": "tests/fixtures/sprint54190/code_repair_1_candidate_repair_record.json",
+      "size_bytes": 3104,
+      "sha256": "bb6e86256d1f9ea55b769e58c9cbf51990fb55d3968947d776fd5b9ab3d8d74e"
+    },
+    {
+      "path": "tests/fixtures/sprint54190/code_repair_1_candidate_variable_constraint_map.json",
+      "size_bytes": 4327,
+      "sha256": "dbea867a778de749734f03a7fe3cf6af3fa6b50508cf9d5f8a2a682ba3ba4250"
+    },
+    {
+      "path": "tests/fixtures/sprint54190/code_repair_1_claim_evidence.json",
+      "size_bytes": 853,
+      "sha256": "971bfd915391adfd3822688479ce7a8a1c672a7a8a7e31d792268c35bf804425"
+    },
+    {
+      "path": "tests/fixtures/sprint54190/code_repair_1_post_validation.json",
+      "size_bytes": 37586,
+      "sha256": "7da81a29f52f68c583c2e8742eaefd7cdb9b12fc11d2010a07b254f568bc2e15"
+    },
+    {
+      "path": "tests/fixtures/sprint54190/code_repair_1_progress.json",
+      "size_bytes": 1121,
+      "sha256": "d18fa57314bedbfc3f9be1fa4ca87b7e0ba6e26ca9949d94c58d74711f1e65f7"
+    },
+    {
+      "path": "tests/fixtures/sprint54190/code_repair_2_candidate_codegen_manifest.json",
+      "size_bytes": 4306,
+      "sha256": "2226c25e4848b539d95c0eb217d6e0e17f403c8429697ba9b48233280c3a821d"
+    },
+    {
+      "path": "tests/fixtures/sprint54190/code_repair_2_candidate_generated_solver.py",
+      "size_bytes": 10101,
+      "sha256": "dce03cec1021cf30418a77594796acc71f75d6071d9675a857e285c434005d4d"
+    },
+    {
+      "path": "tests/fixtures/sprint54190/code_repair_2_candidate_repair_record.json",
+      "size_bytes": 3774,
+      "sha256": "e7c90066a3f7bc3d161ff4663c4b73855cf590ddc56d8bd87b61c5ba4f319447"
+    },
+    {
+      "path": "tests/fixtures/sprint54190/code_repair_2_candidate_variable_constraint_map.json",
+      "size_bytes": 4410,
+      "sha256": "784293c0d4b4443a46ba6baf25c5ce188c20db01387329e97487aa0b5d0f0bf1"
+    },
+    {
+      "path": "tests/fixtures/sprint54190/code_repair_2_claim_evidence.json",
+      "size_bytes": 853,
+      "sha256": "6dc239468e330352a13a8cb616af9b4ffedcd9a08d5ef25e9a3eb817887da8bc"
+    },
+    {
+      "path": "tests/fixtures/sprint54190/code_repair_2_post_validation.json",
+      "size_bytes": 37969,
+      "sha256": "db4c00cc5d6dd92fea9b4ab2b705ab45951ac610d8a3a8ee3edf8af8fec40444"
+    },
+    {
+      "path": "tests/fixtures/sprint54190/code_repair_2_progress.json",
+      "size_bytes": 1121,
+      "sha256": "439fdc0d15b2d56f803fb127ec444e3c299229d88ab47c0ce9997ccdecee7d46"
+    },
+    {
+      "path": "tests/fixtures/sprint54190/code_repair_3.json",
+      "size_bytes": 11256,
+      "sha256": "788bbc7e7980790400aee9a27a8fad5ff1d8f8eb00d25e1e5aa1df3646a551a6"
+    },
+    {
+      "path": "tests/fixtures/sprint54190/code_repair_3_candidate_codegen_manifest.json",
+      "size_bytes": 3807,
+      "sha256": "e94f1cab5e40568236d498aa750e0f2d23590482b9d976f119f3604eeb33067e"
+    },
+    {
+      "path": "tests/fixtures/sprint54190/code_repair_3_candidate_generated_solver.py",
+      "size_bytes": 10008,
+      "sha256": "aaaa325ae7c5249bc7a84ac201102368df402cace2d61515d755328c9ad7b0ed"
+    },
+    {
+      "path": "tests/fixtures/sprint54190/code_repair_3_candidate_repair_record.json",
+      "size_bytes": 2873,
+      "sha256": "980563df44aa8e636e35106746feceb9fbecd2bbec39298708d1fae77f059e03"
+    },
+    {
+      "path": "tests/fixtures/sprint54190/code_repair_3_candidate_variable_constraint_map.json",
+      "size_bytes": 4820,
+      "sha256": "ec9d95bd78e9b1ccfc6cc92f0400017ccbc7b4a8bf29261b3807897ba81550aa"
+    },
+    {
+      "path": "tests/fixtures/sprint54190/code_repair_3_claim_evidence.json",
+      "size_bytes": 692,
+      "sha256": "dde317bb86962e8c3c768939b23525ee5534deade52b27f26ce9f1b92fa2b88f"
+    },
+    {
+      "path": "tests/fixtures/sprint54190/code_repair_3_post_validation.json",
+      "size_bytes": 34139,
+      "sha256": "6a4e486f76b9e7a1b096b415f843df1b5f295920249e52a664f56864b90c518e"
+    },
+    {
+      "path": "tests/fixtures/sprint54190/code_repair_3_progress.json",
+      "size_bytes": 1036,
+      "sha256": "093317ee696e6e5ffa77e87fd330554b647df405cb07e008a8affd1026cb5f57"
+    },
+    {
+      "path": "tests/fixtures/sprint54190/code_repair_3_traceability_reconciliation.json",
+      "size_bytes": 685,
+      "sha256": "c5767dbbe81024df575307765be8c0150a84ec9d8703cb08003ff8354568f495"
+    },
+    {
+      "path": "tests/fixtures/sprint54190/hitl_queue.json",
+      "size_bytes": 871,
+      "sha256": "70a909f03850d5da8ec1316b8b2583118ba22a0144c2bb2bd236cecc58a277ec"
+    },
+    {
+      "path": "tests/fixtures/sprint54190/run_result.json",
+      "size_bytes": 49216,
+      "sha256": "6ded2db6dd05cba18ca6720afd3877225a212bad1c669904c9acb28697d6dd75"
+    },
+    {
+      "path": "tests/fixtures/sprint54191/captured_hub_failure_generated_solver.py",
+      "size_bytes": 9737,
+      "sha256": "7205a8acb7c8ba7b67e9caf20435a14e55fac3b9e6a7f460c42c0e0774c62b54"
+    },
+    {
+      "path": "tests/fixtures/sprint54191/captured_hub_failure_run_result.json",
+      "size_bytes": 60226,
+      "sha256": "36cbe5b215b41e4d4cdb0a9abcaaf8f46170a1628c11c876d93cd51e1df57aa8"
+    },
+    {
+      "path": "tests/fixtures/sprint54191/historical_standard_run_result.json",
+      "size_bytes": 21302,
+      "sha256": "7026d03fb38ffb577faf417e65ceaeb3b8b32bb8b5d59982c3cff8619323796f"
+    },
+    {
+      "path": "tests/fixtures/sprint54192/candidate.py",
+      "size_bytes": 9229,
+      "sha256": "37b3b89e6e6905d965d474c279e507a912a4a8cccb5d0e92425405217b6c4f2f"
+    },
+    {
+      "path": "tests/fixtures/sprint54192/context.json",
+      "size_bytes": 193645,
+      "sha256": "b35883834c1a77676e8a3dec13b75dba79eab34ad1690e9ea08a4f1cdc46e2e0"
+    },
+    {
+      "path": "tests/fixtures/sprint54192/formulation.json",
+      "size_bytes": 22383,
+      "sha256": "2f6f92238eab218db2e2957de2fa4dae8f6cbe1a26d74de8353188e39ff1616d"
+    },
+    {
+      "path": "tests/fixtures/sprint54192/historical_run_result.json",
+      "size_bytes": 83514,
+      "sha256": "2c1e6996e803faa6ea852be19ee47d736311918511cbc2a617456c0b95016641"
+    },
+    {
+      "path": "tests/fixtures/sprint54192/manifest.json",
+      "size_bytes": 1704,
+      "sha256": "9011dd4534af45cc428347ce6d506b72d5160ab2e4db2e1d2e6acad25fc76227"
+    },
+    {
+      "path": "tests/fixtures/sprint54192/mapping.json",
+      "size_bytes": 5581,
+      "sha256": "70f7b5e492f2662ad3cb3a9d2c9099d3663ab14f88d8ad9b4ef6374afc9d3f2e"
+    },
+    {
+      "path": "tests/fixtures/sprint54193/context.json",
+      "size_bytes": 193645,
+      "sha256": "64e9b785eafeb82be9255b15811e37bef34f3ac258f3b1353c3031537e390c61"
+    },
+    {
+      "path": "tests/fixtures/sprint54193/formulation.json",
+      "size_bytes": 21414,
+      "sha256": "dbfa792625ef1f0bdad30302b48bdf8fde3133fdf22cd9a153a41b5cbd62974a"
+    },
+    {
+      "path": "tests/fixtures/sprint54193/historical_run_result.json",
+      "size_bytes": 50814,
+      "sha256": "a18412fb5a5f30968111b3f10ee912c43f2d724fe137c3336a6ba7525e8ad17b"
+    },
+    {
+      "path": "tests/fixtures/sprint54193/initial.py",
+      "size_bytes": 10241,
+      "sha256": "934aa0a2914d9a6a436b7b92ff466fd1e656e0e8e0a0e2731e1cf6c14e0650b1"
+    },
+    {
+      "path": "tests/fixtures/sprint54193/initial_manifest.json",
+      "size_bytes": 1712,
+      "sha256": "c49e61dcdc80dc482cdd3d765737e425723b0c0ec6c0fbb7344b6f78b5a84399"
+    },
+    {
+      "path": "tests/fixtures/sprint54193/initial_mapping.json",
+      "size_bytes": 3736,
+      "sha256": "e8049f18f9760be395cc6839d3fec2f96c3941fffb09c3094da455c94c717163"
+    },
+    {
+      "path": "tests/fixtures/sprint54193/manifest1.json",
+      "size_bytes": 2071,
+      "sha256": "cde1699064882797e0ba7c530ab1e201e0dbd745074a97997fdcb9bf602a285f"
+    },
+    {
+      "path": "tests/fixtures/sprint54193/manifest2.json",
+      "size_bytes": 2107,
+      "sha256": "b1e2c71478622f023ed7c4f347f96ab3064302e1daca189296ffa17a0981da0b"
+    },
+    {
+      "path": "tests/fixtures/sprint54193/manifest3.json",
+      "size_bytes": 2267,
+      "sha256": "3599f9a95e42bb4e195b5912775238a17e25898065ec6fdfa62f33a9a0db24a1"
+    },
+    {
+      "path": "tests/fixtures/sprint54193/mapping1.json",
+      "size_bytes": 4091,
+      "sha256": "9445f5ac8f22aaf078dc8afafaa66404f12d0176e114aba03bc78e18189428e8"
+    },
+    {
+      "path": "tests/fixtures/sprint54193/mapping2.json",
+      "size_bytes": 4193,
+      "sha256": "61eb69c84626de1ed6307c1154b64f190ea815c61cbe7300fe493019772f8bb8"
+    },
+    {
+      "path": "tests/fixtures/sprint54193/mapping3.json",
+      "size_bytes": 4167,
+      "sha256": "9edeb2c6ea0bf50a203a1b59e0ad09173d2fea01e1a0bb3beb473e9a4e6bf66f"
+    },
+    {
+      "path": "tests/fixtures/sprint54193/repair1.py",
+      "size_bytes": 10782,
+      "sha256": "26a17c7d9132d22ae05b0e3134b81d5fc513d7a31450e624a06e4bf540616889"
+    },
+    {
+      "path": "tests/fixtures/sprint54193/repair2.py",
+      "size_bytes": 10335,
+      "sha256": "00e12647197ab7f5930753b7e8911934d7d05bd15e7071898c2c2720bcc22d3a"
+    },
+    {
+      "path": "tests/fixtures/sprint54193/repair3.py",
+      "size_bytes": 10609,
+      "sha256": "bfaf99b62e75a16b08de970ea39cb33b7126d8a096912d31226c3ad51bd3b9e6"
+    },
+    {
+      "path": "tests/fixtures/sprint54194/blockage.py",
+      "size_bytes": 8442,
+      "sha256": "8e76270f6ca6b6e97c5e56a7b739cd9549ffb35777f8ee0f908d35cea060c334"
+    },
+    {
+      "path": "tests/fixtures/sprint54194/blockage_context.json",
+      "size_bytes": 202587,
+      "sha256": "094fe2739db2e6da01a691a071342abf6bafb252a50df58c0f0acdd01a0fd9ad"
+    },
+    {
+      "path": "tests/fixtures/sprint54194/blockage_formulation.json",
+      "size_bytes": 19771,
+      "sha256": "ca04e31604bc6924683785f16faf5e405e2b60a557f3be9c78bf4bae1a85a630"
+    },
+    {
+      "path": "tests/fixtures/sprint54194/blockage_historical_run_result.json",
+      "size_bytes": 84606,
+      "sha256": "23980791b31d5d449b0adbd47bd486d0aa2af49077dee0d3f598488b79b846dd"
+    },
+    {
+      "path": "tests/fixtures/sprint54194/blockage_manifest.json",
+      "size_bytes": 1204,
+      "sha256": "558c9a9ea67dff42897bbe1ec73a75df253168c6ed590379bbecfbab0b3ca471"
+    },
+    {
+      "path": "tests/fixtures/sprint54194/blockage_mapping.json",
+      "size_bytes": 3779,
+      "sha256": "32e62fe2a4a477ee47ce048e0130e96b66c471d647ead1ff8cd044869c9c8bb7"
+    },
+    {
+      "path": "tests/fixtures/sprint54194/hub_failure.py",
+      "size_bytes": 11676,
+      "sha256": "225fc5673102c0a15d3725c3675699ee345697a78f23fa855460a8afb603f80e"
+    },
+    {
+      "path": "tests/fixtures/sprint54194/hub_failure_context.json",
+      "size_bytes": 146420,
+      "sha256": "da94e6c46c45b893259989d74596e97005e2c7aa7927b15350c5ecb2c8c87dc9"
+    },
+    {
+      "path": "tests/fixtures/sprint54194/hub_failure_formulation.json",
+      "size_bytes": 20271,
+      "sha256": "9c375e3c472c4fa68dbe9cf35a7941fb55a45fcee8d2f18365d735bbdc4dd981"
+    },
+    {
+      "path": "tests/fixtures/sprint54194/hub_failure_historical_run_result.json",
+      "size_bytes": 47971,
+      "sha256": "a9708d8f2ff7464c9793fb134242a6047c440d7f0d300017baff8608e23cb445"
+    },
+    {
+      "path": "tests/fixtures/sprint54194/hub_failure_manifest.json",
+      "size_bytes": 4221,
+      "sha256": "17d33170aa8250c10534cac0a67dc71a8a568fdf864a88da346709ef3aad99ff"
+    },
+    {
+      "path": "tests/fixtures/sprint54194/hub_failure_mapping.json",
+      "size_bytes": 4444,
+      "sha256": "351a70772e1984242cbd573054f884346ed27f23648a9e2cdebcd0018b640282"
+    },
+    {
+      "path": "tests/fixtures/sprint54195/historical_post_validation.json",
+      "size_bytes": 37685,
+      "sha256": "bf3a72b5dde7b904099edb430ba67d53ac048b0fa7d14c081d27e961cddd4a9a"
+    },
+    {
+      "path": "tests/fixtures/sprint54195/historical_progress.json",
+      "size_bytes": 2882,
+      "sha256": "33f59ad208ff716ab86360c6758b56c3423d3334ee809fe84ddeb1ff6807a1bd"
+    },
+    {
+      "path": "tests/fixtures/sprint54195/historical_run_result.json",
+      "size_bytes": 85045,
+      "sha256": "dd879d9f214f2cd1d02b8e6c9dab8cdd6a81b6acac0ecbe2ee7246cfe4f741b5"
+    },
+    {
+      "path": "tests/fixtures/sprint54195/initial_validation_error.json",
+      "size_bytes": 333,
+      "sha256": "a32e084524faecea1a1be0918b4f50c8bc1dc4829fded23688e6840efe97a858"
+    },
+    {
+      "path": "tests/fixtures/sprint54195/standard.py",
+      "size_bytes": 10482,
+      "sha256": "6d067b1f7f32c5e03f53c74d8c8b70d9b7fcb190f7359ae37ef544030dca17e5"
+    },
+    {
+      "path": "tests/fixtures/sprint54195/standard_context.json",
+      "size_bytes": 193645,
+      "sha256": "5a7e6f1be5ca706745f6e1021f4b0bab047c1eaf14bb27d7fc9ca55133363b1c"
+    },
+    {
+      "path": "tests/fixtures/sprint54195/standard_formulation.json",
+      "size_bytes": 22670,
+      "sha256": "546bfd9eb52052ca2346e24b40fd9992de0fb5f74ad4577c4f572a33c2073e15"
+    },
+    {
+      "path": "tests/fixtures/sprint54195/standard_manifest.json",
+      "size_bytes": 1542,
+      "sha256": "71586a1c94d96184aa1f159324c32d314fdd84db98bd1429ed8fd973c52ae8d0"
+    },
+    {
+      "path": "tests/fixtures/sprint54195/standard_mapping.json",
+      "size_bytes": 5158,
+      "sha256": "71c56dafe68e30c9efa32a15470873278296953a1bbf471fb067078c7ebb3967"
+    },
+    {
+      "path": "tests/fixtures/sprint54196/blockage.py",
+      "size_bytes": 10352,
+      "sha256": "4913a7ca1ee3a945fa801890015ec05e423f21bc482d176cc4b68e0941686dca"
+    },
+    {
+      "path": "tests/fixtures/sprint54196/blockage_context.json",
+      "size_bytes": 202587,
+      "sha256": "84a41d80fbb0f323157416c578e74f8b3c664d89aa18d6167f0992a266bf83e8"
+    },
+    {
+      "path": "tests/fixtures/sprint54196/blockage_formulation.json",
+      "size_bytes": 20666,
+      "sha256": "983f29dd09ee78a822cda28bec6d20762113a4be2fe8081286bc831af636b9c0"
+    },
+    {
+      "path": "tests/fixtures/sprint54196/blockage_manifest.json",
+      "size_bytes": 1350,
+      "sha256": "bdc310a93e33f0567482603e2f37d3ebb0c924046081ad237c1d08eda602cafc"
+    },
+    {
+      "path": "tests/fixtures/sprint54196/blockage_mapping.json",
+      "size_bytes": 3640,
+      "sha256": "56ff5b5a9947001e8f3f1ec53f651ad602817b2ab109601b53378b9f00812b6b"
+    },
+    {
+      "path": "tests/fixtures/sprint54196/historical_post_validation.json",
+      "size_bytes": 41191,
+      "sha256": "b7d9bb7734bd5f051a3c4642424e0f7dd6610b2f0448f6e37fed868f3d0bd526"
+    },
+    {
+      "path": "tests/fixtures/sprint54196/historical_progress.json",
+      "size_bytes": 3073,
+      "sha256": "dfae700ce36b594432ee39fb7099fb6c0d8ce0f968c0d21714875e06eaa1fadc"
+    },
+    {
+      "path": "tests/fixtures/sprint54196/historical_prompt.json",
+      "size_bytes": 331360,
+      "sha256": "6221e4999bd06454be17bc0407cf0fce07a3f81983fc5f33b82d53128e265d1a"
+    },
+    {
+      "path": "tests/fixtures/sprint54196/historical_run_result.json",
+      "size_bytes": 91352,
+      "sha256": "1215e4971fad3b7fef623e0996f592539d2ab7496ec934a1e3c6b10c73010ea8"
+    },
+    {
+      "path": "tests/fixtures/sprint54196/initial_response.json",
+      "size_bytes": 591,
+      "sha256": "5c796e2941c3f7c19cdbae23f94649c7bb32c97d9a334dcfccf465c602a2f311"
+    },
+    {
+      "path": "tests/fixtures/sprint54197/captured_standard_failure.json",
+      "size_bytes": 77815,
+      "sha256": "3bb9432be53785994586dc046ae81f5f143795ca3b7916f49d57ec713f7e95ba"
+    },
+    {
+      "path": "tests/fixtures/sprint5421/stale_5420_campaign_preflight_failure.json",
+      "size_bytes": 443,
+      "sha256": "a15610a7ace133ea513d883062e524f1f2970ae8cfeda4e524112ed193013ddd"
+    },
+    {
+      "path": "tests/fixtures/sprint54218/captured_mh7_standard_terminal_contradiction.json",
+      "size_bytes": 3049,
+      "sha256": "2b64a84c285d04677ebfecd73f478742b7f58639ba8579b440c42dadb4e3afec"
+    },
+    {
+      "path": "tests/fixtures/sprint54221/captured_mh7_standard_container_contradiction.json",
+      "size_bytes": 3238,
+      "sha256": "bfa58d8ab30a72751534145b0f71bced51b2e68f0b0ffe012a2fb19c2cb761b8"
+    },
+    {
+      "path": "tests/fixtures/sprint54223/mh7_standard_candidate_promotion/code_validation_report.json",
+      "size_bytes": 38246,
+      "sha256": "97d1a4a89f5b11ce7d0da45f1712031cdd763ea056c49e2eaa685019a861b8f1"
+    },
+    {
+      "path": "tests/fixtures/sprint54223/mh7_standard_candidate_promotion/experiment_summary.json",
+      "size_bytes": 5825,
+      "sha256": "a20337f519342cf59a940b23992441b70f1dfda0b208191c0dbf32fdc408f9b2"
+    },
+    {
+      "path": "tests/fixtures/sprint54223/mh7_standard_candidate_promotion/generated_solver.py",
+      "size_bytes": 9833,
+      "sha256": "5d553f7f6be73d069bec16e3216abca4544e7d91a430854b1bd8862bdb7f5cac"
+    },
+    {
+      "path": "tests/fixtures/sprint54223/mh7_standard_candidate_promotion/run_result.json",
+      "size_bytes": 28251,
+      "sha256": "d542f2ec30940fdcdd45752e63f9843ae862c0331cc51e1285daad19b28df394"
+    },
+    {
+      "path": "tests/fixtures/sprint54223/mh7_standard_candidate_promotion/state.json",
+      "size_bytes": 728651,
+      "sha256": "29acf51fdeefa2cf1a59a8ef9c867dc576ec355d95f0832aff46a8efb35867b8"
+    },
+    {
+      "path": "tests/fixtures/sprint54223/mh7_standard_candidate_promotion/variable_constraint_map.json",
+      "size_bytes": 4403,
+      "sha256": "81316f308dc508d703cf4d8951521968c2360b684b16da08be963b192f507d38"
+    },
+    {
+      "path": "tests/fixtures/subprocess_absent_post_solution_child_54238.py",
+      "size_bytes": 617,
+      "sha256": "12f4ae4355b58b30eb04039d6ab9ee4db6728660c2e685c3a73dc0fa6007a6a0"
+    },
+    {
+      "path": "tests/fixtures/subprocess_hitl_child_54228.py",
+      "size_bytes": 2653,
+      "sha256": "5f10c1cfba3b8941cfb1625faca9a13fafe77c8e12077c2cdaaf61c2a5f567ba"
+    },
+    {
+      "path": "tests/fixtures/subprocess_stream_event_order_child_54239.py",
+      "size_bytes": 4619,
+      "sha256": "32e7a9590d30c5e528e37cd74bdef7b2d57ec1b420990a3e87a8b4feb6274717"
+    },
+    {
+      "path": "tests/fixtures/subprocess_stream_event_order_child_54240.py",
+      "size_bytes": 4619,
+      "sha256": "32e7a9590d30c5e528e37cd74bdef7b2d57ec1b420990a3e87a8b4feb6274717"
+    },
+    {
+      "path": "tests/fixtures/subprocess_transport_retry_child_54234.py",
+      "size_bytes": 2466,
+      "sha256": "307226347b0ac5189a32d7594e5a9d78209b4373a90ca6e95ab8d16da4d305d1"
+    },
+    {
+      "path": "tests/test_ablation_baseline_sensitivity.py",
+      "size_bytes": 2044,
+      "sha256": "660d89684442c97c2f8e00da5cbfa3ddbf69eea928d2d85837a2a22eaa23235d"
+    },
+    {
+      "path": "tests/test_acceptance_corrective_54276.py",
+      "size_bytes": 10892,
+      "sha256": "da5a68694ad070ec7c709a0a434fa505dfe23ee5883ef76ee4bd87aa758655de"
+    },
+    {
+      "path": "tests/test_agent_self_review.py",
+      "size_bytes": 7337,
+      "sha256": "d42faef4036d5b20626de03c8325fa9d0ca81b0a0b49f8a76bd51bbfde792297"
+    },
+    {
+      "path": "tests/test_alignment.py",
+      "size_bytes": 2591,
+      "sha256": "6caf451438fd335b3332105dac7e56920253c4db163d986e382f4d91fbbe9920"
+    },
+    {
+      "path": "tests/test_audit_framework_run_script.py",
+      "size_bytes": 8205,
+      "sha256": "d0d712f691cfb5424d2529fd3ab3b39fc50b2959567e00eaba84f19b13c3bc74"
+    },
+    {
+      "path": "tests/test_authentication_recovery_54291.py",
+      "size_bytes": 12383,
+      "sha256": "f05d6cce9c63978d0cbf786b58a78bbaa2902fd9341e01e82f06ef837927e888"
+    },
+    {
+      "path": "tests/test_build_context_from_pir_script.py",
+      "size_bytes": 13578,
+      "sha256": "b8706325e825a3d4d486268e142cc713825451e191ff43a33cc44aa4d739dd8c"
+    },
+    {
+      "path": "tests/test_build_context_from_pir_status_normalization.py",
+      "size_bytes": 6329,
+      "sha256": "0fea194ab613c886bc0d4ba145d1ee512c2f78a9f80aba8cc426d0adcc091d9d"
+    },
+    {
+      "path": "tests/test_build_context_from_pir_subprocess_env.py",
+      "size_bytes": 242,
+      "sha256": "d56e0375591db384f682141617bb20c300750db5ae5a5b558979629fd6875d22"
+    },
+    {
+      "path": "tests/test_build_solver_context_script.py",
+      "size_bytes": 2624,
+      "sha256": "250cb8e93308734d202758ed789ce34e45d11602eaa93cd563313af13c71e1c5"
+    },
+    {
+      "path": "tests/test_campaign_archive_54256.py",
+      "size_bytes": 4989,
+      "sha256": "65b1192d015713dcf59994b3d624e0b597f934f13b85639feb21cccbbf7cf874"
+    },
+    {
+      "path": "tests/test_candidate_store.py",
+      "size_bytes": 2496,
+      "sha256": "511ce984ebbd867dc3bccd4187f71efc96cc4cc75ff521618d47b936a53098b4"
+    },
+    {
+      "path": "tests/test_capacity_continuation_54292.py",
+      "size_bytes": 13990,
+      "sha256": "4d644f972a29e4462eac361e6693ab9d5ebbe2d3d85c5f0aa0dce0093a7172b6"
+    },
+    {
+      "path": "tests/test_capacity_corrective_54277.py",
+      "size_bytes": 7315,
+      "sha256": "9f4674b0383a2389c1766c5917b1a095b557c6f9a0d70ad9ff91c8022e2c4143"
+    },
+    {
+      "path": "tests/test_capacity_membership_54292.py",
+      "size_bytes": 7604,
+      "sha256": "0e9a98e2d8c5c5967720014b06140cc2f4e9dbe1cedcf65f79c4db06d838f8af"
+    },
+    {
+      "path": "tests/test_category_registry.py",
+      "size_bytes": 1992,
+      "sha256": "0b72a9e1988a8b233427f987577f465460bdfde0154c38f0a8240fe6390bdac0"
+    },
+    {
+      "path": "tests/test_code_error_agent.py",
+      "size_bytes": 7903,
+      "sha256": "4edd04674006e13fd60f1a3bd2add904662839d5bf141a3f69df3de1cd8b4773"
+    },
+    {
+      "path": "tests/test_codegen_contract.py",
+      "size_bytes": 6525,
+      "sha256": "145827a42aa7d8c310f73bd71e71e28587185361668ce2c529708c33cf5d085c"
+    },
+    {
+      "path": "tests/test_codegen_execution_script.py",
+      "size_bytes": 4961,
+      "sha256": "0bd08073cb9d8caae127f5c2e15d37876a46260179a7e126a8eac4bcd5b34919"
+    },
+    {
+      "path": "tests/test_codegen_execution_validator.py",
+      "size_bytes": 4312,
+      "sha256": "aeb3b584934a445d33b9efbca4477bac50d7c97138c02061e95e7815882d8618"
+    },
+    {
+      "path": "tests/test_codegen_prompt_builder.py",
+      "size_bytes": 3771,
+      "sha256": "96a54665d71d7bc63cf9e17b0ea898953bb0059df883b5716ccdcadebf92d9b4"
+    },
+    {
+      "path": "tests/test_codegen_scripts.py",
+      "size_bytes": 5368,
+      "sha256": "a4cf1a39491b67f2f02d3f0f994cb6a6d9c01e5faa97d3a514e5a3cea0e7cb39"
+    },
+    {
+      "path": "tests/test_codegen_validator.py",
+      "size_bytes": 14027,
+      "sha256": "09ff5c7acb2979d63c0a404468baa0e92ad5c47f6adc222eefa9dd01fc9d2874"
+    },
+    {
+      "path": "tests/test_coding_agent.py",
+      "size_bytes": 14846,
+      "sha256": "2cd1e4626057144fd7e4d0dec1868807c8a81e001b7912cd5e6465e1861b9488"
+    },
+    {
+      "path": "tests/test_common_exceptions.py",
+      "size_bytes": 3509,
+      "sha256": "79c1500bc6d3a2f0d09a057f6cce5fbb5904ae6408b39ddf083777947c94fa56"
+    },
+    {
+      "path": "tests/test_common_io.py",
+      "size_bytes": 3344,
+      "sha256": "aa7db7aabb5070369c35757a96641a28e296b0996e2d63732efdac80830cac24"
+    },
+    {
+      "path": "tests/test_compact_iphlrd_contract.py",
+      "size_bytes": 5816,
+      "sha256": "bbd1d22a5155f54ee9cb64820695b2948f49a3b0cd9276f47dc0734a89ce1b88"
+    },
+    {
+      "path": "tests/test_context_registry.py",
+      "size_bytes": 3315,
+      "sha256": "63ec0682ab2e7a9fbac888497b428f31268e125691745b6f71af7bedf12524d4"
+    },
+    {
+      "path": "tests/test_continuation_54284.py",
+      "size_bytes": 6172,
+      "sha256": "81645a4e852fb250266ad72f4644326161f37ba1c406ca397c6d78a23c16bdc8"
+    },
+    {
+      "path": "tests/test_continuation_54295.py",
+      "size_bytes": 5436,
+      "sha256": "cf82a611d925f30565f528ce498dd0dff758ad2f794894e5cb03444f5ad817f6"
+    },
+    {
+      "path": "tests/test_dataset_manifest.py",
+      "size_bytes": 7184,
+      "sha256": "cfeaf503d590f8243783b0e7357a2769b91e2a3ac9581ac8c3b38ed98ca26a03"
+    },
+    {
+      "path": "tests/test_disruption_policy.py",
+      "size_bytes": 2396,
+      "sha256": "2af681e8973f28e6eb17f5beed0c1b6ae778accc1e96f87343688f2ac82346ef"
+    },
+    {
+      "path": "tests/test_domain_rendering_54281.py",
+      "size_bytes": 7491,
+      "sha256": "8d5d1b80014a9d5650aade10083ba5d27fc79c608e522e85dffd07bbfc40010e"
+    },
+    {
+      "path": "tests/test_empty_scaffolds.py",
+      "size_bytes": 1434,
+      "sha256": "ac43edf7dccb5127da41244d07956e60497b613661b370ed0b0a461dca779172"
+    },
+    {
+      "path": "tests/test_env_loader.py",
+      "size_bytes": 2844,
+      "sha256": "8276cd50e558a9273d9cdf673d8eca4683e006061cd25398f321707964175de6"
+    },
+    {
+      "path": "tests/test_equation_firewall.py",
+      "size_bytes": 3581,
+      "sha256": "6d523e22c0a26be640c0c65e0349ec5c39dbf69d324d26529070360e060ae0dc"
+    },
+    {
+      "path": "tests/test_execution_lease_54289.py",
+      "size_bytes": 5811,
+      "sha256": "25d0e7daeca0774a2f8728245d011cf1cb71aab5325c613c6056eee8d1423992"
+    },
+    {
+      "path": "tests/test_execution_recovery_54287.py",
+      "size_bytes": 9955,
+      "sha256": "8978d74bada492305a9a3082988c6586f58fdc6a5b022cd6f6ee1498dd3316a6"
+    },
+    {
+      "path": "tests/test_experiment_matrix.py",
+      "size_bytes": 4638,
+      "sha256": "67f0c537ce45ac4c51a760b795db6a46fe6acffe9f5b34c5c62e49b8c3eca355"
+    },
+    {
+      "path": "tests/test_experiment_metrics.py",
+      "size_bytes": 4309,
+      "sha256": "b7536193fe3e156affb0258298c1b08b22cf93de678849008502b1f97d627c2f"
+    },
+    {
+      "path": "tests/test_explain_pipeline_result_script.py",
+      "size_bytes": 6754,
+      "sha256": "7fa0c440ff4f39999ea8bb99419fec6249f387136ff44516b71c1a7cdf000b4f"
+    },
+    {
+      "path": "tests/test_explanation_layer.py",
+      "size_bytes": 5729,
+      "sha256": "b26c2fc266210259b5aa8fee9fc37c4431d22302cc3179bbd223242e6b51f80f"
+    },
+    {
+      "path": "tests/test_export_runtime_summary_script.py",
+      "size_bytes": 3216,
+      "sha256": "8c65843f2d3779d0d322b4ca994a5fbbf9c967b9c11fb17fd0c581332c3cda11"
+    },
+    {
+      "path": "tests/test_export_stage2_metrics.py",
+      "size_bytes": 4074,
+      "sha256": "1578df9efcf121d3daa8f2fc380d615e54fd3a19915c812ddcaeed1cfbead7ef"
+    },
+    {
+      "path": "tests/test_export_stage2_paper_tables.py",
+      "size_bytes": 7087,
+      "sha256": "55dbd71f2a0178b1f58df7a18ab69afd187877d7d954220fae8496aeee8a584b"
+    },
+    {
+      "path": "tests/test_export_stage2_results_paragraph.py",
+      "size_bytes": 6580,
+      "sha256": "a39989cc17ebfab479ebd5bd20d151645e5b80690884e319b13b08cb7156f3b2"
+    },
+    {
+      "path": "tests/test_export_token_usage_summary_script.py",
+      "size_bytes": 2895,
+      "sha256": "efe90280fc8cd98424e8c0a0da3b1ee47c74085c42733d2f4bfe25ea0e8311ca"
+    },
+    {
+      "path": "tests/test_failure_router.py",
+      "size_bytes": 6440,
+      "sha256": "5930dbf70c046496507997318be9b67b695ba5663296e1eaca412179db4e6df9"
+    },
+    {
+      "path": "tests/test_formulation_agent.py",
+      "size_bytes": 43666,
+      "sha256": "1f2eec420dd436ed007abe74031a6ff94556f643a879625ca45c69bca0022ef3"
+    },
+    {
+      "path": "tests/test_framework_audit.py",
+      "size_bytes": 7061,
+      "sha256": "0aa68378ca195ea04031fa5fc16a3853e0bb259802835dd5747827fc80ce733c"
+    },
+    {
+      "path": "tests/test_framework_contract.py",
+      "size_bytes": 3580,
+      "sha256": "60756343ee220c299487ce22710f918bce4c761da6a60275a040e10bb2c770ed"
+    },
+    {
+      "path": "tests/test_framework_run_mapper.py",
+      "size_bytes": 8081,
+      "sha256": "8d3c492469b031e3f0a27678f247517120408eb721b9a491c96a81ab427e4c31"
+    },
+    {
+      "path": "tests/test_freeze_formulation.py",
+      "size_bytes": 4047,
+      "sha256": "81d4d440539729c04ed32af7d86ec7c758b58f683f93477ff8be0b9f4a7435b3"
+    },
+    {
+      "path": "tests/test_full_pipeline.py",
+      "size_bytes": 22042,
+      "sha256": "90634546ca9f49b50211ae1703e0c23ed475365c0c2f07b1771f18d88ab53d10"
+    },
+    {
+      "path": "tests/test_generator.py",
+      "size_bytes": 2986,
+      "sha256": "d040a7ed2504828f8ccb9f01bbbb706da0548ff1bb28e1b8b60cee57619716a7"
+    },
+    {
+      "path": "tests/test_grounded_capacity_54278.py",
+      "size_bytes": 2053,
+      "sha256": "31824fbef95b961c43cab8a7d477f4ad2142e4c8c08268807942cf20ce8e882d"
+    },
+    {
+      "path": "tests/test_grounding.py",
+      "size_bytes": 1286,
+      "sha256": "183c4505e81073fe8397773586e1bde7be551bfa7c91a743f23278240fb9eece"
+    },
+    {
+      "path": "tests/test_gurobi_runner.py",
+      "size_bytes": 7578,
+      "sha256": "00c81a930cf5797be1a38e0f1f2db632da4b160cc9b1afa669d7bf3bfd3af9aa"
+    },
+    {
+      "path": "tests/test_handoff_identity_54280.py",
+      "size_bytes": 6680,
+      "sha256": "c478a874b818894e4fbadd401b65328d16407d97c879aac89fca723184c7a6ce"
+    },
+    {
+      "path": "tests/test_helper_semantics.py",
+      "size_bytes": 1631,
+      "sha256": "6218ba320d8184335b81ba6eedb47fc84ef0033ad933543fa8bdce557055bcf6"
+    },
+    {
+      "path": "tests/test_hitl_approval.py",
+      "size_bytes": 2582,
+      "sha256": "73573581cc70052ec5739ef0967c8798ba2cc1ad7b3359cb1994a585791a240a"
+    },
+    {
+      "path": "tests/test_hitl_dossier.py",
+      "size_bytes": 12954,
+      "sha256": "f615f38860f046fe9f0a4ad7bf5ba66b254874b98241b8854c19c59314770aa6"
+    },
+    {
+      "path": "tests/test_human_readable_formulation.py",
+      "size_bytes": 5890,
+      "sha256": "8e910f5da1e05e3d740cc513a1484e5da80d30e1e2e4c745ca63c8daa0407580"
+    },
+    {
+      "path": "tests/test_i3_guarded_route_scope_54271.py",
+      "size_bytes": 2991,
+      "sha256": "4629fde27faa7b6596490ce2db9d59a784675b53f0519be47fef99fa483bdce4"
+    },
+    {
+      "path": "tests/test_i4_arc_domain_feedback_54274.py",
+      "size_bytes": 3054,
+      "sha256": "963a45f93006f905e56bf8a22b7e79043587c741ed80aa8aef8a0010d51b8011"
+    },
+    {
+      "path": "tests/test_i4_i5_corrective_54272.py",
+      "size_bytes": 3921,
+      "sha256": "f1e8a28582912f0da3a260b004188dd3e0955875649d069d7d4ec589307e7f30"
+    },
+    {
+      "path": "tests/test_infeasibility_iis_export.py",
+      "size_bytes": 1989,
+      "sha256": "b490d230e764a158c235adf9e746f82b25b04412b950ef45dd5f19e4e833e904"
+    },
+    {
+      "path": "tests/test_json_boundary_54286.py",
+      "size_bytes": 4892,
+      "sha256": "9420a63bb599d01162ae2c227b29901cf06869ad1ced3072db98435d6cd2b8b5"
+    },
+    {
+      "path": "tests/test_json_utils.py",
+      "size_bytes": 2134,
+      "sha256": "8de017ced6d5e44894ce931745f38ec8448360c1ce8f77d62b5750f08dcbf77f"
+    },
+    {
+      "path": "tests/test_latex_renderer.py",
+      "size_bytes": 2559,
+      "sha256": "9ed90b1877c7c4c0185b10842332154436f2207addb2783feb3e631fa12f268f"
+    },
+    {
+      "path": "tests/test_live_pipeline.py",
+      "size_bytes": 8038,
+      "sha256": "4b9528e3fa177cf7d0a0c4cb958c3d6f653d28997cb1920547050f6a4afcae22"
+    },
+    {
+      "path": "tests/test_live_pipeline_subprocess_env.py",
+      "size_bytes": 259,
+      "sha256": "2db023972e142842700926cb0e30ef4050e0e3c65684b5c2b79399f716898176"
+    },
+    {
+      "path": "tests/test_live_plan_builder.py",
+      "size_bytes": 6206,
+      "sha256": "870f4380bd89d920577a5d901c2507a6237b2c17f52b3af03043bc617350b8bd"
+    },
+    {
+      "path": "tests/test_live_plan_hlrd_safe_full.py",
+      "size_bytes": 6057,
+      "sha256": "082a61959d698614899f1182687cbf18813b87f13f1581049339b94b5c90aaa4"
+    },
+    {
+      "path": "tests/test_live_plan_hlrd_safe_full_api.py",
+      "size_bytes": 5064,
+      "sha256": "85d9ddd9a7e9929fe70e829a1a9fe92f58747fd4fd5b248ccac4282f00a5e3e0"
+    },
+    {
+      "path": "tests/test_live_plan_hlrd_safe_stage2_stage3.py",
+      "size_bytes": 2088,
+      "sha256": "604a19a5b6224daf10277e463cc5b3502e7f89deff2c8f4f7885927353631cd4"
+    },
+    {
+      "path": "tests/test_live_plan_mock.py",
+      "size_bytes": 3811,
+      "sha256": "856cc6d6c160db8092489c0d7807b7f70aaf117886855f6dbe458c0fc99c0cec"
+    },
+    {
+      "path": "tests/test_live_plan_template.py",
+      "size_bytes": 820,
+      "sha256": "d382f748c96bed67f4c1e4aa106dd4c5d722f80e4de237cbff4db9595a49bfa5"
+    },
+    {
+      "path": "tests/test_llm_openai_client.py",
+      "size_bytes": 4146,
+      "sha256": "2f2b9f9242e16659f46a13bedcd23c622a0df30375558d689336aef3b00887a1"
+    },
+    {
+      "path": "tests/test_llm_trace.py",
+      "size_bytes": 8820,
+      "sha256": "d9e2ef707916c880fad55232742464567ae3c3e71cc6da0cf4d26168e97c12ee"
+    },
+    {
+      "path": "tests/test_llm_trace_integration.py",
+      "size_bytes": 6237,
+      "sha256": "abaecc04b9382ef6ff6889802c56c062f4b0c5bf80f25e900b2e62d11ba3cae2"
+    },
+    {
+      "path": "tests/test_load_demand.py",
+      "size_bytes": 2848,
+      "sha256": "bbc3a6e88878869b5da458383fb2e5ba6213228408c1ec6fe2e776a029710c0f"
+    },
+    {
+      "path": "tests/test_load_nodes.py",
+      "size_bytes": 2997,
+      "sha256": "9f2712b028c08c353db2861cd624a2edc868a55c8cded8a09e625e3aff227ead"
+    },
+    {
+      "path": "tests/test_load_vehicles.py",
+      "size_bytes": 7121,
+      "sha256": "27a7b7edbbf4b03c5c94520eead4329509d7696c12644355997933e5a8000e1c"
+    },
+    {
+      "path": "tests/test_logging_utils.py",
+      "size_bytes": 2501,
+      "sha256": "effa1411bc9d2dfae04bd8999ab52b740e35063a778662da157e27830567b355"
+    },
+    {
+      "path": "tests/test_manual_hlrd_adapter.py",
+      "size_bytes": 5752,
+      "sha256": "391bf6145a4b94c1f32d05db860ebe8df5def70f4b06d9441a38fd49dd198fab"
+    },
+    {
+      "path": "tests/test_map_framework_run_script.py",
+      "size_bytes": 1656,
+      "sha256": "7882a87d3c97fdfb8bbc8e409f64a6432be782cab436b572e739814090a6f11f"
+    },
+    {
+      "path": "tests/test_mathematical_verification.py",
+      "size_bytes": 30171,
+      "sha256": "45a76b92c7f82543a8fd3196189a4e75375be1af3fc41d88a5ca78ef30513e01"
+    },
+    {
+      "path": "tests/test_metamorphic_tests.py",
+      "size_bytes": 3226,
+      "sha256": "3f303c038215f589c8ce16501756c1faacceeffc9cc4b1bb311a61782b458769"
+    },
+    {
+      "path": "tests/test_native_capacity_54279.py",
+      "size_bytes": 11920,
+      "sha256": "4b430df68111b9803e33e66ac78468d63cba1a0c5b4d39767ab1dbde2d153eb9"
+    },
+    {
+      "path": "tests/test_od_pair_domain_integrity.py",
+      "size_bytes": 2923,
+      "sha256": "618e871b8f0a2e9fdda80d584ac0ac90e7b786f7d9eb6776dfd4cf175b3ae75a"
+    },
+    {
+      "path": "tests/test_orchestration.py",
+      "size_bytes": 9587,
+      "sha256": "a566b634da324625bdd3ea9f359fab20df466bec2185bdfdcbd0aaab46f9ce96"
+    },
+    {
+      "path": "tests/test_pipeline_state.py",
+      "size_bytes": 2358,
+      "sha256": "b2dca71f8bc8d851745c30aa90bc7a8af80423a347facbe91f0242928062392e"
+    },
+    {
+      "path": "tests/test_pir.py",
+      "size_bytes": 4652,
+      "sha256": "f8939895798afb65f7f4c657a16cc35ae4304cd8ceb80665db639f9659b4632a"
+    },
+    {
+      "path": "tests/test_pir_agent.py",
+      "size_bytes": 14056,
+      "sha256": "e978756e9d8ca9606d0e65dd030e9fe40674799c93d422f38e0f1e1b52bc7e18"
+    },
+    {
+      "path": "tests/test_pir_stage_boundary_reconciliation.py",
+      "size_bytes": 7944,
+      "sha256": "bf5706bcaa7e17e93061e0f4b06f94c661668087e90e745935773361af6e0da6"
+    },
+    {
+      "path": "tests/test_pir_v2_grounding.py",
+      "size_bytes": 2299,
+      "sha256": "701a497d2daa58081c4be699ce74ddf996fc7da460a4093c92cbca61933fe5f5"
+    },
+    {
+      "path": "tests/test_plan_roundtrip_54290.py",
+      "size_bytes": 6312,
+      "sha256": "e664c55a6dd964a6b0e98e788a72387901560e75c7c1646842ccb8b1fcb6c54c"
+    },
+    {
+      "path": "tests/test_portable_resume_54289.py",
+      "size_bytes": 11882,
+      "sha256": "d2853ef960a412751f2c9b2b0f5cbf09e2615356bef7010003c5f4f7eb0373df"
+    },
+    {
+      "path": "tests/test_pre_model_settings_54294.py",
+      "size_bytes": 5905,
+      "sha256": "5410db7608cc688e977d8abc45b3366ad5f0fac5ae7d804a8ae0aa988d10ff1c"
+    },
+    {
+      "path": "tests/test_prompt_builder.py",
+      "size_bytes": 3042,
+      "sha256": "f60324d0ac10c870f766965dffd380df2bcb48fc0ea18f75ea94335a44b6d1d0"
+    },
+    {
+      "path": "tests/test_prompt_builder_contract.py",
+      "size_bytes": 5454,
+      "sha256": "0db555651c6dfcc0d5001b2e91857413701dfeb22fa83db6582e27c09cda41f6"
+    },
+    {
+      "path": "tests/test_proof_recognition_54282.py",
+      "size_bytes": 5003,
+      "sha256": "c05236eb785af22add065b2ed929c52f1caaf1b9116425a909d783ab6e1f4899"
+    },
+    {
+      "path": "tests/test_provider_recovery_54293.py",
+      "size_bytes": 10144,
+      "sha256": "5bca1c1f4d2cd38bbac4fbd3fd5ff3d90fb040cbe10351ea4bbd681feec9fa9f"
+    },
+    {
+      "path": "tests/test_public_release_hygiene.py",
+      "size_bytes": 848,
+      "sha256": "62f6752e3175434ec2642e1dc7237d20a213efda123453d9a4d9a678f502b292"
+    },
+    {
+      "path": "tests/test_re_evaluate_formulation_snapshot.py",
+      "size_bytes": 5075,
+      "sha256": "e16f80cc9615b73a45d1287bf8121eca978b9305ffaba8c19713bae0422ef3c5"
+    },
+    {
+      "path": "tests/test_relation_normalization.py",
+      "size_bytes": 2383,
+      "sha256": "919e6759c1fec318bff67c1c03349e2d8d9b53dff346fd8d99245449ba89b672"
+    },
+    {
+      "path": "tests/test_release_54256_full_rerun.py",
+      "size_bytes": 2568,
+      "sha256": "1a590715b4b82565d5cb29064a908ac90ef84df84cc043762ba4f099cdc79ac0"
+    },
+    {
+      "path": "tests/test_release_54257_full_rerun.py",
+      "size_bytes": 2568,
+      "sha256": "ff23c19153a89616e26cd3193dd1cd795b86216895bab609550a9a3c772a6935"
+    },
+    {
+      "path": "tests/test_release_54258_full_rerun.py",
+      "size_bytes": 2568,
+      "sha256": "9a745fe2e148aa130e7842a6420d1a8043c2796fb13b99fb97e863520c0149e7"
+    },
+    {
+      "path": "tests/test_release_54259_full_rerun.py",
+      "size_bytes": 2568,
+      "sha256": "444525aff1c3cf493430d642b058e5fcceb14ca7c73570ee56e5b9a8024ffaa1"
+    },
+    {
+      "path": "tests/test_release_54260_full_rerun.py",
+      "size_bytes": 2748,
+      "sha256": "d6bf4c9d6be18050d3b22db25fdd191cfd612a610d3c4c10692e7d29fbf7b002"
+    },
+    {
+      "path": "tests/test_rendering_recovery_54288.py",
+      "size_bytes": 13236,
+      "sha256": "0187cad48b49325ff12363ccd1fc2da57dc8ae26046aa3bfef7901ef54e8e31c"
+    },
+    {
+      "path": "tests/test_repair_agent.py",
+      "size_bytes": 13385,
+      "sha256": "a1b5c95fd50ed9dc1969f78c667eec01307cc5b28c2c8bdfc94caaa072de8fb7"
+    },
+    {
+      "path": "tests/test_repair_feedback.py",
+      "size_bytes": 6500,
+      "sha256": "50b0d3695268837df795eae008faeb9cac4a1e33fe5700d7fba450515b267343"
+    },
+    {
+      "path": "tests/test_repair_loop.py",
+      "size_bytes": 9822,
+      "sha256": "ba0e3b72a29d7898b899a317a383af58b83f82ed5f96d40bac0af88ff315e2b3"
+    },
+    {
+      "path": "tests/test_retained_failure_continuation_54286.py",
+      "size_bytes": 6727,
+      "sha256": "399b40b3433098fc0054e1b91129803350399289be62ad5ab843208c0dcfa5b9"
+    },
+    {
+      "path": "tests/test_retry_policy_54284.py",
+      "size_bytes": 6484,
+      "sha256": "5c5bdb1835e2ffe8764497436477aef3101af993a01c07449659da7273c78201"
+    },
+    {
+      "path": "tests/test_review_reuse_54290.py",
+      "size_bytes": 9869,
+      "sha256": "251e97d44aee4dd14b6b6a784fa8d8643d676766a5135e2250b9e07faf2fb219"
+    },
+    {
+      "path": "tests/test_route_scope_rendering_54283.py",
+      "size_bytes": 4452,
+      "sha256": "bd48fc7eb80f9ef0fa7d967a92971de131a927bef9b88c5bf78f0e55e2f4b472"
+    },
+    {
+      "path": "tests/test_route_traversal_rendering_54288.py",
+      "size_bytes": 3829,
+      "sha256": "758d3f5df58e8f3f4c91c6d55505e00af0c0b51cfc78eff872f0a54589240edb"
+    },
+    {
+      "path": "tests/test_run15_solution_output_recovery.py",
+      "size_bytes": 5171,
+      "sha256": "2083c4e4272a9c1f1ff683192d7f4de32dd99fad0052b3d637d0fb7aede0d68d"
+    },
+    {
+      "path": "tests/test_run_full_pipeline_script.py",
+      "size_bytes": 7072,
+      "sha256": "93ea550e458c66517da87827a8a13fae7f4a71c6e8b8504bdc0b87d84b501f5f"
+    },
+    {
+      "path": "tests/test_run_generated_compact_solver.py",
+      "size_bytes": 3919,
+      "sha256": "a7d36a9c44700a6c06cf3261f44d8b5cab6c7ef6532eada1582c09f159208c36"
+    },
+    {
+      "path": "tests/test_run_live_hlrd_safe_full_api_plan_script.py",
+      "size_bytes": 2710,
+      "sha256": "6d56da735b6bd5a2f60a0dea9dc01c5b615320b1dc22ce6cf27b7eadf236222c"
+    },
+    {
+      "path": "tests/test_run_live_hlrd_safe_full_script.py",
+      "size_bytes": 6525,
+      "sha256": "6d5354f8d2b5709df2f4fc12cd0d7e645dff54e95007ecb384f07c311504907f"
+    },
+    {
+      "path": "tests/test_run_llm_codegen_script.py",
+      "size_bytes": 12594,
+      "sha256": "89a80f56324e87b5e6d6f134c286c0eae44c25d84e6cc33ae4d7adcd8ac9a528"
+    },
+    {
+      "path": "tests/test_run_llm_formulation_output_normalization.py",
+      "size_bytes": 6716,
+      "sha256": "71ae4eb947f3a1b70fce2b8ca3c72fe6ef63241b81fdbfd0d7badf1ad03b10b4"
+    },
+    {
+      "path": "tests/test_run_llm_formulation_pir_normalization.py",
+      "size_bytes": 2423,
+      "sha256": "64d89f478b1b92196098c05ae94bfa5ef996067a31b4354629bae00309565572"
+    },
+    {
+      "path": "tests/test_run_llm_formulation_script.py",
+      "size_bytes": 4266,
+      "sha256": "c208d0c0df61b9e743de75b83b6506f65bf7a5f979d6d0bb515333c50bd6a485"
+    },
+    {
+      "path": "tests/test_run_llm_pir_normalization.py",
+      "size_bytes": 3074,
+      "sha256": "fcddaa62d2c7a40991cd76d591fca65424c11bdebb2e980ca78f03e4f4232809"
+    },
+    {
+      "path": "tests/test_run_llm_pir_script.py",
+      "size_bytes": 2565,
+      "sha256": "ed4eb685a3be70754545d79895191928430c79e295e6a31fb1f6e259c5d223ad"
+    },
+    {
+      "path": "tests/test_run_llm_repair_script.py",
+      "size_bytes": 6425,
+      "sha256": "0a04db46493b6fd9d40c0463a0a6d8a2add4378c753ca62c47b5a58de1fc9ce7"
+    },
+    {
+      "path": "tests/test_run_llm_stage1_script.py",
+      "size_bytes": 5087,
+      "sha256": "87145572fe439b320798ef7921b51810ddac92f20a9a545aba4034706c30739c"
+    },
+    {
+      "path": "tests/test_run_llm_stage2_script.py",
+      "size_bytes": 21858,
+      "sha256": "7d8d9601511f7968a07022545886616f87cff319b100a3da1ff6906ce5604fc8"
+    },
+    {
+      "path": "tests/test_run_repair_loop_script.py",
+      "size_bytes": 2239,
+      "sha256": "28c7b3a4b6cdd4805b5b7de7ef277e9c157dce917324b56db78274d85e5aa424"
+    },
+    {
+      "path": "tests/test_run_stage1_from_pir_script.py",
+      "size_bytes": 4546,
+      "sha256": "848e189550411c42698f5c1d4325714daee1f1a47c064c1f51add5443956a78f"
+    },
+    {
+      "path": "tests/test_run_stage2_case_script.py",
+      "size_bytes": 12324,
+      "sha256": "acf4dff64c016518d89893fa9f7705fce1561d3e7c33d1ec8f4c9b93160f223d"
+    },
+    {
+      "path": "tests/test_run_stage2_experiment_matrix.py",
+      "size_bytes": 5965,
+      "sha256": "548b9386c26434907708793fd7085bea83e538a3376fc9525a05a1e692778d35"
+    },
+    {
+      "path": "tests/test_run_stage2_pipeline_script.py",
+      "size_bytes": 11535,
+      "sha256": "c6809cc40fbbdb448bcfb1f325356da1b07335d9d5057d891903b5ea7be29866"
+    },
+    {
+      "path": "tests/test_run_stage3_pipeline_script.py",
+      "size_bytes": 7696,
+      "sha256": "90fa2f53cfea8808a25baefe65047a244bbc8e1ea450bc60e71b183501a0848a"
+    },
+    {
+      "path": "tests/test_runtime_summary.py",
+      "size_bytes": 5847,
+      "sha256": "73bf92313402e4cde1d07dc441c000e3aab44b8f0748ae4517af86c1278572a8"
+    },
+    {
+      "path": "tests/test_runtime_summary_consistency.py",
+      "size_bytes": 760,
+      "sha256": "7a2375994bc1545b30bc2efaf28a5f166130f16e3f31abd2cf50f839a880aa20"
+    },
+    {
+      "path": "tests/test_s4_forbidden_action_negation_54270.py",
+      "size_bytes": 2157,
+      "sha256": "5929e62820b99d3ec5f5b5b7b1723f0eecfcc1af24c5948ea58138a2c344093b"
+    },
+    {
+      "path": "tests/test_s4_rather_than_54275.py",
+      "size_bytes": 1877,
+      "sha256": "64e094fb072289e76911544cafbbbac70e6fcb129695d81bdea16fa1d84b1b5b"
+    },
+    {
+      "path": "tests/test_safe_repair_feedback_builder.py",
+      "size_bytes": 12299,
+      "sha256": "88bed0a7c3e1b8191dcb351acd5979e78dfcd0f43476c85f26fba5090cb46531"
+    },
+    {
+      "path": "tests/test_scripts_sitecustomize.py",
+      "size_bytes": 460,
+      "sha256": "26a12961a03314d7c4c41e2b84b163526a1b49430dbf9f53c9153b85ce5f0eb9"
+    },
+    {
+      "path": "tests/test_semantic_category_checker.py",
+      "size_bytes": 10969,
+      "sha256": "cd7d7731ba71b69095a386ea2102bc01c5b5ad166d77ea4a1a4918308f3d177d"
+    },
+    {
+      "path": "tests/test_semantic_checker.py",
+      "size_bytes": 16313,
+      "sha256": "5d903f82a3546da04b7f68cdaa11ff101a388e2aef0ab29cec8d4b84211b8411"
+    },
+    {
+      "path": "tests/test_settings_continuation_54294.py",
+      "size_bytes": 14886,
+      "sha256": "ebca2f96bc95298fa9c9eafecac06d3e4479e301e803d648ab1633b3a946221c"
+    },
+    {
+      "path": "tests/test_solution_validation_report.py",
+      "size_bytes": 3869,
+      "sha256": "8cb224139451d88e28c1919eccf9da2909e0024b17488d48ebcf9843e2880006"
+    },
+    {
+      "path": "tests/test_solution_validator.py",
+      "size_bytes": 7873,
+      "sha256": "890079b840242693b0be9c634a05d36dbccc7d4ca38e7b9fb3989f6fc370880e"
+    },
+    {
+      "path": "tests/test_solver_context.py",
+      "size_bytes": 8909,
+      "sha256": "7d486e3ab0805e0920dfdfecb12f38c3609e4c8c1d5dca385494bca1d7a0d65d"
+    },
+    {
+      "path": "tests/test_solver_log_parser.py",
+      "size_bytes": 3992,
+      "sha256": "5167cc82de640906a0404f0bf7aa1b2de37b40e67f17731d0bf622530dfbf560"
+    },
+    {
+      "path": "tests/test_sparse_copy_54285.py",
+      "size_bytes": 8083,
+      "sha256": "70589653d684f7f129cb5b22503fc43b99643259e1917b64285d7bb592f8f35a"
+    },
+    {
+      "path": "tests/test_sprint2_integration.py",
+      "size_bytes": 2597,
+      "sha256": "670ceccf6f3cd5d53515331b2e10fab242e27dec598d64a0deba62fa890336d5"
+    },
+    {
+      "path": "tests/test_sprint3_stage2.py",
+      "size_bytes": 3804,
+      "sha256": "068bf29110c87204e30b04c7b4ad1905f2a07ae1515d23fddd519f8ace1188c9"
+    },
+    {
+      "path": "tests/test_sprint4_integration.py",
+      "size_bytes": 8088,
+      "sha256": "8776f489d77c56a8d44c57e0bbe6e63aae36781325ef89e75861cb51f89058c2"
+    },
+    {
+      "path": "tests/test_sprint510_codegen_traceability.py",
+      "size_bytes": 9300,
+      "sha256": "cf9d6cb39b93665aff97e2eff3d94366bf7ac502dced6389d0b36dc000d0e32c"
+    },
+    {
+      "path": "tests/test_sprint510_freeze.py",
+      "size_bytes": 1122,
+      "sha256": "a3bfb30a81ebe52cd3cfe393679a31c9f5df96fc181e66984b8bcfda8aa62e8c"
+    },
+    {
+      "path": "tests/test_sprint511_freeze.py",
+      "size_bytes": 1094,
+      "sha256": "6636ec11b6a1e90469cb9f447c4b5ccbcc99850d020b501f112d304c9addb52f"
+    },
+    {
+      "path": "tests/test_sprint512_codegen_reliability.py",
+      "size_bytes": 3167,
+      "sha256": "b28431b509fa5559a3e51b5c38ef81a530eb75a3e039fd12093c64e187649e98"
+    },
+    {
+      "path": "tests/test_sprint512_freeze.py",
+      "size_bytes": 974,
+      "sha256": "9b522651fda458fe8af4251237120b2384b97d7f4c54a23d766d14075cb7afe1"
+    },
+    {
+      "path": "tests/test_sprint513_freeze.py",
+      "size_bytes": 1007,
+      "sha256": "0895aef971bbf920d734c6b5bda637d9839e0c4d5367a45eac04eefb3737c261"
+    },
+    {
+      "path": "tests/test_sprint513_repair_completeness.py",
+      "size_bytes": 6315,
+      "sha256": "2070ed454cfb9cb53ca9834ae8fd4fa636d420b39f065af7c1f8684affd7507e"
+    },
+    {
+      "path": "tests/test_sprint514_freeze.py",
+      "size_bytes": 1069,
+      "sha256": "c0c333e96bfaa3f928654142224d691348deadfc3322f381ff5aab9baf0306ac"
+    },
+    {
+      "path": "tests/test_sprint514_verified_compiler.py",
+      "size_bytes": 7080,
+      "sha256": "bfed1afbfcab24f47c85c90e68ba3e6bc9b52f1d3be92d9fb0805afefc273060"
+    },
+    {
+      "path": "tests/test_sprint515_formulation_schema_boundary.py",
+      "size_bytes": 3088,
+      "sha256": "d9093448e89d4f82a6797d75dda9f2203da34413c2934300ba379318523eabc5"
+    },
+    {
+      "path": "tests/test_sprint515_freeze.py",
+      "size_bytes": 1061,
+      "sha256": "46079fc4046f2b90a8d7d17d02c426305830853adf1038e863d75f5f1901b914"
+    },
+    {
+      "path": "tests/test_sprint516_codegen_syntax_boundary.py",
+      "size_bytes": 5017,
+      "sha256": "e692202b79d33bc542424060d9f7da4c5f6f74ba5cddbd3a4ebfe444674412e6"
+    },
+    {
+      "path": "tests/test_sprint516_freeze.py",
+      "size_bytes": 1060,
+      "sha256": "0a420a52864b189ddd01cec0561f97284feb5a755db9c8db71be2abbbe2ef0ea"
+    },
+    {
+      "path": "tests/test_sprint517_freeze.py",
+      "size_bytes": 1039,
+      "sha256": "2f1ba3241de4ebae26f6ed8901a30566b70e941d43658f67bdda2b242f817bb1"
+    },
+    {
+      "path": "tests/test_sprint517_tuple_index_boundary.py",
+      "size_bytes": 2409,
+      "sha256": "e3b487206c9c6d6a55776bb297838140f0553a196f0fd773ce7b33a2d8dfc79e"
+    },
+    {
+      "path": "tests/test_sprint518_freeze.py",
+      "size_bytes": 1125,
+      "sha256": "254522a176d5431513baa09147796f4ce7ca573b13881ef51c07736324e16f2b"
+    },
+    {
+      "path": "tests/test_sprint518_split_tuple_index_boundary.py",
+      "size_bytes": 3093,
+      "sha256": "3655397e1d5a12d452b1f6a5549686a9b5aa8397dbbe7458f07bf7d18a1b5b2b"
+    },
+    {
+      "path": "tests/test_sprint519_freeze.py",
+      "size_bytes": 1324,
+      "sha256": "a4ad8f670747a006e96c37cf45173fab983277c53a32d8f54cc97e364adf3984"
+    },
+    {
+      "path": "tests/test_sprint519_hub_selection_quantifier.py",
+      "size_bytes": 1627,
+      "sha256": "dacaca7212a3c1e0707634bc2b0b7eafc9764de798d7a66b28ba539dc2c8a8fa"
+    },
+    {
+      "path": "tests/test_sprint519_solver_context_boundary.py",
+      "size_bytes": 3912,
+      "sha256": "ccd14be51dfea9b6a6f9c0c0e7e92063edd9dff76a3eefba0ad92de70aafaf02"
+    },
+    {
+      "path": "tests/test_sprint520_freeze.py",
+      "size_bytes": 1227,
+      "sha256": "e5f9c282114a4380deda5e390b1ea7dd4c8cd79cee9153b74a0a17d82c5689a7"
+    },
+    {
+      "path": "tests/test_sprint520_postsolve_serialization_boundary.py",
+      "size_bytes": 6137,
+      "sha256": "e01c3142035642763979f02e9323055ad86282d14b0da47cdbed915ed4b5fcd6"
+    },
+    {
+      "path": "tests/test_sprint521_arc_condition_boundary.py",
+      "size_bytes": 3218,
+      "sha256": "62bcfd0b5e7731afba750a7e7075a3d2f35729619ebdac1bff95177b5bd4f3c2"
+    },
+    {
+      "path": "tests/test_sprint521_freeze.py",
+      "size_bytes": 1146,
+      "sha256": "8c5a558a2abd137fb8e5cf35887fbe41b5618adc73da7ab42b277a9e63991226"
+    },
+    {
+      "path": "tests/test_sprint522_complete_hub_pair_scope.py",
+      "size_bytes": 6451,
+      "sha256": "bce3853823f11a7e10eed8e4dff3e85b3c586a561f223c23f06fad65317413e8"
+    },
+    {
+      "path": "tests/test_sprint522_freeze.py",
+      "size_bytes": 1155,
+      "sha256": "63612378eb0813c27701be083a798ab42ba87d1aba7f4f4320e4f40a6f939b41"
+    },
+    {
+      "path": "tests/test_sprint523_benchmark_equivalence.py",
+      "size_bytes": 7445,
+      "sha256": "38344c5110020d45122788bcf31d2a282ac32bb52aed85075902643c2ce47212"
+    },
+    {
+      "path": "tests/test_sprint523_freeze.py",
+      "size_bytes": 1998,
+      "sha256": "306d1b50371c1f1c6b4e7be89dec94d90f3993edb21df0b386c64c0a094b9a3e"
+    },
+    {
+      "path": "tests/test_sprint524_security_containment.py",
+      "size_bytes": 3196,
+      "sha256": "e958a08a829076b2b167b1a2f05e92c4dcf3c4f397277c0bd1d58371183466c5"
+    },
+    {
+      "path": "tests/test_sprint525_equation_firewall_full_prompt.py",
+      "size_bytes": 1970,
+      "sha256": "88734b349b5bd80cee3b3adcfbe44ab041ca3cfacbfda49efbf564caf1a7c72f"
+    },
+    {
+      "path": "tests/test_sprint526_fixed_metrics.py",
+      "size_bytes": 2346,
+      "sha256": "28808ac29e694b118a0d43717b147b349df9ba195c19e59996747f5f8fa6cacf"
+    },
+    {
+      "path": "tests/test_sprint527_experimental_design.py",
+      "size_bytes": 2434,
+      "sha256": "133d5b8eebd30e6ca0728223eb0cb89483c26a2e02bf942129ef1f5f903812dd"
+    },
+    {
+      "path": "tests/test_sprint528_artifact_grounding_integrity.py",
+      "size_bytes": 1906,
+      "sha256": "b43a15c4a52647a272470f8da5e3203449dae9ea042df587e9d9fc80558d78b0"
+    },
+    {
+      "path": "tests/test_sprint529_mathematical_assurance.py",
+      "size_bytes": 3605,
+      "sha256": "84595df42938ba7f34cbf93a4c512a9819530e95516089de267f501ffb3e7152"
+    },
+    {
+      "path": "tests/test_sprint530_local_repair.py",
+      "size_bytes": 3123,
+      "sha256": "6e436fd106801fe7d67502a374bbf8153e8582f7ff65251c734c883d0c31c63a"
+    },
+    {
+      "path": "tests/test_sprint531_semantic_code_ir.py",
+      "size_bytes": 968,
+      "sha256": "935bc891e84cee534176dde9aeef89e338b575be7a04cd2382293a2c90080815"
+    },
+    {
+      "path": "tests/test_sprint532_codegen_acceptance.py",
+      "size_bytes": 1385,
+      "sha256": "edb40eebdf47dc55e899475940e15536c16b661922d3005876e5132f6ef6fca0"
+    },
+    {
+      "path": "tests/test_sprint533_codegen_repair_controller.py",
+      "size_bytes": 1395,
+      "sha256": "e52dfd50fbcf18a74b69b7524592daa1bb9b64eb8ca3223f5504208133d3d8cb"
+    },
+    {
+      "path": "tests/test_sprint534_codegen_mutation_suite.py",
+      "size_bytes": 665,
+      "sha256": "51e993149183dc249270ba4a33a1c395b0220d944d2b99d093907d09f96bde3d"
+    },
+    {
+      "path": "tests/test_sprint535_codegen_benchmark.py",
+      "size_bytes": 924,
+      "sha256": "46789f65fa80c305b62c6fcbc0a5842e17aa3147aa38bd5cc473a59bd8263d66"
+    },
+    {
+      "path": "tests/test_sprint536_container_sandbox.py",
+      "size_bytes": 590,
+      "sha256": "6cc51dac7ce95da08c73412a6238aba58796e92bdfe9a7536794cfeb5ca6d7fe"
+    },
+    {
+      "path": "tests/test_sprint537_native_local_repair_adapter.py",
+      "size_bytes": 798,
+      "sha256": "5b2adf4828bc18c6701c5c9f8feac953dca9d7c085993cb791ad1d21054a5dd5"
+    },
+    {
+      "path": "tests/test_sprint538_codegen_quality_scorecard.py",
+      "size_bytes": 885,
+      "sha256": "b7c7a2fae12b02f1685b4ab13cbb477084a0bbe1f58485336b36bf088031d663"
+    },
+    {
+      "path": "tests/test_sprint539_repair_first_codegen_policy.py",
+      "size_bytes": 3098,
+      "sha256": "6500c9d26f12e9623beb9134463cd3d960f2442cc3505d32fa5784b965e4c492"
+    },
+    {
+      "path": "tests/test_sprint541100_campaign_identities.py",
+      "size_bytes": 4094,
+      "sha256": "b4824bd8473f1f5846644b3c172953e79b163c0112841bf81390a275ac5932f8"
+    },
+    {
+      "path": "tests/test_sprint541101_campaign_execution.py",
+      "size_bytes": 4323,
+      "sha256": "f3f90ddaca902028c5d5a8c97df189ebfb04747950bc3c2bb0ecbda410c381a9"
+    },
+    {
+      "path": "tests/test_sprint541102_historical_integrity.py",
+      "size_bytes": 16414,
+      "sha256": "7664916ef45d6e998044208a2d8e7f6afa3d755e225a31d7cfbadac4ba0b32f4"
+    },
+    {
+      "path": "tests/test_sprint54110_formulation_transport_regressions.py",
+      "size_bytes": 14721,
+      "sha256": "11dc5de669b063da55f5d60836e861887bb44886576318f69e2155f7845633eb"
+    },
+    {
+      "path": "tests/test_sprint54111_baseline_transport_parity.py",
+      "size_bytes": 2712,
+      "sha256": "c70c1a3c3e475eb290723cf0f3f36ad242ed02bdbf006166b94d1aabfc823387"
+    },
+    {
+      "path": "tests/test_sprint54111_experiment_profile_identity.py",
+      "size_bytes": 3959,
+      "sha256": "9723bc6b59db8b5106d3c7f3acb919c7dc9656e32334e019290d3aed57adbe0a"
+    },
+    {
+      "path": "tests/test_sprint54111_s2_per_variable_usage_fallback.py",
+      "size_bytes": 4004,
+      "sha256": "917090bd0a0b8d5e73e1d5a984b04f696376c07c9f9787388405d5f1189660ab"
+    },
+    {
+      "path": "tests/test_sprint54111_safe_repair_firewall_boundary.py",
+      "size_bytes": 7407,
+      "sha256": "5f74372e025d1d9c6881b5ee53b20e7be2b35b06b4573bc26d7511a107e5f667"
+    },
+    {
+      "path": "tests/test_sprint54113_human_pause_regressions.py",
+      "size_bytes": 5621,
+      "sha256": "b0b1f6f47407a7f3c3dd39f1aab062f86d2f8758e82831ab0330cac8878fc7fe"
+    },
+    {
+      "path": "tests/test_sprint54114_human_review_usability.py",
+      "size_bytes": 5034,
+      "sha256": "8c3738a48cbb35b0ef92265527b21274ef1273f597ed3c3bb2adbd146ac463da"
+    },
+    {
+      "path": "tests/test_sprint54115_preverification_reporting.py",
+      "size_bytes": 2946,
+      "sha256": "ea4c42e84f42744957c2a4e873e1d186cc33f93b51f3e26a6d6fb67087ce834d"
+    },
+    {
+      "path": "tests/test_sprint54115_symbolic_parameter_visibility.py",
+      "size_bytes": 4665,
+      "sha256": "41cc543baf805d6f90d3d5a411701b40369c1dd42be7bba38400c11b04025b0d"
+    },
+    {
+      "path": "tests/test_sprint54116_public_helper_and_i4_attribution.py",
+      "size_bytes": 3948,
+      "sha256": "53285d4a932ac09bf9a2226e484e633657c29589410e2a1f873894ebdcbc9f50"
+    },
+    {
+      "path": "tests/test_sprint54117_i5_representation_scope.py",
+      "size_bytes": 11865,
+      "sha256": "e08c9bc4f9a87018fe467ca45525199d083596aba1f56dc4c4b98cb9fb4b2a9c"
+    },
+    {
+      "path": "tests/test_sprint54117_renderer_membership_canonicalization.py",
+      "size_bytes": 6344,
+      "sha256": "80f66a9f9ca35c23545f11de8993e12ed6595d9553b452fb53b02a8f3538a828"
+    },
+    {
+      "path": "tests/test_sprint54118_formulation_identity_closure.py",
+      "size_bytes": 3875,
+      "sha256": "6ab962be7f8032bb61d19f51fb26489d302f3acaa08b480833783d0110ef04a3"
+    },
+    {
+      "path": "tests/test_sprint54119_provider_endpoint_binding.py",
+      "size_bytes": 8850,
+      "sha256": "bb291485ecd6d8b7b6a2c23bf095c0125f2da298fe5e5b6a7b6e39484d0e8176"
+    },
+    {
+      "path": "tests/test_sprint5411_experimental_fairness_freeze.py",
+      "size_bytes": 11886,
+      "sha256": "3f9a67e73475308922fa9a45159921628b72a3092298b3bea02bf2c4239a5de9"
+    },
+    {
+      "path": "tests/test_sprint54120_codegen_json_transport.py",
+      "size_bytes": 21550,
+      "sha256": "6aade4978ec43542b07dfcf237e4e91e080b1d20fc57a59c0cee134d1fcb39ac"
+    },
+    {
+      "path": "tests/test_sprint54120_disruption_freeze_integrity.py",
+      "size_bytes": 2165,
+      "sha256": "28d0d2033b69d109e2833e982df3146ed3450faf1075f0ef96af229dd48452dd"
+    },
+    {
+      "path": "tests/test_sprint54120_outcome_semantics.py",
+      "size_bytes": 9782,
+      "sha256": "9ddf5e30b872cdd499645b322e3447e00a278debc267848dfe39fea94a64e756"
+    },
+    {
+      "path": "tests/test_sprint54120_parameter_contract.py",
+      "size_bytes": 8452,
+      "sha256": "71da4521271b655ec92c69fc907dd4867d58a0b98999c3cff9293670cb994ed1"
+    },
+    {
+      "path": "tests/test_sprint54121_codegen_containment_and_license_namespace.py",
+      "size_bytes": 5337,
+      "sha256": "d76b8c6229d7a487d6ad5e498e3874b5d7add6c55143b59ebaf6c43abe6eabe5"
+    },
+    {
+      "path": "tests/test_sprint54122_provider_transport_recovery.py",
+      "size_bytes": 8715,
+      "sha256": "bc416e9b6ebc1c4858ba102e5c3a1f132906808886bdb30278a2bab2652805a8"
+    },
+    {
+      "path": "tests/test_sprint54123_experimental_attribution.py",
+      "size_bytes": 4076,
+      "sha256": "ccc93ffb246aa2458c93371b40c02fa3ee0e897487b8f44512b96ef07c473fb8"
+    },
+    {
+      "path": "tests/test_sprint54123_repair_precision.py",
+      "size_bytes": 4908,
+      "sha256": "d63d4e0aa0808dc92335413a14965330c293807df31ca2195841f6308923ec83"
+    },
+    {
+      "path": "tests/test_sprint54124_0003_transport_reproducer.py",
+      "size_bytes": 4375,
+      "sha256": "4ad707ebb3d4a682fe7103c471089181466110ad8a0db448191091814b5684e1"
+    },
+    {
+      "path": "tests/test_sprint54124_missing_preimplementation_contracts.py",
+      "size_bytes": 11879,
+      "sha256": "70754aff40565aac179d75b9ccdd66cc0f0ad438f33533daad2ac30d49b9c0f9"
+    },
+    {
+      "path": "tests/test_sprint54124_pilot_reliability_regressions.py",
+      "size_bytes": 4759,
+      "sha256": "bfa7829d5520c250f7c1b8cf2da11e8fe0754095058910f1ef581fb0e2166afa"
+    },
+    {
+      "path": "tests/test_sprint54125_transport_hitl_tokens.py",
+      "size_bytes": 5904,
+      "sha256": "8f281853194a1259142df14bfd72283ab8af7697237ca6a70ff5a99e96681e59"
+    },
+    {
+      "path": "tests/test_sprint54126_contract_alignment.py",
+      "size_bytes": 7513,
+      "sha256": "72bfa82a6dae1dd41ceb742bcff332c5f05fccecad0c2aeab9468c6d4aa4b462"
+    },
+    {
+      "path": "tests/test_sprint54127_runner_boundaries.py",
+      "size_bytes": 3667,
+      "sha256": "c8957fda4ab586ceeac021496ed5ea02157491992d1c2b5bd36f73314282c4a1"
+    },
+    {
+      "path": "tests/test_sprint54128_named_handoff.py",
+      "size_bytes": 12523,
+      "sha256": "6ec1d6fc9f70fa757e554b9abe677bca958ee369a2b0e1e6cf371a8623376d12"
+    },
+    {
+      "path": "tests/test_sprint54129_live_shape_boundaries.py",
+      "size_bytes": 8679,
+      "sha256": "12e950a2d71764ef572eba9539504979a03f6f1eff16a8df6b5e351a1d1e2cfa"
+    },
+    {
+      "path": "tests/test_sprint5412_oracle_gated_disruption_resolution.py",
+      "size_bytes": 7753,
+      "sha256": "cca4a7132fff0c8cbe15463c7dfc45b9cff37075bee383b439c19239ff15e122"
+    },
+    {
+      "path": "tests/test_sprint54130_saved_pilot.py",
+      "size_bytes": 5124,
+      "sha256": "3f4660552a4dea91283fd5e59ac69ad2f33d979747c2f6da76cba8073817de2e"
+    },
+    {
+      "path": "tests/test_sprint54131_shared_contract_experiment.py",
+      "size_bytes": 10559,
+      "sha256": "88657c34326fc771ff63d1b5b29f7a3b15c6ff7fd851b352bc284bd64b5f1887"
+    },
+    {
+      "path": "tests/test_sprint54132_offline_corrective.py",
+      "size_bytes": 10776,
+      "sha256": "a126819fa9219c22a501d1329b255dd5b80fc17cd1239b3e0c258dd90aad1331"
+    },
+    {
+      "path": "tests/test_sprint54133_pilot_corrections.py",
+      "size_bytes": 6665,
+      "sha256": "0c437befaf5463bc8f488905ed7cb9f24a7b3186d72a617864be4c57f9590a4c"
+    },
+    {
+      "path": "tests/test_sprint54134_verified_handoff_contract.py",
+      "size_bytes": 5849,
+      "sha256": "9649787bd9c18bcc02d22b717c722de5180cfdeb2dfa67173efe688bcd4c18f7"
+    },
+    {
+      "path": "tests/test_sprint54135_live_corrective.py",
+      "size_bytes": 4376,
+      "sha256": "f4724da47d4b195ee7de5dca1c2dc487cb1bf96efce64a365fa03881ce4393ea"
+    },
+    {
+      "path": "tests/test_sprint54136_live_pir_reconciliation.py",
+      "size_bytes": 8804,
+      "sha256": "9f92e3809d30de6d40171d622f1d28d7602be2f640c27611b7fd49a5f010c10f"
+    },
+    {
+      "path": "tests/test_sprint54137_ast_patch_recovery.py",
+      "size_bytes": 7600,
+      "sha256": "924097424368d4c1d1fa50d5735b76fb2756f2a1afa359fd6b59dbb4dfa42756"
+    },
+    {
+      "path": "tests/test_sprint54138_lifecycle_stabilization.py",
+      "size_bytes": 7795,
+      "sha256": "7c75d39d6ec11832231030e968decefb4cb6193a8819aa2901d4ffd3d10ae805"
+    },
+    {
+      "path": "tests/test_sprint54139_pause_terminal_renderer.py",
+      "size_bytes": 6275,
+      "sha256": "f31246fe6f2fd24eb11eaf6b14f019dba8b8c746954d03b4dbedd9634116144c"
+    },
+    {
+      "path": "tests/test_sprint5413_release_integrity_hotfix.py",
+      "size_bytes": 6043,
+      "sha256": "46cf1b18f4ce649973609ca5bd0bb3430e05609abed07ef4153bb26fc0565387"
+    },
+    {
+      "path": "tests/test_sprint54140_arc_membership_grammar.py",
+      "size_bytes": 2375,
+      "sha256": "49f4132a67ffa62bb89126f1227aceea634f8e6717ef4d44412344a8b5113318"
+    },
+    {
+      "path": "tests/test_sprint54141_typed_i3_normalization.py",
+      "size_bytes": 5341,
+      "sha256": "b659ba1d9e8afc60893895f4cab20ea4d3c897d14e428768f70f88ed8fd94ee3"
+    },
+    {
+      "path": "tests/test_sprint54142_live_corrective.py",
+      "size_bytes": 5134,
+      "sha256": "067ae5d2347c3e709b5e8f99cd10de9e1aa890d8af0eea37065b4ef54f2d94d6"
+    },
+    {
+      "path": "tests/test_sprint54143_deterministic_representation_repair.py",
+      "size_bytes": 5266,
+      "sha256": "4852f1ff3a4f83cb3f1361fcb63f080ca938b26e69ca5e02a44b7c0be7fb7289"
+    },
+    {
+      "path": "tests/test_sprint54144_typed_domain_and_renderer.py",
+      "size_bytes": 6424,
+      "sha256": "db9cbb8f0d4331291494e55bac6ef76a60abf9975632d0ea723c058ee9eecc78"
+    },
+    {
+      "path": "tests/test_sprint54145_final_reporting.py",
+      "size_bytes": 2859,
+      "sha256": "0078ee211941a3251662c962c18f20a7a344ebd29de2dc5e5dc8f637ac4b17ad"
+    },
+    {
+      "path": "tests/test_sprint54146_named_final_experiment.py",
+      "size_bytes": 3348,
+      "sha256": "618545dcdbc96a3095b56bce40ca3a6e3ce21b0e233402ea9cd44363d71e56bb"
+    },
+    {
+      "path": "tests/test_sprint54147_policy_and_objectives.py",
+      "size_bytes": 2298,
+      "sha256": "fb9289e3e9538b80981690344c2b41d857ac99b594879211b9807592ee64c884"
+    },
+    {
+      "path": "tests/test_sprint5414_environment_qualification.py",
+      "size_bytes": 4761,
+      "sha256": "77bb3020aa98e265995fc36ead4471c40c5ebceaaa4ef91c517d9e127c99b10f"
+    },
+    {
+      "path": "tests/test_sprint5414_wls_isolation.py",
+      "size_bytes": 2791,
+      "sha256": "ff6720a38150321ac98b9a69bc16321abb3a6bcfd63ee8a20f04a9e5345c98c2"
+    },
+    {
+      "path": "tests/test_sprint54150_policy_chain_and_renderer.py",
+      "size_bytes": 5146,
+      "sha256": "2a7556c6eefccf45bf219d48d4310e546af7db747154ddd6db4839b368db8347"
+    },
+    {
+      "path": "tests/test_sprint54151_arc_domain_renderer.py",
+      "size_bytes": 4841,
+      "sha256": "793348893dd694f06b2dcb3d2d49506ebc9d43b50951100625e9a8993bec815d"
+    },
+    {
+      "path": "tests/test_sprint54152_frozen_scenario_profile.py",
+      "size_bytes": 4339,
+      "sha256": "732f20aeb1e88a430003e099f8f491b6634ac12719ec66c22756cf2834fcc512"
+    },
+    {
+      "path": "tests/test_sprint54153_model_output_classification.py",
+      "size_bytes": 5577,
+      "sha256": "94f2fe63aba7fc9f21be3772cfda2236d545747513b94b1c7d8ad5b369b3a267"
+    },
+    {
+      "path": "tests/test_sprint54154_condition_domain_promotion.py",
+      "size_bytes": 7538,
+      "sha256": "69fdd7a6d1bc93e52c880cdae5c9f094aae17f5638d8ff71f9db3e72b32bf604"
+    },
+    {
+      "path": "tests/test_sprint54155_route_arc_prose_normalization.py",
+      "size_bytes": 5220,
+      "sha256": "36198159c07375b4e3cfdb19f518b312294f58edcaffe0aab315a6cbce53a86d"
+    },
+    {
+      "path": "tests/test_sprint54156_human_governance_and_w_contract.py",
+      "size_bytes": 9097,
+      "sha256": "4f4299e037529c1d609e8d50acdda11ae3fb0e47ab684592951f5d5884bc03e3"
+    },
+    {
+      "path": "tests/test_sprint54157_definitive_batches.py",
+      "size_bytes": 21274,
+      "sha256": "912bff17d0424ae6891cf195ac79fd716fec2bfb4d04a22d1fb683325ee6bb52"
+    },
+    {
+      "path": "tests/test_sprint54158_hub_failure_diagnostics.py",
+      "size_bytes": 3709,
+      "sha256": "56887b1ab88d4ee85c0af8782f7434c8c643cd19d4b94975607f3095a94a4abb"
+    },
+    {
+      "path": "tests/test_sprint54158_interrupted_lifecycle.py",
+      "size_bytes": 8754,
+      "sha256": "cf230235569eba06178d2d0a89d7cdc850f7a1efe196ae7933de7912f41a491f"
+    },
+    {
+      "path": "tests/test_sprint54159_rendering_recovery.py",
+      "size_bytes": 7761,
+      "sha256": "7dc8bd1a0d8b111f820edb3c4dd26e422ea885019ca2aba1d255a8d66f820a58"
+    },
+    {
+      "path": "tests/test_sprint5415_container_transport.py",
+      "size_bytes": 4643,
+      "sha256": "21a5e1aa51211285c38b8e8b52dd7886ecc02a63b89316c07a86be1a0b7c2142"
+    },
+    {
+      "path": "tests/test_sprint5415_qualification_binding.py",
+      "size_bytes": 8478,
+      "sha256": "398fac2b85c79e94950155ca51fe82bf024e343d4e3f4072f421783680531b64"
+    },
+    {
+      "path": "tests/test_sprint54160_arc_capacity_structural_normalization.py",
+      "size_bytes": 7467,
+      "sha256": "c443f758b10d67e2a6f5dcc8d6ddccfc7891ce95ff10763ba55234d80ce10922"
+    },
+    {
+      "path": "tests/test_sprint54161_domain_feedback_normalization.py",
+      "size_bytes": 7186,
+      "sha256": "437ac053e9026612f3c55a944cd90633e0c2c9979fb859e268d7517ba46d7cf7"
+    },
+    {
+      "path": "tests/test_sprint54162_live_run7_recovery.py",
+      "size_bytes": 7563,
+      "sha256": "76bb04337d82d14476bda56efd6732129a5ca032fa0594ab5cfb7c0e4ccb8d12"
+    },
+    {
+      "path": "tests/test_sprint54163_repair_response_and_lifecycle.py",
+      "size_bytes": 12066,
+      "sha256": "d4b74796e9a62361b943a9f5daa56f9fe08af3fff5fbc560785339e1eaa705cf"
+    },
+    {
+      "path": "tests/test_sprint54164_agentic_codegen_policy.py",
+      "size_bytes": 6903,
+      "sha256": "378a99d64bf1d0312a56cb6eaceb441ee3db2e80e3d9c18131b46e73f6a3fe29"
+    },
+    {
+      "path": "tests/test_sprint54165_agentic_provenance.py",
+      "size_bytes": 8206,
+      "sha256": "6ba8e16124a002203db07bb2c0c386dc7ab28cb2bfd0f7c71c226cd243ac5472"
+    },
+    {
+      "path": "tests/test_sprint54166_structural_codegen_validation.py",
+      "size_bytes": 2212,
+      "sha256": "23ff4759bc5cc20067baa250d230223cbc127c683d49595c7b55430254a29c1c"
+    },
+    {
+      "path": "tests/test_sprint54167_reference_preflight.py",
+      "size_bytes": 7707,
+      "sha256": "5146bfe812ea9b2726a97ad4abe34cab695bc19e3719be1332aba3263e4180d8"
+    },
+    {
+      "path": "tests/test_sprint54168_streaming_transport.py",
+      "size_bytes": 4399,
+      "sha256": "f265f61f1111c4e40cd8e2505c034941c614613666bcdae1493386d7ec48a89d"
+    },
+    {
+      "path": "tests/test_sprint54169_codegen_correction.py",
+      "size_bytes": 3029,
+      "sha256": "01c6dc972376a63e2d0b7a198b63f8747d2902693716b5a0188e1aa85cbd3ede"
+    },
+    {
+      "path": "tests/test_sprint5416_wls_capacity.py",
+      "size_bytes": 7424,
+      "sha256": "6c07614a9a4f7773bbb4ade54cff55767d2aeacfe9cbf8b8b931547303e9b819"
+    },
+    {
+      "path": "tests/test_sprint54170_corrective_release.py",
+      "size_bytes": 6741,
+      "sha256": "544d52250b0a2f0b1c772e05255a099980f772c68c876a201b452fffb8a19d32"
+    },
+    {
+      "path": "tests/test_sprint54171_qualification_contract.py",
+      "size_bytes": 7285,
+      "sha256": "682d8b9044cd890f89f32d7fe9cf16cb7cebfa3deed6ab2b69b97e56a1d1421a"
+    },
+    {
+      "path": "tests/test_sprint54172_flowarc_codegen.py",
+      "size_bytes": 6310,
+      "sha256": "74e8d358adf4adf2a33e5eda2b922c728f68bd08b31877d1d1091ea55cbef461"
+    },
+    {
+      "path": "tests/test_sprint54173_nonblocking_diagnostics.py",
+      "size_bytes": 6186,
+      "sha256": "a26473a29abdd6c4326f8b21f39599f4121b32921206db9204c4d709b3e8f9b1"
+    },
+    {
+      "path": "tests/test_sprint54174_validator_and_license_correction.py",
+      "size_bytes": 4834,
+      "sha256": "2e8fa8a0cf2dbb71b02a6c9866d0e8b891f2616449974e62bb86147eb631941e"
+    },
+    {
+      "path": "tests/test_sprint54175_backend_and_provenance.py",
+      "size_bytes": 6072,
+      "sha256": "a9fac97975ed6a76452c10c43e6ed064cd05c36c9d8330e24b46950f5e707dc0"
+    },
+    {
+      "path": "tests/test_sprint54176_fresh_backend_qualification.py",
+      "size_bytes": 8900,
+      "sha256": "caf5cd7a96e2b115119ca1642d3866441a29e6605ab515e93794fda15078e414"
+    },
+    {
+      "path": "tests/test_sprint54177_release.py",
+      "size_bytes": 8900,
+      "sha256": "8b18c8cd43fb1aae16db6168ea223d1d154bb96fbb0f35894d76c604ce925f51"
+    },
+    {
+      "path": "tests/test_sprint54177_validator_consistency.py",
+      "size_bytes": 3381,
+      "sha256": "27b6ac80613d41b04d6060312a569a99bd1d87aafd5ddeb95e801fbfebc1cd65"
+    },
+    {
+      "path": "tests/test_sprint54178_grounding_regressions.py",
+      "size_bytes": 8055,
+      "sha256": "d75c7b48fcfed429cbb3d8a2483c2a6a57546c278ec5bda92570addf91294e47"
+    },
+    {
+      "path": "tests/test_sprint54178_release.py",
+      "size_bytes": 8913,
+      "sha256": "44fbfaf1ac3018641ad9bab90d5fd87804899036803890d3ef54850c865bd5e3"
+    },
+    {
+      "path": "tests/test_sprint54179_canary_correction.py",
+      "size_bytes": 9483,
+      "sha256": "718fb0fc88be0304b1c57b17631569c81e838857a722d1e14f3e1d57970e7c1d"
+    },
+    {
+      "path": "tests/test_sprint54179_release.py",
+      "size_bytes": 9628,
+      "sha256": "cd30fc7ae044d369c545b95f0ce870f08d82ab159f25c8c08852f472103ed6ea"
+    },
+    {
+      "path": "tests/test_sprint54180_canary_correction.py",
+      "size_bytes": 6987,
+      "sha256": "f6a9526ac75c5f9965d69a35356cbba0b8b81823aae7a4124f2a3cf5c6f1bbe3"
+    },
+    {
+      "path": "tests/test_sprint54180_release.py",
+      "size_bytes": 9807,
+      "sha256": "283e972830eaf973e549ae0c5fb17ce3017a0066c40feb01e2400484bb295161"
+    },
+    {
+      "path": "tests/test_sprint54181_canary_correction.py",
+      "size_bytes": 10542,
+      "sha256": "b1d825766663c61e51040e31580679e50d955f15a817225e7eaf499e0f33220f"
+    },
+    {
+      "path": "tests/test_sprint54181_release.py",
+      "size_bytes": 9807,
+      "sha256": "304b9e19f38cdc84947409d41f52b3d2671def585dac0c2e15e4cf96bb3483ad"
+    },
+    {
+      "path": "tests/test_sprint54182_canary_correction.py",
+      "size_bytes": 8830,
+      "sha256": "ffc71b93112d99c362be6d1c2f95b7c1ba167f95050123c41b70d9ce569d15f8"
+    },
+    {
+      "path": "tests/test_sprint54182_release.py",
+      "size_bytes": 10055,
+      "sha256": "df38bbd260b4345c1678907501505ca34b593d7eb247318a90a1d7b913812898"
+    },
+    {
+      "path": "tests/test_sprint54183_release.py",
+      "size_bytes": 10293,
+      "sha256": "618bc418df0142faf4de076ddec59bec65c2d98346575d149f11fcc1204ba233"
+    },
+    {
+      "path": "tests/test_sprint54183_route_arc_normalization.py",
+      "size_bytes": 4493,
+      "sha256": "5db784dcb7ff0cffbe6d6fb0844cb2e016da1f3613e60f44dec325b819490208"
+    },
+    {
+      "path": "tests/test_sprint54184_release.py",
+      "size_bytes": 10494,
+      "sha256": "7daecedc9c40f12fa3ab78c780f34b563a0a64610da30ee00394db626d6e265a"
+    },
+    {
+      "path": "tests/test_sprint54184_sparse_runtime.py",
+      "size_bytes": 16787,
+      "sha256": "541c7e2d7e305fef2af41e49f96ef2d847671aacad227d16835bfd4ed01f4419"
+    },
+    {
+      "path": "tests/test_sprint54185_lookup_consistency.py",
+      "size_bytes": 9591,
+      "sha256": "3477150ee37cfe0b95a0ef1d8e9c177f3f6241ccac9dc5549512b0419a953975"
+    },
+    {
+      "path": "tests/test_sprint54185_release.py",
+      "size_bytes": 10738,
+      "sha256": "30c43f9783ee91222657dacb535f0f81f2de47c1233b618b9944b972de2d073e"
+    },
+    {
+      "path": "tests/test_sprint54186_access_membership.py",
+      "size_bytes": 5174,
+      "sha256": "9cebcc28fe1d0d593972f17ec227b866afd66e247c2a2edd5d951e6c838dc9d7"
+    },
+    {
+      "path": "tests/test_sprint54186_release.py",
+      "size_bytes": 10737,
+      "sha256": "775053f7131e3e0990fb4a9f3f557354eb9603d2ff184c056a2e93efd4cb31c6"
+    },
+    {
+      "path": "tests/test_sprint54187_release.py",
+      "size_bytes": 10858,
+      "sha256": "b9f750e40fd504e0d622a228f7c6484a87f8ba23f039eea5164c53c739cf5558"
+    },
+    {
+      "path": "tests/test_sprint54187_sparse_parser.py",
+      "size_bytes": 8322,
+      "sha256": "2b3e3219857c7e5712bf33efb29b516bcd90af7905061ce65b2dcaf48f95531d"
+    },
+    {
+      "path": "tests/test_sprint54188_condition_repair.py",
+      "size_bytes": 7350,
+      "sha256": "15be6daeeec1d3876250ff32e215543a96c80753aa56ee1c6bdd81c378ddd646"
+    },
+    {
+      "path": "tests/test_sprint54188_release.py",
+      "size_bytes": 11679,
+      "sha256": "8965cf3371754226841f10607e7a59d74acdb056a1a33a23ab0363be842771df"
+    },
+    {
+      "path": "tests/test_sprint54189_release.py",
+      "size_bytes": 13394,
+      "sha256": "afdfd49cb56462b5d4ad4e4d46a3bb7ffa86809d3e11211048c663799b1a46ed"
+    },
+    {
+      "path": "tests/test_sprint54189_verified_lookup.py",
+      "size_bytes": 5006,
+      "sha256": "f19680a4a27507ff728cb16d0264ae60551c7ff39d6b618c7510c457485c94cb"
+    },
+    {
+      "path": "tests/test_sprint54190_release.py",
+      "size_bytes": 14601,
+      "sha256": "a926b722287660526c8b1e600f771df4f361b04b2767d6bf9418acf31b0fdc41"
+    },
+    {
+      "path": "tests/test_sprint54190_representation_proofs.py",
+      "size_bytes": 8455,
+      "sha256": "128f6e3b1f34f93eac914e158e1d5bf5f5712fc71f8e500c933ddf5fed580319"
+    },
+    {
+      "path": "tests/test_sprint54191_sparse_access_runtime_routing.py",
+      "size_bytes": 5590,
+      "sha256": "b500572aa5f442ef0c3b35c750d5ced57a14ad42d9bc22ca896b9056021d0dc1"
+    },
+    {
+      "path": "tests/test_sprint54192_flow_domain_loop.py",
+      "size_bytes": 4554,
+      "sha256": "9768f5cfe1ad09c6482b0f632aeb4321d508e75821c7b2b5ca65a5bfa73f698e"
+    },
+    {
+      "path": "tests/test_sprint54192_release.py",
+      "size_bytes": 2055,
+      "sha256": "6b1904add0d5a5d740ab62df3cd0e6b814754906ab66b68059a1700cc88ad725"
+    },
+    {
+      "path": "tests/test_sprint54193_release.py",
+      "size_bytes": 2053,
+      "sha256": "ab60535eb30e9b165e9352fd20430429a4f9b371c56ba48a12ec5101456a4cad"
+    },
+    {
+      "path": "tests/test_sprint54193_sparse_loop.py",
+      "size_bytes": 6979,
+      "sha256": "3946b04818c78736f9de6197b9becaf12748759c033bf0f10c81577684eabefa"
+    },
+    {
+      "path": "tests/test_sprint54194_release.py",
+      "size_bytes": 2790,
+      "sha256": "fcf45fc5414b00e29aa5c2e32ca2ed70d7efe72ad2df7bbbc73925e96eb053af"
+    },
+    {
+      "path": "tests/test_sprint54194_representation.py",
+      "size_bytes": 4386,
+      "sha256": "de96094f3ed158434b8bee720956030b94eefb6a8657ad6c270e682054d03c72"
+    },
+    {
+      "path": "tests/test_sprint54195_candidates.py",
+      "size_bytes": 10494,
+      "sha256": "ee3261a200ce8cec507a96445074d9cbde367c07f09bef24772e169d273d7d1e"
+    },
+    {
+      "path": "tests/test_sprint54195_release.py",
+      "size_bytes": 9883,
+      "sha256": "c063cfc0372ff47cd30f5bc09fe677a27ece017e9bd8f90531c6a93d163f9f15"
+    },
+    {
+      "path": "tests/test_sprint54196_interface.py",
+      "size_bytes": 10387,
+      "sha256": "9720586c61b5711980171958d1e1488a0fed46fafb652792cc45fff130f941c4"
+    },
+    {
+      "path": "tests/test_sprint54196_release.py",
+      "size_bytes": 9986,
+      "sha256": "ddd58c9bea69700b9db450e8539f70638c229c1b768b2ad26fd738f3a09b54e7"
+    },
+    {
+      "path": "tests/test_sprint54197_correction.py",
+      "size_bytes": 3530,
+      "sha256": "c3857942792df6d6105d945e338a4af44dcfe97349ad7e09615ba064b581f885"
+    },
+    {
+      "path": "tests/test_sprint54197_release.py",
+      "size_bytes": 10086,
+      "sha256": "31c6f5ea92fe2b5f71e5b582bef894b19f2bb83d9c5097835c65d83ce0432339"
+    },
+    {
+      "path": "tests/test_sprint54198_correction.py",
+      "size_bytes": 5315,
+      "sha256": "a6a545cb0a3a8c4941ae287af842429437d6e5442f192f1852f0cd4fab0434f2"
+    },
+    {
+      "path": "tests/test_sprint54198_release.py",
+      "size_bytes": 10134,
+      "sha256": "e6ed37302c3c58bd12376fc1af55a7e10fe53f54ba2bdaf8005474b451b82db5"
+    },
+    {
+      "path": "tests/test_sprint54199_release.py",
+      "size_bytes": 10502,
+      "sha256": "685ffb860c1472833e7a38e10cf1c829ef4e3c797917b1e268e23206ed89ba6d"
+    },
+    {
+      "path": "tests/test_sprint54199_transport.py",
+      "size_bytes": 4334,
+      "sha256": "5a3ed12a5ca3032a3c351fd727a8bea6f3fcda73b101cfeafe37b5dc3df551f8"
+    },
+    {
+      "path": "tests/test_sprint5419_live_pilot_regressions.py",
+      "size_bytes": 5066,
+      "sha256": "ba4943099dcb1a731b2ff1d9252390db84e2135adf6b4c9b427bf88671672e8d"
+    },
+    {
+      "path": "tests/test_sprint541_preexperiment_hardening.py",
+      "size_bytes": 15380,
+      "sha256": "311a3efe0cead0c96aa473206e29f1773e8e4af38e3105a78f4c2b2d9aba420f"
+    },
+    {
+      "path": "tests/test_sprint5420_final_protocol.py",
+      "size_bytes": 25743,
+      "sha256": "ca27529ca4e4432fbf04083dc798c4784255c06e254b4ace34fb4b5f08d91727"
+    },
+    {
+      "path": "tests/test_sprint54210_confirmatory_evidence.py",
+      "size_bytes": 15745,
+      "sha256": "7f4a4692ef666a37f6cac5c119e5dea81afbf813945f6ad045280f03f66d9701"
+    },
+    {
+      "path": "tests/test_sprint54210_release.py",
+      "size_bytes": 1804,
+      "sha256": "1bc95b5bd931de5caf1260208148067f70b80093da898cfaee9248f19623d2ae"
+    }
+  ]
+}

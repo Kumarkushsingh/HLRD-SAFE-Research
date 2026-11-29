@@ -1,0 +1,61 @@
+\begin{longtable}{llllllll}
+\hline
+Case & Scenario & Initial & Repair 1 & Repair 2 & Repair 3 & Code repairs (final path) & Accepted candidate \\
+\hline
+\endhead
+MH1 & Standard & FAIL (2) & PASS (0) & -- & -- & 1 & llm\_repair\_1 \\
+MH1 & Hub Failure & FAIL (4) & PASS (0) & -- & -- & 1 & llm\_repair\_1 \\
+MH1 & Route Blockage & FAIL (3) & FAIL (1) & PASS (0) & -- & 2 & llm\_repair\_2 \\
+MH2 & Standard & FAIL (2) & PASS (0) & -- & -- & 1 & llm\_repair\_1 \\
+MH2 & Hub Failure & FAIL (1) & PASS (0) & -- & -- & 1 & llm\_repair\_1 \\
+MH2 & Route Blockage & FAIL (1) & PASS (0) & -- & -- & 1 & llm\_repair\_1 \\
+MH3 & Standard & FAIL (3) & FAIL (1) & PASS (0) & -- & 2 & llm\_repair\_2 \\
+MH3 & Hub Failure & FAIL (4) & PASS (0) & -- & -- & 1 & llm\_repair\_1 \\
+MH3 & Route Blockage & FAIL (3) & PASS (0) & -- & -- & 1 & llm\_repair\_1 \\
+MH4 & Standard & FAIL (1) & FAIL (2) & Invalid JSON & PASS (0) & 3 & llm\_repair\_3 \\
+MH4 & Hub Failure & FAIL (1) & PASS (0) & -- & -- & 1 & llm\_repair\_1 \\
+MH4 & Route Blockage & FAIL (2) & FAIL (1) & FAIL (2) & PASS (0) & 3 & llm\_repair\_3 \\
+MH5 & Standard & FAIL (3) & PASS (0) & -- & -- & 1 & llm\_repair\_1 \\
+MH5 & Hub Failure & FAIL (4) & FAIL (1) & PASS (0) & -- & 2 & llm\_repair\_2 \\
+MH5 & Route Blockage & FAIL (2) & PASS (0) & -- & -- & 1 & llm\_repair\_1 \\
+MH6 & Standard & FAIL (3) & PASS (0) & -- & -- & 1 & llm\_repair\_1 \\
+MH6 & Hub Failure & FAIL (1) & PASS (0) & -- & -- & 1 & llm\_repair\_1 \\
+MH6 & Route Blockage & FAIL (3) & PASS (0) & -- & -- & 1 & llm\_repair\_1 \\
+MH7 & Standard & FAIL (1) & PASS (0) & -- & -- & 1 & llm\_repair\_1 \\
+MH7 & Hub Failure & FAIL (3) & PASS (0) & -- & -- & 1 & llm\_repair\_1 \\
+MH7 & Route Blockage & FAIL (1) & PASS (0) & -- & -- & 1 & llm\_repair\_1 \\
+MH8 & Standard & FAIL (1) & PASS (0) & -- & -- & 1 & llm\_repair\_1 \\
+MH8 & Hub Failure & FAIL (2) & FAIL (1) & PASS (0) & -- & 2 & llm\_repair\_2 \\
+MH8 & Route Blockage & FAIL (2) & PASS (0) & -- & -- & 1 & llm\_repair\_1 \\
+MH9 & Standard & FAIL (4) & PASS (0) & -- & -- & 1 & llm\_repair\_1 \\
+MH9 & Hub Failure & FAIL (3) & PASS (0) & -- & -- & 1 & llm\_repair\_1 \\
+MH9 & Route Blockage & FAIL (4) & Hash mismatch & PASS (0) & -- & 2 & llm\_repair\_2 \\
+MH10 & Standard & FAIL (4) & FAIL (2) & FAIL (1) & PASS (0) & 3 & llm\_repair\_3 \\
+MH10 & Hub Failure & FAIL (2) & PASS (0) & -- & -- & 1 & llm\_repair\_1 \\
+MH10 & Route Blockage & FAIL (3) & Invalid JSON & PASS (0) & -- & 2 & llm\_repair\_2 \\
+MH11 & Standard & FAIL (2) & PASS (0) & -- & -- & 1 & llm\_repair\_1 \\
+MH11 & Hub Failure & FAIL (2) & PASS (0) & -- & -- & 1 & llm\_repair\_1 \\
+MH11 & Route Blockage & FAIL (2) & PASS (0) & -- & -- & 1 & llm\_repair\_1 \\
+MH12 & Standard & FAIL (2) & PASS (0) & -- & -- & 1 & llm\_repair\_1 \\
+MH12 & Hub Failure & FAIL (1) & PASS (0) & -- & -- & 1 & llm\_repair\_1 \\
+MH12 & Route Blockage & FAIL (1) & PASS (0) & -- & -- & 1 & llm\_repair\_1 \\
+MH13 & Standard & FAIL (1) & PASS (0) & -- & -- & 1 & llm\_repair\_1 \\
+MH13 & Hub Failure & FAIL (2) & PASS (0) & -- & -- & 1 & llm\_repair\_1 \\
+MH13 & Route Blockage & FAIL (2) & PASS (0) & -- & -- & 1 & llm\_repair\_1 \\
+MH14 & Standard & FAIL (1) & PASS (0) & -- & -- & 1 & llm\_repair\_1 \\
+MH14 & Hub Failure & FAIL (1) & PASS (0) & -- & -- & 1 & llm\_repair\_1 \\
+MH14 & Route Blockage & FAIL (2) & PASS (0) & -- & -- & 1 & llm\_repair\_1 \\
+MH15 & Standard & FAIL (2) & PASS (0) & -- & -- & 1 & llm\_repair\_1 \\
+MH15 & Hub Failure & FAIL (2) & PASS (0) & -- & -- & 1 & llm\_repair\_1 \\
+MH15 & Route Blockage & FAIL (1) & PASS (0) & -- & -- & 1 & llm\_repair\_1 \\
+MH16 & Standard & FAIL (2) & PASS (0) & -- & -- & 1 & llm\_repair\_1 \\
+MH16 & Hub Failure & FAIL (3) & PASS (0) & -- & -- & 1 & llm\_repair\_1 \\
+MH16 & Route Blockage & FAIL (3) & PASS (0) & -- & -- & 1 & llm\_repair\_1 \\
+MH17 & Standard & FAIL (4) & PASS (0) & -- & -- & 1 & llm\_repair\_1 \\
+MH17 & Hub Failure & FAIL (1) & PASS (0) & -- & -- & 1 & llm\_repair\_1 \\
+MH17 & Route Blockage & FAIL (1) & PASS (0) & -- & -- & 1 & llm\_repair\_1 \\
+MH18 & Standard & FAIL (2) & FAIL (2) & PASS (0) & -- & 2 & llm\_repair\_2 \\
+MH18 & Hub Failure & FAIL (3) & PASS (0) & -- & -- & 1 & llm\_repair\_1 \\
+MH18 & Route Blockage & FAIL (1) & PASS (0) & -- & -- & 1 & llm\_repair\_1 \\
+\hline
+\end{longtable}

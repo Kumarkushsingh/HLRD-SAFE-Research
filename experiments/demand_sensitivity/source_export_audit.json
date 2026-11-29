@@ -1,0 +1,929 @@
+{
+  "audit_status": "PASS",
+  "archive_sha256": "71219d5c8aa45fb75845cce6846650ff5b7330f0fbff5f59dea966de5ab2541d",
+  "indexed_files_verified": 656,
+  "run_records": 14,
+  "compiled_review_bundles_verified": 14,
+  "preserved_unavailable_review_attempts": 1,
+  "retained_sources_verified": 82,
+  "missing_referenced_sources": 0,
+  "sensitivity_runs": [
+    {
+      "row": {
+        "W": 50.0,
+        "p": 3,
+        "Ta": 7,
+        "Th": 11,
+        "total_cost": 7130.2245629035115,
+        "access_cost": 4010.8922263659256,
+        "inter_hub_cost": 3119.3323365375854,
+        "truck_cost": 0,
+        "trailer_cost": 3119.3323365375854,
+        "rail_cost": 0,
+        "fleet": 2,
+        "trucks": 0,
+        "trailers": 2,
+        "freight_trains": 0,
+        "hubs": "1,5,6",
+        "native_runtime_seconds": 4.389652967453003,
+        "achieved_gap_percent": 0.0,
+        "recorded_subtotal": 3119.3323365375854,
+        "original_breakdown_consistent": true,
+        "derived_objective_reconciliation": "PASS",
+        "saved_primal_replay": "PASS",
+        "run_id": "reviewer96_m2_20261127T102446Z_d257056b5c"
+      },
+      "source_run_spec_sha256": "bc984d9d0a1e1dd30cc20a45143f5b9940d427102e64fdec4a1a3300867c7abc",
+      "solution_sha256": "ccece9b6ea8c6ff9249948130e109511653cc1c487fc4fdb157a91f2caf7abca",
+      "context_sha256": "8125971ce38b6f09b7a26122c2c4068a362e556b5e864c5cbafdc19121af83a5",
+      "container_result_sha256": "45759bfb9a737df3dab33c63ea48c18abad81c90a6a86faf0df4a59dbc438c90",
+      "accepted_code_sha256": "f684131f8ec97d68770db501295ad6fea56b771c7d70696fc1dd8eee7d345793",
+      "approved_formulation_sha256": "8cd6d297b5a1c605a6ae90dbb2eac029ae84c3dac80c2ec832cd80ba45cf4b5c",
+      "approval_decision_sha256": "4a38f72f604e85cd785d9d5bc8576c0d24a0d253a5066d3e0098a6e013b108e9",
+      "review_pdf_sha256": "98b57f829fabf178614f04f6eb285d62e5c68412cc9f0979bd1c5f3eaa7f3bbb",
+      "primal_replay": {
+        "validator": "compact_hlrd_post_solve_residual_validator",
+        "status": "PASS",
+        "solver_status": "OPTIMAL",
+        "tolerance": 1e-05,
+        "checks": {
+          "node_assignment": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "assigned_nodes": 10
+            }
+          },
+          "hub_activation": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {}
+          },
+          "hub_selection": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {}
+          },
+          "candidate_hub_eligibility": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "candidate_hub_count": 10
+            }
+          },
+          "access_route_consistency": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "selected_access_routes": 6
+            }
+          },
+          "flow_entry": {
+            "status": "PASS",
+            "max_residual": 2.7755575615628914e-17,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "demand_pairs": 90
+            }
+          },
+          "flow_exit": {
+            "status": "PASS",
+            "max_residual": 2.7755575615628914e-17,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "demand_pairs": 90
+            }
+          },
+          "hub_route_flow_assignment": {
+            "status": "PASS",
+            "max_residual": 8.881784197001252e-16,
+            "violation_count": 0,
+            "violations": [],
+            "details": {}
+          },
+          "arc_wise_route_capacity": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "arcs_checked": 674
+            }
+          },
+          "failed_hub_exclusion": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "failed_hubs": []
+            }
+          },
+          "blocked_arc_exclusion": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "blocked_arcs": []
+            }
+          },
+          "vehicle_compatibility": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "positive_vehicle_assignments": 2
+            }
+          },
+          "hub_route_realizability": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "positive_vehicle_assignments": 2
+            }
+          }
+        },
+        "failed_checks": [],
+        "aggregate": {
+          "total_constraint_families": 13,
+          "failed_constraint_families": 0,
+          "total_violations": 0,
+          "max_residual": 8.881784197001252e-16,
+          "constraint_violation_rate_percent": 0.0
+        },
+        "summary": "All recomputed Compact HLRD residual checks passed."
+      },
+      "original_objective_breakdown": {
+        "access_route_selection_cost": 4010.8922263659256,
+        "hub_route_vehicle_cost": 3119.3323365375854
+      },
+      "derived_cost_breakdown": {
+        "access": 4010.8922263659256,
+        "inter_hub": 3119.3323365375854,
+        "total": 7130.2245629035115,
+        "vehicle_types": {
+          "trailer": 3119.3323365375854
+        }
+      },
+      "fleet_by_type": {
+        "trailer": 2
+      },
+      "derivation_note": "Count-weighted reconstruction from saved context and solution. Original evidence is unchanged."
+    },
+    {
+      "row": {
+        "W": 75.0,
+        "p": 3,
+        "Ta": 7,
+        "Th": 11,
+        "total_cost": 9252.780970980828,
+        "access_cost": 5503.901975709609,
+        "inter_hub_cost": 3748.878995271218,
+        "truck_cost": 685.4957978695616,
+        "trailer_cost": 3063.3831974016566,
+        "rail_cost": 0,
+        "fleet": 3,
+        "trucks": 1,
+        "trailers": 2,
+        "freight_trains": 0,
+        "hubs": "5,6,10",
+        "native_runtime_seconds": 3.7531180381774902,
+        "achieved_gap_percent": 0.0,
+        "recorded_subtotal": 3748.878995271218,
+        "original_breakdown_consistent": true,
+        "derived_objective_reconciliation": "PASS",
+        "saved_primal_replay": "PASS",
+        "run_id": "reviewer96_m2_20261127T102446Z_6afaf69e67"
+      },
+      "source_run_spec_sha256": "813dc54a4e8899ed3e67cb25b1b52be296782ae30087b9fa2e301d64e80d186b",
+      "solution_sha256": "f194e7f37163a835f9ae97b138c3362fe5a61ec0c3fa9842e01ec89c77154ff8",
+      "context_sha256": "2d11ee8178b7212d25dcd4b4ec2944c3edf7c2e1770143c3c31f0b692f8e5c96",
+      "container_result_sha256": "9c31dcc8cb6356fbff5f2637c0ae7dd2d894edf8b3704a75de82f6cf9fd35a67",
+      "accepted_code_sha256": "90b5d00d4ccf35df9839f7d61b8a9c4bb1e72e6fa9481e6fcc93917052ac8c93",
+      "approved_formulation_sha256": "e4a245376aa45f6245ca5f6e38295844031e8be3bf8a5d9c04cb61d0d3eda2ac",
+      "approval_decision_sha256": "81eea6526c26901066005b5386b765dc5d217645e97eb7cefcbf248be07f6119",
+      "review_pdf_sha256": "3cfa3f21929c3043000910df3a133d55c55051eaa75e6e1083c5bc5459fa4049",
+      "primal_replay": {
+        "validator": "compact_hlrd_post_solve_residual_validator",
+        "status": "PASS",
+        "solver_status": "OPTIMAL",
+        "tolerance": 1e-05,
+        "checks": {
+          "node_assignment": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "assigned_nodes": 10
+            }
+          },
+          "hub_activation": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {}
+          },
+          "hub_selection": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {}
+          },
+          "candidate_hub_eligibility": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "candidate_hub_count": 10
+            }
+          },
+          "access_route_consistency": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "selected_access_routes": 7
+            }
+          },
+          "flow_entry": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "demand_pairs": 90
+            }
+          },
+          "flow_exit": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "demand_pairs": 90
+            }
+          },
+          "hub_route_flow_assignment": {
+            "status": "PASS",
+            "max_residual": 1.7763568394002505e-15,
+            "violation_count": 0,
+            "violations": [],
+            "details": {}
+          },
+          "arc_wise_route_capacity": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "arcs_checked": 674
+            }
+          },
+          "failed_hub_exclusion": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "failed_hubs": []
+            }
+          },
+          "blocked_arc_exclusion": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "blocked_arcs": []
+            }
+          },
+          "vehicle_compatibility": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "positive_vehicle_assignments": 3
+            }
+          },
+          "hub_route_realizability": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "positive_vehicle_assignments": 3
+            }
+          }
+        },
+        "failed_checks": [],
+        "aggregate": {
+          "total_constraint_families": 13,
+          "failed_constraint_families": 0,
+          "total_violations": 0,
+          "max_residual": 1.7763568394002505e-15,
+          "constraint_violation_rate_percent": 0.0
+        },
+        "summary": "All recomputed Compact HLRD residual checks passed."
+      },
+      "original_objective_breakdown": {
+        "access_route_selection_cost": 5503.901975709609,
+        "hub_route_vehicle_cost": 3748.878995271218
+      },
+      "derived_cost_breakdown": {
+        "access": 5503.901975709609,
+        "inter_hub": 3748.878995271218,
+        "total": 9252.780970980828,
+        "vehicle_types": {
+          "trailer": 3063.3831974016566,
+          "truck": 685.4957978695616
+        }
+      },
+      "fleet_by_type": {
+        "trailer": 2,
+        "truck": 1
+      },
+      "derivation_note": "Count-weighted reconstruction from saved context and solution. Original evidence is unchanged."
+    },
+    {
+      "row": {
+        "W": 100.0,
+        "p": 3,
+        "Ta": 7,
+        "Th": 11,
+        "total_cost": 12718.352483357541,
+        "access_cost": 6482.009049007324,
+        "inter_hub_cost": 6236.343434350217,
+        "truck_cost": 0,
+        "trailer_cost": 6236.343434350217,
+        "rail_cost": 0,
+        "fleet": 4,
+        "trucks": 0,
+        "trailers": 4,
+        "freight_trains": 0,
+        "hubs": "1,6,9",
+        "native_runtime_seconds": 0.29492998123168945,
+        "achieved_gap_percent": 0.19975008750928108,
+        "recorded_subtotal": 6236.343434350217,
+        "original_breakdown_consistent": true,
+        "derived_objective_reconciliation": "PASS",
+        "saved_primal_replay": "PASS",
+        "run_id": "reviewer96_m2_20261127T102446Z_124eabb0c8"
+      },
+      "source_run_spec_sha256": "3bb92fe8c02bed1c1598308fe22ecc18f9cf2f3a18f72d9fbb8fd40e9836a911",
+      "solution_sha256": "9467aa90b45dde1aadd30f93d659336b94c124dc2f6790cab938b65010590ba2",
+      "context_sha256": "13ffbfbb98c6234f5216ea1768a30a3cf7db90de74b0770ff4b7a95f49ee2b94",
+      "container_result_sha256": "5def0a8b049dc62cc052a03c987e303cb4a15dcd6375097d51b11d6cd900ee56",
+      "accepted_code_sha256": "bbb8a98d84efa3f94e0af1fc2d00fa49d4f1f68d4aa3ea94ae561fa275843af2",
+      "approved_formulation_sha256": "31e5fd5f8158ade95e0f6cbabe91be7ba44fb701813b5f645e2c8fa83c6f6869",
+      "approval_decision_sha256": "c5ca2e2f919cfefff74393d3f650b9ab4faba8c803928e74c32459ec0386a534",
+      "review_pdf_sha256": "9de6a31fb63f515e912c67e4a7bd16a58f0bbb129f5dc749ee503882e5e59356",
+      "primal_replay": {
+        "validator": "compact_hlrd_post_solve_residual_validator",
+        "status": "PASS",
+        "solver_status": "OPTIMAL",
+        "tolerance": 1e-05,
+        "checks": {
+          "node_assignment": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "assigned_nodes": 10
+            }
+          },
+          "hub_activation": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {}
+          },
+          "hub_selection": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {}
+          },
+          "candidate_hub_eligibility": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "candidate_hub_count": 10
+            }
+          },
+          "access_route_consistency": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "selected_access_routes": 6
+            }
+          },
+          "flow_entry": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "demand_pairs": 90
+            }
+          },
+          "flow_exit": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "demand_pairs": 90
+            }
+          },
+          "hub_route_flow_assignment": {
+            "status": "PASS",
+            "max_residual": 3.552713678800501e-15,
+            "violation_count": 0,
+            "violations": [],
+            "details": {}
+          },
+          "arc_wise_route_capacity": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "arcs_checked": 674
+            }
+          },
+          "failed_hub_exclusion": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "failed_hubs": []
+            }
+          },
+          "blocked_arc_exclusion": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "blocked_arcs": []
+            }
+          },
+          "vehicle_compatibility": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "positive_vehicle_assignments": 4
+            }
+          },
+          "hub_route_realizability": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "positive_vehicle_assignments": 4
+            }
+          }
+        },
+        "failed_checks": [],
+        "aggregate": {
+          "total_constraint_families": 13,
+          "failed_constraint_families": 0,
+          "total_violations": 0,
+          "max_residual": 3.552713678800501e-15,
+          "constraint_violation_rate_percent": 0.0
+        },
+        "summary": "All recomputed Compact HLRD residual checks passed."
+      },
+      "original_objective_breakdown": {
+        "access_route_selection_cost": 6482.009049007324,
+        "hub_route_vehicle_cost": 6236.343434350217
+      },
+      "derived_cost_breakdown": {
+        "access": 6482.009049007324,
+        "inter_hub": 6236.343434350217,
+        "total": 12718.352483357541,
+        "vehicle_types": {
+          "trailer": 6236.343434350217
+        }
+      },
+      "fleet_by_type": {
+        "trailer": 4
+      },
+      "derivation_note": "Count-weighted reconstruction from saved context and solution. Original evidence is unchanged."
+    },
+    {
+      "row": {
+        "W": 125.0,
+        "p": 3,
+        "Ta": 7,
+        "Th": 11,
+        "total_cost": 15352.75734773984,
+        "access_cost": 6419.349159754379,
+        "inter_hub_cost": 8933.40818798546,
+        "truck_cost": 1220.9121764154174,
+        "trailer_cost": 3179.927723613589,
+        "rail_cost": 4532.568287956453,
+        "fleet": 6,
+        "trucks": 2,
+        "trailers": 2,
+        "freight_trains": 2,
+        "hubs": "1,6,7",
+        "native_runtime_seconds": 0.027057170867919922,
+        "achieved_gap_percent": 0.6305619785735681,
+        "recorded_subtotal": 8933.408187985458,
+        "original_breakdown_consistent": true,
+        "derived_objective_reconciliation": "PASS",
+        "saved_primal_replay": "PASS",
+        "run_id": "reviewer96_m2_20261127T102446Z_71afcf2cfe"
+      },
+      "source_run_spec_sha256": "54f776574997ba5db309e6330ad406cc6bf5e0316be4d051c954584be073a1b3",
+      "solution_sha256": "0fbd66c548a9e78ca438e059bd94b75634f89a0e72886292ecfcc4ed9070dac8",
+      "context_sha256": "cfabf1428eae333784af48208e74ba64532370d0372a8efc977b76da2229af8c",
+      "container_result_sha256": "f55f7f69bc45576b4a4f26f24f904f9052a6e7b97055f1f547ca34b1f73efb23",
+      "accepted_code_sha256": "3805f36397432ee6fea2a2e8c5ec47719a46a2f4385b296312f7b9f398312649",
+      "approved_formulation_sha256": "4a6132d052ab4c0037ad000c149177ed0ad548748ae693d45c391170639e9e41",
+      "approval_decision_sha256": "1c9408b6e64d4e3135a5600018ac760a86542c3f7e9424af23e09a52066af364",
+      "review_pdf_sha256": "ffd061de274fbd7b50f526705643a5d0d7673795a48cc228ea5cad2989569617",
+      "primal_replay": {
+        "validator": "compact_hlrd_post_solve_residual_validator",
+        "status": "PASS",
+        "solver_status": "OPTIMAL",
+        "tolerance": 1e-05,
+        "checks": {
+          "node_assignment": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "assigned_nodes": 10
+            }
+          },
+          "hub_activation": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {}
+          },
+          "hub_selection": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {}
+          },
+          "candidate_hub_eligibility": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "candidate_hub_count": 10
+            }
+          },
+          "access_route_consistency": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "selected_access_routes": 6
+            }
+          },
+          "flow_entry": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "demand_pairs": 90
+            }
+          },
+          "flow_exit": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "demand_pairs": 90
+            }
+          },
+          "hub_route_flow_assignment": {
+            "status": "PASS",
+            "max_residual": 7.105427357601002e-15,
+            "violation_count": 0,
+            "violations": [],
+            "details": {}
+          },
+          "arc_wise_route_capacity": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "arcs_checked": 674
+            }
+          },
+          "failed_hub_exclusion": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "failed_hubs": []
+            }
+          },
+          "blocked_arc_exclusion": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "blocked_arcs": []
+            }
+          },
+          "vehicle_compatibility": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "positive_vehicle_assignments": 6
+            }
+          },
+          "hub_route_realizability": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "positive_vehicle_assignments": 6
+            }
+          }
+        },
+        "failed_checks": [],
+        "aggregate": {
+          "total_constraint_families": 13,
+          "failed_constraint_families": 0,
+          "total_violations": 0,
+          "max_residual": 7.105427357601002e-15,
+          "constraint_violation_rate_percent": 0.0
+        },
+        "summary": "All recomputed Compact HLRD residual checks passed."
+      },
+      "original_objective_breakdown": {
+        "access_route_selection_cost": 6419.349159754379,
+        "hub_route_vehicle_cost": 8933.408187985458
+      },
+      "derived_cost_breakdown": {
+        "access": 6419.349159754379,
+        "inter_hub": 8933.40818798546,
+        "total": 15352.75734773984,
+        "vehicle_types": {
+          "freight_train": 4532.568287956453,
+          "truck": 1220.9121764154174,
+          "trailer": 3179.927723613589
+        }
+      },
+      "fleet_by_type": {
+        "freight_train": 2,
+        "truck": 2,
+        "trailer": 2
+      },
+      "derivation_note": "Count-weighted reconstruction from saved context and solution. Original evidence is unchanged."
+    },
+    {
+      "row": {
+        "W": 150.0,
+        "p": 3,
+        "Ta": 7,
+        "Th": 11,
+        "total_cost": 17347.732386308522,
+        "access_cost": 7193.412021907644,
+        "inter_hub_cost": 10154.320364400877,
+        "truck_cost": 2441.824352830835,
+        "trailer_cost": 3179.927723613589,
+        "rail_cost": 4532.568287956453,
+        "fleet": 8,
+        "trucks": 4,
+        "trailers": 2,
+        "freight_trains": 2,
+        "hubs": "1,6,7",
+        "native_runtime_seconds": 0.029832839965820312,
+        "achieved_gap_percent": 0.5567345095199212,
+        "recorded_subtotal": 10154.320364400877,
+        "original_breakdown_consistent": true,
+        "derived_objective_reconciliation": "PASS",
+        "saved_primal_replay": "PASS",
+        "run_id": "reviewer96_m2_20261127T201340Z_94bd072592"
+      },
+      "source_run_spec_sha256": "de89d10636672d9aef1cb8dd83e227d9d8b122122d248c6c0512f31d9b4919ca",
+      "solution_sha256": "d70e06b15394464e2e428e8061cf7794cecef945cd4301157adf2173015ff3af",
+      "context_sha256": "5091736993b4414dc723ca9781a6ada1d7fcdd2f24fea50350efcfaa48d5e1c7",
+      "container_result_sha256": "e3d0d78a04edf4c864e09d2e581e5e55ca1e21a58c0f9ee6355d2f9dc23b0420",
+      "accepted_code_sha256": "55a72333c72a9b08f9454a743c536e1e1b40d1c69535ef0a56d56bb14b8aa464",
+      "approved_formulation_sha256": "1eb9a47c12c32a07834fce1f62ec249c8e65dfeacc3805add120c8da9fd4cc5f",
+      "approval_decision_sha256": "c284b3c2ecda6dbf97c7245443f9de3d5bfdd0f4d4d47e2ff9512f7b113f6dc3",
+      "review_pdf_sha256": "14354759eaec6abc16392fcb581a9df2faece4d5b2ed27da398413d09b949968",
+      "primal_replay": {
+        "validator": "compact_hlrd_post_solve_residual_validator",
+        "status": "PASS",
+        "solver_status": "OPTIMAL",
+        "tolerance": 1e-05,
+        "checks": {
+          "node_assignment": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "assigned_nodes": 10
+            }
+          },
+          "hub_activation": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {}
+          },
+          "hub_selection": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {}
+          },
+          "candidate_hub_eligibility": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "candidate_hub_count": 10
+            }
+          },
+          "access_route_consistency": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "selected_access_routes": 6
+            }
+          },
+          "flow_entry": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "demand_pairs": 90
+            }
+          },
+          "flow_exit": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "demand_pairs": 90
+            }
+          },
+          "hub_route_flow_assignment": {
+            "status": "PASS",
+            "max_residual": 3.552713678800501e-15,
+            "violation_count": 0,
+            "violations": [],
+            "details": {}
+          },
+          "arc_wise_route_capacity": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "arcs_checked": 674
+            }
+          },
+          "failed_hub_exclusion": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "failed_hubs": []
+            }
+          },
+          "blocked_arc_exclusion": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "blocked_arcs": []
+            }
+          },
+          "vehicle_compatibility": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "positive_vehicle_assignments": 6
+            }
+          },
+          "hub_route_realizability": {
+            "status": "PASS",
+            "max_residual": 0.0,
+            "violation_count": 0,
+            "violations": [],
+            "details": {
+              "positive_vehicle_assignments": 6
+            }
+          }
+        },
+        "failed_checks": [],
+        "aggregate": {
+          "total_constraint_families": 13,
+          "failed_constraint_families": 0,
+          "total_violations": 0,
+          "max_residual": 3.552713678800501e-15,
+          "constraint_violation_rate_percent": 0.0
+        },
+        "summary": "All recomputed Compact HLRD residual checks passed."
+      },
+      "original_objective_breakdown": {
+        "access_route_selection_cost": 7193.412021907644,
+        "hub_route_vehicle_cost": 10154.320364400877
+      },
+      "derived_cost_breakdown": {
+        "access": 7193.412021907644,
+        "inter_hub": 10154.320364400877,
+        "total": 17347.732386308522,
+        "vehicle_types": {
+          "freight_train": 4532.568287956453,
+          "truck": 2441.824352830835,
+          "trailer": 3179.927723613589
+        }
+      },
+      "fleet_by_type": {
+        "freight_train": 2,
+        "truck": 4,
+        "trailer": 2
+      },
+      "derivation_note": "Count-weighted reconstruction from saved context and solution. Original evidence is unchanged."
+    }
+  ],
+  "selected_runs": {
+    "50": "reviewer96_m2_20261127T102446Z_d257056b5c",
+    "75": "reviewer96_m2_20261127T102446Z_6afaf69e67",
+    "100": "reviewer96_m2_20261127T102446Z_124eabb0c8",
+    "125": "reviewer96_m2_20261127T102446Z_71afcf2cfe",
+    "150": "reviewer96_m2_20261127T201340Z_94bd072592"
+  },
+  "selection_note": "Final five-point series uses the four original W=50..125 runs and the explicitly identified W=150 replacement. Prior W=150 attempt is retained outside the primary series.",
+  "limitation": "Saved-primal residual replay checks 13 feasibility families. It does not independently rerun every formulation/code gate, solve the MILP or certify global optimality. Diagnostic subtotal arithmetic is checked separately.",
+  "provider_calls": 0,
+  "solver_runs": 0,
+  "generated_code_executed": false,
+  "original_evidence_modified": false,
+  "github_modified": false,
+  "previous_export_files_byte_identical": 608,
+  "uploaded_replacement_report_pdf_sha256": "0ba5adb93007e18228d722c0cd6ff59b842cbdb9a5509b0d046f6621f614765d",
+  "uploaded_replacement_report_check": "PDF hash matches supplied compilation log; contents inspected. Report output-directory manifest was not supplied."
+}

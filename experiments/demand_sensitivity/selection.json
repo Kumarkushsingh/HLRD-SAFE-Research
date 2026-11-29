@@ -1,0 +1,11 @@
+{
+  "runs_by_W": {
+    "50": "reviewer96_m2_20261127T102446Z_d257056b5c",
+    "75": "reviewer96_m2_20261127T102446Z_6afaf69e67",
+    "100": "reviewer96_m2_20261127T102446Z_124eabb0c8",
+    "125": "reviewer96_m2_20261127T102446Z_71afcf2cfe",
+    "150": "reviewer96_m2_20261127T201340Z_94bd072592"
+  },
+  "replacement_reason": "W=150 rerun selected after successful complete cost-breakdown reconciliation; all other points retained. No selection by improved objective.",
+  "included_in_historical_main_campaign": false
+}

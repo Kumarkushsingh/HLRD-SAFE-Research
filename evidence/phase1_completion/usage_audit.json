@@ -1,0 +1,29 @@
+{
+  "logical_call_envelopes": 101,
+  "observed_provider_attempts": 102,
+  "measured_terminal_usage_lower_bound": {
+    "input_tokens": 1004802,
+    "output_tokens": 275225,
+    "total_tokens": 1280027
+  },
+  "usage_complete": false,
+  "total_measured_tokens": null,
+  "conservative_accounted_tokens": 1567617,
+  "uncertain_receipts": [
+    {
+      "path": "candidates/abl1_mh17_route_blockage_draw01/operations/human_1/calls/0001/delivery.json",
+      "receipt_canonical_sha256": "6edf8b1f558fdc94cafc495c250f0bf2c2cea74232db642cfdd522aa142bd837",
+      "provider_attempts": 2,
+      "measured_terminal_tokens": 16550,
+      "retained_accounted_tokens": 304140,
+      "complete_measured_usage": null
+    }
+  ],
+  "accounting_interpretation": "operational_reservations_not_measured_billing_or_proven_upper_bound",
+  "status": "PASS_WITH_QUALIFICATIONS",
+  "scope": "saved_ablation_receipts_not_complete_provider_billing",
+  "archive_sha256": "9f573f8d6907a81717f9542ee7d5910779c1e5faf78b72383d6e0159b497bd59",
+  "request_response_bindings_verified": 101,
+  "provider_calls": 0,
+  "solver_runs": 0
+}

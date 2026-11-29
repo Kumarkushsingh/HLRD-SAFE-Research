@@ -1,0 +1,61 @@
+{
+  "scope": "Controlled Mac terminal-clarification canary; separate from historical campaign outcomes",
+  "evidence_status": "ARTIFACT_AUDITED_WITH_SUBMISSION_PROVENANCE_QUALIFICATION",
+  "full_clarification_archive_independently_verified": false,
+  "run_id": "reviewer96_m2_20261128T124229Z_ca5e16d6aa",
+  "engine_revision": "route_copy_arc_scope_v2",
+  "qualification_file_sha256": "f1154caa74430d585931644138dfd40e5d5afcedb76c6777d0eec1e0e802ac66",
+  "reported_outcome": {
+    "status": "PASS",
+    "validated_feasible": true,
+    "cost_reconciliation": "PASS",
+    "total_cost": 12648.613396837904,
+    "selected_hubs": [
+      1,
+      6,
+      10
+    ],
+    "formulation_repairs": 1,
+    "human_guided_formulation_repairs": 0,
+    "code_repairs": 1,
+    "workflow_runtime_seconds": 603.030555541045,
+    "native_solver_runtime_seconds": 0.3022048473,
+    "achieved_mip_gap_fraction": 0
+  },
+  "human_roles": [
+    "problem clarification respondent",
+    "separate formulation approver"
+  ],
+  "source_texts": [
+    {
+      "name": "Pasted text(20261128-124159).txt",
+      "sha256": "beedd3fce869ce2fbe09b64130de5697e4b5e032159e168fe79c485c63c96a03",
+      "bytes": 17066
+    },
+    {
+      "name": "Pasted text(20261128-125103).txt",
+      "sha256": "cdccce14731e8c26a635022c7a51d79da585960d6bc7e655e6b5dc50b148085f",
+      "bytes": 215081
+    },
+    {
+      "name": "Pasted text(20261128-130010).txt",
+      "sha256": "52ac53fe6e58286bdcc4e761160940a9e23f7cb43ff9cf6471bfff12680b94db",
+      "bytes": 328792
+    }
+  ],
+  "limitation": "The supplied export has been independently inspected. It contains no run-local sealed clarification response or submission-binding receipt. The saved answer/receipt and completed PIR/grounding agree, but exact invocation-input identity is not established. No missing response is reconstructed and no rerun is required. Final report outputs and core inputs match; four trusted-bridge source inputs per report are outside the export.",
+  "archive_inspection_completed": true,
+  "archive_integrity_independently_verified": true,
+  "exact_sealed_submission_binding_verified": false,
+  "export_archive_sha256": "e5827a45e1334ba34da4722f4939c911c634f43857d076fa179db83abc2b6958",
+  "audit_record": "reproducibility/qualification/clarification_export_20261128_audit.json",
+  "verified_evidence": [
+    "Original clarification questions, PIR, template and immutable manifest",
+    "Original clarification pause checkpoint and specification/result bindings",
+    "Saved terminal answer p=3 and matching UTC receipt",
+    "Answered controls, permissions and modelling fields agree with completed state; grounded p=3 and alignment PASS",
+    "Separate final formulation approval matches saved review and formulation binding",
+    "Saved primal passes all 13 residual families",
+    "Final PDF SHA-256 135f3a9dfca2eeb3114c1954892ee8a3644488334cd9f8c2299265c03a208728 matches report manifest"
+  ]
+}

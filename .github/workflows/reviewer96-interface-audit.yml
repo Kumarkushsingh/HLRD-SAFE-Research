@@ -1,0 +1,47 @@
+name: Reviewer engine interface audit
+on:
+  push:
+    paths:
+      - '.github/workflows/reviewer96-interface-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect-preserved-interfaces:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download preserved evidence without executing archived code
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p artifacts
+          gh release download v0.1.0-phase1-review --repo "$GITHUB_REPOSITORY" --pattern published-evidence.zip --dir artifacts
+      - name: Inspect feedback and resume interfaces
+        env:
+          PYTHONPATH: src
+        shell: python
+        run: |
+          from hlrd_safe.evidence import materialize
+          from pathlib import Path
+          import ast
+          root=Path.cwd()
+          engine=root/'outputs/interface-audit-engine'
+          materialize(root,'M2_source',engine)
+          import json
+          selected=[engine/'scripts/run_three_configuration_case.py',
+                    engine/'src/hlrd_safe/orchestration/hlrd_safe_orchestrator.py',
+                    engine/'src/hlrd_safe/pipeline/state.py']
+          for folder in (engine/'src',engine/'release_tools_5_42_74',engine/'release_tools_5_42_95'):
+              if folder.exists():
+                  for p in folder.rglob('*.py'):
+                      if 'human_repair_feedback' in p.read_text(errors='replace') and p not in selected:
+                          selected.append(p)
+          for p in selected:
+              text=p.read_text(errors='replace')
+              for i in range(0,len(text),3500):
+                  print('INTERFACE_CHUNK '+json.dumps({'path':str(p.relative_to(engine)),'i':i,'text':text[i:i+3500]}))
+          print('READ_ONLY_INTERFACE_AUDIT_COMPLETE; provider_calls=0; solver_runs=0')

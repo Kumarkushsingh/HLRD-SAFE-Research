@@ -1,0 +1,23 @@
+{
+  "payload": {
+    "formulation_sha256": "a0800210eb09dd38f0a1290299cfda0f6675df3364c6a0d392f6e955df06c3a4",
+    "status": "VALID",
+    "assessor": "KUMAR KUSH SINGH",
+    "independent_of_A3_reviewer": false,
+    "rationale": "The objective, variable domains and core equations match the supplied grounded HLRD instance. The access row uses rho originates at i rather than general route membership. All 29 supplied access routes have exactly two distinct nodes and terminate at their declared hub. For the required non-diagonal assignments i != k, membership in such a route is therefore equivalent to being its origin. This equivalence is specific to the supplied route pool and is not established for routes with intermediate stops. Some structured outer-index domains are incomplete, but their scopes are explicitly supplied by the expressions and conditions. Aggregate arc flow is bounded directly by compatible vehicle capacity without additional aggregation. Both metadata sections consistently declare all five required variable domains. Controls are p=3, W=150, T_a=6 and T_h=12 under the strict standard scenario. All 29 access and 454 hub routes satisfy the checked service limits, and total OD demand agrees with W. No mathematical defect was identified for this grounded instance; solver feasibility was not evaluated.",
+    "checklist": {
+      "objective": "PASS",
+      "domains": "PASS",
+      "hub_count": "PASS",
+      "assignment": "PASS",
+      "access_incidence": "PASS",
+      "origin_balance": "PASS",
+      "destination_balance": "PASS",
+      "hub_pair_allocation": "PASS",
+      "route_activation": "PASS",
+      "arc_capacity": "PASS",
+      "scenario": "PASS"
+    }
+  },
+  "sha256": "35335756bf1d23df6a43c078b6b3fa7b2d1936bd2b01c1a6bdd6b3487a360c84"
+}

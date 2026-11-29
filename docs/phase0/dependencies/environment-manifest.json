@@ -1,0 +1,12 @@
+{
+  "source_pyprojects_preserved": true,
+  "saved_m2_locks": [
+    {
+      "path": "outputs/execution_freeze_5_42_95_20261118T145526Z/requirements.lock.txt",
+      "sha256": "675885bf65a402bc09bd341291fac45f73580ed0ace347eb02717d135f4f4f44",
+      "text": "PyYAML==6.0.1\ngurobipy==12.0.2\njsonschema==4.23.0\nmatplotlib==3.10.8\nnumpy==1.26.4\nopenai==2.13.0\npandas==2.3.3\npydantic==2.12.5\npython-dotenv==0.21.0\n"
+    }
+  ],
+  "live_solver_or_docker_qualification_performed": false,
+  "cross_platform_qualification_performed": false
+}

@@ -1,0 +1,366 @@
+{
+  "source_archive": "HLRD-SAFE-paired-ablation(1).zip",
+  "source_archive_sha256": "f7955dcc867ca7c3bbb65aa8b6c1613c5edb8b544c3ba1ce2994351be31e2be0",
+  "source_archive_size_bytes": 12097854,
+  "source_archive_crc": "PASS",
+  "assessment_role": "author_and_A3_reviewer",
+  "independent_assessment": false,
+  "solver_feasibility_evaluated": false,
+  "records": [
+    {
+      "path": "results/published/ablation/adjudications/0a0566c4710a173769ebcd8a6f2f5a198ecfb33f396b21649bcc7a50fdad0270.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/0a0566c4710a173769ebcd8a6f2f5a198ecfb33f396b21649bcc7a50fdad0270.json",
+      "sha256": "9393080591cf97cc22fd90c3990c7dbec1fd6da775d4ff83eafdff7bde582456",
+      "sealed_payload_sha256": "859627951ef665f80537c3b311363bbd85f4e33aa55293df322f9a29504a43b8"
+    },
+    {
+      "path": "results/published/ablation/adjudications/0abd9e3e541361b586179a8fc338b669e04429ea0cc2c96b2d04fab815843165.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/0abd9e3e541361b586179a8fc338b669e04429ea0cc2c96b2d04fab815843165.json",
+      "sha256": "bafbfb8a81d12f301f3d7309fd2ede12d00672297588c7a810924248bb565410",
+      "sealed_payload_sha256": "42ec3975605d5177ac27a09ebed5ae781c188e6952bc6343716d6e763cfd9e19",
+      "redaction": {
+        "scope": "one process note in the rationale",
+        "original_repository_commit": "d4aa9820c2edecde42f65d0bdfaef8a8729d47cd",
+        "original_file_sha256": "97070f93dc1b265c1332e4306eba29a76be89fbdb601a928183b46eab369ac4b",
+        "original_sealed_payload_sha256": "2444d9c37ee9640a55420bc8bebf52b446fcb037ef852bcc1f892a165796a9fe"
+      }
+    },
+    {
+      "path": "results/published/ablation/adjudications/11fb2fc13768946e107dc170a307ab89dce73c29c2fafb3be3d0cda3188d7b90.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/11fb2fc13768946e107dc170a307ab89dce73c29c2fafb3be3d0cda3188d7b90.json",
+      "sha256": "b97dac914e6ef8140d570a9c80c567c7f7fd8946dbe4197b886f8181668e8a97",
+      "sealed_payload_sha256": "2f0caedf5a40f58caac4286679279af0a593df1cbea3764f0c498e261f7e294a"
+    },
+    {
+      "path": "results/published/ablation/adjudications/13a6d5390da06a6987ef30bc79af2c600a2756ddad74090f3105606844fc6977.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/13a6d5390da06a6987ef30bc79af2c600a2756ddad74090f3105606844fc6977.json",
+      "sha256": "c05635257b516ae1129155d91b4568e6bfa6d668d13e205dc494ba20df159a49",
+      "sealed_payload_sha256": "80e05dd7b2d607ee13351a98a15530ad0c315a7fcaa3b32771b854e55d638062"
+    },
+    {
+      "path": "results/published/ablation/adjudications/1403e87ab610327b313f7c79eb2a8532b436412a0dbfcb85c21d5c6248da242e.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/1403e87ab610327b313f7c79eb2a8532b436412a0dbfcb85c21d5c6248da242e.json",
+      "sha256": "180cb42bbad7919fe8f117f467d83fcda05d91aea003759c75f803421ee7ee90",
+      "sealed_payload_sha256": "f1a7eaaf878f34f5cdca882f391f2c26569ecc64589478c5981a973f99fba75d"
+    },
+    {
+      "path": "results/published/ablation/adjudications/183221d9747966ad1c74ec4a127b48f4b76143e3fee93adc2fa425155bb7a904.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/183221d9747966ad1c74ec4a127b48f4b76143e3fee93adc2fa425155bb7a904.json",
+      "sha256": "5f861f2d83dac958dd0f1da01736c0481c5d2cf7d977e6c0f44cd653c7ed7569",
+      "sealed_payload_sha256": "dc42940de7a3bbd557470aa71d07d36c2974aed12fd42de7f8586a6c131b9fae"
+    },
+    {
+      "path": "results/published/ablation/adjudications/18b45e1e71165567c56c71fb771dd40a6ace8294cdac4b3bfadb40d9d510e58b.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/18b45e1e71165567c56c71fb771dd40a6ace8294cdac4b3bfadb40d9d510e58b.json",
+      "sha256": "4cff990fef83dbd8991f935f57e33590abbf0a36c8e577c7c9a0aa574310ec06",
+      "sealed_payload_sha256": "904188aa7298b54b841866ff1c9c29c4a53c649b731427052f376bb411d265ef"
+    },
+    {
+      "path": "results/published/ablation/adjudications/1cb3f9b27ebf301171f7e1161df89e5ed31bfbead8444e48e82760544645d8ce.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/1cb3f9b27ebf301171f7e1161df89e5ed31bfbead8444e48e82760544645d8ce.json",
+      "sha256": "8b8acb31dc8864d403df81b5928416282dd2abd325dcacbaaeb1d269f320344e",
+      "sealed_payload_sha256": "0b0166a2b6ae49ed1e0b4e775ded484f3d3096db82f84ad1c3f15462c4667aa4"
+    },
+    {
+      "path": "results/published/ablation/adjudications/24bdbde5227783e7c38b963e2d6063986d7212b95268f5a7c3d464c832c5c059.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/24bdbde5227783e7c38b963e2d6063986d7212b95268f5a7c3d464c832c5c059.json",
+      "sha256": "74239717c4da9d308f3c012e50a20704b0e6d7b15bd5fd018eceff3470407417",
+      "sealed_payload_sha256": "15f1c10be8ae3abe8d0ac233eea9ee8de2ce1e99309a490fd15852f8b93ed863"
+    },
+    {
+      "path": "results/published/ablation/adjudications/2a8a2a3d3502167154682fffc913e4bec3dd4f440b6a02c9ca63c17fc6513b7a.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/2a8a2a3d3502167154682fffc913e4bec3dd4f440b6a02c9ca63c17fc6513b7a.json",
+      "sha256": "d2abab7748b79e82a0861c601d8504644e8921755fd75a133684137aba53af02",
+      "sealed_payload_sha256": "fcc907387ed4af7637dbfebd3e2279d2ea2d74ed87a8aac2f67efb4d50340471"
+    },
+    {
+      "path": "results/published/ablation/adjudications/323c6bb410c9c12efb5d12b43150d6c081ee19cbb5f51b2639f737cf1efabfc0.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/323c6bb410c9c12efb5d12b43150d6c081ee19cbb5f51b2639f737cf1efabfc0.json",
+      "sha256": "f1315bd01a3740cbcb72699785d8ab6476f447f8cdd456812342e7f9637b842a",
+      "sealed_payload_sha256": "929530c61c97b1e624016f0d78c16cf3a23bbdd80cdae49109fb9c6408bb700f"
+    },
+    {
+      "path": "results/published/ablation/adjudications/3638ff6292bc526b9c01dbf4513c1d6033785757bdbe75e4c7b3c8e40ef859e6.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/3638ff6292bc526b9c01dbf4513c1d6033785757bdbe75e4c7b3c8e40ef859e6.json",
+      "sha256": "fdb94c1060d46379e7ea884d1f963dfa9bfc3fe23cd9a545fb564922e4da34ca",
+      "sealed_payload_sha256": "f5490076ce0afac3ac9670180f34d3d0d424cb1bb02cea3c3aecdc227a4aaea1"
+    },
+    {
+      "path": "results/published/ablation/adjudications/3b2326b4fbbe046fe15cfa369fc98a706c4b3bd1605fd6d5bdaffe5bd71876c4.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/3b2326b4fbbe046fe15cfa369fc98a706c4b3bd1605fd6d5bdaffe5bd71876c4.json",
+      "sha256": "b60c91ce7437f7be2e3bdefc86a845486d281eb01dec5a694d08e57d56c6eede",
+      "sealed_payload_sha256": "344d1728f3c6013adee8203da6fbf575e0916d17357710f756acfb9263b24d26"
+    },
+    {
+      "path": "results/published/ablation/adjudications/408bb3f1ed87752f0b407d49c8459c80ef18668087980888b0406b1b1b65ec27.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/408bb3f1ed87752f0b407d49c8459c80ef18668087980888b0406b1b1b65ec27.json",
+      "sha256": "01c8b1745342da3843b9a7f3474c933d1a0ceedde1598fe9e3d5170d8dff4b63",
+      "sealed_payload_sha256": "043fdcf022bac6171dcc9938eb890106be6c5cb7269809f86e14cfcf90269548"
+    },
+    {
+      "path": "results/published/ablation/adjudications/4534556d3de71a02310b63515f2f3cf81772cd888784e5a6fd3bd1a7883394f1.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/4534556d3de71a02310b63515f2f3cf81772cd888784e5a6fd3bd1a7883394f1.json",
+      "sha256": "90be7fd1b70b047b4e9484af45557f1a835e24fc33f28800192bc75b3b5543d8",
+      "sealed_payload_sha256": "a2dd2a240a92b9a11f02c659e77c770b4f99c18aec26f7426bd2bb66f2dc1fb1"
+    },
+    {
+      "path": "results/published/ablation/adjudications/49d527d0cc86b6fd635ecf122b4bcab4573b9f08fa44cc4c2bfb4aa143dc8f8e.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/49d527d0cc86b6fd635ecf122b4bcab4573b9f08fa44cc4c2bfb4aa143dc8f8e.json",
+      "sha256": "0cc84e0fa65c641d44549fc9d0c40c712acea19b6af345fbb7a7fac3981a3c4b",
+      "sealed_payload_sha256": "cbe0ba7feb53c5f383890c821bcbf301a0b6e490c9ad22b289951c5bb095e28d"
+    },
+    {
+      "path": "results/published/ablation/adjudications/4f1863eba28f81d6828a0b1719d31f9175b41d7b986566d728adf598cf8c2842.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/4f1863eba28f81d6828a0b1719d31f9175b41d7b986566d728adf598cf8c2842.json",
+      "sha256": "f2cd9b91fa9a880aa78be93f7aa9cfc7eb5511316487ae8e03eb6616f85a9221",
+      "sealed_payload_sha256": "8d9a55f48ac7a7742b075530fb6b17b1f6a93bf75ea15550af896f6ce90a65aa"
+    },
+    {
+      "path": "results/published/ablation/adjudications/5ca9e432550a63b9682699ae7c5ac4ec0ed0e0cb7954c0e1a0b1f05322d6106c.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/5ca9e432550a63b9682699ae7c5ac4ec0ed0e0cb7954c0e1a0b1f05322d6106c.json",
+      "sha256": "cc5f947515fa40ce8300833606d8fb40bcaa27ce179ed51d0f26e6d901b592eb",
+      "sealed_payload_sha256": "fd5bf385ceaea532915e9e0f6b1b0027b8d572b60649f4af67af7d6576010e00"
+    },
+    {
+      "path": "results/published/ablation/adjudications/61515c49e2cc46f471538637bc1fa8731ed357d7a8cdb6dbc1ba2053e936a984.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/61515c49e2cc46f471538637bc1fa8731ed357d7a8cdb6dbc1ba2053e936a984.json",
+      "sha256": "eeb7a57658d1effa66e84f832302f5fdbcc2a1dcd1b1b107283dc4e0198d5876",
+      "sealed_payload_sha256": "6b19f17cbb49cdf0dd0e35ca5330d0d8349debeb348d3c303ccbadc4fbf7987a"
+    },
+    {
+      "path": "results/published/ablation/adjudications/63682e2e2db45ea2437dc8223c6b56400a7d186d4a24c2a72f19568a1e68ac42.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/63682e2e2db45ea2437dc8223c6b56400a7d186d4a24c2a72f19568a1e68ac42.json",
+      "sha256": "fa1ff5202c44eac87bfc2a2afe4911be1342db7dd44132a111d63ae4ed178143",
+      "sealed_payload_sha256": "3eb9f16f0fed1636795983fcbd8e3f62cd77520ac48540318b47d604ec4836ce"
+    },
+    {
+      "path": "results/published/ablation/adjudications/67029d3332c7be5ed267a64ce9288433f74e17c0fb23ab702c4fc7205eca5688.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/67029d3332c7be5ed267a64ce9288433f74e17c0fb23ab702c4fc7205eca5688.json",
+      "sha256": "4d91b8556582d99d38181546cf16eeb11bffeb780d433e6d17e7e0415224d4a0",
+      "sealed_payload_sha256": "224c53932f4e8189d448b34bb061bdb891e39fc3c8ce7150eb3915e32d8c9e00"
+    },
+    {
+      "path": "results/published/ablation/adjudications/6d8e3ee289db9c857ab58f2ce6973c74c9382006878cc6e4fdbe340bf63e4523.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/6d8e3ee289db9c857ab58f2ce6973c74c9382006878cc6e4fdbe340bf63e4523.json",
+      "sha256": "ad8e007fceb6602fa05234c2392c982490511848ae4f65f2e8d626b0ec91fbf7",
+      "sealed_payload_sha256": "46588d6c96b0ad04c47aa032a83db7a783939c8059817af839f2613e6f72329b"
+    },
+    {
+      "path": "results/published/ablation/adjudications/717ee2da587443efa829ce114ab23076df210ed4d3ede7906be4b311181855da.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/717ee2da587443efa829ce114ab23076df210ed4d3ede7906be4b311181855da.json",
+      "sha256": "69ebcd5dbdc406e285d9b2c13b0fcb453c26b3923cbb77ef40d1303fb44cf544",
+      "sealed_payload_sha256": "2d00a74d9bdaaec7409d847bbfeee96c119f1847807d664bed1a94dcf10f9a4e"
+    },
+    {
+      "path": "results/published/ablation/adjudications/71fceb23b0d5e70edf6d1fb998f7e4ad891b870ad504f863fa9f0caa04b2f671.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/71fceb23b0d5e70edf6d1fb998f7e4ad891b870ad504f863fa9f0caa04b2f671.json",
+      "sha256": "f9d10dcbff8ec6efeae3489929afb26530a34fbbd921af6fffbaa03ff455fbec",
+      "sealed_payload_sha256": "3b40c523a07c5fa34d5478f409766deed7c52816c5c02681b60a1d7847a4ff67"
+    },
+    {
+      "path": "results/published/ablation/adjudications/76dc3285eae1bc24c7eb486dac0182140d16c07bb1bd2bdede39e992337e9427.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/76dc3285eae1bc24c7eb486dac0182140d16c07bb1bd2bdede39e992337e9427.json",
+      "sha256": "d3b13853c82f347ca0ceeaff87212013a19e641e91cb79a902f86564b9aefe3d",
+      "sealed_payload_sha256": "a74e3c44bf14dfb09a3ea84d9e8faba2f749866d738e880c9d651bf776b06f8b"
+    },
+    {
+      "path": "results/published/ablation/adjudications/79746c4d4106e49ceea97ab227ca08ba109d570ed0bd28dbcc8e097c2e6072a0.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/79746c4d4106e49ceea97ab227ca08ba109d570ed0bd28dbcc8e097c2e6072a0.json",
+      "sha256": "4c53a9b8247b1ee16e67bda7f8c4fb31b13c2f9ccc37c32f878118dd4734b3e9",
+      "sealed_payload_sha256": "5d8fc85c9de36f4e6e28583535cdb4fd24086c7658dbaef258b127ed5bac0099"
+    },
+    {
+      "path": "results/published/ablation/adjudications/7c8376d5fa644976bcce002d7f9163292776feb7c7c33b9d518a8a050fd40d56.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/7c8376d5fa644976bcce002d7f9163292776feb7c7c33b9d518a8a050fd40d56.json",
+      "sha256": "07f35290b939b5619b397d6d261b2bd921d8dbcc2ba5ac8aec5f66da13e4c892",
+      "sealed_payload_sha256": "f8cadd404612d3cb7022efb58a6993e7406cb3cbe432402407bc7a40deca9f91"
+    },
+    {
+      "path": "results/published/ablation/adjudications/7de097d0f0c969359330e8a7892f9fdb370a883644bea345958961ab07c636d6.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/7de097d0f0c969359330e8a7892f9fdb370a883644bea345958961ab07c636d6.json",
+      "sha256": "df9ec1993246c38bc16da0ece317d66a61d7716d3ca4ce5baf75c59eb9d830cf",
+      "sealed_payload_sha256": "a3ecd7bfb74b66b56c0fbac602dc6a109345f7f0d271ddd9a6d7f146f76586bb"
+    },
+    {
+      "path": "results/published/ablation/adjudications/7e8eb9f4b6e0a096c9b99b8e191d5187c5613eb8b7c422c9fbc75c0550c31390.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/7e8eb9f4b6e0a096c9b99b8e191d5187c5613eb8b7c422c9fbc75c0550c31390.json",
+      "sha256": "13e946e68f0b0a62f3197562c58294b48501e42d814bfc421b0c0459ea4e68bc",
+      "sealed_payload_sha256": "207c489139fae32ebc62c6ef503f13ef494189f1e06399f2b56d1ef86a4743a4"
+    },
+    {
+      "path": "results/published/ablation/adjudications/874e00ae7b8f0121c5a5bbb14f79fa9b7ceb15f081e6391e98d10c0d1252d12d.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/874e00ae7b8f0121c5a5bbb14f79fa9b7ceb15f081e6391e98d10c0d1252d12d.json",
+      "sha256": "f8201dfe7c97a161164315e58aef5811b10cb8bd1dc66768c07a5f7ba932922e",
+      "sealed_payload_sha256": "3197848434c8a5f28b3fc844e0f69fb8b4ef3a931179e569a9480e66888eaf09"
+    },
+    {
+      "path": "results/published/ablation/adjudications/8b78ce6c403af56f4243698a4ed3f85b48687f992778d02b7733ed3a973dc311.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/8b78ce6c403af56f4243698a4ed3f85b48687f992778d02b7733ed3a973dc311.json",
+      "sha256": "e98cee713d67c6fd664e4d1f884c1456ce51cccf0e09598121b5a93797048f90",
+      "sealed_payload_sha256": "89c54495cd847b0f3bb2d0d6ebd6781285f11e5a95f2e06e589bb541cc43af0c"
+    },
+    {
+      "path": "results/published/ablation/adjudications/9112c027d339a1a67b85b4cde1d52446c63a5b64462b9896aec6660c108f92f5.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/9112c027d339a1a67b85b4cde1d52446c63a5b64462b9896aec6660c108f92f5.json",
+      "sha256": "0abee536311d6803ae51c6c3a5f1ca65bc9bd6dba1989cc33503eff5ef140d66",
+      "sealed_payload_sha256": "042f84601fe1cd4500bd7d1e2322db50265848b3bbaed2e4fd0f87ceafd047d2"
+    },
+    {
+      "path": "results/published/ablation/adjudications/92d6201477d59b2223ceb482aa46ddd87a922fd730d3c43f4bf243036d842b00.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/92d6201477d59b2223ceb482aa46ddd87a922fd730d3c43f4bf243036d842b00.json",
+      "sha256": "4fe6d09b01ae468fb0be62ab211710c5405ac7158243e518c6a139795243ced2",
+      "sealed_payload_sha256": "2c83fe92b85731fbf31e409b7b42aa641cb958c9e05b60a91c5d1579de435247"
+    },
+    {
+      "path": "results/published/ablation/adjudications/94ac87e73d9e04c160ccdf43f83fcbfbc765c061d27702fffd14e4f407596cee.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/94ac87e73d9e04c160ccdf43f83fcbfbc765c061d27702fffd14e4f407596cee.json",
+      "sha256": "9b9c997a46013c5a36fa0d06b6476c0beb4f4a4fcd5a5a2885b8b977a257392f",
+      "sealed_payload_sha256": "0639c9c796f046cf19d24f03ad57273263d115cddffaa8fcf0c95d466b92a155"
+    },
+    {
+      "path": "results/published/ablation/adjudications/977a88cce8a3f300b746a066cc7bd34f37f6f88bc452a17045369d02ee39596d.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/977a88cce8a3f300b746a066cc7bd34f37f6f88bc452a17045369d02ee39596d.json",
+      "sha256": "baad38ff514ec23bc7f6da68a4e921e471b7a1178748901ee5e27ecacae7166c",
+      "sealed_payload_sha256": "c02519ca481c7e16163a01d2b65b808900f3e70e615c29164278d5bab07aa570"
+    },
+    {
+      "path": "results/published/ablation/adjudications/9819b4b03c8fa420444a227b2d11fef928bbef595159499ad5140aa5dd520872.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/9819b4b03c8fa420444a227b2d11fef928bbef595159499ad5140aa5dd520872.json",
+      "sha256": "194178b52271ffbdc258f143ffac3136c086b64c0ad92493c588bc2a9b2057b8",
+      "sealed_payload_sha256": "1905a94eaf455e509a9f8b8df36a70e3d2c091620b8c503d6c10f25ecd54e92f"
+    },
+    {
+      "path": "results/published/ablation/adjudications/9d4c355fcd3c85dc22790b79e2b04df03e08956ba9eb159b3d61c753ad6481dd.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/9d4c355fcd3c85dc22790b79e2b04df03e08956ba9eb159b3d61c753ad6481dd.json",
+      "sha256": "aee8477dfcacc5f18b39df7d009d7a580fabaf9000232cb0eeee7528c613033d",
+      "sealed_payload_sha256": "a5d3b16315188abfec4a11fc563a86b317a8645d97d444e0857d7a8a25a85531"
+    },
+    {
+      "path": "results/published/ablation/adjudications/a0800210eb09dd38f0a1290299cfda0f6675df3364c6a0d392f6e955df06c3a4.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/a0800210eb09dd38f0a1290299cfda0f6675df3364c6a0d392f6e955df06c3a4.json",
+      "sha256": "3aac738e61abcfe73073dfd6daa685840a8813cef66587d3e0d5220cb27fa85a",
+      "sealed_payload_sha256": "35335756bf1d23df6a43c078b6b3fa7b2d1936bd2b01c1a6bdd6b3487a360c84"
+    },
+    {
+      "path": "results/published/ablation/adjudications/a0c106f512143a812b153c136e8a6948dbdf9fdee71b91ed27ce43d68bb82281.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/a0c106f512143a812b153c136e8a6948dbdf9fdee71b91ed27ce43d68bb82281.json",
+      "sha256": "d3c78d11e0a3f6f3214a8521ad9dbf06c96e5ecebfa462d7936d26693bd10f35",
+      "sealed_payload_sha256": "3b2fea4dde71614626111487396dc17f565f732bb966250d88eebb06ff48919e"
+    },
+    {
+      "path": "results/published/ablation/adjudications/a1f949ef120ddccd4dd59c520e2c4b0cc8a4d9243f95a64b97a1879b1c375332.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/a1f949ef120ddccd4dd59c520e2c4b0cc8a4d9243f95a64b97a1879b1c375332.json",
+      "sha256": "bf70d242d313c0b2d57bee2f982e2acc953fb4be2dc522bd7804b420d87eed50",
+      "sealed_payload_sha256": "a24df09bf652d36807872ed3280ba0e1f3de6062f08c32c4634703d23c96b6cb"
+    },
+    {
+      "path": "results/published/ablation/adjudications/a59065fd0b08dd80882b305e53579beff399ca437657e0c646cba21972048879.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/a59065fd0b08dd80882b305e53579beff399ca437657e0c646cba21972048879.json",
+      "sha256": "9b1153f7e030508995d9785ca8cbe530bea2a19802f91f94d0c0fb10d7c6bf2e",
+      "sealed_payload_sha256": "07c986fb6e7935ecd5b7afc10841d728d04c5d58f467637e5eb4193b34d2068d"
+    },
+    {
+      "path": "results/published/ablation/adjudications/adcda848dcaaf65e240d14191f044bd7f45e1ca83be0d41e790da7b647f1ee94.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/adcda848dcaaf65e240d14191f044bd7f45e1ca83be0d41e790da7b647f1ee94.json",
+      "sha256": "89050b12a04ff303f31827caebc8f6eacb2b4e68b9235a1ad4f7cc19822e794f",
+      "sealed_payload_sha256": "66ed36900cde990286f01d46780077638f84a7348cb4cab984369a11850bf98a"
+    },
+    {
+      "path": "results/published/ablation/adjudications/b921945dbf3433200a03a35f0d415fbe61ea6ea385e9af9a92cce05b9fbdc330.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/b921945dbf3433200a03a35f0d415fbe61ea6ea385e9af9a92cce05b9fbdc330.json",
+      "sha256": "adf296713e4f58e86febee5cf97e1e290431eaa15d53c68c4383f841b5544b76",
+      "sealed_payload_sha256": "ebd8880f20467dfa9fdb5b6cd90131307691eb507b17392e7b04eb1a4cf1176f"
+    },
+    {
+      "path": "results/published/ablation/adjudications/bab56ace5f5949fbd11e5096e761682786b5156b5ddbd98b5fe77dff7d859127.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/bab56ace5f5949fbd11e5096e761682786b5156b5ddbd98b5fe77dff7d859127.json",
+      "sha256": "fc28b96be4670d4fcb27c809e14c28f56b00b25f659cd071c09137a036d4fe5d",
+      "sealed_payload_sha256": "06adf0aa3afd4c247715423fde53a1449fd59a06e4b91db6c55a75f431180df9"
+    },
+    {
+      "path": "results/published/ablation/adjudications/bc1e2ac2397e14255eae5f8563134301d050921a9d9914c2df007006d7d47b3c.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/bc1e2ac2397e14255eae5f8563134301d050921a9d9914c2df007006d7d47b3c.json",
+      "sha256": "4e7ed3e8eb90304d5a7e11b255f1961a8f2f24bb9cd513932a2a46c518bec8d5",
+      "sealed_payload_sha256": "24230dcc23ea3542fe84b2a78bd6bc07d01d5b9432a2b7d2bafc74b6c7076932"
+    },
+    {
+      "path": "results/published/ablation/adjudications/c3be737cb8c843fdf79b9532963b37f9729d6ad2ebdc6953b430e39460f95743.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/c3be737cb8c843fdf79b9532963b37f9729d6ad2ebdc6953b430e39460f95743.json",
+      "sha256": "69d259ebfc2f34b7026d473ee26e9b600a818a5820a5e4d51dcf5f0141c59744",
+      "sealed_payload_sha256": "c4a76faa54d5ecb9a5b8d902f026de2fefceaef08bb4d688e87a0a5396599aa5"
+    },
+    {
+      "path": "results/published/ablation/adjudications/c900c608efcb1aa2ede677077cc83caed6a8d9117cb3d4c6999d0efa2fc3749e.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/c900c608efcb1aa2ede677077cc83caed6a8d9117cb3d4c6999d0efa2fc3749e.json",
+      "sha256": "b4a9c7caa5090c8766b0d9e2a7404304b7e8db9edcc500c4b2685ff352529b05",
+      "sealed_payload_sha256": "507619f31622ad37b28a0b34bc61acc5723df0016a0d190944ea4dca8e468c3a"
+    },
+    {
+      "path": "results/published/ablation/adjudications/d40661ccddef3edf7faa8bdad04c3d8bfef3e99c6af374ea9582f6528cb2bee8.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/d40661ccddef3edf7faa8bdad04c3d8bfef3e99c6af374ea9582f6528cb2bee8.json",
+      "sha256": "29d1951a219d7da7c056047763b528af5b321d701a7e0846e16861685839f367",
+      "sealed_payload_sha256": "7ad40692f8ea6a477faa8ec562fac8df2bfe45324e6198a49edcb23c0b5b42e0"
+    },
+    {
+      "path": "results/published/ablation/adjudications/da6e5d757abd215bccc70e1fb034366053379a815d30c6dd081bd39e323363dd.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/da6e5d757abd215bccc70e1fb034366053379a815d30c6dd081bd39e323363dd.json",
+      "sha256": "19f7a122c693817a885d00d7d450666a83f0314aa318bb850c993ef755202a19",
+      "sealed_payload_sha256": "1a6492201826a905c7ae5f88b4e2925a4b2758383c649733762a9ac7112e16b2"
+    },
+    {
+      "path": "results/published/ablation/adjudications/e18f7a185b61dc5b3dc40e28aac3cb75dd92fe588138bbc0499ea8117920438c.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/e18f7a185b61dc5b3dc40e28aac3cb75dd92fe588138bbc0499ea8117920438c.json",
+      "sha256": "2dc15ca28417e84796e8646bbf3752ec107a5dd3c4cfe60556cae14077012300",
+      "sealed_payload_sha256": "cb4c464678a2ed2deafca658d60c5fbb39e12e260ccc8fbe01d9e06817cd71e6"
+    },
+    {
+      "path": "results/published/ablation/adjudications/e833326277d8ae106c0c4964dae117a707113598a50867a35ad8413ee9974c06.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/e833326277d8ae106c0c4964dae117a707113598a50867a35ad8413ee9974c06.json",
+      "sha256": "eca020daa3206f83ccaf55e573729bc67f7628aedfdaa2e66b15568deb2b5a87",
+      "sealed_payload_sha256": "2ef871f450d59b9871713e82e8ba61e111c18227bd40f55d1d865d3dc5cdbbbe"
+    },
+    {
+      "path": "results/published/ablation/adjudications/ec97beaabc5785836d6ae7e19eb9da786da12433d1d408d2d1fd55c9b631a396.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/ec97beaabc5785836d6ae7e19eb9da786da12433d1d408d2d1fd55c9b631a396.json",
+      "sha256": "583e5a43fd5d4842441c510de65f52d242a8191f9ac4adb028ebaa851a5f71ab",
+      "sealed_payload_sha256": "beb3c344a3e5a243c068aec512d3fb73da4ef382fe0ee86a231493a3b9b3cf9a"
+    },
+    {
+      "path": "results/published/ablation/adjudications/ecc3e27a77bece004ddfc3eda456f91999226a4e98fabbcd47552c5c8242ed98.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/ecc3e27a77bece004ddfc3eda456f91999226a4e98fabbcd47552c5c8242ed98.json",
+      "sha256": "ace605d669a1361d6fdaa34102a3706a1d624b5d8d6fa4a8fb476450a64de7b8",
+      "sealed_payload_sha256": "89412ffd48abea46d88415603024b1ee9725dd5404a69f4ee67e942c2c2ae2ea"
+    },
+    {
+      "path": "results/published/ablation/adjudications/ee31113849a077cfc95e73d3ef96bbb9a53251167764c33007ec154c9f336450.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/ee31113849a077cfc95e73d3ef96bbb9a53251167764c33007ec154c9f336450.json",
+      "sha256": "087bd599b3f06c0b632eeca1fd5bbfd3ca44b2c818603fa54d634f12bf056486",
+      "sealed_payload_sha256": "69df75f512aa6d069e37a34f31c2490cb925792e4ce81b2490d494f4910391a7"
+    },
+    {
+      "path": "results/published/ablation/adjudications/effa3b8f116938843cd260a3f56bac576029384d152bd0a61d3717e17df08619.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/effa3b8f116938843cd260a3f56bac576029384d152bd0a61d3717e17df08619.json",
+      "sha256": "9ff2b6062c19d9d6128ca14abe16a03b8f8fb55d7d86ff40ab6540bdb1a6ebcd",
+      "sealed_payload_sha256": "377e8bdc5198c5107346c2c90180b1f1b4577b43185293d47feb343333e5ef25"
+    },
+    {
+      "path": "results/published/ablation/adjudications/f7443833637e1886ab6044a4e1460fd4b3e21db8ae3f78290fa46d39547fc4a5.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/f7443833637e1886ab6044a4e1460fd4b3e21db8ae3f78290fa46d39547fc4a5.json",
+      "sha256": "0ad835a5624e97ab7b60025a532c4b81b282a694979c108f54a176e3fbab15d4",
+      "sealed_payload_sha256": "7115c23feddd71c695b2cea4a8f659ded2939d6649b241a7b61b9e1e8fcca200"
+    },
+    {
+      "path": "results/published/ablation/adjudications/fae73923b8905fcd018aa523066bed9922e85dfdcf26e40c8b82b612d2882c1e.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/fae73923b8905fcd018aa523066bed9922e85dfdcf26e40c8b82b612d2882c1e.json",
+      "sha256": "04ed89fab0b26bb476a9a4950e53667ae8028dc10adab9412060bb5e01d464f5",
+      "sealed_payload_sha256": "36320bf8ad0e295cde3baaf8726e6b984e26b7a0f76e852b0081f4f2c34b670a"
+    },
+    {
+      "path": "results/published/ablation/adjudications/fb70665638df4e1dbc4c517e2ca18c4d6520eb1e37f4289689abab1b431c9e0a.json",
+      "archive_entry": "HLRD-SAFE-paired-ablation/study/adjudications/fb70665638df4e1dbc4c517e2ca18c4d6520eb1e37f4289689abab1b431c9e0a.json",
+      "sha256": "14a0ab2eed95188e018e7f985fec5b7cfe48378b64c386416aeb7b6434499736",
+      "sealed_payload_sha256": "f8e64ed224bb29ab01840f0650a0a408bd76d686047d6d3712a85b3eca88d060"
+    }
+  ],
+  "completed_csv_sha256": "64ea4f798a458462cb247a3c3bf8c5be6bd5e88a8b70e0d12da8a528d608adfd"
+}

@@ -1,0 +1,149 @@
+% Section 4.4. Replace Eq. (28) and its lead-in. Preserve its existing label.
+The formulation gate in Eq.~(25) records semantic and structural
+verification. Let (v_{mathrm{rend},s}^{(r)}) denote the deterministic
+rendering verdict for the same candidate. A candidate is eligible for
+approval only if it passes both the formulation gate and rendering.
+A revision request returns the candidate to the bounded repair route.
+The revised candidate must pass both gates before approval:
+\begin{equation}
+\mathcal F_s^{\mathrm{app}}=\mathcal F_s^{(r)}
+\quad\text{if}\quad
+g_{\mathrm{form},s}^{(r)}=1
+\;\land\;
+v_{\mathrm{rend},s}^{(r)}=\mathrm{PASS}
+\;\land\;
+d_{H,s}^{(r)}=\mathrm{approve}.
+\end{equation}
+The workflow binds the approval to the candidate and checks the
+formulation and approval identities before code generation.
+
+% Section 6.3. Replace the main paired-ablation result paragraph.
+Operational acceptance increased from 25/27 (92.6\%) with one
+additional automatic repair opportunity (A2+) to 27/27 (100.0\%) with
+human review and at most one guided revision (A3). The two additional
+acceptances correspond to a paired gain of 7.4 percentage points and
+arose from resolving representation barriers. The author who
+performed the human reviews also adjudicated mathematical validity
+and assessed all 27 terminal formulations in each branch as valid
+(Supplementary Table~S1). The M1 and M2 campaigns generated separate
+candidates, so their end-to-end difference cannot isolate the effect
+of human review. The ablation evaluated formulation acceptance.
+No residual mathematical defects requiring human correction were
+identified in the reviewed A2 candidates. The study therefore did
+not evaluate the ability of human review to correct residual
+mathematical errors.
+
+% Table S1. Replace the explanatory paragraphs after the table.
+A1 evaluates the same initial formulations as A0 without permitting
+repair. All 27 passed semantic verification, failed structural
+verification, and recorded a failed rendering verdict. The automatic
+gate requires semantic, structural, and rendering passes and a passing
+mandatory-check decision. It blocked all 27 initial candidates,
+including 21 assessed as mathematically valid. Among these 21, the
+verifier flagged the route-opening policy in 19, the origin and
+destination OD-pair domains in 17 each, and assignment-to-access-route
+equivalence in 16. These counts overlap and describe checker findings
+on the submitted representations.
+
+Of the three terminal A2 candidates that remained blocked, two passed
+semantic and structural verification and failed rendering. The third
+failed both structural verification and rendering. At the A2+ endpoint,
+both remaining blocked candidates passed semantic and structural
+verification and failed rendering. A3 achieved operational
+acceptance only after the automatic gates passed and the reviewer
+approved the same candidate. A3 recorded 24 approval-only cases and
+three representation-only revisions. A2+ and A3 resolved the
+membership expression in MH17 Standard, draw~3, and produced the same
+final formulation. A3 also resolved the structured arc domains in
+MH9 Standard, draw~3, and MH17 Route Blockage, draw~1. These two cases
+account for the acceptance difference.
+
+% Suggested short case trace at the end of Section 6.3 or below Table S1.
+In the separate MH11 Standard campaign case, the initial formulation
+passed semantics and failed nine structural checks (FCVR 15.00\%).
+After the two automatic repairs, semantic verification passed and the
+repair-feedback dossier recorded structural failures in the
+single-assignment, hub-pair flow-allocation, and index-scope
+invariants (I1, I4, and I5). The author requested representation
+changes to the node-assignment and OD-demand sum domains and to the
+outer directed-arc declaration. The guided revision cleared the arc
+declaration issue, while the two sum-domain recognition failures
+remained (FCVR 3.33\%). After the deterministic recognition and
+rendering update, the saved candidate passed semantics, structure,
+and rendering with FCVR 0.00\%. The author then approved it. The
+resulting solution passed numerical validation. This trace records
+both the guided revision and the subsequent verifier update.
+
+% Separate worked example, outside the paired-ablation result.
+For MH9 Standard, the planner request specified three hubs, 125~t
+of OD demand, a 7~h access limit, an 11~h inter-hub limit, single
+allocation, and strict access-route admissibility. Grounding produced
+10 nodes, 90 ordered OD pairs, 51 access routes, and 380 inter-hub
+routes. The initial formulation passed semantic verification and
+failed four structural checks involving access-route equivalence,
+exclusion of diagonal assignments and same-hub flows from their
+respective linking constraints, and variable-domain declarations.
+One automatic formulation repair cleared the structural failures
+(FCVR 6.67\% to 0.00\%). The reviewer approved the rendered candidate.
+The accepted solver code followed one code repair and produced a
+validated plan with hubs 1, 6, and 7. Hub~1 served nodes 1, 2, and~4,
+hub~6 served nodes 3, 5, 6, 9, and~10, and hub~7 served nodes 7 and~8.
+The six selected access routes used four trailers and two trucks.
+Inter-hub flow comprised 44.75~t by rail and 40.30~t by road, with
+two freight trains, two trucks, and two trailers deployed on six
+directed services. The remaining 39.96~t was allocated within the
+same hub. The recorded objective was 15,352.76, including 6,419.35
+in access-route costs and 8,933.41 in inter-hub vehicle costs.
+
+% Separate deterministic-builder comparison. Keep outside M0--M2 totals.
+We compared the existing deterministic builder with the archived
+accepted generated builders on MH9 Standard and MH11 Standard. Each
+pair received the same grounded context. A shared linear recorder
+captured both model builds, and both matrices were solved using
+HiGHS with four threads, a 120~s limit, and a 1\% relative gap target.
+After aligning variables by family and index, the two paths agreed
+on variable domains, bounds, objective coefficients, and every
+nontrivial constraint row in each case. The generated models each
+contained ten additional tautological rows. All five measured trials
+per builder and case passed the same primal validation checks.
+Both builders returned the same incumbent within each case.
+The reported build timings cover construction through the recorder,
+and the solve timings cover the HiGHS call. They exclude request
+interpretation, grounding, formulation and code generation, human
+review, and campaign overhead.
+
+\begin{table}[t]
+\centering
+\caption{Matched deterministic and archived generated builders on two standard profiles.}
+\label{tab:matched_builder_comparison}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Profile & Builder & Build (s) & Solve (s) & Incumbent & Gap (\%) \\
+\midrule
+MH9 & Deterministic     & 0.096 & 0.050 & 15,348.12 & 0.00 \\
+MH9 & Archived generated & 0.098 & 0.044 & 15,348.12 & 0.00 \\
+MH11 & Deterministic    & 0.102 & 0.041 & 16,529.99 & 0.60 \\
+MH11 & Archived generated & 0.119 & 0.038 & 16,529.99 & 0.66 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{0.95\linewidth}
+\footnotesize
+\textit{Note.} Times and achieved solver gaps are medians over five
+trials after one warm-up per builder. The models passed row,
+bound, integrality, and objective checks in all trials. The
+comparison uses accepted archived generated code and a shared
+local solver. The MH9 incumbent here is from the matched replay.
+The worked example reports the archived campaign incumbent.
+\end{minipage}
+\end{table}
+
+Changing supported request parameters requires updating and grounding
+the inputs for either path. In this comparison, changing the access
+and inter-hub limits from 7/11~h to 6/12~h changed the admissible
+route pools from 51/380 to 29/454. The deterministic builder
+constructed both models from their grounded inputs with the same
+builder source. In the recorded HLRD-SAFE workflow, a changed request
+passes through extraction, grounding, formulation verification and
+approval, and implementation checks. The contribution evaluated here
+is verified generation within the specified HLRD model family.

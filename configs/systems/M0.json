@@ -1,0 +1,22 @@
+{
+  "system": "M0",
+  "label": "Standalone LLM",
+  "configuration": "standalone_llm",
+  "repair_budgets": {
+    "formulation_repairs": 0,
+    "hitl_repairs": 0,
+    "code_repairs": 0,
+    "code_repair_attempts": 0,
+    "provider_transport_retries": 1
+  },
+  "solver_config": {
+    "TimeLimit": 600,
+    "MIPGap": 0.01,
+    "Threads": 4,
+    "OutputFlag": 1
+  },
+  "hitl_required": false,
+  "plan_object_sha256": "de04d9eae74cdfa4cf88433e3c5e405ad4b52090ef4f025145cd7c0689baac6b",
+  "source_group": "M0_source",
+  "live_execution_enabled": false
+}

@@ -1,14 +1,21 @@
-# Published evidence import point
+# Primary results and historical audit records
 
-The canonical Phase 0 audit bundle must be unpacked and mapped here before any published result data is committed.
+The primary comparison displays M0, M1 — LLM + Verification & Repair (51/54),
+and M2. M1 uses the final reconciled dataset. The original M1 records remain
+archived for audit and are not displayed as another primary system. Each
+archived view has 54 logical case rows. These are
+normalized exports of actual run-result JSON, not synthesized aggregate rows.
+Each row retains its original result-entry path and exact raw-result SHA-256.
+Complete original run records remain in the separate evidence asset.
 
-Expected result views:
+For reconciled M1, `case_id` is the original logical case; `run_id` identifies the
+actual corrective execution where applicable. M2 keeps recorded per-case release
+labels, whose evidence class is a recorded execution path. Normalized fields do
+not silently replace or modify their raw archive sources.
 
-- M0: 54 cases; 0 validated feasible.
-- M1 original: 54 cases; 48 validated feasible.
-- M1 S4 reconciled: 54 case-level original view plus three separately preserved corrective executions; reconciled headline 51/54.
-- M2: 54 validated feasible; provenance must distinguish 30 carried results from 24 later completions.
-
-Do not create synthetic case-level rows from these aggregate counts. Preserve the source records and their original identifiers.
-
-The final import should include a manifest with relative paths and SHA-256 hashes. The two generated packaging metadata differences, intermediate M2 checkpoint timing, and incomplete historical controller linkage must be documented in the provenance notes.
+The ablation is separate from the primary experiments. The original
+pre-assessment branches.csv remains unchanged; adjudicated_branches.csv links
+all 135 branch rows to 58 sealed author assessments by formulation hash.
+Dispositions are 52 VALID, 3 INVALID and 3 REPRESENTATION_UNRESOLVED. These are
+completed author assessments, not independent review; solver feasibility was
+not evaluated. See docs/ABLATION_AUDIT.md and docs/QUALIFICATIONS.md.

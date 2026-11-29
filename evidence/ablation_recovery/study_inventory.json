@@ -1,0 +1,20 @@
+{
+  "file_count": 946,
+  "shards": [
+    {
+      "path": "evidence/ablation_recovery/study_inventory_00.json",
+      "sha256": "ccae68a5a92d212b3824fad3a4044c6057d60b1a3cb96027d42661f00f854e1f",
+      "files": 400
+    },
+    {
+      "path": "evidence/ablation_recovery/study_inventory_01.json",
+      "sha256": "81861ea6acef5357f0bddfffd89df9f06a99d556fa9b83d4d02303d1a95b7c39",
+      "files": 400
+    },
+    {
+      "path": "evidence/ablation_recovery/study_inventory_02.json",
+      "sha256": "80469e3afd3eee048883301091fac73f91809e487ad49a477f88b1ff45943639",
+      "files": 146
+    }
+  ]
+}

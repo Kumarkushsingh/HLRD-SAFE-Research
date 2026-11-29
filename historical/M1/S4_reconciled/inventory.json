@@ -1,0 +1,10 @@
+{
+  "group": "M1_S4_source",
+  "kind": "historical_source",
+  "recorded_tree_sha256": "d3f6a0e5aa5a2eefd762681be8374e948034c75a5654d88025bdb896f85d0645",
+  "materialization_directory": "historical/M1/S4_reconciled",
+  "file_count": 2023,
+  "frozen_hash_matches": 2023,
+  "frozen_hash_exceptions": [],
+  "full_file_index": "evidence/manifests/groups/M1_S4_source_*.json"
+}

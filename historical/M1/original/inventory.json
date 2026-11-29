@@ -1,0 +1,10 @@
+{
+  "group": "M1_original_source",
+  "kind": "historical_source",
+  "recorded_tree_sha256": "f3193031f25265fb06f2e46ab9eaae97fc3fd569bb99978cf406c0905cd319e7",
+  "materialization_directory": "historical/M1/original",
+  "file_count": 2020,
+  "frozen_hash_matches": 2020,
+  "frozen_hash_exceptions": [],
+  "full_file_index": "evidence/manifests/groups/M1_original_source_*.json"
+}

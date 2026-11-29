@@ -1,0 +1,2 @@
+# Preserve the original uploaded archive bytes, including their line endings.
+* -text

@@ -1,0 +1,31 @@
+{
+  "python_files_syntax_checked": 1957,
+  "file_count": 2483,
+  "shards": [
+    {
+      "path": "evidence/ablation_recovery/engine_export_inventory_00.json",
+      "sha256": "048326e6d78888825bdf828bae703a92d82a31f12f2ab263fcc0e3aac41efd88",
+      "files": 600
+    },
+    {
+      "path": "evidence/ablation_recovery/engine_export_inventory_01.json",
+      "sha256": "8df909a67f23ab736a8d4500807b70bda7518bc32d3a8c9241e6c3631b0a2805",
+      "files": 600
+    },
+    {
+      "path": "evidence/ablation_recovery/engine_export_inventory_02.json",
+      "sha256": "4eec1e9025c73b84c95a08df68657048b36291a40207177daec8f609c8b843d4",
+      "files": 600
+    },
+    {
+      "path": "evidence/ablation_recovery/engine_export_inventory_03.json",
+      "sha256": "d42bd4b06cbfb3b85497d25bbe1ba3e300dc6df0b14772b72d3df9884239e438",
+      "files": 600
+    },
+    {
+      "path": "evidence/ablation_recovery/engine_export_inventory_04.json",
+      "sha256": "c74db087f459b474a7f94498623f1aaa0cb70f80c6eaa6a6773ef60a9052a0ea",
+      "files": 83
+    }
+  ]
+}

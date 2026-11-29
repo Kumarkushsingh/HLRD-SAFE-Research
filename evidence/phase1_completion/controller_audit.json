@@ -1,0 +1,74 @@
+{
+  "status": "PASS_WITH_QUALIFICATIONS",
+  "evidence_asset_sha256": "1caea50a7a80efc763057517c2657dcc8f3ffcb0c3c2a80c742f6c8735711869",
+  "source_manifest_sha256": "4aa1b045825f950c157150cd924e6402215d969a7084c4b5da6aa6ecd3783f5c",
+  "source_files": 2142,
+  "frozen_hash_matches": 2140,
+  "packaging_metadata_differences": [
+    {
+      "path": "src/hlrd_safe.egg-info/PKG-INFO",
+      "expected_sha256": "0fa5ee217a880d06f58482d83c072afada6fc9218044b1247bcdc5c864d63e2c",
+      "observed_sha256": "8db7c8850c5a2df7891c1cc5a33219828a5265923e414ee56e5abb0eb03d0ebd"
+    },
+    {
+      "path": "src/hlrd_safe.egg-info/SOURCES.txt",
+      "expected_sha256": "f2fcadb39bfe1f6dddf6706380d75dc4a7da83d05b975dcf923bc1918111600e",
+      "observed_sha256": "d5047af8b095fdb1023eefd3708f4d7f758da350420ea7bac229936076b96bd4"
+    }
+  ],
+  "current_controller_files": [
+    {
+      "path": "release_tools_5_42_74/campaign_checkpoint.py",
+      "sha256": "3e56b0468e377c8d583a2be3e900ef3d5c647ce6432505ae179d445e3e307785"
+    },
+    {
+      "path": "release_tools_5_42_74/run_corrective_campaign.py",
+      "sha256": "1f8e8e1c0ca7808b42d5440fc806a5e468fa78ad105d10b453d8278c74ccf52a"
+    },
+    {
+      "path": "release_tools_5_42_95/__init__.py",
+      "sha256": "8c36c4811ec1911be132d87b39f7c4f3f540d6a260d97b5d9c4ba3628a1992e3"
+    },
+    {
+      "path": "release_tools_5_42_95/initialize_campaign.py",
+      "sha256": "9630fac27df321b2df08273a844dc87fdcec25c98a8a18af49e4cc6c311a41d5"
+    },
+    {
+      "path": "release_tools_5_42_95/m2.py",
+      "sha256": "4cd094f78914fd1b2b09423a415487fcae6e0d56fd4f6f9de46434d39ab3a988"
+    },
+    {
+      "path": "release_tools_5_42_95/prepare_continuation.py",
+      "sha256": "52985b05fe6e62d32129cb6482309a770fb0235ea8a83d1d88156d6e665d3d53"
+    },
+    {
+      "path": "release_tools_5_42_95/qualify_source.py",
+      "sha256": "fe132b6c73a76c85f7d48762e7c23adcfd961a42110911e89aac9191af442420"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/carried_prefix.py",
+      "sha256": "cbde3dcced70b3e20e65659cbd8b8d3dd49a4fdceb807aae02fdcaa19d57e183"
+    },
+    {
+      "path": "src/hlrd_safe/experiments/three_configuration_runner.py",
+      "sha256": "a29dae14174c961e55450ab739246ba67dc38e335743360859d98f2028018b8c"
+    }
+  ],
+  "recorded_execution_release_counts": {
+    "5.42.85": 13,
+    "5.42.86": 2,
+    "5.42.87": 5,
+    "5.42.90": 1,
+    "5.42.91": 4,
+    "5.42.92": 1,
+    "5.42.93": 2,
+    "5.42.94": 2,
+    "5.42.95": 24
+  },
+  "carried_cases": 30,
+  "subsequent_cases": 24,
+  "earlier_controller_linkage": "UNRESOLVED_FOR_CARRIED_EXECUTIONS",
+  "interpretation": "current_freeze_byte_agreement_does_not_establish_earlier_controller_execution_identity",
+  "provider_calls": 0,
+  "solver_runs": 0
+}

@@ -1,0 +1,680 @@
+{
+  "schema_version": 1,
+  "status": "FROZEN",
+  "repository": "Kumarkushsingh/HLRD-SAFE-Research",
+  "review_branch": "phase-1/research-package",
+  "pull_request": 1,
+  "source_baseline_commit": "164017b0581ae5402a33690c0dee8a8bca344dd1",
+  "source_baseline_tree": "637f9ee62fb52edda159bf86426b6db5af3b6754",
+  "source_inventory_file": "release/phase1-freeze/source_inventory.json",
+  "source_inventory_sha256": "feb826dd96956a0ce4540c91a8a16ba0350f89456bede040c920a5567291d6da",
+  "source_inventory_files": 316,
+  "final_target_commit": "refs/tags/v0.1.0",
+  "final_tag": "v0.1.0",
+  "decision_register": "release/phase1-freeze/author_decisions.json",
+  "historical_release": {
+    "tag": "v0.1.0-phase1-review",
+    "target_commit": "14d9461e56da1f2b529da1614cb69d9347c21494",
+    "url": "https://github.com/Singhkrkush/HLRD-SAFE-Research/releases/tag/v0.1.0-phase1-review",
+    "prerelease": true,
+    "assets": [
+      {
+        "name": "HLRD_SAFE_PairedAblation_SourceBundle_v1.zip",
+        "asset_id": 777919065,
+        "size_bytes": 17399412,
+        "sha256": "6b54b38038d3b3e1e25dec5fd7562a712a95f02dbbf8afc7f23343d3273433a9",
+        "url": "https://github.com/Singhkrkush/HLRD-SAFE-Research/releases/download/v0.1.0-phase1-review/HLRD_SAFE_PairedAblation_SourceBundle_v1.zip",
+        "verification_scope": "GitHub_API_size_and_digest_observed_2026-11-22"
+      },
+      {
+        "name": "HLRD_SAFE_PairedAblation_SourceBundle_v1.zip.sha256",
+        "asset_id": 777919836,
+        "size_bytes": 111,
+        "sha256": "93fdd09242ec1e4d994361a4a3145511dd255a9048609ed3e7b295fbc2a5336a",
+        "url": "https://github.com/Singhkrkush/HLRD-SAFE-Research/releases/download/v0.1.0-phase1-review/HLRD_SAFE_PairedAblation_SourceBundle_v1.zip.sha256",
+        "verification_scope": "GitHub_API_size_and_digest_observed_2026-11-22"
+      },
+      {
+        "name": "HLRD_SAFE_Phase1_Repository.zip",
+        "asset_id": 777648712,
+        "size_bytes": 1294885,
+        "sha256": "37a6d80cf2b9155be4a81ba384073c299b235d247558286d4424a52173a050e2",
+        "url": "https://github.com/Singhkrkush/HLRD-SAFE-Research/releases/download/v0.1.0-phase1-review/HLRD_SAFE_Phase1_Repository.zip",
+        "verification_scope": "GitHub_API_size_and_digest_observed_2026-11-22"
+      },
+      {
+        "name": "published-evidence.zip",
+        "asset_id": 777648031,
+        "size_bytes": 151168689,
+        "sha256": "1caea50a7a80efc763057517c2657dcc8f3ffcb0c3c2a80c742f6c8735711869",
+        "url": "https://github.com/Singhkrkush/HLRD-SAFE-Research/releases/download/v0.1.0-phase1-review/published-evidence.zip",
+        "verification_scope": "GitHub_API_size_and_digest_observed_2026-11-22"
+      }
+    ],
+    "repository_zip_scope": "Original repository ZIP matches 14d9461; it is not a snapshot of the current review branch."
+  },
+  "scientific_views": {
+    "M0": {
+      "cases": 54,
+      "validated_feasible": 0
+    },
+    "M1_original": {
+      "cases": 54,
+      "validated_feasible": 48
+    },
+    "M1_reconciled": {
+      "cases": 54,
+      "validated_feasible": 51
+    },
+    "M2": {
+      "cases": 54,
+      "validated_feasible": 54,
+      "carried": 30,
+      "subsequent": 24
+    }
+  },
+  "qualifications": [
+    "Incomplete measured usage for one failed streamed provider attempt",
+    "Incomplete earlier-controller execution linkage for 30 carried M2 cases",
+    "Two generated M2 packaging metadata differences",
+    "Intermediate case-54 checkpoint",
+    "Author mathematical assessment is not independent; no ablation solver-feasibility evaluation",
+    "M2 has acceptance gates beyond M1",
+    "Live solver and Docker cross-platform qualification pending"
+  ],
+  "verification_scope": "Offline source/evidence package; no experiments or live solver qualification",
+  "self_reference_rule": "The enclosing Git commit identifies this freeze kit; the inventory pins the earlier scientific source baseline. No final commit or tag is declared until author review.",
+  "authorized_metadata_updates": [
+    {
+      "path": "LICENSE",
+      "reason": "AUTHOR_APPROVED_SOFTWARE_LICENCE",
+      "baseline_sha256": "d06332a08af2c9ea426a7b95293c5a083fd716353c4ec956618362629ec5bf5b",
+      "replacement": {
+        "path": "LICENSE",
+        "size_bytes": 1073,
+        "sha256": "c44b91ea9812de1168f04c3c404acba584820689364b8bb0da7f84c6bf82e92f",
+        "git_blob_sha": "51a2c81cef6df0eb5dbc077eadeb54836e0948de"
+      }
+    },
+    {
+      "path": "pyproject.toml",
+      "reason": "AUTHOR_APPROVED_SOFTWARE_LICENCE",
+      "baseline_sha256": "ab9b14ba57e01c440a08935ca86a47840f4782b8c511861a5223c988e1c3ad89",
+      "replacement": {
+        "path": "pyproject.toml",
+        "size_bytes": 562,
+        "sha256": "1edb530821530443057668ccc58e9aa71d83d25e246a92384bc01e07e1dec513",
+        "git_blob_sha": "80506fb48d3a208d88ac24e787097369162a7e26"
+      }
+    },
+    {
+      "path": "README.md",
+      "reason": "AUTHOR_APPROVED_PRIMARY_M1_REPORTING",
+      "baseline_sha256": "7a89b3d03b948805530e70308fdc3c28106df5cc88ec821d893d2118209c4c49",
+      "replacement": {
+        "path": "README.md",
+        "size_bytes": 5292,
+        "sha256": "27a2576b614fb5ada90396933873fdf24e85657d49fa81a1200b0e2588c7cd7a",
+        "git_blob_sha": "b9a2e17b39fdabd9ed73e684080054a70e10d859"
+      }
+    },
+    {
+      "path": "src/hlrd_safe/reproduction.py",
+      "reason": "AUTHOR_APPROVED_PRIMARY_M1_REPORTING",
+      "baseline_sha256": "bf4fd7929805e57775eb23508fe4918752ab1e76be10ae53e460a3a25b0166bb",
+      "replacement": {
+        "path": "src/hlrd_safe/reproduction.py",
+        "size_bytes": 5120,
+        "sha256": "288c3c46aedc4ad2e1c02d43518e45704722d23d8e6c2389a003e29fc1ff10c9",
+        "git_blob_sha": "dca262e41927baed2bf994efc0ac573154d2c2d7"
+      }
+    },
+    {
+      "path": "tests/test_scientific_package.py",
+      "reason": "AUTHOR_APPROVED_PRIMARY_M1_REPORTING",
+      "baseline_sha256": "a4874816295b5777152b98bc6bbac4b8e248650fd3cc20ab6cc7a1b3accbc34f",
+      "replacement": {
+        "path": "tests/test_scientific_package.py",
+        "size_bytes": 7806,
+        "sha256": "12ce73b213a31f400bfed1d91d7173e8c283d9c9ecf6edf93041f2344e38bdd1",
+        "git_blob_sha": "8572589eaf1e4e49f20afd5c612bf04e28c14124"
+      }
+    },
+    {
+      "path": "docs/REPRODUCIBILITY.md",
+      "reason": "AUTHOR_APPROVED_PRIMARY_M1_REPORTING",
+      "baseline_sha256": "ca4609e0ea7f9efa2ca10cb08af9069fa99293f9684c6909b5a7ab9ecb5bb53f",
+      "replacement": {
+        "path": "docs/REPRODUCIBILITY.md",
+        "size_bytes": 4127,
+        "sha256": "9600403038be9f9de47256f06f2fc62551426233968e5a2f6616328d088ae725",
+        "git_blob_sha": "a94156c9278bbe2a3d36b2d3bc4885b77adaa8bd"
+      }
+    },
+    {
+      "path": "results/published/README.md",
+      "reason": "AUTHOR_APPROVED_PRIMARY_M1_REPORTING",
+      "baseline_sha256": "f290f22bcaacdfdce5d345bd8febb57eaf1207550ec5670fcc97916e86773ac4",
+      "replacement": {
+        "path": "results/published/README.md",
+        "size_bytes": 1303,
+        "sha256": "552417ecb2a3746c41427790af14ae174cccef3214a731ee294e9aa59856f752",
+        "git_blob_sha": "d08f6c640f43c9f4e6289a526355e51ac4f47ef6"
+      }
+    },
+    {
+      "path": "CITATION.cff",
+      "reason": "AUTHOR_APPROVED_SOFTWARE_AUTHORSHIP",
+      "baseline_sha256": "48826ada17f6ce78d8a0a868b557bd7ea462a2602aed0cea6069c4368a00f7c8",
+      "replacement": {
+        "path": "CITATION.cff",
+        "size_bytes": 517,
+        "sha256": "2e15caad02f476d298e0b3d7eaf409debf4c3e314cd55597d986fef64d017b9c",
+        "git_blob_sha": "c93ccea6b085c302761b84fd0ce2a6fea620cdb9"
+      },
+      "approval_basis": "I approve the evidence terms, both disclosures and citation metadata as listed, with `v0.1.0` as the proposed release tag. This does not authorize merging, tagging or publishing the final release.",
+      "previous_replacement": {
+        "path": "CITATION.cff",
+        "size_bytes": 297,
+        "sha256": "1d41ebba32c126251701dadf478c92c119db74d73a3fec8705a01764980751d2",
+        "git_blob_sha": "4c210aeeb24f7816fdcf3ac4ad02fe9de5d3ae31"
+      },
+      "metadata_revision_date": "2026-11-29",
+      "prior_replacement": {
+        "path": "CITATION.cff",
+        "size_bytes": 471,
+        "sha256": "46ba12176242c666407892ae2a62743f7e6e6e8d40120d404960ab10c62d702d",
+        "git_blob_sha": "f62144e6ce3019e25de9ee8d6de91cc0add5d906"
+      },
+      "final_release_metadata_authorized_on": "2026-11-29"
+    },
+    {
+      "path": "results/published/ablation/adjudications/0abd9e3e541361b586179a8fc338b669e04429ea0cc2c96b2d04fab815843165.json",
+      "reason": "AUTHOR_APPROVED_ADJUDICATION_REDACTION",
+      "baseline_sha256": "97070f93dc1b265c1332e4306eba29a76be89fbdb601a928183b46eab369ac4b",
+      "replacement": {
+        "path": "results/published/ablation/adjudications/0abd9e3e541361b586179a8fc338b669e04429ea0cc2c96b2d04fab815843165.json",
+        "size_bytes": 1156,
+        "sha256": "bafbfb8a81d12f301f3d7309fd2ede12d00672297588c7a810924248bb565410",
+        "git_blob_sha": "c8e6cebbf7578e10ec3e87f6acf86f69eb6962bd"
+      }
+    },
+    {
+      "path": "results/published/ablation/adjudications.jsonl",
+      "reason": "AUTHOR_APPROVED_ADJUDICATION_REDACTION",
+      "baseline_sha256": "f1958d6202e6f36b040401c955505e10c5a7bf33bd8c7d8dd9c213a4fa4d6b0b",
+      "replacement": {
+        "path": "results/published/ablation/adjudications.jsonl",
+        "size_bytes": 86176,
+        "sha256": "1a6a7ee34fdc27a3993325d9609cee77e617727048a4d1eee2c4c5830823c8e6",
+        "git_blob_sha": "fe03777090f5e25a9f722c314aff4c7fc96635c4"
+      }
+    },
+    {
+      "path": "results/published/ablation/adjudication_provenance.json",
+      "reason": "AUTHOR_APPROVED_ADJUDICATION_REDACTION",
+      "baseline_sha256": "d92f8fc7d8033f55bba0c8855ac095f32cfafd4e54e9c61383ade00333edea24",
+      "replacement": {
+        "path": "results/published/ablation/adjudication_provenance.json",
+        "size_bytes": 27808,
+        "sha256": "40d88c0f86f53562363c6e15c4bc14f6e6f3e9e294fd9019b3e587a790ddcacb",
+        "git_blob_sha": "cc9d1f75c12f4019cd29ef05f9827b35cf15d46a"
+      }
+    },
+    {
+      "path": "src/hlrd_safe/_data/ablation/adjudications/0abd9e3e541361b586179a8fc338b669e04429ea0cc2c96b2d04fab815843165.json",
+      "reason": "AUTHOR_APPROVED_ADJUDICATION_REDACTION",
+      "baseline_sha256": "97070f93dc1b265c1332e4306eba29a76be89fbdb601a928183b46eab369ac4b",
+      "replacement": {
+        "path": "src/hlrd_safe/_data/ablation/adjudications/0abd9e3e541361b586179a8fc338b669e04429ea0cc2c96b2d04fab815843165.json",
+        "size_bytes": 1156,
+        "sha256": "bafbfb8a81d12f301f3d7309fd2ede12d00672297588c7a810924248bb565410",
+        "git_blob_sha": "c8e6cebbf7578e10ec3e87f6acf86f69eb6962bd"
+      }
+    },
+    {
+      "path": "src/hlrd_safe/_data/ablation/adjudications.jsonl",
+      "reason": "AUTHOR_APPROVED_ADJUDICATION_REDACTION",
+      "baseline_sha256": "f1958d6202e6f36b040401c955505e10c5a7bf33bd8c7d8dd9c213a4fa4d6b0b",
+      "replacement": {
+        "path": "src/hlrd_safe/_data/ablation/adjudications.jsonl",
+        "size_bytes": 86176,
+        "sha256": "1a6a7ee34fdc27a3993325d9609cee77e617727048a4d1eee2c4c5830823c8e6",
+        "git_blob_sha": "fe03777090f5e25a9f722c314aff4c7fc96635c4"
+      }
+    },
+    {
+      "path": "src/hlrd_safe/_data/ablation/adjudication_provenance.json",
+      "reason": "AUTHOR_APPROVED_ADJUDICATION_REDACTION",
+      "baseline_sha256": "d92f8fc7d8033f55bba0c8855ac095f32cfafd4e54e9c61383ade00333edea24",
+      "replacement": {
+        "path": "src/hlrd_safe/_data/ablation/adjudication_provenance.json",
+        "size_bytes": 27808,
+        "sha256": "40d88c0f86f53562363c6e15c4bc14f6e6f3e9e294fd9019b3e587a790ddcacb",
+        "git_blob_sha": "cc9d1f75c12f4019cd29ef05f9827b35cf15d46a"
+      }
+    },
+    {
+      "path": "docs/ABLATION_AUDIT.md",
+      "reason": "AUTHOR_APPROVED_ADJUDICATION_REDACTION",
+      "baseline_sha256": "a48e512ec1c4303205535109e93325e083a116a95563a862164f54e05a35c4fc",
+      "replacement": {
+        "path": "docs/ABLATION_AUDIT.md",
+        "size_bytes": 5768,
+        "sha256": "d4f5c7a01d77a439ec0115c5ff6b3e73c3ab923ceb5c8a1edfd24513d8d6720d",
+        "git_blob_sha": "ee4e6cb0c5fdb0229eb3e1aecdede1658e59e911"
+      }
+    }
+  ],
+  "evidence_rights_record": {
+    "path": "docs/EVIDENCE_RIGHTS.md",
+    "status": "APPROVED",
+    "software_licence": "MIT",
+    "software_rights_holder": "Kumar Kush Singh",
+    "evidence_licence_or_terms": "Publicly accessible for inspection and reproduction; separate reuse permissions and existing third-party terms remain applicable.",
+    "public_evidence_distribution_approved": true,
+    "repository_visibility": "PUBLIC",
+    "note": "The software MIT grant does not blanket-license historical evidence, prompts, provider responses, generated artifacts, assessment uploads, datasets, manuscript material or third-party content. Preserve original notices and upstream terms.",
+    "approval_date": "2026-11-29",
+    "rights_clearance_scope": "Author-approved terms; not item-level third-party or institutional rights clearance."
+  },
+  "citation_metadata": {
+    "software_title": "HLRD-SAFE Research",
+    "software_package_name": "hlrd-safe-research",
+    "software_version": "0.1.0",
+    "software_author_list": [
+      "Kumar Kush Singh"
+    ],
+    "paper_title": "A Multi-Agent Framework for Verified Optimization Modeling of Intermodal Hub Location, Routing, and Route Dimensioning",
+    "paper_authors": [
+      "Kumar Kush Singh",
+      "Rony Mitra"
+    ],
+    "paper_status": "Manuscript in preparation",
+    "paper_doi": null,
+    "software_doi": null,
+    "current_review_prerelease_tag": "v0.1.0-phase1-review",
+    "current_review_prerelease_visibility": "PUBLIC_REPOSITORY_REVIEW_PRERELEASE",
+    "final_release_tag": "v0.1.0",
+    "final_release_date": "2026-11-29",
+    "status": "APPROVED_FINAL_RELEASE",
+    "proposed_release_tag": "v0.1.0",
+    "repository_url": "https://github.com/Kumarkushsingh/HLRD-SAFE-Research"
+  },
+  "documentation_revisions": [
+    {
+      "path": "README.md",
+      "reason": "REVIEWER_ENTRY_POINTS_AND_QUALIFICATION_SCOPE",
+      "changed_in_commit": "30544c372107cb8d1ec11d6c74c4b88ec18037c5",
+      "authorization_basis": "Author requested the reviewer-facing entry points and explicitly requested reconciliation of this documentation revision in the freeze mechanism.",
+      "previous": {
+        "path": "README.md",
+        "size_bytes": 5292,
+        "sha256": "27a2576b614fb5ada90396933873fdf24e85657d49fa81a1200b0e2588c7cd7a",
+        "git_blob_sha": "b9a2e17b39fdabd9ed73e684080054a70e10d859"
+      },
+      "replacement": {
+        "path": "README.md",
+        "size_bytes": 7906,
+        "sha256": "41d61c72c33f20904de541eec2f0c651da7ad0dfe4756d3fbe11286ef4818a7e",
+        "git_blob_sha": "033b89cd0990c18e5571bf55a82553a7b279b2a7"
+      }
+    },
+    {
+      "path": "README.md",
+      "reason": "REVIEWER_ENTRY_POINTS_AND_QUALIFICATION_SCOPE",
+      "changed_in_commit": "8f88dfba6a11a021db2c387d698dc27cbfe098b4",
+      "authorization_basis": "Author explicitly requested validation and GitHub integration of the paper (31) guides with README links and available supporting analyses on 27 November 2026; merge and final distribution remain unapproved.",
+      "previous": {
+        "path": "README.md",
+        "size_bytes": 7906,
+        "sha256": "41d61c72c33f20904de541eec2f0c651da7ad0dfe4756d3fbe11286ef4818a7e",
+        "git_blob_sha": "033b89cd0990c18e5571bf55a82553a7b279b2a7"
+      },
+      "replacement": {
+        "path": "README.md",
+        "size_bytes": 8756,
+        "sha256": "9bf0afdfcb81c260527d759e96a3b4829cdc3bb19bf0fb1684dc64b63835c9f9",
+        "git_blob_sha": "83cd49859ac08416e878e6592c1e40156de166ea"
+      }
+    },
+    {
+      "path": "README.md",
+      "reason": "REVIEWER_ENTRY_POINTS_AND_QUALIFICATION_SCOPE",
+      "changed_in_commit": "07a730ab5f125374ea11778d132f90daf347ac01",
+      "authorization_basis": "Author requested reviewer-facing reproduction guidance separated from internal development/closeout notes, retaining coverage limitations and scientific evidence.",
+      "previous": {
+        "path": "README.md",
+        "size_bytes": 8756,
+        "sha256": "9bf0afdfcb81c260527d759e96a3b4829cdc3bb19bf0fb1684dc64b63835c9f9",
+        "git_blob_sha": "83cd49859ac08416e878e6592c1e40156de166ea"
+      },
+      "replacement": {
+        "path": "README.md",
+        "size_bytes": 8760,
+        "sha256": "434e107f029d7862ba9fbc52f7ea1127101a644256ffacf2e03dae376854633e",
+        "git_blob_sha": "228de8183367347d734a0b6f14e6fe5db1a7505b"
+      }
+    },
+    {
+      "path": "README.md",
+      "reason": "REVIEWER_ENTRY_POINTS_AND_QUALIFICATION_SCOPE",
+      "changed_in_commit": "b2af58c0ca09c958107bc5befafd1a6240bfbeae",
+      "authorization_basis": "Author requested the same clean scientific presentation across reviewer-facing sections; technical history, qualifications and scientific evidence are retained separately. Merge and final release remain unapproved.",
+      "previous": {
+        "path": "README.md",
+        "size_bytes": 8760,
+        "sha256": "434e107f029d7862ba9fbc52f7ea1127101a644256ffacf2e03dae376854633e",
+        "git_blob_sha": "228de8183367347d734a0b6f14e6fe5db1a7505b"
+      },
+      "replacement": {
+        "path": "README.md",
+        "size_bytes": 8753,
+        "sha256": "416d5112bc3aab00ebedd1fa4339b8ddf929d3f4477abde9ed6969b1dcc2e767",
+        "git_blob_sha": "ca5498777932c24b41f9ce7db8cadff06359aada"
+      }
+    },
+    {
+      "path": "docs/PHASE_1_STATUS.md",
+      "reason": "REVIEWER_ENTRY_POINTS_AND_QUALIFICATION_SCOPE",
+      "changed_in_commit": "cb3efb314d6683354413457a3a48c843453dad98",
+      "authorization_basis": "Author requested removal of stale unavailable-feature claims and one final primary M1 dataset; historical scientific records remain unchanged.",
+      "previous": {
+        "path": "docs/PHASE_1_STATUS.md",
+        "size_bytes": 6327,
+        "sha256": "f78b518166bdd82abd116941c364df502aac45730bd4e6aa4a2b3bfc91090432",
+        "git_blob_sha": "9d7116fa1d4bbb344c07024a56b539eed86ad3d8"
+      },
+      "replacement": {
+        "path": "docs/PHASE_1_STATUS.md",
+        "size_bytes": 6992,
+        "sha256": "7c948e6463942683712d637b4c736f52fe0633391b38a1d6e7ef176602cca8d9",
+        "git_blob_sha": "9e4974aba850fdcaf21282cf1245b721b1c0d748"
+      }
+    },
+    {
+      "path": "docs/QUALIFICATIONS.md",
+      "reason": "REVIEWER_ENTRY_POINTS_AND_QUALIFICATION_SCOPE",
+      "changed_in_commit": "cb3efb314d6683354413457a3a48c843453dad98",
+      "authorization_basis": "Author requested removal of stale unavailable-feature claims and one final primary M1 dataset; historical scientific records remain unchanged.",
+      "previous": {
+        "path": "docs/QUALIFICATIONS.md",
+        "size_bytes": 1737,
+        "sha256": "6ace305fda4bd97e37aa7343b9063df295950c63514971a134a5fdae67dbdfc5",
+        "git_blob_sha": "c07f9e83bac4d15355bb98cb48b47021a3e04bb6"
+      },
+      "replacement": {
+        "path": "docs/QUALIFICATIONS.md",
+        "size_bytes": 1925,
+        "sha256": "ac123c7a5453d1ba99ea008dba085ce4308a9385aceb83286991b89ffe307690",
+        "git_blob_sha": "7705e9624d5b100fe5f62d4a8762fb0904792289"
+      }
+    },
+    {
+      "path": "docs/SUBMISSION_FREEZE_READINESS.md",
+      "reason": "REVIEWER_ENTRY_POINTS_AND_QUALIFICATION_SCOPE",
+      "changed_in_commit": "cb3efb314d6683354413457a3a48c843453dad98",
+      "authorization_basis": "Author requested removal of stale unavailable-feature claims and one final primary M1 dataset; historical scientific records remain unchanged.",
+      "previous": {
+        "path": "docs/SUBMISSION_FREEZE_READINESS.md",
+        "size_bytes": 4530,
+        "sha256": "c601f5f0f0f20849c7041d05c93b48c3581bc148adc253a37000d2dfcc463285",
+        "git_blob_sha": "c921d47c3e70da9a3e411fab78adee5682c6e823"
+      },
+      "replacement": {
+        "path": "docs/SUBMISSION_FREEZE_READINESS.md",
+        "size_bytes": 4749,
+        "sha256": "67c62feb11f59cd27a0fd5e3f9a5e5481acbe117bf5a2931134029e25ead8b22",
+        "git_blob_sha": "97135765208ffd4d922ff9ff2eca16c0771d0f12"
+      }
+    },
+    {
+      "path": "docs/SYSTEMS_AND_PROVENANCE.md",
+      "reason": "REVIEWER_ENTRY_POINTS_AND_QUALIFICATION_SCOPE",
+      "changed_in_commit": "cb3efb314d6683354413457a3a48c843453dad98",
+      "authorization_basis": "Author requested removal of stale unavailable-feature claims and one final primary M1 dataset; historical scientific records remain unchanged.",
+      "previous": {
+        "path": "docs/SYSTEMS_AND_PROVENANCE.md",
+        "size_bytes": 5759,
+        "sha256": "c2de597a752200681d4718d4897cfdfe885818af76b280ee6e3135caf11aa4d2",
+        "git_blob_sha": "0afd4b032a4cc71adb76a76a6f24807717a6828e"
+      },
+      "replacement": {
+        "path": "docs/SYSTEMS_AND_PROVENANCE.md",
+        "size_bytes": 6191,
+        "sha256": "ca5bf1e2c120b57adc9e07334fa13fd94bef26e488da0028478d38d354ae4273",
+        "git_blob_sha": "6907a76d4297177f10de77b6a040731329de923b"
+      }
+    },
+    {
+      "path": "README.md",
+      "reason": "REVIEWER_ENTRY_POINTS_AND_QUALIFICATION_SCOPE",
+      "changed_in_commit": "b10e422960c6cbeca31574e2af503992d97a3328",
+      "authorization_basis": "Author explicitly requested implementation of the focused presentation cleanup on the current branch on 29 November 2026, preserving engines, results and evidence and leaving PR #1 unmerged.",
+      "previous": {
+        "path": "README.md",
+        "size_bytes": 8753,
+        "sha256": "416d5112bc3aab00ebedd1fa4339b8ddf929d3f4477abde9ed6969b1dcc2e767",
+        "git_blob_sha": "ca5498777932c24b41f9ce7db8cadff06359aada"
+      },
+      "replacement": {
+        "path": "README.md",
+        "size_bytes": 3782,
+        "sha256": "eeb4721075297385b321d6cfffe42021691753ad40a5940a7b23041ce20e7730",
+        "git_blob_sha": "3bd652563e5702131338abbd87d6fa4d5143ee4a"
+      }
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "reason": "REVIEWER_ENTRY_POINTS_AND_QUALIFICATION_SCOPE",
+      "changed_in_commit": "b10e422960c6cbeca31574e2af503992d97a3328",
+      "authorization_basis": "Author explicitly requested implementation of the focused presentation cleanup on the current branch on 29 November 2026, preserving engines, results and evidence and leaving PR #1 unmerged.",
+      "previous": {
+        "path": "docs/ARCHITECTURE.md",
+        "size_bytes": 658,
+        "sha256": "e5a8d264376c443542ff5b1b87d773386a797e334fed176169634cec7dbd9376",
+        "git_blob_sha": "5b1251e1272ec0ffb4256dd2ad756e371e57c7e7"
+      },
+      "replacement": {
+        "path": "docs/ARCHITECTURE.md",
+        "size_bytes": 1906,
+        "sha256": "7a7c728ae49b08dc541e2fb4753ac99fe73c578e7879f00902e2dd66bdb9b9da",
+        "git_blob_sha": "31e321549e5579e9cf6794f8993d94e337fb099f"
+      }
+    },
+    {
+      "path": "docs/PHASE_1_STATUS.md",
+      "reason": "REVIEWER_ENTRY_POINTS_AND_QUALIFICATION_SCOPE",
+      "changed_in_commit": "b10e422960c6cbeca31574e2af503992d97a3328",
+      "authorization_basis": "Author explicitly requested implementation of the focused presentation cleanup on the current branch on 29 November 2026, preserving engines, results and evidence and leaving PR #1 unmerged.",
+      "previous": {
+        "path": "docs/PHASE_1_STATUS.md",
+        "size_bytes": 6992,
+        "sha256": "7c948e6463942683712d637b4c736f52fe0633391b38a1d6e7ef176602cca8d9",
+        "git_blob_sha": "9e4974aba850fdcaf21282cf1245b721b1c0d748"
+      },
+      "replacement": {
+        "path": "docs/PHASE_1_STATUS.md",
+        "size_bytes": 357,
+        "sha256": "0107bdabeead19365ea01bbd58b9f179182a1b99bcfffb96be41e1eca6515a35",
+        "git_blob_sha": "4d68e8725cf70666e7e3760e42910532aabbc965"
+      }
+    },
+    {
+      "path": "docs/PUBLICATION_STATUS.md",
+      "reason": "REVIEWER_ENTRY_POINTS_AND_QUALIFICATION_SCOPE",
+      "changed_in_commit": "b10e422960c6cbeca31574e2af503992d97a3328",
+      "authorization_basis": "Author explicitly requested implementation of the focused presentation cleanup on the current branch on 29 November 2026, preserving engines, results and evidence and leaving PR #1 unmerged.",
+      "previous": {
+        "path": "docs/PUBLICATION_STATUS.md",
+        "size_bytes": 559,
+        "sha256": "ec14eff6d62bed5a8872c13b77714d56970a6ce3380b9b95783d70dfe9830ce4",
+        "git_blob_sha": "60307f951a3f3dd22b963576717f77df4bfe8985"
+      },
+      "replacement": {
+        "path": "docs/PUBLICATION_STATUS.md",
+        "size_bytes": 431,
+        "sha256": "33293e58f39c501db63d8dde361d48267e8b45bdbd180f89e67e5a03547e44d1",
+        "git_blob_sha": "43feae02bacf6454a804f0cd2c02a6e494804f87"
+      }
+    },
+    {
+      "path": "docs/REPRODUCIBILITY.md",
+      "reason": "REVIEWER_ENTRY_POINTS_AND_QUALIFICATION_SCOPE",
+      "changed_in_commit": "b10e422960c6cbeca31574e2af503992d97a3328",
+      "authorization_basis": "Author explicitly requested implementation of the focused presentation cleanup on the current branch on 29 November 2026, preserving engines, results and evidence and leaving PR #1 unmerged.",
+      "previous": {
+        "path": "docs/REPRODUCIBILITY.md",
+        "size_bytes": 4127,
+        "sha256": "9600403038be9f9de47256f06f2fc62551426233968e5a2f6616328d088ae725",
+        "git_blob_sha": "a94156c9278bbe2a3d36b2d3bc4885b77adaa8bd"
+      },
+      "replacement": {
+        "path": "docs/REPRODUCIBILITY.md",
+        "size_bytes": 4133,
+        "sha256": "84035eb5173c466d1196c88c17b52f367ee99f68aac6e16a8d0dde1ee36590a2",
+        "git_blob_sha": "51fc196dbeba45ff0b17f206bedecec41babc50a"
+      }
+    },
+    {
+      "path": "docs/SUBMISSION_FREEZE_READINESS.md",
+      "reason": "REVIEWER_ENTRY_POINTS_AND_QUALIFICATION_SCOPE",
+      "changed_in_commit": "b10e422960c6cbeca31574e2af503992d97a3328",
+      "authorization_basis": "Author explicitly requested implementation of the focused presentation cleanup on the current branch on 29 November 2026, preserving engines, results and evidence and leaving PR #1 unmerged.",
+      "previous": {
+        "path": "docs/SUBMISSION_FREEZE_READINESS.md",
+        "size_bytes": 4749,
+        "sha256": "67c62feb11f59cd27a0fd5e3f9a5e5481acbe117bf5a2931134029e25ead8b22",
+        "git_blob_sha": "97135765208ffd4d922ff9ff2eca16c0771d0f12"
+      },
+      "replacement": {
+        "path": "docs/SUBMISSION_FREEZE_READINESS.md",
+        "size_bytes": 1007,
+        "sha256": "56c220ac7abd29926ea9c1c01c7b9caaebd083b777090bd659b57e4993db84ac",
+        "git_blob_sha": "38f07d139347509788053e5a89eb94e60250df58"
+      }
+    },
+    {
+      "path": "docs/SYSTEMS_AND_PROVENANCE.md",
+      "reason": "REVIEWER_ENTRY_POINTS_AND_QUALIFICATION_SCOPE",
+      "changed_in_commit": "b10e422960c6cbeca31574e2af503992d97a3328",
+      "authorization_basis": "Author explicitly requested implementation of the focused presentation cleanup on the current branch on 29 November 2026, preserving engines, results and evidence and leaving PR #1 unmerged.",
+      "previous": {
+        "path": "docs/SYSTEMS_AND_PROVENANCE.md",
+        "size_bytes": 6191,
+        "sha256": "ca5bf1e2c120b57adc9e07334fa13fd94bef26e488da0028478d38d354ae4273",
+        "git_blob_sha": "6907a76d4297177f10de77b6a040731329de923b"
+      },
+      "replacement": {
+        "path": "docs/SYSTEMS_AND_PROVENANCE.md",
+        "size_bytes": 6186,
+        "sha256": "b4e17d140df94daf803b3cbe8be3309c97bcb566f6dcd658912be538f5e53f5d",
+        "git_blob_sha": "8c8f9a76377ee4cc41c7498fcd176ce7d17a2eae"
+      }
+    },
+    {
+      "path": "README.md",
+      "reason": "REVIEWER_ENTRY_POINTS_AND_QUALIFICATION_SCOPE",
+      "changed_in_commit": "61b796a23ac390327da7f0737cd279827e522318",
+      "authorization_basis": "Author approved final freeze, merge and v0.1.0 publication on 2026-11-29; release status and navigation only.",
+      "previous": {
+        "path": "README.md",
+        "size_bytes": 3782,
+        "sha256": "eeb4721075297385b321d6cfffe42021691753ad40a5940a7b23041ce20e7730",
+        "git_blob_sha": "3bd652563e5702131338abbd87d6fa4d5143ee4a"
+      },
+      "replacement": {
+        "path": "README.md",
+        "size_bytes": 3926,
+        "sha256": "f45d03e0b79d62fc519eb13a83ec36ed8d9b314007c2d7490ed5b44dbda71d42",
+        "git_blob_sha": "db3307e271a17d22e015c56ff3df7cc3de25b155"
+      }
+    },
+    {
+      "path": "docs/PUBLICATION_STATUS.md",
+      "reason": "REVIEWER_ENTRY_POINTS_AND_QUALIFICATION_SCOPE",
+      "changed_in_commit": "61b796a23ac390327da7f0737cd279827e522318",
+      "authorization_basis": "Author approved final freeze, merge and v0.1.0 publication on 2026-11-29; release status and navigation only.",
+      "previous": {
+        "path": "docs/PUBLICATION_STATUS.md",
+        "size_bytes": 431,
+        "sha256": "33293e58f39c501db63d8dde361d48267e8b45bdbd180f89e67e5a03547e44d1",
+        "git_blob_sha": "43feae02bacf6454a804f0cd2c02a6e494804f87"
+      },
+      "replacement": {
+        "path": "docs/PUBLICATION_STATUS.md",
+        "size_bytes": 642,
+        "sha256": "30e32c804d7c2fef5922b5a1dbfac539b742f842f959ead1176831bafddc4d8c",
+        "git_blob_sha": "cecaddbfab2ee2f6e0c154638e63331cba94f189"
+      }
+    }
+  ],
+  "source_relocations": [
+    {
+      "from": "results/published/M1/M1_original.jsonl",
+      "to": "historical/M1/M1_original.jsonl",
+      "reason": "AUTHOR_REQUESTED_SINGLE_PRIMARY_M1_FILE",
+      "authorization_basis": "Author requested one combined M1 result containing the three separately preserved successful executions; previous endpoints remain historical provenance.",
+      "source_identity": {
+        "path": "results/published/M1/M1_original.jsonl",
+        "size_bytes": 101604,
+        "sha256": "758687252df336ab49497dd4f9af11ab9ae5f13e8747060784143a83d239b807",
+        "git_blob_sha": "3f80e157110cedd246e26d538e0e9b41e7ad4662"
+      }
+    },
+    {
+      "from": "results/published/M1/M1_reconciled.jsonl",
+      "to": "results/published/M1/M1.jsonl",
+      "reason": "AUTHOR_REQUESTED_SINGLE_PRIMARY_M1_FILE",
+      "authorization_basis": "Author requested one combined M1 result containing the three separately preserved successful executions; previous endpoints remain historical provenance.",
+      "source_identity": {
+        "path": "results/published/M1/M1_reconciled.jsonl",
+        "size_bytes": 102348,
+        "sha256": "2b007aa5e2b0342e669125a0e14c4b804fcf337135e9cbbf7e68c4396eeb9f87",
+        "git_blob_sha": "26196abe04a1302e2697c415cb6549d6a55ea067"
+      }
+    },
+    {
+      "from": "docs/phase0/campaign_reconciliation/M1_original_54_results.csv",
+      "to": "historical/M1/campaign_reconciliation/M1_original_54_results.csv",
+      "reason": "AUTHOR_REQUESTED_SINGLE_PRIMARY_M1_FILE",
+      "authorization_basis": "Author requested one final M1 CSV in the Phase 0 campaign-reconciliation folder on 28 November 2026; preserve earlier records as historical provenance.",
+      "source_identity": {
+        "path": "docs/phase0/campaign_reconciliation/M1_original_54_results.csv",
+        "size_bytes": 12156,
+        "sha256": "19e1d38590e50cbee1dd13fffbb7671ed5ac9efae69095a8af4acb2f2d2021ed",
+        "git_blob_sha": "f9817fa03f5003c1f82258e1d56bf80e0a1ff21c"
+      }
+    },
+    {
+      "from": "docs/phase0/campaign_reconciliation/M1_reconciled_54_results.csv",
+      "to": "docs/phase0/campaign_reconciliation/M1.csv",
+      "reason": "AUTHOR_REQUESTED_SINGLE_PRIMARY_M1_FILE",
+      "authorization_basis": "Author requested one final M1 CSV in the Phase 0 campaign-reconciliation folder on 28 November 2026; preserve earlier records as historical provenance.",
+      "source_identity": {
+        "path": "docs/phase0/campaign_reconciliation/M1_reconciled_54_results.csv",
+        "size_bytes": 12549,
+        "sha256": "bd9e31b11107a420adfeb199c698963878e748f6ccf3e7aadc89a45084d907dc",
+        "git_blob_sha": "fb7ecba5fa78cb50f30f32a91e647a0d62bd9d00"
+      }
+    }
+  ],
+  "approved_disclosures": {
+    "usage_disclosure": "APPROVED",
+    "controller_disclosure": "APPROVED",
+    "approval_date": "2026-11-29",
+    "path": "docs/RESEARCH_DISCLOSURES.md",
+    "note": "Qualifications retained; missing historical measurements or execution identities remain unresolved."
+  },
+  "release_authorization": {
+    "proposed_tag": "v0.1.0",
+    "merge_authorized": true,
+    "tagging_authorized": true,
+    "publication_authorized": true,
+    "approval_date": "2026-11-29",
+    "approval_statement": "I approve the final freeze, merge and publication of v0.1.0"
+  },
+  "release_date": "2026-11-29",
+  "reviewed_implementation_commit": "5bdac02359a65884ba22bd87e7841c377d241a44",
+  "final_asset_manifest": "Detached RELEASE_MANIFEST.json attached to v0.1.0 binds exact merged commit, tree, source files and bundle hashes."
+}

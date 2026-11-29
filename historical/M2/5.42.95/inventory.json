@@ -1,0 +1,25 @@
+{
+  "group": "M2_source",
+  "kind": "historical_source",
+  "recorded_tree_sha256": "19f984933ec09393207b5bfdd00fc74865531bf98777587274b7486c4d42792e",
+  "materialization_directory": "historical/M2/5.42.95",
+  "file_count": 2142,
+  "frozen_hash_matches": 2140,
+  "frozen_hash_exceptions": [
+    {
+      "path": "src/hlrd_safe.egg-info/PKG-INFO",
+      "expected_frozen_sha256": "0fa5ee217a880d06f58482d83c072afada6fc9218044b1247bcdc5c864d63e2c",
+      "frozen_hash_match": false,
+      "sha256": "8db7c8850c5a2df7891c1cc5a33219828a5265923e414ee56e5abb0eb03d0ebd",
+      "size_bytes": 174
+    },
+    {
+      "path": "src/hlrd_safe.egg-info/SOURCES.txt",
+      "expected_frozen_sha256": "f2fcadb39bfe1f6dddf6706380d75dc4a7da83d05b975dcf923bc1918111600e",
+      "frozen_hash_match": false,
+      "sha256": "d5047af8b095fdb1023eefd3708f4d7f758da350420ea7bac229936076b96bd4",
+      "size_bytes": 30925
+    }
+  ],
+  "full_file_index": "evidence/manifests/groups/M2_source_*.json"
+}

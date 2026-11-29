@@ -1,0 +1,161 @@
+{
+  "status": "PARTIAL_LIVE_QUALIFICATION",
+  "evidence_basis": "Uploaded local qualification export and supplemental M1 primal archive independently inspected: file hashes, run/spec and qualification/source-manifest bindings, accepted code/map hashes, compiled reviews and questionnaire receipts verified. Successful M1 and both M2 saved primals passed numerical residual replay.",
+  "reported_platform": "macOS with Docker and named host Gurobi licence",
+  "records": [
+    {
+      "system": "M0",
+      "run_id": "reviewer96_m0_20261126T093551Z_a929d62dcc",
+      "status": "FAIL",
+      "validated_feasible": false,
+      "failure_classification": "invalid_formulation",
+      "qualification_sha256": "0d757d923ffedfe140f8efffbdf7d8bc5b51610e938adaaee9d2529a8c6029e0",
+      "included_in_published_results": false,
+      "artifact_verification": "ARCHIVE_INTEGRITY_AND_RECORDED_OUTCOMES_VERIFIED",
+      "saved_primal_residual_replay": "NOT_APPLICABLE"
+    },
+    {
+      "system": "M1",
+      "run_id": "reviewer96_m1_20261126T084708Z_a50a0e83c6",
+      "status": "PASS",
+      "validated_feasible": true,
+      "failure_classification": null,
+      "qualification_sha256": "4526aa86fcbf511cb407c8d80ed49aabaef4a9a2ba4d229b9afdc1c99032cc18",
+      "included_in_published_results": false,
+      "artifact_verification": "ARCHIVE_INTEGRITY_AND_RECORDED_OUTCOMES_VERIFIED",
+      "saved_primal_residual_replay": "PASS",
+      "primal_audit_report": "reproducibility/qualification/m1_primal_20261126_audit.json"
+    },
+    {
+      "system": "M2",
+      "run_id": "reviewer96_m2_20261126T085851Z_338192592d",
+      "status": "PASS",
+      "validated_feasible": true,
+      "failure_classification": null,
+      "qualification_sha256": "c7d90e0f5480cbaa9442fcc077b76de5043a610bd57b49a3fe4d1807e6e841df",
+      "included_in_published_results": false,
+      "artifact_verification": "ARCHIVE_INTEGRITY_AND_RECORDED_OUTCOMES_VERIFIED",
+      "saved_primal_residual_replay": "PASS"
+    }
+  ],
+  "remaining": [
+    "additional live operating-system/architecture configurations",
+    "final submission freeze"
+  ],
+  "published_results_modified": false,
+  "archive_sha256": "3b90dd83e82ee7791daf5ae9ec9c1903965a8fc9ab54047e7f4c887abcee77da",
+  "audit_report": "reproducibility/qualification/local_export_20261126_audit.json",
+  "additional_audit_records": [
+    {
+      "system": "M1",
+      "run_id": "reviewer96_m1_20261126T075359Z_1603aa454a",
+      "status": "FAIL",
+      "validated_feasible": false,
+      "failure_classification": "invalid_code",
+      "qualification_sha256": "f8b347dc43163c7287220a3f02f636aa8e6e3bd32d59298e61cd61757ef038df",
+      "included_in_published_results": false,
+      "artifact_verification": "ARCHIVE_INTEGRITY_AND_RECORDED_OUTCOMES_VERIFIED",
+      "saved_primal_residual_replay": "NOT_APPLICABLE"
+    },
+    {
+      "system": "M2",
+      "run_id": "reviewer96_m2_20261126T073116Z_d84c6390dc",
+      "status": "PASS",
+      "validated_feasible": true,
+      "failure_classification": null,
+      "qualification_sha256": "6cf2da365d17cde9521c3f9adb412db963f42f99766c062c882352a1fcba8503",
+      "included_in_published_results": false,
+      "artifact_verification": "ARCHIVE_INTEGRITY_AND_RECORDED_OUTCOMES_VERIFIED",
+      "saved_primal_residual_replay": "PASS"
+    },
+    {
+      "system": "M2",
+      "run_id": "reviewer96_m2_20261126T161247Z_2c37a8e909",
+      "status": "PASS",
+      "validated_feasible": true,
+      "qualification_sha256": "c7d90e0f5480cbaa9442fcc077b76de5043a610bd57b49a3fe4d1807e6e841df",
+      "type": "approval_workflow",
+      "artifact_verification": "ARCHIVE_INTEGRITY_AND_RECORDED_OUTCOMES_VERIFIED",
+      "saved_primal_residual_replay": "PASS",
+      "included_in_published_results": false
+    },
+    {
+      "system": "M2",
+      "run_id": "reviewer96_m2_20261126T170330Z_eb9d7c9388",
+      "status": "PASS",
+      "validated_feasible": true,
+      "qualification_sha256": "c7d90e0f5480cbaa9442fcc077b76de5043a610bd57b49a3fe4d1807e6e841df",
+      "type": "controlled_representation_revision",
+      "artifact_verification": "ARCHIVE_INTEGRITY_AND_RECORDED_OUTCOMES_VERIFIED",
+      "saved_primal_residual_replay": "PASS",
+      "included_in_published_results": false
+    },
+    {
+      "system": "M2",
+      "run_id": "reviewer96_m2_20261126T181400Z_ff7aa24016",
+      "status": "PASS",
+      "validated_feasible": true,
+      "type": "controlled_interruption_recovery",
+      "artifact_verification": "ARCHIVE_INTEGRITY_AND_RECORDED_OUTCOMES_VERIFIED",
+      "saved_primal_residual_replay": "PASS",
+      "qualification_sha256": "5ccc226724affad2b465b1eb75eb81e28335cf8e5f184a0f6e8b81bb2abe4059",
+      "included_in_published_results": false
+    }
+  ],
+  "summary": [
+    {
+      "system": "M0",
+      "result": "Formulation rejected; solver not run"
+    },
+    {
+      "system": "M1",
+      "result": "Successful run; validated-feasible PASS with independent saved-primal numerical residual replay"
+    },
+    {
+      "system": "M2",
+      "result": "Successful runs; saved solutions passed independent numerical residual replay"
+    }
+  ],
+  "supplemental_m1_archive_sha256": "458d7ac98b2d329eb96e0797a57266e8dabc7866f5678cace88b6407fd76fbb2",
+  "controlled_revision_qualification": {
+    "status": "PASS",
+    "run_id": "reviewer96_m2_20261126T170330Z_eb9d7c9388",
+    "type": "controlled_equivalent_representation_revision",
+    "mathematical_defect_alleged": false,
+    "audit_report": "reproducibility/qualification/controlled_revision_20261126_audit.json",
+    "archive_sha256": "40e0069439526bd5e43b4e9394e10086a559fe67a980da7da816302d8dd7747b",
+    "revision_count": 1,
+    "second_review": "APPROVED",
+    "semantic_verification": "PASS",
+    "structural_verification": "PASS",
+    "saved_primal_residual_replay": "PASS",
+    "included_in_published_results": false
+  },
+  "recovery_qualification": {
+    "status": "PASS",
+    "type": "controlled_interrupted_invocation_with_replacement_qualification",
+    "run_id": "reviewer96_m2_20261126T181400Z_ff7aa24016",
+    "audit_report": "reproducibility/qualification/recovery_20261126_audit.json",
+    "archive_sha256": "a21485e9a5f0738921224d4553bed6aa65b7e82870069fecee266eccabf962a2",
+    "original_qualification_sha256": "c7d90e0f5480cbaa9442fcc077b76de5043a610bd57b49a3fe4d1807e6e841df",
+    "replacement_qualification_sha256": "5ccc226724affad2b465b1eb75eb81e28335cf8e5f184a0f6e8b81bb2abe4059",
+    "active_binding_sha256": "ee8343ceec5084279d150f86debf7d0af5c23fd15e431b3d6cc59e006058e7fc",
+    "review_and_completion_use_replacement_qualification": true,
+    "saved_primal_residual_replay": "PASS",
+    "included_in_published_results": false
+  },
+  "reporting_export_qualification": {
+    "status": "PASS",
+    "revision": "final_run_report_r8",
+    "audit_report": "reproducibility/qualification/report_export_r8_20261127_audit.json",
+    "archive_sha256": "62a80e99187b3b4fd648782d3a55614c4bcba19e040bd404dfd723d0b03841d1",
+    "indexed_files": 360,
+    "retained_source_files": 44,
+    "run_records": 8,
+    "missing_referenced_source_files": 0,
+    "previously_missing_six_sources_and_maps": "MATCH_RECORDED_IDENTITIES",
+    "pdf_sha256": "8cfe2bc7a415b5c7b3ac26421291c9fbd383e7e355ec306a0e212826d68193f6",
+    "included_in_published_results": false,
+    "pdf_navigation_followup": "Generator r8.1 uses three passes; original uploaded PDF preserved."
+  }
+}

@@ -1,0 +1,623 @@
+[
+  {
+    "path": "HLRD-SAFE-5.42.74-S4-lexical-corrective-release/outputs/execution_freeze_5_42_49_v21_20261104T003721Z/source_manifest.json",
+    "file_count": 1906,
+    "counts": {
+      "MATCH": 1864,
+      "CHANGED_OR_MISSING": 42
+    },
+    "differences": [
+      "src/hlrd_safe/agents/coding_agent.py",
+      "src/hlrd_safe/agents/pir_agent.py",
+      "src/hlrd_safe/coding/access_membership_proof.py",
+      "src/hlrd_safe/coding/code_repair_agent.py",
+      "src/hlrd_safe/coding/codegen_policy.py",
+      "src/hlrd_safe/coding/codegen_prompt_builder.py",
+      "src/hlrd_safe/coding/codegen_validator.py",
+      "src/hlrd_safe/coding/flowarc_implementation_contract.py",
+      "src/hlrd_safe/coding/repair_progress.py",
+      "src/hlrd_safe/coding/semantic_code_ir.py",
+      "src/hlrd_safe/coding/traceability_name_proof.py",
+      "src/hlrd_safe/experiments/baseline_agents.py",
+      "src/hlrd_safe/experiments/experiment_freeze.py",
+      "src/hlrd_safe/experiments/terminal_ingestion_54221.py",
+      "src/hlrd_safe/experiments/three_configuration_runner.py",
+      "src/hlrd_safe/formulation/condition_repair_proof.py",
+      "src/hlrd_safe/formulation/representation_normalizer.py",
+      "src/hlrd_safe/hitl/human_readable_formulation.py",
+      "src/hlrd_safe/llm/openai_client.py",
+      "src/hlrd_safe/orchestration/stage2_handlers.py",
+      "src/hlrd_safe/solving/solution_output_contract.py",
+      "src/hlrd_safe/solving/solution_validator.py",
+      "src/hlrd_safe/verification/mathematical_verifier.py",
+      "src/hlrd_safe/verification/safe_repair_feedback_builder.py",
+      "src/hlrd_safe/verification/semantic_category_checker.py",
+      "src/hlrd_safe/verification/structural_checker.py",
+      "src/hlrd_safe/verification/structural_invariant_checker.py",
+      "src/hlrd_safe.egg-info/PKG-INFO",
+      "scripts/run_three_configuration_case.py",
+      "prompts/stage2_coding/code_repair.md",
+      "tests/test_sprint54159_rendering_recovery.py",
+      "tests/test_sprint54160_arc_capacity_structural_normalization.py",
+      "tests/test_sprint54161_domain_feedback_normalization.py",
+      "tests/test_sprint54162_live_run7_recovery.py",
+      "tests/test_sprint54240_human_representation_repair.py",
+      "release_tools_5_42_49/qualify_source.py",
+      "release_tests_5_42_49/test_v19_live_symbolic_arc_scope_recovery.py",
+      "release_tests_5_42_49/test_v20_live_cons_scope_recovery.py",
+      "release_tests_5_42_49/test_v21_live_codegen_repair_preservation.py",
+      "pyproject.toml",
+      "uv.lock",
+      "README.md"
+    ],
+    "source_tree_sha256": "9f619763a7fddd385fe4b92e459c52f0d98a6f681b842be21471b2c8b43be4ab"
+  },
+  {
+    "path": "HLRD-SAFE-5.42.74-S4-lexical-corrective-release/outputs/execution_freeze_5_42_49_v22_20261104T062848Z/source_manifest.json",
+    "file_count": 1907,
+    "counts": {
+      "MATCH": 1868,
+      "CHANGED_OR_MISSING": 39
+    },
+    "differences": [
+      "src/hlrd_safe/agents/coding_agent.py",
+      "src/hlrd_safe/agents/pir_agent.py",
+      "src/hlrd_safe/coding/code_repair_agent.py",
+      "src/hlrd_safe/coding/codegen_policy.py",
+      "src/hlrd_safe/coding/codegen_prompt_builder.py",
+      "src/hlrd_safe/coding/codegen_validator.py",
+      "src/hlrd_safe/coding/flowarc_implementation_contract.py",
+      "src/hlrd_safe/coding/repair_progress.py",
+      "src/hlrd_safe/coding/semantic_code_ir.py",
+      "src/hlrd_safe/coding/traceability_name_proof.py",
+      "src/hlrd_safe/experiments/baseline_agents.py",
+      "src/hlrd_safe/experiments/experiment_freeze.py",
+      "src/hlrd_safe/experiments/terminal_ingestion_54221.py",
+      "src/hlrd_safe/experiments/three_configuration_runner.py",
+      "src/hlrd_safe/formulation/condition_repair_proof.py",
+      "src/hlrd_safe/formulation/representation_normalizer.py",
+      "src/hlrd_safe/hitl/human_readable_formulation.py",
+      "src/hlrd_safe/llm/openai_client.py",
+      "src/hlrd_safe/orchestration/stage2_handlers.py",
+      "src/hlrd_safe/solving/solution_output_contract.py",
+      "src/hlrd_safe/solving/solution_validator.py",
+      "src/hlrd_safe/verification/mathematical_verifier.py",
+      "src/hlrd_safe/verification/safe_repair_feedback_builder.py",
+      "src/hlrd_safe/verification/semantic_category_checker.py",
+      "src/hlrd_safe/verification/structural_checker.py",
+      "src/hlrd_safe/verification/structural_invariant_checker.py",
+      "src/hlrd_safe.egg-info/PKG-INFO",
+      "scripts/run_three_configuration_case.py",
+      "prompts/stage2_coding/code_repair.md",
+      "tests/test_sprint54159_rendering_recovery.py",
+      "tests/test_sprint54160_arc_capacity_structural_normalization.py",
+      "tests/test_sprint54161_domain_feedback_normalization.py",
+      "tests/test_sprint54162_live_run7_recovery.py",
+      "tests/test_sprint54240_human_representation_repair.py",
+      "release_tests_5_42_49/test_v19_live_symbolic_arc_scope_recovery.py",
+      "release_tests_5_42_49/test_v20_live_cons_scope_recovery.py",
+      "pyproject.toml",
+      "uv.lock",
+      "README.md"
+    ],
+    "source_tree_sha256": "e853188bab2c3f53d6e197163b68840c078e2b4471a6cb639caaca7c66609d18"
+  },
+  {
+    "path": "HLRD-SAFE-5.42.74-S4-lexical-corrective-release/outputs/execution_freeze_5_42_50_final_20261104T173213Z/source_manifest.json",
+    "file_count": 1921,
+    "counts": {
+      "MATCH": 1883,
+      "CHANGED_OR_MISSING": 38
+    },
+    "differences": [
+      "src/hlrd_safe/agents/coding_agent.py",
+      "src/hlrd_safe/coding/code_repair_agent.py",
+      "src/hlrd_safe/coding/codegen_policy.py",
+      "src/hlrd_safe/coding/codegen_prompt_builder.py",
+      "src/hlrd_safe/coding/codegen_validator.py",
+      "src/hlrd_safe/coding/flowarc_implementation_contract.py",
+      "src/hlrd_safe/coding/repair_progress.py",
+      "src/hlrd_safe/coding/semantic_code_ir.py",
+      "src/hlrd_safe/coding/traceability_name_proof.py",
+      "src/hlrd_safe/experiments/baseline_agents.py",
+      "src/hlrd_safe/experiments/experiment_freeze.py",
+      "src/hlrd_safe/experiments/terminal_ingestion_54221.py",
+      "src/hlrd_safe/experiments/three_configuration_runner.py",
+      "src/hlrd_safe/formulation/condition_repair_proof.py",
+      "src/hlrd_safe/formulation/representation_normalizer.py",
+      "src/hlrd_safe/hitl/human_readable_formulation.py",
+      "src/hlrd_safe/llm/openai_client.py",
+      "src/hlrd_safe/orchestration/stage2_handlers.py",
+      "src/hlrd_safe/solving/solution_output_contract.py",
+      "src/hlrd_safe/solving/solution_validator.py",
+      "src/hlrd_safe/verification/mathematical_verifier.py",
+      "src/hlrd_safe/verification/safe_repair_feedback_builder.py",
+      "src/hlrd_safe/verification/semantic_category_checker.py",
+      "src/hlrd_safe/verification/structural_checker.py",
+      "src/hlrd_safe/verification/structural_invariant_checker.py",
+      "src/hlrd_safe.egg-info/PKG-INFO",
+      "scripts/run_three_configuration_case.py",
+      "prompts/stage2_coding/code_repair.md",
+      "tests/test_sprint54159_rendering_recovery.py",
+      "tests/test_sprint54160_arc_capacity_structural_normalization.py",
+      "tests/test_sprint54161_domain_feedback_normalization.py",
+      "tests/test_sprint54162_live_run7_recovery.py",
+      "tests/test_sprint54240_human_representation_repair.py",
+      "release_tests_5_42_49/test_v19_live_symbolic_arc_scope_recovery.py",
+      "release_tests_5_42_49/test_v20_live_cons_scope_recovery.py",
+      "pyproject.toml",
+      "uv.lock",
+      "README.md"
+    ],
+    "source_tree_sha256": "2d91f84f681368991e69485d87863275de29fd4f86cb8890c2d1f09eb41799c4"
+  },
+  {
+    "path": "HLRD-SAFE-5.42.74-S4-lexical-corrective-release/outputs/execution_freeze_5_42_51_20261104T185029Z/source_manifest.json",
+    "file_count": 1938,
+    "counts": {
+      "MATCH": 1900,
+      "CHANGED_OR_MISSING": 38
+    },
+    "differences": [
+      "src/hlrd_safe/agents/coding_agent.py",
+      "src/hlrd_safe/coding/code_repair_agent.py",
+      "src/hlrd_safe/coding/codegen_policy.py",
+      "src/hlrd_safe/coding/codegen_prompt_builder.py",
+      "src/hlrd_safe/coding/codegen_validator.py",
+      "src/hlrd_safe/coding/flowarc_implementation_contract.py",
+      "src/hlrd_safe/coding/repair_progress.py",
+      "src/hlrd_safe/coding/semantic_code_ir.py",
+      "src/hlrd_safe/coding/traceability_name_proof.py",
+      "src/hlrd_safe/experiments/baseline_agents.py",
+      "src/hlrd_safe/experiments/experiment_freeze.py",
+      "src/hlrd_safe/experiments/terminal_ingestion_54221.py",
+      "src/hlrd_safe/experiments/three_configuration_runner.py",
+      "src/hlrd_safe/formulation/condition_repair_proof.py",
+      "src/hlrd_safe/formulation/representation_normalizer.py",
+      "src/hlrd_safe/hitl/human_readable_formulation.py",
+      "src/hlrd_safe/llm/openai_client.py",
+      "src/hlrd_safe/orchestration/stage2_handlers.py",
+      "src/hlrd_safe/solving/solution_output_contract.py",
+      "src/hlrd_safe/solving/solution_validator.py",
+      "src/hlrd_safe/verification/mathematical_verifier.py",
+      "src/hlrd_safe/verification/safe_repair_feedback_builder.py",
+      "src/hlrd_safe/verification/semantic_category_checker.py",
+      "src/hlrd_safe/verification/structural_checker.py",
+      "src/hlrd_safe/verification/structural_invariant_checker.py",
+      "src/hlrd_safe.egg-info/PKG-INFO",
+      "scripts/run_three_configuration_case.py",
+      "prompts/stage2_coding/code_repair.md",
+      "tests/test_sprint54159_rendering_recovery.py",
+      "tests/test_sprint54160_arc_capacity_structural_normalization.py",
+      "tests/test_sprint54161_domain_feedback_normalization.py",
+      "tests/test_sprint54162_live_run7_recovery.py",
+      "tests/test_sprint54240_human_representation_repair.py",
+      "release_tests_5_42_49/test_v19_live_symbolic_arc_scope_recovery.py",
+      "release_tests_5_42_49/test_v20_live_cons_scope_recovery.py",
+      "pyproject.toml",
+      "uv.lock",
+      "README.md"
+    ],
+    "source_tree_sha256": "43e68984703d56303d5e585a4a29c3321d388e38d3d5740446344a28f395b7f1"
+  },
+  {
+    "path": "HLRD-SAFE-5.42.74-S4-lexical-corrective-release/outputs/execution_freeze_5_42_53_20261105T070454Z/source_manifest.json",
+    "file_count": 1976,
+    "counts": {
+      "MATCH": 1945,
+      "CHANGED_OR_MISSING": 31
+    },
+    "differences": [
+      "src/hlrd_safe/agents/coding_agent.py",
+      "src/hlrd_safe/coding/code_repair_agent.py",
+      "src/hlrd_safe/coding/codegen_policy.py",
+      "src/hlrd_safe/coding/codegen_prompt_builder.py",
+      "src/hlrd_safe/coding/semantic_code_ir.py",
+      "src/hlrd_safe/coding/traceability_name_proof.py",
+      "src/hlrd_safe/experiments/baseline_agents.py",
+      "src/hlrd_safe/experiments/experiment_freeze.py",
+      "src/hlrd_safe/experiments/terminal_ingestion_54221.py",
+      "src/hlrd_safe/experiments/three_configuration_runner.py",
+      "src/hlrd_safe/formulation/condition_repair_proof.py",
+      "src/hlrd_safe/formulation/representation_normalizer.py",
+      "src/hlrd_safe/llm/openai_client.py",
+      "src/hlrd_safe/solving/solution_output_contract.py",
+      "src/hlrd_safe/solving/solution_validator.py",
+      "src/hlrd_safe/verification/mathematical_verifier.py",
+      "src/hlrd_safe/verification/safe_repair_feedback_builder.py",
+      "src/hlrd_safe/verification/semantic_category_checker.py",
+      "src/hlrd_safe/verification/structural_checker.py",
+      "src/hlrd_safe/verification/structural_invariant_checker.py",
+      "scripts/run_three_configuration_case.py",
+      "prompts/stage2_coding/code_repair.md",
+      "tests/test_sprint54159_rendering_recovery.py",
+      "tests/test_sprint54160_arc_capacity_structural_normalization.py",
+      "tests/test_sprint54161_domain_feedback_normalization.py",
+      "tests/test_sprint54162_live_run7_recovery.py",
+      "tests/test_sprint54240_human_representation_repair.py",
+      "release_tests_5_42_49/test_v19_live_symbolic_arc_scope_recovery.py",
+      "release_tests_5_42_49/test_v20_live_cons_scope_recovery.py",
+      "pyproject.toml",
+      "README.md"
+    ],
+    "source_tree_sha256": "efefcd1965f5edae9596758d1820c99a332899c3996eac500c5c1d43e31ce271"
+  },
+  {
+    "path": "HLRD-SAFE-5.42.74-S4-lexical-corrective-release/outputs/execution_freeze_5_42_54_20261105T212748Z/source_manifest.json",
+    "file_count": 1996,
+    "counts": {
+      "MATCH": 1973,
+      "CHANGED_OR_MISSING": 23
+    },
+    "differences": [
+      "src/hlrd_safe/agents/coding_agent.py",
+      "src/hlrd_safe/coding/code_repair_agent.py",
+      "src/hlrd_safe/coding/codegen_policy.py",
+      "src/hlrd_safe/coding/codegen_prompt_builder.py",
+      "src/hlrd_safe/coding/semantic_code_ir.py",
+      "src/hlrd_safe/coding/traceability_name_proof.py",
+      "src/hlrd_safe/experiments/baseline_agents.py",
+      "src/hlrd_safe/experiments/experiment_freeze.py",
+      "src/hlrd_safe/experiments/terminal_ingestion_54221.py",
+      "src/hlrd_safe/experiments/three_configuration_runner.py",
+      "src/hlrd_safe/formulation/condition_repair_proof.py",
+      "src/hlrd_safe/formulation/representation_normalizer.py",
+      "src/hlrd_safe/llm/openai_client.py",
+      "src/hlrd_safe/solving/solution_output_contract.py",
+      "src/hlrd_safe/solving/solution_validator.py",
+      "src/hlrd_safe/verification/mathematical_verifier.py",
+      "src/hlrd_safe/verification/safe_repair_feedback_builder.py",
+      "src/hlrd_safe/verification/semantic_category_checker.py",
+      "src/hlrd_safe/verification/structural_checker.py",
+      "src/hlrd_safe/verification/structural_invariant_checker.py",
+      "scripts/run_three_configuration_case.py",
+      "prompts/stage2_coding/code_repair.md",
+      "pyproject.toml"
+    ],
+    "source_tree_sha256": "1c6a64d5cc4a0bfa40ea93ebed37f65b3bc9073302529d62e0837a0fe29db80b"
+  },
+  {
+    "path": "HLRD-SAFE-5.42.74-S4-lexical-corrective-release/outputs/execution_freeze_5_42_56_r2/source_manifest.json",
+    "file_count": 2011,
+    "counts": {
+      "MATCH": 1992,
+      "CHANGED_OR_MISSING": 19
+    },
+    "differences": [
+      "src/hlrd_safe/agents/coding_agent.py",
+      "src/hlrd_safe/coding/code_repair_agent.py",
+      "src/hlrd_safe/coding/codegen_policy.py",
+      "src/hlrd_safe/coding/codegen_prompt_builder.py",
+      "src/hlrd_safe/coding/semantic_code_ir.py",
+      "src/hlrd_safe/coding/traceability_name_proof.py",
+      "src/hlrd_safe/experiments/baseline_agents.py",
+      "src/hlrd_safe/experiments/terminal_ingestion_54221.py",
+      "src/hlrd_safe/experiments/three_configuration_runner.py",
+      "src/hlrd_safe/formulation/representation_normalizer.py",
+      "src/hlrd_safe/llm/openai_client.py",
+      "src/hlrd_safe/solving/solution_output_contract.py",
+      "src/hlrd_safe/solving/solution_validator.py",
+      "src/hlrd_safe/verification/mathematical_verifier.py",
+      "src/hlrd_safe/verification/safe_repair_feedback_builder.py",
+      "src/hlrd_safe/verification/semantic_category_checker.py",
+      "scripts/run_three_configuration_case.py",
+      "prompts/stage2_coding/code_repair.md",
+      "pyproject.toml"
+    ],
+    "source_tree_sha256": "f129ecfd0854666a4d0443f0cb18f3107cb4202e3527b3ede2c9e2b27f88d1b7"
+  },
+  {
+    "path": "HLRD-SAFE-5.42.74-S4-lexical-corrective-release/outputs/execution_freeze_5_42_56_r3/source_manifest.json",
+    "file_count": 2011,
+    "counts": {
+      "MATCH": 1993,
+      "CHANGED_OR_MISSING": 18
+    },
+    "differences": [
+      "src/hlrd_safe/agents/coding_agent.py",
+      "src/hlrd_safe/coding/code_repair_agent.py",
+      "src/hlrd_safe/coding/codegen_policy.py",
+      "src/hlrd_safe/coding/codegen_prompt_builder.py",
+      "src/hlrd_safe/coding/semantic_code_ir.py",
+      "src/hlrd_safe/coding/traceability_name_proof.py",
+      "src/hlrd_safe/experiments/baseline_agents.py",
+      "src/hlrd_safe/experiments/terminal_ingestion_54221.py",
+      "src/hlrd_safe/experiments/three_configuration_runner.py",
+      "src/hlrd_safe/formulation/representation_normalizer.py",
+      "src/hlrd_safe/llm/openai_client.py",
+      "src/hlrd_safe/solving/solution_output_contract.py",
+      "src/hlrd_safe/solving/solution_validator.py",
+      "src/hlrd_safe/verification/mathematical_verifier.py",
+      "src/hlrd_safe/verification/safe_repair_feedback_builder.py",
+      "src/hlrd_safe/verification/semantic_category_checker.py",
+      "scripts/run_three_configuration_case.py",
+      "pyproject.toml"
+    ],
+    "source_tree_sha256": "3236706a3a4c031fba9d9e8b7cc3059b676df7af5c5abd73db6f6be3617913aa"
+  },
+  {
+    "path": "HLRD-SAFE-5.42.74-S4-lexical-corrective-release/outputs/execution_freeze_5_42_57/source_manifest.json",
+    "file_count": 2012,
+    "counts": {
+      "MATCH": 1996,
+      "CHANGED_OR_MISSING": 16
+    },
+    "differences": [
+      "src/hlrd_safe/agents/coding_agent.py",
+      "src/hlrd_safe/coding/code_repair_agent.py",
+      "src/hlrd_safe/coding/codegen_policy.py",
+      "src/hlrd_safe/coding/codegen_prompt_builder.py",
+      "src/hlrd_safe/experiments/baseline_agents.py",
+      "src/hlrd_safe/experiments/terminal_ingestion_54221.py",
+      "src/hlrd_safe/experiments/three_configuration_runner.py",
+      "src/hlrd_safe/formulation/representation_normalizer.py",
+      "src/hlrd_safe/llm/openai_client.py",
+      "src/hlrd_safe/solving/solution_output_contract.py",
+      "src/hlrd_safe/solving/solution_validator.py",
+      "src/hlrd_safe/verification/mathematical_verifier.py",
+      "src/hlrd_safe/verification/safe_repair_feedback_builder.py",
+      "src/hlrd_safe/verification/semantic_category_checker.py",
+      "scripts/run_three_configuration_case.py",
+      "pyproject.toml"
+    ],
+    "source_tree_sha256": "e6d869292dde136609ab651e9f67aa86f21e988f325ddaef979342bec9a3c159"
+  },
+  {
+    "path": "HLRD-SAFE-5.42.74-S4-lexical-corrective-release/outputs/execution_freeze_5_42_58/source_manifest.json",
+    "file_count": 2013,
+    "counts": {
+      "MATCH": 1997,
+      "CHANGED_OR_MISSING": 16
+    },
+    "differences": [
+      "src/hlrd_safe/agents/coding_agent.py",
+      "src/hlrd_safe/coding/code_repair_agent.py",
+      "src/hlrd_safe/coding/codegen_policy.py",
+      "src/hlrd_safe/coding/codegen_prompt_builder.py",
+      "src/hlrd_safe/experiments/baseline_agents.py",
+      "src/hlrd_safe/experiments/terminal_ingestion_54221.py",
+      "src/hlrd_safe/experiments/three_configuration_runner.py",
+      "src/hlrd_safe/formulation/representation_normalizer.py",
+      "src/hlrd_safe/llm/openai_client.py",
+      "src/hlrd_safe/solving/solution_output_contract.py",
+      "src/hlrd_safe/solving/solution_validator.py",
+      "src/hlrd_safe/verification/mathematical_verifier.py",
+      "src/hlrd_safe/verification/safe_repair_feedback_builder.py",
+      "src/hlrd_safe/verification/semantic_category_checker.py",
+      "scripts/run_three_configuration_case.py",
+      "pyproject.toml"
+    ],
+    "source_tree_sha256": "55383b403c8a62745f80d58d7d5cb2eacb7aeb7c62fa140171ce621a13b5f2ac"
+  },
+  {
+    "path": "HLRD-SAFE-5.42.74-S4-lexical-corrective-release/outputs/execution_freeze_5_42_60/source_manifest.json",
+    "file_count": 2015,
+    "counts": {
+      "MATCH": 2001,
+      "CHANGED_OR_MISSING": 14
+    },
+    "differences": [
+      "src/hlrd_safe/coding/code_repair_agent.py",
+      "src/hlrd_safe/coding/codegen_policy.py",
+      "src/hlrd_safe/coding/codegen_prompt_builder.py",
+      "src/hlrd_safe/experiments/baseline_agents.py",
+      "src/hlrd_safe/experiments/terminal_ingestion_54221.py",
+      "src/hlrd_safe/experiments/three_configuration_runner.py",
+      "src/hlrd_safe/formulation/representation_normalizer.py",
+      "src/hlrd_safe/solving/solution_output_contract.py",
+      "src/hlrd_safe/solving/solution_validator.py",
+      "src/hlrd_safe/verification/mathematical_verifier.py",
+      "src/hlrd_safe/verification/safe_repair_feedback_builder.py",
+      "src/hlrd_safe/verification/semantic_category_checker.py",
+      "scripts/run_three_configuration_case.py",
+      "pyproject.toml"
+    ],
+    "source_tree_sha256": "9ff2b08f93c568d70d78fd2af2fdb5b6943e551802cf4b374ae89da3e6e99263"
+  },
+  {
+    "path": "HLRD-SAFE-5.42.74-S4-lexical-corrective-release/outputs/execution_freeze_5_42_64/source_manifest.json",
+    "file_count": 2015,
+    "counts": {
+      "MATCH": 2003,
+      "CHANGED_OR_MISSING": 12
+    },
+    "differences": [
+      "src/hlrd_safe/coding/code_repair_agent.py",
+      "src/hlrd_safe/coding/codegen_prompt_builder.py",
+      "src/hlrd_safe/experiments/baseline_agents.py",
+      "src/hlrd_safe/experiments/terminal_ingestion_54221.py",
+      "src/hlrd_safe/experiments/three_configuration_runner.py",
+      "src/hlrd_safe/solving/solution_output_contract.py",
+      "src/hlrd_safe/solving/solution_validator.py",
+      "src/hlrd_safe/verification/mathematical_verifier.py",
+      "src/hlrd_safe/verification/safe_repair_feedback_builder.py",
+      "src/hlrd_safe/verification/semantic_category_checker.py",
+      "scripts/run_three_configuration_case.py",
+      "pyproject.toml"
+    ],
+    "source_tree_sha256": "affdaf19dd9a9d1c3b34129cee44b759782d448670e0a22a0c23f624874154dd"
+  },
+  {
+    "path": "HLRD-SAFE-5.42.74-S4-lexical-corrective-release/outputs/execution_freeze_5_42_65/source_manifest.json",
+    "file_count": 2015,
+    "counts": {
+      "MATCH": 2003,
+      "CHANGED_OR_MISSING": 12
+    },
+    "differences": [
+      "src/hlrd_safe/coding/code_repair_agent.py",
+      "src/hlrd_safe/coding/codegen_prompt_builder.py",
+      "src/hlrd_safe/experiments/baseline_agents.py",
+      "src/hlrd_safe/experiments/terminal_ingestion_54221.py",
+      "src/hlrd_safe/experiments/three_configuration_runner.py",
+      "src/hlrd_safe/solving/solution_output_contract.py",
+      "src/hlrd_safe/solving/solution_validator.py",
+      "src/hlrd_safe/verification/mathematical_verifier.py",
+      "src/hlrd_safe/verification/safe_repair_feedback_builder.py",
+      "src/hlrd_safe/verification/semantic_category_checker.py",
+      "scripts/run_three_configuration_case.py",
+      "pyproject.toml"
+    ],
+    "source_tree_sha256": "ca4d39d9a94c5c58fcf19353984980e3b0c223ee4da918600dd8231ec003abd7"
+  },
+  {
+    "path": "HLRD-SAFE-5.42.74-S4-lexical-corrective-release/outputs/execution_freeze_5_42_66/source_manifest.json",
+    "file_count": 2015,
+    "counts": {
+      "MATCH": 2004,
+      "CHANGED_OR_MISSING": 11
+    },
+    "differences": [
+      "src/hlrd_safe/coding/code_repair_agent.py",
+      "src/hlrd_safe/coding/codegen_prompt_builder.py",
+      "src/hlrd_safe/experiments/baseline_agents.py",
+      "src/hlrd_safe/experiments/terminal_ingestion_54221.py",
+      "src/hlrd_safe/experiments/three_configuration_runner.py",
+      "src/hlrd_safe/solving/solution_output_contract.py",
+      "src/hlrd_safe/verification/mathematical_verifier.py",
+      "src/hlrd_safe/verification/safe_repair_feedback_builder.py",
+      "src/hlrd_safe/verification/semantic_category_checker.py",
+      "scripts/run_three_configuration_case.py",
+      "pyproject.toml"
+    ],
+    "source_tree_sha256": "d66bb314883deb370b71e423d10ed827c22fdb1c3c9ba57ae6e4815eef57bd34"
+  },
+  {
+    "path": "HLRD-SAFE-5.42.74-S4-lexical-corrective-release/outputs/execution_freeze_5_42_67/source_manifest.json",
+    "file_count": 2015,
+    "counts": {
+      "MATCH": 2005,
+      "CHANGED_OR_MISSING": 10
+    },
+    "differences": [
+      "src/hlrd_safe/coding/code_repair_agent.py",
+      "src/hlrd_safe/coding/codegen_prompt_builder.py",
+      "src/hlrd_safe/experiments/baseline_agents.py",
+      "src/hlrd_safe/experiments/terminal_ingestion_54221.py",
+      "src/hlrd_safe/solving/solution_output_contract.py",
+      "src/hlrd_safe/verification/mathematical_verifier.py",
+      "src/hlrd_safe/verification/safe_repair_feedback_builder.py",
+      "src/hlrd_safe/verification/semantic_category_checker.py",
+      "scripts/run_three_configuration_case.py",
+      "pyproject.toml"
+    ],
+    "source_tree_sha256": "e84b4081d25ad07d3ccdb342777d83c19bf512de91f9996e3ed847f9feb5903a"
+  },
+  {
+    "path": "HLRD-SAFE-5.42.74-S4-lexical-corrective-release/outputs/execution_freeze_5_42_68/source_manifest.json",
+    "file_count": 2015,
+    "counts": {
+      "MATCH": 2005,
+      "CHANGED_OR_MISSING": 10
+    },
+    "differences": [
+      "src/hlrd_safe/coding/code_repair_agent.py",
+      "src/hlrd_safe/coding/codegen_prompt_builder.py",
+      "src/hlrd_safe/experiments/baseline_agents.py",
+      "src/hlrd_safe/experiments/terminal_ingestion_54221.py",
+      "src/hlrd_safe/solving/solution_output_contract.py",
+      "src/hlrd_safe/verification/mathematical_verifier.py",
+      "src/hlrd_safe/verification/safe_repair_feedback_builder.py",
+      "src/hlrd_safe/verification/semantic_category_checker.py",
+      "scripts/run_three_configuration_case.py",
+      "pyproject.toml"
+    ],
+    "source_tree_sha256": "fa19c66c7a2291eee971ae1c56addf8d792c99a3291babe21034d7a2cb2c8056"
+  },
+  {
+    "path": "HLRD-SAFE-5.42.74-S4-lexical-corrective-release/outputs/execution_freeze_5_42_70/source_manifest.json",
+    "file_count": 2016,
+    "counts": {
+      "MATCH": 2007,
+      "CHANGED_OR_MISSING": 9
+    },
+    "differences": [
+      "src/hlrd_safe/coding/code_repair_agent.py",
+      "src/hlrd_safe/coding/codegen_prompt_builder.py",
+      "src/hlrd_safe/experiments/terminal_ingestion_54221.py",
+      "src/hlrd_safe/solving/solution_output_contract.py",
+      "src/hlrd_safe/verification/mathematical_verifier.py",
+      "src/hlrd_safe/verification/safe_repair_feedback_builder.py",
+      "src/hlrd_safe/verification/semantic_category_checker.py",
+      "tests/test_s4_forbidden_action_negation_54270.py",
+      "pyproject.toml"
+    ],
+    "source_tree_sha256": "ed6cce6f039f8ccdf6b1ab06d23127e39edcc1d7ff14d5062d481d618c09f6ec"
+  },
+  {
+    "path": "HLRD-SAFE-5.42.74-S4-lexical-corrective-release/outputs/execution_freeze_5_42_71/source_manifest.json",
+    "file_count": 2017,
+    "counts": {
+      "MATCH": 2008,
+      "CHANGED_OR_MISSING": 9
+    },
+    "differences": [
+      "src/hlrd_safe/coding/code_repair_agent.py",
+      "src/hlrd_safe/coding/codegen_prompt_builder.py",
+      "src/hlrd_safe/experiments/terminal_ingestion_54221.py",
+      "src/hlrd_safe/solving/solution_output_contract.py",
+      "src/hlrd_safe/verification/mathematical_verifier.py",
+      "src/hlrd_safe/verification/safe_repair_feedback_builder.py",
+      "src/hlrd_safe/verification/semantic_category_checker.py",
+      "tests/test_s4_forbidden_action_negation_54270.py",
+      "pyproject.toml"
+    ],
+    "source_tree_sha256": "ca5ca54e1967d78e459cf5bab92405814f1516e3caa7bf818a0e112c5097e4d6"
+  },
+  {
+    "path": "HLRD-SAFE-5.42.74-S4-lexical-corrective-release/outputs/execution_freeze_5_42_72/source_manifest.json",
+    "file_count": 2018,
+    "counts": {
+      "MATCH": 2010,
+      "CHANGED_OR_MISSING": 8
+    },
+    "differences": [
+      "src/hlrd_safe/coding/code_repair_agent.py",
+      "src/hlrd_safe/coding/codegen_prompt_builder.py",
+      "src/hlrd_safe/experiments/terminal_ingestion_54221.py",
+      "src/hlrd_safe/solving/solution_output_contract.py",
+      "src/hlrd_safe/verification/safe_repair_feedback_builder.py",
+      "src/hlrd_safe/verification/semantic_category_checker.py",
+      "tests/test_s4_forbidden_action_negation_54270.py",
+      "pyproject.toml"
+    ],
+    "source_tree_sha256": "c049d54afd1aba65259c29a57ff4279ffd591a66deba73fe8bf27389c4fcb810"
+  },
+  {
+    "path": "HLRD-SAFE-5.42.74-S4-lexical-corrective-release/outputs/execution_freeze_5_42_73/source_manifest.json",
+    "file_count": 2019,
+    "counts": {
+      "MATCH": 2015,
+      "CHANGED_OR_MISSING": 4
+    },
+    "differences": [
+      "src/hlrd_safe/verification/safe_repair_feedback_builder.py",
+      "src/hlrd_safe/verification/semantic_category_checker.py",
+      "tests/test_s4_forbidden_action_negation_54270.py",
+      "pyproject.toml"
+    ],
+    "source_tree_sha256": "1cc5957c9fea3eb8d5669b3f2d219a9cf127fa1b9842ba2d7380b544ef7ced9f"
+  },
+  {
+    "path": "HLRD-SAFE-5.42.74-S4-lexical-corrective-release/outputs/execution_freeze_5_42_74/source_manifest.json",
+    "file_count": 2020,
+    "counts": {
+      "MATCH": 2018,
+      "CHANGED_OR_MISSING": 2
+    },
+    "differences": [
+      "src/hlrd_safe/verification/semantic_category_checker.py",
+      "tests/test_s4_forbidden_action_negation_54270.py"
+    ],
+    "source_tree_sha256": "01413a3dd5c642c193f6b7ec5fd53eab92993bff299ea24ef74225b72eba506b"
+  },
+  {
+    "path": "HLRD-SAFE-5.42.74-S4-lexical-corrective-release/outputs/execution_freeze_5_42_74_s4_corrected/source_manifest.json",
+    "file_count": 2020,
+    "counts": {
+      "MATCH": 2020
+    },
+    "differences": [],
+    "source_tree_sha256": "f3193031f25265fb06f2e46ab9eaae97fc3fd569bb99978cf406c0905cd319e7"
+  }
+]

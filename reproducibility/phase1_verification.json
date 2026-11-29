@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "python": "3.12.14",
+  "platform": "Linux x86_64",
+  "unit_tests_passed": 12,
+  "editable_install": "PASS",
+  "wheel_build": "PASS",
+  "deterministic_result_regeneration": "PASS",
+  "original_M1_source_materialization_hash_matches": 2020,
+  "scientific_replay": {
+    "status": "PASS",
+    "scope": "stored_byte_integrity_result_bindings_and_native_primal_replay",
+    "groups": 14,
+    "verified_objects": 9740,
+    "provider_calls": 0,
+    "solver_runs": 0,
+    "qualifications": "Data-only feasibility against stored models; not fresh optimization, formulation-fidelity proof, optimality proof, or rerun of historical static validators.",
+    "reporting_view_rows_checked": 216,
+    "distinct_native_solutions_replayed": 105,
+    "native_replays_by_system": {
+      "M0": 0,
+      "M1": 51,
+      "M2": 54
+    }
+  },
+  "cross_platform_remote_CI": "FIRST_RUN_FOUND_PORTABILITY_DEFECTS_FIX_PENDING_CI",
+  "live_solver_qualification": "NOT_PERFORMED",
+  "wheel_install": "PASS",
+  "wheel_result_regeneration": "PASS",
+  "publication_status": "OWNER_AUTHORIZED_BRANCH_PUBLICATION"
+}

@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "decisions": [
+    {
+      "id": "licence_and_rights",
+      "topic": "Software/evidence licences and rights holder",
+      "status": "APPROVED",
+      "approved_value": {
+        "software_licence": "MIT",
+        "rights_holder": "Kumar Kush Singh",
+        "evidence_licence_or_terms": "Publicly accessible for inspection and reproduction; separate reuse permissions and existing third-party terms remain applicable.",
+        "historical_and_third_party_rights_scope": "The MIT approval applies only to HLRD-SAFE software and associated material for which Kumar Kush Singh has the relevant rights. It does not blanket-license historical source archives, prompts, provider responses, generated artifacts, run records, usage receipts, assessment uploads, datasets, manuscript content, or third-party material. Preserve original notices and upstream terms; Gurobi remains separately licensed and is not redistributed."
+      },
+      "required_fields": [
+        "software_licence",
+        "rights_holder",
+        "evidence_licence_or_terms",
+        "historical_and_third_party_rights_scope"
+      ],
+      "provided_details": {
+        "reported_rights_holder": "Kumar Kush Singh",
+        "university_supervisor_requirement": "No specific licence has been communicated. Confirmation pending.",
+        "institutional_confirmation_pending": true,
+        "software_licence": "MIT",
+        "licence_guidance_requested": false,
+        "evidence_terms": "Publicly accessible for inspection and reproduction; separate reuse permissions and existing third-party terms remain applicable.",
+        "ownership_status": "AUTHOR_CONFIRMED_IN_CHAT",
+        "ownership_confirmation": "Author confirmed that the software belongs to Kumar Kush Singh.",
+        "evidence_licence_or_terms": "Publicly accessible for inspection and reproduction; separate reuse permissions and existing third-party terms remain applicable.",
+        "historical_and_third_party_rights_scope": "The MIT approval applies only to HLRD-SAFE software and associated material for which Kumar Kush Singh has the relevant rights. It does not blanket-license historical source archives, prompts, provider responses, generated artifacts, run records, usage receipts, assessment uploads, datasets, manuscript content, or third-party material. Preserve original notices and upstream terms; Gurobi remains separately licensed and is not redistributed.",
+        "evidence_rights_record": "docs/EVIDENCE_RIGHTS.md",
+        "repository_visibility": "PUBLIC",
+        "public_evidence_distribution_approved": true,
+        "rights_review_status": "AUTHOR_APPROVED_TERMS_NOT_ITEM_LEVEL_RIGHTS_CLEARANCE"
+      },
+      "software_licence_decision": {
+        "status": "APPROVED",
+        "licence": "MIT",
+        "rights_holder": "Kumar Kush Singh",
+        "copyright_notice": "Copyright (c) 2026 Kumar Kush Singh",
+        "approval_basis": "Explicit author instruction in chat: keep MIT License; Copyright (c) 2026 Kumar Kush Singh",
+        "scope": "Software owned by the named rights holder; evidence access is governed by the separately approved terms and applicable third-party rights."
+      },
+      "approval_record": {
+        "date": "2026-11-29",
+        "basis": "Explicit author approval in chat",
+        "statement": "I approve the evidence terms, both disclosures and citation metadata as listed, with `v0.1.0` as the proposed release tag. This does not authorize merging, tagging or publishing the final release."
+      }
+    },
+    {
+      "id": "citation",
+      "topic": "Author and citation metadata",
+      "status": "APPROVED",
+      "approved_value": {
+        "paper_authors_in_order": [
+          "Kumar Kush Singh",
+          "Rony Mitra"
+        ],
+        "software_authors_in_order": [
+          "Kumar Kush Singh"
+        ],
+        "note": "Kumar Kush Singh is listed as an author of both the research paper and the software. Rony Mitra is listed as a co-author of the research paper only.",
+        "software_title": "HLRD-SAFE Research",
+        "software_version": "0.1.0",
+        "repository_url": "https://github.com/Kumarkushsingh/HLRD-SAFE-Research",
+        "paper_status": "Manuscript in preparation",
+        "proposed_release_tag": "v0.1.0"
+      },
+      "required_fields": [
+        "approved_author_list",
+        "software_title",
+        "paper_citation_or_explicit_unpublished_status",
+        "version_and_release_metadata"
+      ],
+      "provided_details": {
+        "authors_in_order": [
+          "Kumar Kush Singh",
+          "Rony Mitra"
+        ],
+        "author_name_spelling_confirmed_in_chat": true,
+        "paper_title": "A Multi-Agent Framework for Verified Optimization Modeling of Intermodal Hub Location, Routing, and Route Dimensioning",
+        "paper_status": "Manuscript in preparation",
+        "doi": null,
+        "doi_status": "Not assigned yet",
+        "software_title_and_release_metadata": "Author-approved software citation and v0.1.0 release metadata.",
+        "software_authors_in_order": [
+          "Kumar Kush Singh"
+        ],
+        "authorship_role_decision": "Kumar Kush Singh: paper author and sole software author. Rony Mitra: paper co-author; not listed as a software author.",
+        "software_title": "HLRD-SAFE Research",
+        "software_package_name": "hlrd-safe-research",
+        "software_version": "0.1.0",
+        "software_version_source": "pyproject.toml [project].version and CITATION.cff version",
+        "software_citation_file": "CITATION.cff",
+        "current_review_prerelease_tag": "v0.1.0-phase1-review",
+        "current_review_prerelease_visibility": "Public repository; existing review prerelease is not the final release.",
+        "final_release_tag": "v0.1.0",
+        "final_release_date": "2026-11-29",
+        "software_doi": null,
+        "paper_citation_status": "Manuscript in preparation; no published paper DOI has been assigned.",
+        "paper_doi": null,
+        "paper_doi_status": "Not assigned",
+        "citation_metadata_status": "APPROVED; final freeze, merge, tagging and publication authorized.",
+        "proposed_release_tag": "v0.1.0"
+      },
+      "approval_record": {
+        "date": "2026-11-29",
+        "basis": "Explicit author approval in chat",
+        "statement": "I approve the evidence terms, both disclosures and citation metadata as listed, with `v0.1.0` as the proposed release tag. This does not authorize merging, tagging or publishing the final release."
+      }
+    },
+    {
+      "id": "usage_disclosure",
+      "topic": "Approve incomplete measured-usage disclosure",
+      "status": "APPROVED",
+      "approved_value": "Measured terminal usage is 1,280,027 tokens across 101 requests and 102 provider attempts. One failed streamed attempt has no measured usage in the preserved records; complete measured usage remains unknown. The 1,567,617 accounted tokens are operational reservations, not measured billing or a proven billing upper bound.",
+      "proposed_text": "Measured terminal usage is 1,280,027 tokens across 101 requests and 102 provider attempts. One failed streamed attempt has no measured usage in the preserved records; complete measured usage remains unknown. The 1,567,617 accounted tokens are operational reservations, not measured billing or a proven billing upper bound.",
+      "author_note": "Author approved retaining this qualification in linked provenance documentation; no missing measurement or historical identity is inferred.",
+      "approval_record": {
+        "date": "2026-11-29",
+        "basis": "Explicit author approval in chat",
+        "statement": "I approve the evidence terms, both disclosures and citation metadata as listed, with `v0.1.0` as the proposed release tag. This does not authorize merging, tagging or publishing the final release."
+      }
+    },
+    {
+      "id": "controller_disclosure",
+      "topic": "Approve historical controller-provenance qualification",
+      "status": "APPROVED",
+      "approved_value": "M2 preserves 30 carried results and 24 subsequent completions with recorded execution-release labels. Current controller bytes match the recorded current freeze; complete earlier controller-to-execution linkage for the carried cases remains unresolved. Current replay or source compatibility is not proof of historical execution identity.",
+      "proposed_text": "M2 preserves 30 carried results and 24 subsequent completions with recorded execution-release labels. Current controller bytes match the recorded current freeze; complete earlier controller-to-execution linkage for the carried cases remains unresolved. Current replay or source compatibility is not proof of historical execution identity.",
+      "author_note": "Author approved retaining this qualification in linked provenance documentation; no missing measurement or historical identity is inferred.",
+      "approval_record": {
+        "date": "2026-11-29",
+        "basis": "Explicit author approval in chat",
+        "statement": "I approve the evidence terms, both disclosures and citation metadata as listed, with `v0.1.0` as the proposed release tag. This does not authorize merging, tagging or publishing the final release."
+      }
+    },
+    {
+      "id": "final_freeze",
+      "topic": "Approve exact reviewed commit, final assets and checksums",
+      "status": "APPROVED",
+      "approved_value": {
+        "reviewed_implementation_commit": "5bdac02359a65884ba22bd87e7841c377d241a44",
+        "final_target_commit": "refs/tags/v0.1.0",
+        "final_tag": "v0.1.0",
+        "final_asset_manifest": "RELEASE_MANIFEST.json attached to v0.1.0; exact merged commit and bundle hashes verified by release CI",
+        "review_approval_record": "Explicit author approval on 2026-11-29"
+      },
+      "required_fields": [
+        "final_target_commit",
+        "final_tag",
+        "final_asset_manifest",
+        "review_approval_record"
+      ],
+      "note": "Author authorized final metadata updates, reverified bundles, merge, tagging and publication.",
+      "primary_m1_reporting_decision": {
+        "status": "APPROVED",
+        "system": "M1",
+        "view": "reconciled",
+        "validated_feasible": 51,
+        "cases": 54,
+        "display_name": "M1 \u2014 LLM + Verification & Repair",
+        "historical_original": "Preserve for audit only; do not display as a second primary system",
+        "approval_basis": "Explicit author request to show only final 51/54 and update GitHub. This is not final-freeze or merge approval."
+      },
+      "adjudication_redaction_decision": {
+        "status": "APPROVED",
+        "formulation_sha256": "0abd9e3e541361b586179a8fc338b669e04429ea0cc2c96b2d04fab815843165",
+        "scope": "Omit one process note in current assessment copies and retain the provenance in the manifests.",
+        "approval_basis": "Explicit request to update the current GitHub copies directly.",
+        "original_repository_commit": "d4aa9820c2edecde42f65d0bdfaef8a8729d47cd"
+      },
+      "proposed_tag": "v0.1.0",
+      "merge_authorized": true,
+      "tagging_authorized": true,
+      "publication_authorized": true,
+      "approval_record": {
+        "date": "2026-11-29",
+        "statement": "I approve the final freeze, merge and publication of v0.1.0",
+        "basis": "Explicit author authorization in chat"
+      }
+    }
+  ],
+  "decision_policy": "Draft proposals are not author approvals; no licence or citation is invented."
+}

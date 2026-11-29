@@ -1,0 +1,23 @@
+{
+  "payload": {
+    "formulation_sha256": "9112c027d339a1a67b85b4cde1d52446c63a5b64462b9896aec6660c108f92f5",
+    "status": "VALID",
+    "assessor": "KUMAR KUSH SINGH",
+    "independent_of_A3_reviewer": false,
+    "rationale": "The objective, variable domains and core equations match the grounded HLRD problem. Reversing the operands of the access-route equality preserves equivalence, and its membership predicate is scoped inside the summation. OD-pair and visited-route-node domains are explicitly supplied in the conditions. Hub-pair and directed-arc domains are explicit in the indices. Aggregate arc flow is bounded directly by compatible vehicle capacity without additional aggregation. The domain AST is a constant placeholder; both metadata sections consistently declare all five required variable domains. These representation differences do not change the identified mathematical content. Controls are p=3, W=125, T_a=7 and T_h=11 under the recovery route-blockage scenario. The undirected blocked link 6-9 is absent in both directions from all 76 access and 352 hub routes. All routes satisfy the checked service limits, and total OD demand agrees with W. This verdict concerns mathematical content, not machine acceptance. No mathematical defect was identified; solver feasibility was not evaluated.",
+    "checklist": {
+      "objective": "PASS",
+      "domains": "PASS",
+      "hub_count": "PASS",
+      "assignment": "PASS",
+      "access_incidence": "PASS",
+      "origin_balance": "PASS",
+      "destination_balance": "PASS",
+      "hub_pair_allocation": "PASS",
+      "route_activation": "PASS",
+      "arc_capacity": "PASS",
+      "scenario": "PASS"
+    }
+  },
+  "sha256": "042f84601fe1cd4500bd7d1e2322db50265848b3bbaed2e4fd0f87ceafd047d2"
+}

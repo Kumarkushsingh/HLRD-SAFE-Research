@@ -1,0 +1,34 @@
+{
+  "M0": {
+    "system": "M0",
+    "view": "original",
+    "file": "results/M0.jsonl",
+    "sha256": "47ea2e8947628bf1560530b99e6b8222390e5c52939eb4fb815a37dcbbc63932",
+    "cases": 54,
+    "validated_feasible": 0
+  },
+  "M1_original": {
+    "system": "M1",
+    "view": "original",
+    "file": "results/M1_original.jsonl",
+    "sha256": "758687252df336ab49497dd4f9af11ab9ae5f13e8747060784143a83d239b807",
+    "cases": 54,
+    "validated_feasible": 48
+  },
+  "M1_reconciled": {
+    "system": "M1",
+    "view": "S4_reconciled",
+    "file": "results/M1_reconciled.jsonl",
+    "sha256": "2b007aa5e2b0342e669125a0e14c4b804fcf337135e9cbbf7e68c4396eeb9f87",
+    "cases": 54,
+    "validated_feasible": 51
+  },
+  "M2": {
+    "system": "M2",
+    "view": "final",
+    "file": "results/M2.jsonl",
+    "sha256": "58a4cf75fb1641320e3a45fbb7e6204f30df8a28f8931578c447d59feba3c661",
+    "cases": 54,
+    "validated_feasible": 54
+  }
+}

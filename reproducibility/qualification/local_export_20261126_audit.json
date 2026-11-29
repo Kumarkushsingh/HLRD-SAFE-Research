@@ -1,0 +1,282 @@
+{
+  "archive_sha256": "3b90dd83e82ee7791daf5ae9ec9c1903965a8fc9ab54047e7f4c887abcee77da",
+  "archive_crc": "PASS",
+  "safe_unique_paths": "PASS",
+  "inventory_hashes_and_sizes": "PASS",
+  "inventory_files": 159,
+  "runs": [
+    {
+      "run_id": "reviewer96_m0_20261126T093551Z_a929d62dcc",
+      "system": "M0",
+      "status": "FAIL",
+      "validated_feasible": false,
+      "failure_classification": "invalid_formulation",
+      "run_result_sha256": "61484da15867431e9cae30d71ccddc52e4dfd2428218850b62275383567e6eb5",
+      "run_spec_sha256": "51bae3786eafb7f612b15ae9828b70ea67b34d5960b6369e689bd990aa35d575",
+      "included_in_published_results": false,
+      "configuration_binding": "PASS",
+      "qualification_binding": "PASS",
+      "qualification_sha256": "0d757d923ffedfe140f8efffbdf7d8bc5b51610e938adaaee9d2529a8c6029e0",
+      "source_manifest_binding": "PASS",
+      "source_tree_sha256": "9146853593731ba4a11ae0855d1d3c03580ddaf75d3a1f09c994fb5d36144d68",
+      "source_file_count": 2015,
+      "source_checker_files": {
+        "src/hlrd_safe/coding/codegen_validator.py": "97c2a7ea8789352894fd1404faad11b183ce0c529f487ac942002df247a1cfa0"
+      },
+      "platform": {
+        "system": "Darwin",
+        "machine": "arm64",
+        "python_version": "3.12.2"
+      },
+      "solver_status": "NOT_RUN",
+      "solver_executed": false,
+      "code_validation_status": "NOT_RUN",
+      "solution_validation_status": "NOT_RUN",
+      "formulation_repairs": 0,
+      "code_repairs": 0,
+      "model": "gpt-5.6-terra",
+      "endpoint": "https://api.scalemax.pro/token/v1",
+      "numerical_replay": {
+        "status": "NOT_APPLICABLE",
+        "reason": "No solver execution"
+      }
+    },
+    {
+      "run_id": "reviewer96_m1_20261126T075359Z_1603aa454a",
+      "system": "M1",
+      "status": "FAIL",
+      "validated_feasible": false,
+      "failure_classification": "invalid_code",
+      "run_result_sha256": "fed19aa947eb1063f3faa7231fabc1eaa5262ec7454834be63ebd0e693de5b99",
+      "run_spec_sha256": "b380cdda50df5782459cd02c9f48c572ae4e275fa61763042dc42cf0d0930934",
+      "included_in_published_results": false,
+      "configuration_binding": "PASS",
+      "qualification_binding": "PASS",
+      "qualification_sha256": "f8b347dc43163c7287220a3f02f636aa8e6e3bd32d59298e61cd61757ef038df",
+      "source_manifest_binding": "PASS",
+      "source_tree_sha256": "e081f5891987efeb3781536eb8abd7aecd1d76e95232b0887244b283732fb57f",
+      "source_file_count": 2020,
+      "source_checker_files": {
+        "src/hlrd_safe/coding/codegen_validator.py": "97c2a7ea8789352894fd1404faad11b183ce0c529f487ac942002df247a1cfa0"
+      },
+      "platform": {
+        "system": "Darwin",
+        "machine": "arm64",
+        "python_version": "3.12.2"
+      },
+      "solver_status": "NOT_RUN",
+      "solver_executed": false,
+      "code_validation_status": "FAIL",
+      "solution_validation_status": "NOT_RUN",
+      "formulation_repairs": 1,
+      "code_repairs": 3,
+      "model": "gpt-5.6-terra",
+      "endpoint": "https://api.scalemax.pro/token/v1",
+      "numerical_replay": {
+        "status": "NOT_APPLICABLE",
+        "reason": "No solver execution"
+      }
+    },
+    {
+      "run_id": "reviewer96_m1_20261126T084708Z_a50a0e83c6",
+      "system": "M1",
+      "status": "PASS",
+      "validated_feasible": true,
+      "failure_classification": null,
+      "run_result_sha256": "c77618dc9d138220620c1aa8b920ef2d73fe8ee5796cb5b6063ba237c7794021",
+      "run_spec_sha256": "2ae1a8b057eb5afeb939e5c24e1037d4e47243383ecd63c4045eb7c8f8f7818f",
+      "included_in_published_results": false,
+      "configuration_binding": "PASS",
+      "qualification_binding": "PASS",
+      "qualification_sha256": "4526aa86fcbf511cb407c8d80ed49aabaef4a9a2ba4d229b9afdc1c99032cc18",
+      "source_manifest_binding": "PASS",
+      "source_tree_sha256": "0ccfc917a29b1f40e76dc64501a46b072bcb4475a0a7b58fddda2e3ff84293d8",
+      "source_file_count": 2021,
+      "source_checker_files": {
+        "src/hlrd_safe/coding/codegen_validator.py": "8df9716a08c5d6c044403eb2a8d24c0e8d74ddb66766223c496985898e297d58",
+        "src/hlrd_safe/coding/route_arc_copy_proof.py": "1dcc1252b706b856f323f3901913f100e5e003bcaad09c97880c4f7d8629b837"
+      },
+      "platform": {
+        "system": "Darwin",
+        "machine": "arm64",
+        "python_version": "3.12.2"
+      },
+      "solver_status": "OPTIMAL",
+      "solver_executed": true,
+      "code_validation_status": "PASS",
+      "solution_validation_status": "PASS",
+      "formulation_repairs": 1,
+      "code_repairs": 1,
+      "model": "gpt-5.6-terra",
+      "endpoint": "https://api.scalemax.pro/token/v1",
+      "accepted_code_binding": "PASS",
+      "generated_solver_sha256": "f9b31841388285c2a0f09e8fb8c1953bb4ed5bcf254d704a892d21e4cd099a63",
+      "variable_map_binding": "PASS",
+      "numerical_replay": {
+        "status": "UNAVAILABLE",
+        "reason": "Export contains recorded validation outcomes and solver context, but no standalone or embedded M1 primal solution."
+      }
+    },
+    {
+      "run_id": "reviewer96_m2_20261126T073116Z_d84c6390dc",
+      "system": "M2",
+      "status": "PASS",
+      "validated_feasible": true,
+      "failure_classification": null,
+      "run_result_sha256": "59fb3d912daf82048a28ca293e176469937ee25e622fcd66d11761e4d3b0e5bc",
+      "run_spec_sha256": "f9ef1591387307a11e85ade29b1156591e3ccfa3875af4c488a6c6d18a5119eb",
+      "included_in_published_results": false,
+      "configuration_binding": "PASS",
+      "qualification_binding": "PASS",
+      "qualification_sha256": "6cf2da365d17cde9521c3f9adb412db963f42f99766c062c882352a1fcba8503",
+      "source_manifest_binding": "PASS",
+      "source_tree_sha256": "dd181585fe24070573468934f2337095348d293ecccdfaf41f60db90da2d4af0",
+      "source_file_count": 2142,
+      "source_checker_files": {
+        "src/hlrd_safe/coding/codegen_validator.py": "fb5390d8aea3a152d74062cbead3bcdf824b650d4149ac8ad3f23074ec3726e0"
+      },
+      "platform": {
+        "system": "Darwin",
+        "machine": "arm64",
+        "python_version": "3.12.2"
+      },
+      "solver_status": "OPTIMAL",
+      "solver_executed": true,
+      "code_validation_status": "PASS",
+      "solution_validation_status": "PASS",
+      "formulation_repairs": 1,
+      "code_repairs": 1,
+      "model": "gpt-5.6-terra",
+      "endpoint": "https://api.scalemax.pro/token/v1",
+      "accepted_code_binding": "PASS",
+      "generated_solver_sha256": "12c7b74f4a9c37a8bd67fc3f455484cf65c26f883438e9345a53c5bf719218d9",
+      "variable_map_binding": "PASS",
+      "saved_approval_matches_final_state": "PASS",
+      "approved_formulation_binding": "PASS",
+      "questionnaire_receipt_bindings": "PASS",
+      "saved_decision_count": 1,
+      "numerical_replay": {
+        "status": "PASS",
+        "validator_sha256": "49aec47c7aa94970af467a5f02c03a094526406678de2f16ec9d5be045f5501c",
+        "context_sha256": "f0f36e9ea0bf36199240e03bc680bf53991ef2b2e86f0c211efa9cffcf2ba7ca",
+        "solution_digest": "a34234a4797ca0bd3744c7fcbae49c1f569d0a8594c1b7ec95f5a771b0d27ee8",
+        "aggregate": {
+          "total_constraint_families": 13,
+          "failed_constraint_families": 0,
+          "total_violations": 0,
+          "max_residual": 3.552713678800501e-15,
+          "constraint_violation_rate_percent": 0.0
+        },
+        "tolerance": 1e-05,
+        "scope": "Recomputed saved primal residuals using the retained validator; no optimization or code execution."
+      }
+    },
+    {
+      "run_id": "reviewer96_m2_20261126T085851Z_338192592d",
+      "system": "M2",
+      "status": "PASS",
+      "validated_feasible": true,
+      "failure_classification": null,
+      "run_result_sha256": "4ecade4c69b14f42fdd16539311bcf8538d19d96bd5243fe16bb1aed45680839",
+      "run_spec_sha256": "265f299798f3ada87dad9e560fef671e9092176ac03be0b9e4f3e49e1047d765",
+      "included_in_published_results": false,
+      "configuration_binding": "PASS",
+      "qualification_binding": "PASS",
+      "qualification_sha256": "c7d90e0f5480cbaa9442fcc077b76de5043a610bd57b49a3fe4d1807e6e841df",
+      "source_manifest_binding": "PASS",
+      "source_tree_sha256": "a3eda0afafdf60aed75b2413f9d3fb415964e14436b9cea4d6c0b7d17bf98241",
+      "source_file_count": 2143,
+      "source_checker_files": {
+        "src/hlrd_safe/coding/codegen_validator.py": "a6844fba4b0c492c74ef83dc93e18439a3f262e0252a330bfef8fc126783be0d",
+        "src/hlrd_safe/coding/route_arc_copy_proof.py": "1dcc1252b706b856f323f3901913f100e5e003bcaad09c97880c4f7d8629b837"
+      },
+      "platform": {
+        "system": "Darwin",
+        "machine": "arm64",
+        "python_version": "3.12.2"
+      },
+      "solver_status": "OPTIMAL",
+      "solver_executed": true,
+      "code_validation_status": "PASS",
+      "solution_validation_status": "PASS",
+      "formulation_repairs": 2,
+      "code_repairs": 1,
+      "model": "gpt-5.6-terra",
+      "endpoint": "https://api.scalemax.pro/token/v1",
+      "accepted_code_binding": "PASS",
+      "generated_solver_sha256": "ff385654d74fbbc55752c6e12b334fd018bc7cbb7638c9b32eb776c9fe102628",
+      "variable_map_binding": "PASS",
+      "saved_approval_matches_final_state": "PASS",
+      "approved_formulation_binding": "PASS",
+      "questionnaire_receipt_bindings": "PASS",
+      "saved_decision_count": 2,
+      "numerical_replay": {
+        "status": "PASS",
+        "validator_sha256": "49aec47c7aa94970af467a5f02c03a094526406678de2f16ec9d5be045f5501c",
+        "context_sha256": "f0f36e9ea0bf36199240e03bc680bf53991ef2b2e86f0c211efa9cffcf2ba7ca",
+        "solution_digest": "8c89ff739c1e51d71c9d5b1f60cce4d9e21d2552872c91dec87f5b4c8775c586",
+        "aggregate": {
+          "total_constraint_families": 13,
+          "failed_constraint_families": 0,
+          "total_violations": 0,
+          "max_residual": 3.552713678800501e-15,
+          "constraint_violation_rate_percent": 0.0
+        },
+        "tolerance": 1e-05,
+        "scope": "Recomputed saved primal residuals using the retained validator; no optimization or code execution."
+      }
+    }
+  ],
+  "review_bundles": [
+    {
+      "run_id": "reviewer96_m2_20261126T085851Z_338192592d",
+      "manifest_sha256": "2eec778e7b19f9fbb6b4037e391295a208c784c89a5a3bc759f79ca47012700c",
+      "status": "COMPILED",
+      "immutable_hashes": "PASS",
+      "immutable_files": 6,
+      "pdf_sha256": "58bbd69b94b146121f3a10f11ce63866d59064794dc03180de6cac37eb67d432",
+      "state_sha256": "1b2ab111de5bf82655baf4eff6f969b7b7b73c6019f589552a9bc0ce75ce1d89",
+      "formulation_sha256": "556be9d678db3959bfe515e8cc776d85bd6b38a588f7cb4c1e61b493f4c92e0c"
+    },
+    {
+      "run_id": "reviewer96_m2_20261126T085851Z_338192592d",
+      "manifest_sha256": "8021e09007ee4ea8062ca8f28152573550ac5bfcb11f788a5adee7a5fdf9d82a",
+      "status": "COMPILED",
+      "immutable_hashes": "PASS",
+      "immutable_files": 6,
+      "pdf_sha256": "3f938dca333f90f92d3560e397fb5e9a4a04c21a3f0713a0a650d267973c9791",
+      "state_sha256": "1b2ab111de5bf82655baf4eff6f969b7b7b73c6019f589552a9bc0ce75ce1d89",
+      "formulation_sha256": "556be9d678db3959bfe515e8cc776d85bd6b38a588f7cb4c1e61b493f4c92e0c"
+    },
+    {
+      "run_id": "reviewer96_m2_20261126T085851Z_338192592d",
+      "manifest_sha256": "f5bf62e8c40152a1e6c8ba230c21c7730695adae806f06e7fa814d5912a96e3f",
+      "status": "COMPILED",
+      "immutable_hashes": "PASS",
+      "immutable_files": 6,
+      "pdf_sha256": "06c71e0805c5e12367dfd7856a182c49a3646fda73ad66bc60cbd910159ae6e2",
+      "state_sha256": "1b2ab111de5bf82655baf4eff6f969b7b7b73c6019f589552a9bc0ce75ce1d89",
+      "formulation_sha256": "556be9d678db3959bfe515e8cc776d85bd6b38a588f7cb4c1e61b493f4c92e0c"
+    },
+    {
+      "run_id": "reviewer96_m2_20261126T073116Z_d84c6390dc",
+      "manifest_sha256": "b83b658dc7ec762df7ab8ee2a4bb72be9bc2c0bf4301c46ee78a3ac5ba5b6700",
+      "status": "COMPILED",
+      "immutable_hashes": "PASS",
+      "immutable_files": 6,
+      "pdf_sha256": "d3e8c04b078dfc54108132f123084c1680330442f471b3057422769b6b63daae",
+      "state_sha256": "2100be973e66bfc7fc073427f44006bdb4ccf27266073a7bec70e0982ed7679a",
+      "formulation_sha256": "20b9aa962328dab1f497b01a95dfcf7f66ce95c705d1e4fb6e90a248a83c11c7"
+    }
+  ],
+  "scope": "Offline inspection of exported fresh-run evidence; separate from published campaign.",
+  "provider_calls": 0,
+  "solver_runs": 0,
+  "limitations": [
+    "M1 successful-run primal payload is not included; its numerical PASS is a recorded outcome, not an independently recomputed result in this audit.",
+    "Final M2 checkpoint approval content matches saved questionnaire decisions and their receipts; sealed run-local decision files and pre-resume state snapshots are not included.",
+    "Source-manifest digests and qualification bindings are verified; full qualified source trees, handoff artifacts, logs and provider response bodies are not contained in this export.",
+    "Saved-primal residual replay does not independently certify global optimality, model fidelity or live recovery.",
+    "M2 revision to second review, live recovery with replacement qualification, and additional live platforms remain unqualified."
+  ]
+}

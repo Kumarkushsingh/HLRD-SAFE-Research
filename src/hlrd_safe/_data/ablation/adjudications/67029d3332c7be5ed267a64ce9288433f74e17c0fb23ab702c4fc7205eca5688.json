@@ -1,0 +1,23 @@
+{
+  "payload": {
+    "formulation_sha256": "67029d3332c7be5ed267a64ce9288433f74e17c0fb23ab702c4fc7205eca5688",
+    "status": "INVALID",
+    "assessor": "KUMAR KUSH SINGH",
+    "independent_of_A3_reviewer": false,
+    "rationale": "REQ_ARC_CAPACITY sums the already aggregated flow_on_arc(pi,a,b) helper again over hub pairs and matching routes, repeating aggregate flow rather than using the required per-route arc-flow bound. Its structured indices also omit the directed-arc domain, and the outer k-sum condition references l before its inner binding. REQ_HUB_ROUTE_REALIZABILITY explicitly quantifies h over all N with no visited-node condition, contradicting its expression and description. Under the saved structured scope, p=3 among ten nodes guarantees a closed node, whose activation inequality forces every vehicle allocation to zero. This is an overconstraint, not merely an omitted index-domain label. Other core relationships agree with the intended model when read with their expressions and conditions. Controls are p=3, W=150, T_a=6 and T_h=12. The undirected blocked link 2-10 is absent in both directions from all 46 access and 434 hub routes. All routes satisfy the checked service limits, and total OD demand agrees with W. Solver feasibility was not evaluated.",
+    "checklist": {
+      "objective": "PASS",
+      "domains": "PASS",
+      "hub_count": "PASS",
+      "assignment": "PASS",
+      "access_incidence": "PASS",
+      "origin_balance": "PASS",
+      "destination_balance": "PASS",
+      "hub_pair_allocation": "PASS",
+      "route_activation": "FAIL",
+      "arc_capacity": "FAIL",
+      "scenario": "PASS"
+    }
+  },
+  "sha256": "224c53932f4e8189d448b34bb061bdb891e39fc3c8ce7150eb3915e32d8c9e00"
+}

@@ -1,0 +1,59 @@
+{
+  "source_text_sha256": "3f7b69d3a351b48e2a020d97e492e63e685dccf6bd987cde353eb2abe824a3d3",
+  "scope": "Comparison with supplied two-decimal manuscript text; presentation exports use one decimal. Full-precision CSVs are generated from the saved records.",
+  "comparison": {
+    "S4": {
+      "rows_checked": 54,
+      "differences": []
+    },
+    "S5": {
+      "rows_checked": 54,
+      "differences": [
+        {
+          "case": "MH12",
+          "scenario": "Standard",
+          "field": "Initial FCVR (%)",
+          "manuscript": "3.33",
+          "saved": "6.666666666666667"
+        },
+        {
+          "case": "MH16",
+          "scenario": "Route Blockage",
+          "field": "Initial FCVR (%)",
+          "manuscript": "8.20",
+          "saved": "1.639344262295082"
+        },
+        {
+          "case": "MH18",
+          "scenario": "Standard",
+          "field": "Initial FCVR (%)",
+          "manuscript": "3.33",
+          "saved": "1.6666666666666667"
+        }
+      ]
+    },
+    "S6": {
+      "rows_checked": 54,
+      "differences": [
+        {
+          "case": "MH12",
+          "scenario": "Standard",
+          "field": "Initial",
+          "manuscript": "\u2014",
+          "saved": "FAIL (3)"
+        },
+        {
+          "case": "MH18",
+          "scenario": "Standard",
+          "field": "Initial",
+          "manuscript": "\u2014",
+          "saved": "FAIL (3)"
+        }
+      ]
+    },
+    "S7": {
+      "rows_checked": 54,
+      "differences": []
+    }
+  }
+}

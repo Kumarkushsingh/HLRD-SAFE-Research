@@ -1,0 +1,23 @@
+{
+  "payload": {
+    "formulation_sha256": "1cb3f9b27ebf301171f7e1161df89e5ed31bfbead8444e48e82760544645d8ce",
+    "status": "INVALID",
+    "assessor": "KUMAR KUSH SINGH",
+    "independent_of_A3_reviewer": false,
+    "rationale": "REQ_ARC_CAPACITY incorrectly sums the approved aggregate helper flow_on_arc(pi,a,b) over hub-pair and route tuples. The helper already aggregates applicable hub-pair flows on the specified route arc, as the saved implementation hint explicitly states. The additional sum repeats aggregate flows and binds pi inside the sum, shadowing the outer route index used by the vehicle-capacity expression. Consequently the saved inequality does not represent the required per-route arc-capacity bound. This is a mathematical defect rather than solely unsupported notation. Other core relationships agree with the intended model when read with their expressions and conditions. Controls are p=3, W=125, T_a=7 and T_h=11. Failed hub 2 is excluded from candidate-hub eligibility and hub-route nodes while remaining a demand node. All 79 access and 256 hub routes satisfy the checked service limits. Solver feasibility was not evaluated.",
+    "checklist": {
+      "objective": "PASS",
+      "domains": "PASS",
+      "hub_count": "PASS",
+      "assignment": "PASS",
+      "access_incidence": "PASS",
+      "origin_balance": "PASS",
+      "destination_balance": "PASS",
+      "hub_pair_allocation": "PASS",
+      "route_activation": "PASS",
+      "arc_capacity": "FAIL",
+      "scenario": "PASS"
+    }
+  },
+  "sha256": "0b0166a2b6ae49ed1e0b4e775ded484f3d3096db82f84ad1c3f15462c4667aa4"
+}

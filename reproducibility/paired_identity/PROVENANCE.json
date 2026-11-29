@@ -1,0 +1,23 @@
+{
+  "scope": "recovered_frozen_reference_and_historical_pure_canonicalizer",
+  "files": [
+    {
+      "path": "reference_registry.json",
+      "source_location": "5.42.95/bundled_inputs/5.42.74/authoritative/certified_confirmatory_reference_registry.json",
+      "size_bytes": 201248,
+      "sha256": "cfecde225bd81ef8d8f1d92c4f37665e37159d3659d22967278654351c291e9b",
+      "preserved_verbatim": true
+    },
+    {
+      "path": "benchmark_equivalence.py",
+      "source_location": "M2_source:src/hlrd_safe/experiments/benchmark_equivalence.py",
+      "size_bytes": 15427,
+      "sha256": "d34b7d795ae8c0df49a75308344c9abdf44bece144baae85f254bef87b90cccf",
+      "preserved_verbatim": true
+    }
+  ],
+  "registry_binding": "SHA-256 recorded in each of the 102 selected run_spec metadata.reference_registry_sha256 fields; not newly generated.",
+  "canonicalizer_binding": "Existing evidence catalog M2_source row and published-evidence object.",
+  "provider_calls": 0,
+  "solver_runs": 0
+}

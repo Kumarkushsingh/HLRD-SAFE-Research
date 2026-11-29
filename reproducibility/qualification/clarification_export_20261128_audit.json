@@ -1,0 +1,1389 @@
+{
+  "archive_sha256": "e5827a45e1334ba34da4722f4939c911c634f43857d076fa179db83abc2b6958",
+  "archive_size_bytes": 21358967,
+  "archive_crc": "PASS",
+  "unique_safe_paths": "PASS",
+  "indexed_files_verified": 883,
+  "scope": "Read-only inspection of fresh Mac qualification evidence, separate from published experiments. No generated code or archived engine is executed. Retained primal validation uses a source-manifest-matched trusted validator.",
+  "runs": [
+    {
+      "run_id": "reviewer96_m0_20261126T093551Z_a929d62dcc",
+      "system": "M0",
+      "status": "FAIL",
+      "validated_feasible": false,
+      "identity_and_qualification_bindings": "PASS",
+      "engine_revision": "legacy",
+      "platform": {
+        "system": "Darwin",
+        "machine": "arm64",
+        "python_version": "3.12.2"
+      },
+      "clarification_inventory": {
+        "bundles": 0,
+        "sealed_responses": 0,
+        "saved_receipts": 0,
+        "checkpoints": 0,
+        "missing_referenced_files": [],
+        "checkpoint_scope": "state, run specification and pause result; not a full invocation archive"
+      },
+      "missing_referenced_sources": [],
+      "numerical_replay": {
+        "status": "NOT_APPLICABLE",
+        "reason": "No validated feasible solution"
+      }
+    },
+    {
+      "run_id": "reviewer96_m1_20261126T075359Z_1603aa454a",
+      "system": "M1",
+      "status": "FAIL",
+      "validated_feasible": false,
+      "identity_and_qualification_bindings": "PASS",
+      "engine_revision": "legacy",
+      "platform": {
+        "system": "Darwin",
+        "machine": "arm64",
+        "python_version": "3.12.2"
+      },
+      "clarification_inventory": {
+        "bundles": 0,
+        "sealed_responses": 0,
+        "saved_receipts": 0,
+        "checkpoints": 0,
+        "missing_referenced_files": [],
+        "checkpoint_scope": "state, run specification and pause result; not a full invocation archive"
+      },
+      "missing_referenced_sources": [],
+      "numerical_replay": {
+        "status": "NOT_APPLICABLE",
+        "reason": "No validated feasible solution"
+      }
+    },
+    {
+      "run_id": "reviewer96_m1_20261126T084708Z_a50a0e83c6",
+      "system": "M1",
+      "status": "PASS",
+      "validated_feasible": true,
+      "identity_and_qualification_bindings": "PASS",
+      "engine_revision": "legacy",
+      "platform": {
+        "system": "Darwin",
+        "machine": "arm64",
+        "python_version": "3.12.2"
+      },
+      "clarification_inventory": {
+        "bundles": 0,
+        "sealed_responses": 0,
+        "saved_receipts": 0,
+        "checkpoints": 0,
+        "missing_referenced_files": [],
+        "checkpoint_scope": "state, run specification and pause result; not a full invocation archive"
+      },
+      "missing_referenced_sources": [],
+      "numerical_replay": {
+        "status": "PASS",
+        "aggregate": {
+          "total_constraint_families": 13,
+          "failed_constraint_families": 0,
+          "total_violations": 0,
+          "max_residual": 3.552713678800501e-15,
+          "constraint_violation_rate_percent": 0.0
+        },
+        "tolerance": 1e-05,
+        "validator_sha256": "49aec47c7aa94970af467a5f02c03a094526406678de2f16ec9d5be045f5501c",
+        "solver_context_sha256": "f0f36e9ea0bf36199240e03bc680bf53991ef2b2e86f0c211efa9cffcf2ba7ca",
+        "solution_digest": "8c89ff739c1e51d71c9d5b1f60cce4d9e21d2552872c91dec87f5b4c8775c586"
+      },
+      "recorded_outcome": {
+        "solver_status": "OPTIMAL",
+        "objective_value": 12648.613396837904,
+        "reference_objective": null,
+        "formulation_repairs": 1,
+        "human_guided_formulation_repairs": 0,
+        "code_repairs": 1,
+        "runtime_seconds": 530.980450832998,
+        "total_tokens": 208803
+      },
+      "replayed_objective_value": 12648.613396837904
+    },
+    {
+      "run_id": "reviewer96_m2_20261126T073116Z_d84c6390dc",
+      "system": "M2",
+      "status": "PASS",
+      "validated_feasible": true,
+      "identity_and_qualification_bindings": "PASS",
+      "engine_revision": "legacy",
+      "platform": {
+        "system": "Darwin",
+        "machine": "arm64",
+        "python_version": "3.12.2"
+      },
+      "clarification_inventory": {
+        "bundles": 0,
+        "sealed_responses": 0,
+        "saved_receipts": 0,
+        "checkpoints": 0,
+        "missing_referenced_files": [],
+        "checkpoint_scope": "state, run specification and pause result; not a full invocation archive"
+      },
+      "missing_referenced_sources": [],
+      "numerical_replay": {
+        "status": "PASS",
+        "aggregate": {
+          "total_constraint_families": 13,
+          "failed_constraint_families": 0,
+          "total_violations": 0,
+          "max_residual": 3.552713678800501e-15,
+          "constraint_violation_rate_percent": 0.0
+        },
+        "tolerance": 1e-05,
+        "validator_sha256": "49aec47c7aa94970af467a5f02c03a094526406678de2f16ec9d5be045f5501c",
+        "solver_context_sha256": "f0f36e9ea0bf36199240e03bc680bf53991ef2b2e86f0c211efa9cffcf2ba7ca",
+        "solution_digest": "a34234a4797ca0bd3744c7fcbae49c1f569d0a8594c1b7ec95f5a771b0d27ee8"
+      },
+      "recorded_outcome": {
+        "solver_status": "OPTIMAL",
+        "objective_value": 12648.613396837904,
+        "reference_objective": null,
+        "formulation_repairs": 1,
+        "human_guided_formulation_repairs": 0,
+        "code_repairs": 1,
+        "runtime_seconds": 562.4569483750092,
+        "total_tokens": 388780
+      },
+      "replayed_objective_value": 12648.613396837904,
+      "saved_final_approval_binding": "PASS",
+      "questionnaire_receipts_verified": 1
+    },
+    {
+      "run_id": "reviewer96_m2_20261126T085851Z_338192592d",
+      "system": "M2",
+      "status": "PASS",
+      "validated_feasible": true,
+      "identity_and_qualification_bindings": "PASS",
+      "engine_revision": "legacy",
+      "platform": {
+        "system": "Darwin",
+        "machine": "arm64",
+        "python_version": "3.12.2"
+      },
+      "clarification_inventory": {
+        "bundles": 0,
+        "sealed_responses": 0,
+        "saved_receipts": 0,
+        "checkpoints": 0,
+        "missing_referenced_files": [],
+        "checkpoint_scope": "state, run specification and pause result; not a full invocation archive"
+      },
+      "missing_referenced_sources": [],
+      "numerical_replay": {
+        "status": "PASS",
+        "aggregate": {
+          "total_constraint_families": 13,
+          "failed_constraint_families": 0,
+          "total_violations": 0,
+          "max_residual": 3.552713678800501e-15,
+          "constraint_violation_rate_percent": 0.0
+        },
+        "tolerance": 1e-05,
+        "validator_sha256": "49aec47c7aa94970af467a5f02c03a094526406678de2f16ec9d5be045f5501c",
+        "solver_context_sha256": "f0f36e9ea0bf36199240e03bc680bf53991ef2b2e86f0c211efa9cffcf2ba7ca",
+        "solution_digest": "8c89ff739c1e51d71c9d5b1f60cce4d9e21d2552872c91dec87f5b4c8775c586"
+      },
+      "recorded_outcome": {
+        "solver_status": "OPTIMAL",
+        "objective_value": 12648.613396837904,
+        "reference_objective": null,
+        "formulation_repairs": 2,
+        "human_guided_formulation_repairs": 0,
+        "code_repairs": 1,
+        "runtime_seconds": 1530.2769680010097,
+        "total_tokens": 397081
+      },
+      "replayed_objective_value": 12648.613396837904,
+      "saved_final_approval_binding": "PASS",
+      "questionnaire_receipts_verified": 2
+    },
+    {
+      "run_id": "reviewer96_m2_20261126T161247Z_2c37a8e909",
+      "system": "M2",
+      "status": "PASS",
+      "validated_feasible": true,
+      "identity_and_qualification_bindings": "PASS",
+      "engine_revision": "legacy",
+      "platform": {
+        "system": "Darwin",
+        "machine": "arm64",
+        "python_version": "3.12.2"
+      },
+      "clarification_inventory": {
+        "bundles": 0,
+        "sealed_responses": 0,
+        "saved_receipts": 0,
+        "checkpoints": 0,
+        "missing_referenced_files": [],
+        "checkpoint_scope": "state, run specification and pause result; not a full invocation archive"
+      },
+      "missing_referenced_sources": [],
+      "numerical_replay": {
+        "status": "PASS",
+        "aggregate": {
+          "total_constraint_families": 13,
+          "failed_constraint_families": 0,
+          "total_violations": 0,
+          "max_residual": 3.552713678800501e-15,
+          "constraint_violation_rate_percent": 0.0
+        },
+        "tolerance": 1e-05,
+        "validator_sha256": "49aec47c7aa94970af467a5f02c03a094526406678de2f16ec9d5be045f5501c",
+        "solver_context_sha256": "f0f36e9ea0bf36199240e03bc680bf53991ef2b2e86f0c211efa9cffcf2ba7ca",
+        "solution_digest": "8c89ff739c1e51d71c9d5b1f60cce4d9e21d2552872c91dec87f5b4c8775c586"
+      },
+      "recorded_outcome": {
+        "solver_status": "OPTIMAL",
+        "objective_value": 12648.613396837904,
+        "reference_objective": null,
+        "formulation_repairs": 2,
+        "human_guided_formulation_repairs": 0,
+        "code_repairs": 2,
+        "runtime_seconds": 844.9347934579855,
+        "total_tokens": 591176
+      },
+      "replayed_objective_value": 12648.613396837904,
+      "saved_final_approval_binding": "PASS",
+      "questionnaire_receipts_verified": 1
+    },
+    {
+      "run_id": "reviewer96_m2_20261126T170330Z_eb9d7c9388",
+      "system": "M2",
+      "status": "PASS",
+      "validated_feasible": true,
+      "identity_and_qualification_bindings": "PASS",
+      "engine_revision": "legacy",
+      "platform": {
+        "system": "Darwin",
+        "machine": "arm64",
+        "python_version": "3.12.2"
+      },
+      "clarification_inventory": {
+        "bundles": 0,
+        "sealed_responses": 0,
+        "saved_receipts": 0,
+        "checkpoints": 0,
+        "missing_referenced_files": [],
+        "checkpoint_scope": "state, run specification and pause result; not a full invocation archive"
+      },
+      "missing_referenced_sources": [],
+      "numerical_replay": {
+        "status": "PASS",
+        "aggregate": {
+          "total_constraint_families": 13,
+          "failed_constraint_families": 0,
+          "total_violations": 0,
+          "max_residual": 3.552713678800501e-15,
+          "constraint_violation_rate_percent": 0.0
+        },
+        "tolerance": 1e-05,
+        "validator_sha256": "49aec47c7aa94970af467a5f02c03a094526406678de2f16ec9d5be045f5501c",
+        "solver_context_sha256": "f0f36e9ea0bf36199240e03bc680bf53991ef2b2e86f0c211efa9cffcf2ba7ca",
+        "solution_digest": "1cdacc143a3e8e23c2f49b48c58f0df05c4894fb0ede84c7351053362f856c2e"
+      },
+      "recorded_outcome": {
+        "solver_status": "OPTIMAL",
+        "objective_value": 12648.613396837904,
+        "reference_objective": null,
+        "formulation_repairs": 2,
+        "human_guided_formulation_repairs": 1,
+        "code_repairs": 1,
+        "runtime_seconds": 759.2802249570232,
+        "total_tokens": 390836
+      },
+      "replayed_objective_value": 12648.613396837904,
+      "saved_final_approval_binding": "PASS",
+      "questionnaire_receipts_verified": 2
+    },
+    {
+      "run_id": "reviewer96_m2_20261126T181400Z_ff7aa24016",
+      "system": "M2",
+      "status": "PASS",
+      "validated_feasible": true,
+      "identity_and_qualification_bindings": "PASS",
+      "engine_revision": "legacy",
+      "platform": {
+        "system": "Darwin",
+        "machine": "arm64",
+        "python_version": "3.12.2"
+      },
+      "clarification_inventory": {
+        "bundles": 0,
+        "sealed_responses": 0,
+        "saved_receipts": 0,
+        "checkpoints": 0,
+        "missing_referenced_files": [],
+        "checkpoint_scope": "state, run specification and pause result; not a full invocation archive"
+      },
+      "missing_referenced_sources": [],
+      "numerical_replay": {
+        "status": "PASS",
+        "aggregate": {
+          "total_constraint_families": 13,
+          "failed_constraint_families": 0,
+          "total_violations": 0,
+          "max_residual": 3.552713678800501e-15,
+          "constraint_violation_rate_percent": 0.0
+        },
+        "tolerance": 1e-05,
+        "validator_sha256": "49aec47c7aa94970af467a5f02c03a094526406678de2f16ec9d5be045f5501c",
+        "solver_context_sha256": "f0f36e9ea0bf36199240e03bc680bf53991ef2b2e86f0c211efa9cffcf2ba7ca",
+        "solution_digest": "657c378a4ccfee604c2e8ca06e77c86549feb5ad3702a2296403e78e54cc601a"
+      },
+      "recorded_outcome": {
+        "solver_status": "OPTIMAL",
+        "objective_value": 12648.613396837904,
+        "reference_objective": null,
+        "formulation_repairs": 1,
+        "human_guided_formulation_repairs": 0,
+        "code_repairs": 3,
+        "runtime_seconds": 1138.9433164990041,
+        "total_tokens": 791196
+      },
+      "replayed_objective_value": 12648.613396837904,
+      "saved_final_approval_binding": "PASS",
+      "questionnaire_receipts_verified": 1
+    },
+    {
+      "run_id": "reviewer96_m2_20261127T102446Z_0bfe556a00",
+      "system": "M2",
+      "status": "PASS",
+      "validated_feasible": true,
+      "identity_and_qualification_bindings": "PASS",
+      "engine_revision": "legacy",
+      "platform": {
+        "system": "Darwin",
+        "machine": "arm64",
+        "python_version": "3.12.2"
+      },
+      "clarification_inventory": {
+        "bundles": 0,
+        "sealed_responses": 0,
+        "saved_receipts": 0,
+        "checkpoints": 0,
+        "missing_referenced_files": [],
+        "checkpoint_scope": "state, run specification and pause result; not a full invocation archive"
+      },
+      "missing_referenced_sources": [],
+      "numerical_replay": {
+        "status": "PASS",
+        "aggregate": {
+          "total_constraint_families": 13,
+          "failed_constraint_families": 0,
+          "total_violations": 0,
+          "max_residual": 3.552713678800501e-15,
+          "constraint_violation_rate_percent": 0.0
+        },
+        "tolerance": 1e-05,
+        "validator_sha256": "49aec47c7aa94970af467a5f02c03a094526406678de2f16ec9d5be045f5501c",
+        "solver_context_sha256": "5091736993b4414dc723ca9781a6ada1d7fcdd2f24fea50350efcfaa48d5e1c7",
+        "solution_digest": "b0f74d3dbd74b8a4fb61c95e3ba6d96b053bcc07936e13b8efee2dffc7839e11"
+      },
+      "recorded_outcome": {
+        "solver_status": "OPTIMAL",
+        "objective_value": 17347.73238630852,
+        "reference_objective": null,
+        "formulation_repairs": 1,
+        "human_guided_formulation_repairs": 0,
+        "code_repairs": 2,
+        "runtime_seconds": 761.778073250025,
+        "total_tokens": 660328
+      },
+      "replayed_objective_value": 17347.73238630852,
+      "saved_final_approval_binding": "PASS",
+      "questionnaire_receipts_verified": 1
+    },
+    {
+      "run_id": "reviewer96_m2_20261127T102446Z_124eabb0c8",
+      "system": "M2",
+      "status": "PASS",
+      "validated_feasible": true,
+      "identity_and_qualification_bindings": "PASS",
+      "engine_revision": "legacy",
+      "platform": {
+        "system": "Darwin",
+        "machine": "arm64",
+        "python_version": "3.12.2"
+      },
+      "clarification_inventory": {
+        "bundles": 0,
+        "sealed_responses": 0,
+        "saved_receipts": 0,
+        "checkpoints": 0,
+        "missing_referenced_files": [],
+        "checkpoint_scope": "state, run specification and pause result; not a full invocation archive"
+      },
+      "missing_referenced_sources": [],
+      "numerical_replay": {
+        "status": "PASS",
+        "aggregate": {
+          "total_constraint_families": 13,
+          "failed_constraint_families": 0,
+          "total_violations": 0,
+          "max_residual": 3.552713678800501e-15,
+          "constraint_violation_rate_percent": 0.0
+        },
+        "tolerance": 1e-05,
+        "validator_sha256": "49aec47c7aa94970af467a5f02c03a094526406678de2f16ec9d5be045f5501c",
+        "solver_context_sha256": "13ffbfbb98c6234f5216ea1768a30a3cf7db90de74b0770ff4b7a95f49ee2b94",
+        "solution_digest": "9467aa90b45dde1aadd30f93d659336b94c124dc2f6790cab938b65010590ba2"
+      },
+      "recorded_outcome": {
+        "solver_status": "OPTIMAL",
+        "objective_value": 12718.352483357541,
+        "reference_objective": null,
+        "formulation_repairs": 1,
+        "human_guided_formulation_repairs": 0,
+        "code_repairs": 1,
+        "runtime_seconds": 610.0594518749858,
+        "total_tokens": 432306
+      },
+      "replayed_objective_value": 12718.352483357541,
+      "saved_final_approval_binding": "PASS",
+      "questionnaire_receipts_verified": 1
+    },
+    {
+      "run_id": "reviewer96_m2_20261127T102446Z_6afaf69e67",
+      "system": "M2",
+      "status": "PASS",
+      "validated_feasible": true,
+      "identity_and_qualification_bindings": "PASS",
+      "engine_revision": "legacy",
+      "platform": {
+        "system": "Darwin",
+        "machine": "arm64",
+        "python_version": "3.12.2"
+      },
+      "clarification_inventory": {
+        "bundles": 0,
+        "sealed_responses": 0,
+        "saved_receipts": 0,
+        "checkpoints": 0,
+        "missing_referenced_files": [],
+        "checkpoint_scope": "state, run specification and pause result; not a full invocation archive"
+      },
+      "missing_referenced_sources": [],
+      "numerical_replay": {
+        "status": "PASS",
+        "aggregate": {
+          "total_constraint_families": 13,
+          "failed_constraint_families": 0,
+          "total_violations": 0,
+          "max_residual": 1.7763568394002505e-15,
+          "constraint_violation_rate_percent": 0.0
+        },
+        "tolerance": 1e-05,
+        "validator_sha256": "49aec47c7aa94970af467a5f02c03a094526406678de2f16ec9d5be045f5501c",
+        "solver_context_sha256": "2d11ee8178b7212d25dcd4b4ec2944c3edf7c2e1770143c3c31f0b692f8e5c96",
+        "solution_digest": "f194e7f37163a835f9ae97b138c3362fe5a61ec0c3fa9842e01ec89c77154ff8"
+      },
+      "recorded_outcome": {
+        "solver_status": "OPTIMAL",
+        "objective_value": 9252.78097098083,
+        "reference_objective": null,
+        "formulation_repairs": 1,
+        "human_guided_formulation_repairs": 0,
+        "code_repairs": 1,
+        "runtime_seconds": 636.3084661250177,
+        "total_tokens": 435772
+      },
+      "replayed_objective_value": 9252.78097098083,
+      "saved_final_approval_binding": "PASS",
+      "questionnaire_receipts_verified": 1
+    },
+    {
+      "run_id": "reviewer96_m2_20261127T102446Z_71afcf2cfe",
+      "system": "M2",
+      "status": "PASS",
+      "validated_feasible": true,
+      "identity_and_qualification_bindings": "PASS",
+      "engine_revision": "legacy",
+      "platform": {
+        "system": "Darwin",
+        "machine": "arm64",
+        "python_version": "3.12.2"
+      },
+      "clarification_inventory": {
+        "bundles": 0,
+        "sealed_responses": 0,
+        "saved_receipts": 0,
+        "checkpoints": 0,
+        "missing_referenced_files": [],
+        "checkpoint_scope": "state, run specification and pause result; not a full invocation archive"
+      },
+      "missing_referenced_sources": [],
+      "numerical_replay": {
+        "status": "PASS",
+        "aggregate": {
+          "total_constraint_families": 13,
+          "failed_constraint_families": 0,
+          "total_violations": 0,
+          "max_residual": 7.105427357601002e-15,
+          "constraint_violation_rate_percent": 0.0
+        },
+        "tolerance": 1e-05,
+        "validator_sha256": "49aec47c7aa94970af467a5f02c03a094526406678de2f16ec9d5be045f5501c",
+        "solver_context_sha256": "cfabf1428eae333784af48208e74ba64532370d0372a8efc977b76da2229af8c",
+        "solution_digest": "0fbd66c548a9e78ca438e059bd94b75634f89a0e72886292ecfcc4ed9070dac8"
+      },
+      "recorded_outcome": {
+        "solver_status": "OPTIMAL",
+        "objective_value": 15352.75734773984,
+        "reference_objective": null,
+        "formulation_repairs": 1,
+        "human_guided_formulation_repairs": 0,
+        "code_repairs": 1,
+        "runtime_seconds": 596.4846337499912,
+        "total_tokens": 426738
+      },
+      "replayed_objective_value": 15352.75734773984,
+      "saved_final_approval_binding": "PASS",
+      "questionnaire_receipts_verified": 1
+    },
+    {
+      "run_id": "reviewer96_m2_20261127T102446Z_d257056b5c",
+      "system": "M2",
+      "status": "PASS",
+      "validated_feasible": true,
+      "identity_and_qualification_bindings": "PASS",
+      "engine_revision": "legacy",
+      "platform": {
+        "system": "Darwin",
+        "machine": "arm64",
+        "python_version": "3.12.2"
+      },
+      "clarification_inventory": {
+        "bundles": 0,
+        "sealed_responses": 0,
+        "saved_receipts": 0,
+        "checkpoints": 0,
+        "missing_referenced_files": [],
+        "checkpoint_scope": "state, run specification and pause result; not a full invocation archive"
+      },
+      "missing_referenced_sources": [],
+      "numerical_replay": {
+        "status": "PASS",
+        "aggregate": {
+          "total_constraint_families": 13,
+          "failed_constraint_families": 0,
+          "total_violations": 0,
+          "max_residual": 8.881784197001252e-16,
+          "constraint_violation_rate_percent": 0.0
+        },
+        "tolerance": 1e-05,
+        "validator_sha256": "49aec47c7aa94970af467a5f02c03a094526406678de2f16ec9d5be045f5501c",
+        "solver_context_sha256": "8125971ce38b6f09b7a26122c2c4068a362e556b5e864c5cbafdc19121af83a5",
+        "solution_digest": "ccece9b6ea8c6ff9249948130e109511653cc1c487fc4fdb157a91f2caf7abca"
+      },
+      "recorded_outcome": {
+        "solver_status": "OPTIMAL",
+        "objective_value": 7130.2245629035115,
+        "reference_objective": null,
+        "formulation_repairs": 2,
+        "human_guided_formulation_repairs": 0,
+        "code_repairs": 2,
+        "runtime_seconds": 1779.9595628329844,
+        "total_tokens": 715876
+      },
+      "replayed_objective_value": 7130.2245629035115,
+      "saved_final_approval_binding": "PASS",
+      "questionnaire_receipts_verified": 1
+    },
+    {
+      "run_id": "reviewer96_m2_20261127T201340Z_94bd072592",
+      "system": "M2",
+      "status": "PASS",
+      "validated_feasible": true,
+      "identity_and_qualification_bindings": "PASS",
+      "engine_revision": "legacy",
+      "platform": {
+        "system": "Darwin",
+        "machine": "arm64",
+        "python_version": "3.12.2"
+      },
+      "clarification_inventory": {
+        "bundles": 0,
+        "sealed_responses": 0,
+        "saved_receipts": 0,
+        "checkpoints": 0,
+        "missing_referenced_files": [],
+        "checkpoint_scope": "state, run specification and pause result; not a full invocation archive"
+      },
+      "missing_referenced_sources": [],
+      "numerical_replay": {
+        "status": "PASS",
+        "aggregate": {
+          "total_constraint_families": 13,
+          "failed_constraint_families": 0,
+          "total_violations": 0,
+          "max_residual": 3.552713678800501e-15,
+          "constraint_violation_rate_percent": 0.0
+        },
+        "tolerance": 1e-05,
+        "validator_sha256": "49aec47c7aa94970af467a5f02c03a094526406678de2f16ec9d5be045f5501c",
+        "solver_context_sha256": "5091736993b4414dc723ca9781a6ada1d7fcdd2f24fea50350efcfaa48d5e1c7",
+        "solution_digest": "d70e06b15394464e2e428e8061cf7794cecef945cd4301157adf2173015ff3af"
+      },
+      "recorded_outcome": {
+        "solver_status": "OPTIMAL",
+        "objective_value": 17347.73238630852,
+        "reference_objective": null,
+        "formulation_repairs": 2,
+        "human_guided_formulation_repairs": 0,
+        "code_repairs": 1,
+        "runtime_seconds": 696.4311547920224,
+        "total_tokens": 443982
+      },
+      "replayed_objective_value": 17347.73238630852,
+      "saved_final_approval_binding": "PASS",
+      "questionnaire_receipts_verified": 1
+    },
+    {
+      "run_id": "reviewer96_m2_20261128T104622Z_a15cea46fc",
+      "system": "M2",
+      "status": "PASS",
+      "validated_feasible": true,
+      "identity_and_qualification_bindings": "PASS",
+      "engine_revision": "legacy",
+      "platform": {
+        "system": "Darwin",
+        "machine": "arm64",
+        "python_version": "3.12.2"
+      },
+      "clarification_inventory": {
+        "bundles": 1,
+        "sealed_responses": 0,
+        "saved_receipts": 0,
+        "checkpoints": 1,
+        "missing_referenced_files": [],
+        "checkpoint_scope": "state, run specification and pause result; not a full invocation archive"
+      },
+      "missing_referenced_sources": [],
+      "numerical_replay": {
+        "status": "PASS",
+        "aggregate": {
+          "total_constraint_families": 13,
+          "failed_constraint_families": 0,
+          "total_violations": 0,
+          "max_residual": 3.552713678800501e-15,
+          "constraint_violation_rate_percent": 0.0
+        },
+        "tolerance": 1e-05,
+        "validator_sha256": "49aec47c7aa94970af467a5f02c03a094526406678de2f16ec9d5be045f5501c",
+        "solver_context_sha256": "f0f36e9ea0bf36199240e03bc680bf53991ef2b2e86f0c211efa9cffcf2ba7ca",
+        "solution_digest": "1cdacc143a3e8e23c2f49b48c58f0df05c4894fb0ede84c7351053362f856c2e"
+      },
+      "recorded_outcome": {
+        "solver_status": "OPTIMAL",
+        "objective_value": 12648.613396837904,
+        "reference_objective": null,
+        "formulation_repairs": 3,
+        "human_guided_formulation_repairs": 1,
+        "code_repairs": 1,
+        "runtime_seconds": 846.532560709049,
+        "total_tokens": 402992
+      },
+      "replayed_objective_value": 12648.613396837904,
+      "saved_final_approval_binding": "PASS",
+      "questionnaire_receipts_verified": 2
+    },
+    {
+      "run_id": "reviewer96_m2_20261128T124229Z_ca5e16d6aa",
+      "system": "M2",
+      "status": "PASS",
+      "validated_feasible": true,
+      "identity_and_qualification_bindings": "PASS",
+      "engine_revision": "route_copy_arc_scope_v2",
+      "platform": {
+        "system": "Darwin",
+        "machine": "arm64",
+        "python_version": "3.12.2"
+      },
+      "clarification_inventory": {
+        "bundles": 1,
+        "sealed_responses": 0,
+        "saved_receipts": 1,
+        "checkpoints": 1,
+        "missing_referenced_files": [],
+        "checkpoint_scope": "state, run specification and pause result; not a full invocation archive"
+      },
+      "missing_referenced_sources": [],
+      "numerical_replay": {
+        "status": "PASS",
+        "aggregate": {
+          "total_constraint_families": 13,
+          "failed_constraint_families": 0,
+          "total_violations": 0,
+          "max_residual": 3.552713678800501e-15,
+          "constraint_violation_rate_percent": 0.0
+        },
+        "tolerance": 1e-05,
+        "validator_sha256": "49aec47c7aa94970af467a5f02c03a094526406678de2f16ec9d5be045f5501c",
+        "solver_context_sha256": "f0f36e9ea0bf36199240e03bc680bf53991ef2b2e86f0c211efa9cffcf2ba7ca",
+        "solution_digest": "657c378a4ccfee604c2e8ca06e77c86549feb5ad3702a2296403e78e54cc601a"
+      },
+      "recorded_outcome": {
+        "solver_status": "OPTIMAL",
+        "objective_value": 12648.613396837904,
+        "reference_objective": null,
+        "formulation_repairs": 1,
+        "human_guided_formulation_repairs": 0,
+        "code_repairs": 1,
+        "runtime_seconds": 603.030555541045,
+        "total_tokens": 369946
+      },
+      "replayed_objective_value": 12648.613396837904,
+      "saved_final_approval_binding": "PASS",
+      "questionnaire_receipts_verified": 1
+    }
+  ],
+  "clarifications": [
+    {
+      "run_id": "reviewer96_m2_20261128T104622Z_a15cea46fc",
+      "manifest_sha256": "db11cb8f41e71e95a05168fa3498d11da57bf3b960bc195565dcc3e45631a192",
+      "pause_checkpoint_hashes": "PASS",
+      "original_questions": [
+        "What is the required hub count p?"
+      ],
+      "original_missing_information": [
+        "The required hub count p is not supplied.",
+        "p"
+      ],
+      "original_p": null,
+      "saved_answers": [],
+      "sealed_submission_bindings_present": 0,
+      "submission_binding_scope": "Exact sealed input and its submission receipt are absent from this export; do not infer invocation identity from a saved answer alone."
+    },
+    {
+      "run_id": "reviewer96_m2_20261128T124229Z_ca5e16d6aa",
+      "manifest_sha256": "2f9cd8f58cca8fce204d4e2bced6fa0ae010f060a4daa2a103dedbdc658daec0",
+      "pause_checkpoint_hashes": "PASS",
+      "original_questions": [
+        "What integer value of p (the exact number of hubs to select) should be used?"
+      ],
+      "original_missing_information": [
+        "The required hub count p for exactly-p hub selection has not been supplied.",
+        "p"
+      ],
+      "original_p": null,
+      "saved_answers": [
+        {
+          "response_sha256": "c70736114e5726a6e22d0b9092fcd0df29b8d557f42a06a17bc86261af147653",
+          "receipt_sha256": "6cb38c32817ab505f0fe6fa5e081ddebfd2fd168c59dc322bccbea69d6b724f8",
+          "p": 3,
+          "identity_fields_present": true,
+          "receipt_binding": "PASS",
+          "controls_permissions_and_modelling_fields_match_completed_state": "PASS",
+          "grounded_p_and_alignment": "PASS",
+          "clarification_precedes_separate_approval": "PASS"
+        }
+      ],
+      "sealed_submission_bindings_present": 0,
+      "submission_binding_scope": "Exact sealed input and its submission receipt are absent from this export; do not infer invocation identity from a saved answer alone."
+    }
+  ],
+  "review_bundles": [
+    {
+      "run_id": "reviewer96_m2_20261127T102446Z_71afcf2cfe",
+      "type": "COMPLETE_MANIFEST.json",
+      "status": "COMPILED",
+      "immutable_file_hashes": "PASS"
+    },
+    {
+      "run_id": "reviewer96_m2_20261126T085851Z_338192592d",
+      "type": "COMPLETE_MANIFEST.json",
+      "status": "COMPILED",
+      "immutable_file_hashes": "PASS"
+    },
+    {
+      "run_id": "reviewer96_m2_20261127T102446Z_124eabb0c8",
+      "type": "COMPLETE_MANIFEST.json",
+      "status": "UNAVAILABLE",
+      "immutable_file_hashes": "PASS"
+    },
+    {
+      "run_id": "reviewer96_m2_20261126T170330Z_eb9d7c9388",
+      "type": "COMPLETE_MANIFEST.json",
+      "status": "COMPILED",
+      "immutable_file_hashes": "PASS"
+    },
+    {
+      "run_id": "reviewer96_m2_20261126T085851Z_338192592d",
+      "type": "COMPLETE_MANIFEST.json",
+      "status": "COMPILED",
+      "immutable_file_hashes": "PASS"
+    },
+    {
+      "run_id": "reviewer96_m2_20261127T102446Z_0bfe556a00",
+      "type": "COMPLETE_MANIFEST.json",
+      "status": "COMPILED",
+      "immutable_file_hashes": "PASS"
+    },
+    {
+      "run_id": "reviewer96_m2_20261126T085851Z_338192592d",
+      "type": "COMPLETE_MANIFEST.json",
+      "status": "COMPILED",
+      "immutable_file_hashes": "PASS"
+    },
+    {
+      "run_id": "reviewer96_m2_20261128T104622Z_a15cea46fc",
+      "type": "COMPLETE_MANIFEST.json",
+      "status": "COMPILED",
+      "immutable_file_hashes": "PASS"
+    },
+    {
+      "run_id": "reviewer96_m2_20261126T170330Z_eb9d7c9388",
+      "type": "COMPLETE_MANIFEST.json",
+      "status": "COMPILED",
+      "immutable_file_hashes": "PASS"
+    },
+    {
+      "run_id": "reviewer96_m2_20261126T161247Z_2c37a8e909",
+      "type": "COMPLETE_MANIFEST.json",
+      "status": "COMPILED",
+      "immutable_file_hashes": "PASS"
+    },
+    {
+      "run_id": "reviewer96_m2_20261127T201340Z_94bd072592",
+      "type": "COMPLETE_MANIFEST.json",
+      "status": "COMPILED",
+      "immutable_file_hashes": "PASS"
+    },
+    {
+      "run_id": "reviewer96_m2_20261127T102446Z_6afaf69e67",
+      "type": "COMPLETE_MANIFEST.json",
+      "status": "COMPILED",
+      "immutable_file_hashes": "PASS"
+    },
+    {
+      "run_id": "reviewer96_m2_20261126T073116Z_d84c6390dc",
+      "type": "COMPLETE_MANIFEST.json",
+      "status": "COMPILED",
+      "immutable_file_hashes": "PASS"
+    },
+    {
+      "run_id": "reviewer96_m2_20261127T102446Z_d257056b5c",
+      "type": "COMPLETE_MANIFEST.json",
+      "status": "COMPILED",
+      "immutable_file_hashes": "PASS"
+    },
+    {
+      "run_id": "reviewer96_m2_20261128T124229Z_ca5e16d6aa",
+      "type": "COMPLETE_MANIFEST.json",
+      "status": "COMPILED",
+      "immutable_file_hashes": "PASS"
+    },
+    {
+      "run_id": "reviewer96_m2_20261127T102446Z_124eabb0c8",
+      "type": "COMPLETE_MANIFEST.json",
+      "status": "COMPILED",
+      "immutable_file_hashes": "PASS"
+    },
+    {
+      "run_id": "reviewer96_m2_20261126T181400Z_ff7aa24016",
+      "type": "COMPLETE_MANIFEST.json",
+      "status": "COMPILED",
+      "immutable_file_hashes": "PASS"
+    },
+    {
+      "run_id": "reviewer96_m2_20261128T104622Z_a15cea46fc",
+      "type": "FEEDBACK_MANIFEST.json",
+      "status": "GUIDANCE_ONLY",
+      "immutable_file_hashes": "PASS"
+    }
+  ],
+  "final_reports": [
+    {
+      "run_id": "reviewer96_m2_20261126T181400Z_ff7aa24016",
+      "manifest_sha256": "1fb180aac0e042b1eb16ffc16b02d7f20cf28d26f6ddd7c2954f90c14a1178de",
+      "output_hashes": "PASS",
+      "pdf_sha256": "8cfe2bc7a415b5c7b3ac26421291c9fbd383e7e355ec306a0e212826d68193f6",
+      "input_matches_current_run": {
+        "reviewer96_run.json": true,
+        "run_spec.json": true,
+        "run_result.json": true,
+        "state/reviewer96_m2_20261126T181400Z_ff7aa24016.json": true,
+        "artifacts/container_execution/named_92e65f4d4cec49bda7bf1d5114cc90a9/replay_input/solver_context.json": true,
+        "artifacts/approved_formulation/reviewer96_m2_20261126T181400Z_ff7aa24016_semantic_report.json": true,
+        "artifacts/approved_formulation/reviewer96_m2_20261126T181400Z_ff7aa24016_structural_report.json": true,
+        "artifacts/approved_formulation/reviewer96_m2_20261126T181400Z_ff7aa24016_verification_metrics.json": true,
+        "artifacts/codegen/code_repair_1_candidate_codegen_manifest.json": true,
+        "artifacts/codegen/code_repair_1_candidate_generated_solver.py": true,
+        "artifacts/codegen/code_repair_1_candidate_repair_record.json": true,
+        "artifacts/codegen/code_repair_1_candidate_variable_constraint_map.json": true,
+        "artifacts/codegen/code_repair_1_materialized_generated_solver.py": true,
+        "artifacts/codegen/code_repair_1_materialized_variable_constraint_map.json": true,
+        "artifacts/codegen/code_repair_1_post_validation.json": true,
+        "artifacts/codegen/code_repair_1_post_validation_payload.json": true,
+        "artifacts/codegen/code_repair_2_candidate_codegen_manifest.json": true,
+        "artifacts/codegen/code_repair_2_candidate_generated_solver.py": true,
+        "artifacts/codegen/code_repair_2_candidate_repair_record.json": true,
+        "artifacts/codegen/code_repair_2_candidate_variable_constraint_map.json": true,
+        "artifacts/codegen/code_repair_2_materialized_generated_solver.py": true,
+        "artifacts/codegen/code_repair_2_materialized_variable_constraint_map.json": true,
+        "artifacts/codegen/code_repair_2_post_validation.json": true,
+        "artifacts/codegen/code_repair_2_post_validation_payload.json": true,
+        "artifacts/codegen/code_repair_3_candidate_codegen_manifest.json": true,
+        "artifacts/codegen/code_repair_3_candidate_generated_solver.py": true,
+        "artifacts/codegen/code_repair_3_candidate_repair_record.json": true,
+        "artifacts/codegen/code_repair_3_candidate_variable_constraint_map.json": true,
+        "artifacts/codegen/code_repair_3_materialized_generated_solver.py": true,
+        "artifacts/codegen/code_repair_3_materialized_variable_constraint_map.json": true,
+        "artifacts/codegen/code_repair_3_post_validation.json": true,
+        "artifacts/codegen/code_repair_3_post_validation_payload.json": true,
+        "artifacts/codegen/code_validation_report_payload.json": true,
+        "artifacts/codegen/codegen_manifest.json": true,
+        "artifacts/codegen/execution_solution_validation_report.json": true,
+        "artifacts/codegen/generated_solver.py": true,
+        "artifacts/codegen/llm_proposal_codegen_manifest.json": true,
+        "artifacts/codegen/llm_proposal_fidelity_validation.json": true,
+        "artifacts/codegen/llm_proposal_generated_solver.py": true,
+        "artifacts/codegen/llm_proposal_semantic_ir_validation.json": true,
+        "artifacts/codegen/llm_proposal_static_validation.json": true,
+        "artifacts/codegen/llm_proposal_variable_constraint_map.json": true,
+        "artifacts/codegen/variable_constraint_map.json": true,
+        "artifacts/container_execution/named_92e65f4d4cec49bda7bf1d5114cc90a9/replay_input/generated_solver.py": true,
+        "artifacts/container_execution/named_92e65f4d4cec49bda7bf1d5114cc90a9/source_input/generated_solver.py": true,
+        "artifacts/container_execution/named_92e65f4d4cec49bda7bf1d5114cc90a9/trusted_bridge/capacity_boundary.py": false,
+        "artifacts/container_execution/named_92e65f4d4cec49bda7bf1d5114cc90a9/trusted_bridge/container_handoff_worker.py": false,
+        "artifacts/container_execution/named_92e65f4d4cec49bda7bf1d5114cc90a9/trusted_bridge/linear_handoff.py": false,
+        "artifacts/container_execution/named_92e65f4d4cec49bda7bf1d5114cc90a9/trusted_bridge/worker_exception.py": false,
+        "artifacts/initial_verification/metrics.json": true,
+        "artifacts/initial_verification/semantic_report.json": true,
+        "artifacts/initial_verification/structural_report.json": true,
+        "artifacts/stage_snapshots/007_verify_semantics.json": true,
+        "artifacts/stage_snapshots/010_verify_semantics.json": true,
+        "questionnaire_records/f7c77854381846349d8c1e6d2097fd57.json": true,
+        "active_qualification.json": true,
+        "qualification_bindings/00000001.json": true,
+        "recovery_581dcc70fd5546ad9c4444f5bd6f00e5.json": false
+      },
+      "run_status": "PASS"
+    },
+    {
+      "run_id": "reviewer96_m2_20261127T102446Z_0bfe556a00",
+      "manifest_sha256": "97971b8ac109f1ba22c8d596ae4342fc7397f2de99beedda628d43306e80d565",
+      "output_hashes": "PASS",
+      "pdf_sha256": "71c6e40048b6ac602c6786d0f0b37e0d377c0fc9240b2108438854ecc5f91e26",
+      "input_matches_current_run": {
+        "reviewer96_run.json": true,
+        "run_spec.json": true,
+        "run_result.json": true,
+        "state/reviewer96_m2_20261127T102446Z_0bfe556a00.json": true,
+        "artifacts/container_execution/named_7bd680c7dbc546c39c42ce7d7fb158dd/replay_input/solver_context.json": true,
+        "artifacts/approved_formulation/reviewer96_m2_20261127T102446Z_0bfe556a00_semantic_report.json": true,
+        "artifacts/approved_formulation/reviewer96_m2_20261127T102446Z_0bfe556a00_structural_report.json": true,
+        "artifacts/approved_formulation/reviewer96_m2_20261127T102446Z_0bfe556a00_verification_metrics.json": true,
+        "artifacts/codegen/code_repair_1_candidate_codegen_manifest.json": true,
+        "artifacts/codegen/code_repair_1_candidate_generated_solver.py": true,
+        "artifacts/codegen/code_repair_1_candidate_repair_record.json": true,
+        "artifacts/codegen/code_repair_1_candidate_variable_constraint_map.json": true,
+        "artifacts/codegen/code_repair_1_materialized_generated_solver.py": true,
+        "artifacts/codegen/code_repair_1_materialized_variable_constraint_map.json": true,
+        "artifacts/codegen/code_repair_1_post_validation.json": true,
+        "artifacts/codegen/code_repair_1_post_validation_payload.json": true,
+        "artifacts/codegen/code_repair_2_candidate_codegen_manifest.json": true,
+        "artifacts/codegen/code_repair_2_candidate_generated_solver.py": true,
+        "artifacts/codegen/code_repair_2_candidate_repair_record.json": true,
+        "artifacts/codegen/code_repair_2_candidate_variable_constraint_map.json": true,
+        "artifacts/codegen/code_repair_2_materialized_generated_solver.py": true,
+        "artifacts/codegen/code_repair_2_materialized_variable_constraint_map.json": true,
+        "artifacts/codegen/code_repair_2_post_validation.json": true,
+        "artifacts/codegen/code_repair_2_post_validation_payload.json": true,
+        "artifacts/codegen/code_validation_report_payload.json": true,
+        "artifacts/codegen/codegen_manifest.json": true,
+        "artifacts/codegen/execution_solution_validation_report.json": true,
+        "artifacts/codegen/generated_solver.py": true,
+        "artifacts/codegen/llm_proposal_codegen_manifest.json": true,
+        "artifacts/codegen/llm_proposal_fidelity_validation.json": true,
+        "artifacts/codegen/llm_proposal_generated_solver.py": true,
+        "artifacts/codegen/llm_proposal_semantic_ir_validation.json": true,
+        "artifacts/codegen/llm_proposal_static_validation.json": true,
+        "artifacts/codegen/llm_proposal_variable_constraint_map.json": true,
+        "artifacts/codegen/variable_constraint_map.json": true,
+        "artifacts/container_execution/named_7bd680c7dbc546c39c42ce7d7fb158dd/replay_input/generated_solver.py": true,
+        "artifacts/container_execution/named_7bd680c7dbc546c39c42ce7d7fb158dd/source_input/generated_solver.py": true,
+        "artifacts/container_execution/named_7bd680c7dbc546c39c42ce7d7fb158dd/trusted_bridge/capacity_boundary.py": false,
+        "artifacts/container_execution/named_7bd680c7dbc546c39c42ce7d7fb158dd/trusted_bridge/container_handoff_worker.py": false,
+        "artifacts/container_execution/named_7bd680c7dbc546c39c42ce7d7fb158dd/trusted_bridge/linear_handoff.py": false,
+        "artifacts/container_execution/named_7bd680c7dbc546c39c42ce7d7fb158dd/trusted_bridge/worker_exception.py": false,
+        "artifacts/initial_verification/metrics.json": true,
+        "artifacts/initial_verification/semantic_report.json": true,
+        "artifacts/initial_verification/structural_report.json": true,
+        "artifacts/stage_snapshots/007_verify_semantics.json": true,
+        "artifacts/stage_snapshots/010_verify_semantics.json": true,
+        "questionnaire_records/506477867d374a799ce3fd7ff907ff7b.json": true
+      },
+      "run_status": "PASS"
+    },
+    {
+      "run_id": "reviewer96_m2_20261127T102446Z_124eabb0c8",
+      "manifest_sha256": "f3fcb3a30ee2fc31a083cf9d590f6bf3019b9c74ad4cc7a126cc66d205503cdd",
+      "output_hashes": "PASS",
+      "pdf_sha256": "92fadbc549b9d88cb9d71dbb7de2bfa4e6c26c5700b642c432f771761e1fa5f8",
+      "input_matches_current_run": {
+        "reviewer96_run.json": true,
+        "run_spec.json": true,
+        "run_result.json": true,
+        "state/reviewer96_m2_20261127T102446Z_124eabb0c8.json": true,
+        "artifacts/container_execution/named_73ee35b9bca14719a5cca9af2dff4d48/replay_input/solver_context.json": true,
+        "artifacts/approved_formulation/reviewer96_m2_20261127T102446Z_124eabb0c8_semantic_report.json": true,
+        "artifacts/approved_formulation/reviewer96_m2_20261127T102446Z_124eabb0c8_structural_report.json": true,
+        "artifacts/approved_formulation/reviewer96_m2_20261127T102446Z_124eabb0c8_verification_metrics.json": true,
+        "artifacts/codegen/code_repair_1_candidate_codegen_manifest.json": true,
+        "artifacts/codegen/code_repair_1_candidate_generated_solver.py": true,
+        "artifacts/codegen/code_repair_1_candidate_repair_record.json": true,
+        "artifacts/codegen/code_repair_1_candidate_variable_constraint_map.json": true,
+        "artifacts/codegen/code_repair_1_materialized_generated_solver.py": true,
+        "artifacts/codegen/code_repair_1_materialized_variable_constraint_map.json": true,
+        "artifacts/codegen/code_repair_1_post_validation.json": true,
+        "artifacts/codegen/code_repair_1_post_validation_payload.json": true,
+        "artifacts/codegen/code_validation_report_payload.json": true,
+        "artifacts/codegen/codegen_manifest.json": true,
+        "artifacts/codegen/execution_solution_validation_report.json": true,
+        "artifacts/codegen/generated_solver.py": true,
+        "artifacts/codegen/llm_proposal_codegen_manifest.json": true,
+        "artifacts/codegen/llm_proposal_fidelity_validation.json": true,
+        "artifacts/codegen/llm_proposal_generated_solver.py": true,
+        "artifacts/codegen/llm_proposal_semantic_ir_validation.json": true,
+        "artifacts/codegen/llm_proposal_static_validation.json": true,
+        "artifacts/codegen/llm_proposal_variable_constraint_map.json": true,
+        "artifacts/codegen/variable_constraint_map.json": true,
+        "artifacts/container_execution/named_73ee35b9bca14719a5cca9af2dff4d48/replay_input/generated_solver.py": true,
+        "artifacts/container_execution/named_73ee35b9bca14719a5cca9af2dff4d48/source_input/generated_solver.py": true,
+        "artifacts/container_execution/named_73ee35b9bca14719a5cca9af2dff4d48/trusted_bridge/capacity_boundary.py": false,
+        "artifacts/container_execution/named_73ee35b9bca14719a5cca9af2dff4d48/trusted_bridge/container_handoff_worker.py": false,
+        "artifacts/container_execution/named_73ee35b9bca14719a5cca9af2dff4d48/trusted_bridge/linear_handoff.py": false,
+        "artifacts/container_execution/named_73ee35b9bca14719a5cca9af2dff4d48/trusted_bridge/worker_exception.py": false,
+        "artifacts/initial_verification/metrics.json": true,
+        "artifacts/initial_verification/semantic_report.json": true,
+        "artifacts/initial_verification/structural_report.json": true,
+        "artifacts/stage_snapshots/007_verify_semantics.json": true,
+        "artifacts/stage_snapshots/010_verify_semantics.json": true,
+        "questionnaire_records/a345116a2d044f11b109f1d597c9763c.json": true
+      },
+      "run_status": "PASS"
+    },
+    {
+      "run_id": "reviewer96_m2_20261127T102446Z_6afaf69e67",
+      "manifest_sha256": "ceabf96e424f6f1f89b965bc921c864a9121df8924bd0af72d3a35eacb05da02",
+      "output_hashes": "PASS",
+      "pdf_sha256": "f7e5ea69ae9016205efc78f9ff8766f356f37f1a2bce0416ef629b4012d18e0e",
+      "input_matches_current_run": {
+        "reviewer96_run.json": true,
+        "run_spec.json": true,
+        "run_result.json": true,
+        "state/reviewer96_m2_20261127T102446Z_6afaf69e67.json": true,
+        "artifacts/container_execution/named_1c94f7e86a5e48389337c56bf57ca677/replay_input/solver_context.json": true,
+        "artifacts/approved_formulation/reviewer96_m2_20261127T102446Z_6afaf69e67_semantic_report.json": true,
+        "artifacts/approved_formulation/reviewer96_m2_20261127T102446Z_6afaf69e67_structural_report.json": true,
+        "artifacts/approved_formulation/reviewer96_m2_20261127T102446Z_6afaf69e67_verification_metrics.json": true,
+        "artifacts/codegen/code_repair_1_candidate_codegen_manifest.json": true,
+        "artifacts/codegen/code_repair_1_candidate_generated_solver.py": true,
+        "artifacts/codegen/code_repair_1_candidate_repair_record.json": true,
+        "artifacts/codegen/code_repair_1_candidate_variable_constraint_map.json": true,
+        "artifacts/codegen/code_repair_1_materialized_generated_solver.py": true,
+        "artifacts/codegen/code_repair_1_materialized_variable_constraint_map.json": true,
+        "artifacts/codegen/code_repair_1_post_validation.json": true,
+        "artifacts/codegen/code_repair_1_post_validation_payload.json": true,
+        "artifacts/codegen/code_validation_report_payload.json": true,
+        "artifacts/codegen/codegen_manifest.json": true,
+        "artifacts/codegen/execution_solution_validation_report.json": true,
+        "artifacts/codegen/generated_solver.py": true,
+        "artifacts/codegen/llm_proposal_codegen_manifest.json": true,
+        "artifacts/codegen/llm_proposal_fidelity_validation.json": true,
+        "artifacts/codegen/llm_proposal_generated_solver.py": true,
+        "artifacts/codegen/llm_proposal_semantic_ir_validation.json": true,
+        "artifacts/codegen/llm_proposal_static_validation.json": true,
+        "artifacts/codegen/llm_proposal_variable_constraint_map.json": true,
+        "artifacts/codegen/variable_constraint_map.json": true,
+        "artifacts/container_execution/named_1c94f7e86a5e48389337c56bf57ca677/replay_input/generated_solver.py": true,
+        "artifacts/container_execution/named_1c94f7e86a5e48389337c56bf57ca677/source_input/generated_solver.py": true,
+        "artifacts/container_execution/named_1c94f7e86a5e48389337c56bf57ca677/trusted_bridge/capacity_boundary.py": false,
+        "artifacts/container_execution/named_1c94f7e86a5e48389337c56bf57ca677/trusted_bridge/container_handoff_worker.py": false,
+        "artifacts/container_execution/named_1c94f7e86a5e48389337c56bf57ca677/trusted_bridge/linear_handoff.py": false,
+        "artifacts/container_execution/named_1c94f7e86a5e48389337c56bf57ca677/trusted_bridge/worker_exception.py": false,
+        "artifacts/initial_verification/metrics.json": true,
+        "artifacts/initial_verification/semantic_report.json": true,
+        "artifacts/initial_verification/structural_report.json": true,
+        "artifacts/stage_snapshots/007_verify_semantics.json": true,
+        "artifacts/stage_snapshots/010_verify_semantics.json": true,
+        "questionnaire_records/3795891dae8e4022a7bc9ac55171f311.json": true
+      },
+      "run_status": "PASS"
+    },
+    {
+      "run_id": "reviewer96_m2_20261127T102446Z_71afcf2cfe",
+      "manifest_sha256": "628ad90553630e39de3f82f0ac9a35175571ffd9e6acd92b5f3f5271bcd74337",
+      "output_hashes": "PASS",
+      "pdf_sha256": "d52fff5a080b8537e7cffda298d13e83f75d211464abbe159e974ed87fd4c91e",
+      "input_matches_current_run": {
+        "reviewer96_run.json": true,
+        "run_spec.json": true,
+        "run_result.json": true,
+        "state/reviewer96_m2_20261127T102446Z_71afcf2cfe.json": true,
+        "artifacts/container_execution/named_090b128e74ba467386d69daa9d87716c/replay_input/solver_context.json": true,
+        "artifacts/approved_formulation/reviewer96_m2_20261127T102446Z_71afcf2cfe_semantic_report.json": true,
+        "artifacts/approved_formulation/reviewer96_m2_20261127T102446Z_71afcf2cfe_structural_report.json": true,
+        "artifacts/approved_formulation/reviewer96_m2_20261127T102446Z_71afcf2cfe_verification_metrics.json": true,
+        "artifacts/codegen/code_repair_1_candidate_codegen_manifest.json": true,
+        "artifacts/codegen/code_repair_1_candidate_generated_solver.py": true,
+        "artifacts/codegen/code_repair_1_candidate_repair_record.json": true,
+        "artifacts/codegen/code_repair_1_candidate_variable_constraint_map.json": true,
+        "artifacts/codegen/code_repair_1_materialized_generated_solver.py": true,
+        "artifacts/codegen/code_repair_1_materialized_variable_constraint_map.json": true,
+        "artifacts/codegen/code_repair_1_post_validation.json": true,
+        "artifacts/codegen/code_repair_1_post_validation_payload.json": true,
+        "artifacts/codegen/code_validation_report_payload.json": true,
+        "artifacts/codegen/codegen_manifest.json": true,
+        "artifacts/codegen/execution_solution_validation_report.json": true,
+        "artifacts/codegen/generated_solver.py": true,
+        "artifacts/codegen/llm_proposal_codegen_manifest.json": true,
+        "artifacts/codegen/llm_proposal_fidelity_validation.json": true,
+        "artifacts/codegen/llm_proposal_generated_solver.py": true,
+        "artifacts/codegen/llm_proposal_semantic_ir_validation.json": true,
+        "artifacts/codegen/llm_proposal_static_validation.json": true,
+        "artifacts/codegen/llm_proposal_variable_constraint_map.json": true,
+        "artifacts/codegen/variable_constraint_map.json": true,
+        "artifacts/container_execution/named_090b128e74ba467386d69daa9d87716c/replay_input/generated_solver.py": true,
+        "artifacts/container_execution/named_090b128e74ba467386d69daa9d87716c/source_input/generated_solver.py": true,
+        "artifacts/container_execution/named_090b128e74ba467386d69daa9d87716c/trusted_bridge/capacity_boundary.py": false,
+        "artifacts/container_execution/named_090b128e74ba467386d69daa9d87716c/trusted_bridge/container_handoff_worker.py": false,
+        "artifacts/container_execution/named_090b128e74ba467386d69daa9d87716c/trusted_bridge/linear_handoff.py": false,
+        "artifacts/container_execution/named_090b128e74ba467386d69daa9d87716c/trusted_bridge/worker_exception.py": false,
+        "artifacts/initial_verification/metrics.json": true,
+        "artifacts/initial_verification/semantic_report.json": true,
+        "artifacts/initial_verification/structural_report.json": true,
+        "artifacts/stage_snapshots/007_verify_semantics.json": true,
+        "artifacts/stage_snapshots/010_verify_semantics.json": true,
+        "questionnaire_records/987a89e83e5c44eb85aa4b2a012db5eb.json": true
+      },
+      "run_status": "PASS"
+    },
+    {
+      "run_id": "reviewer96_m2_20261127T102446Z_d257056b5c",
+      "manifest_sha256": "e5923be79a0239ecbf33d3dac25a68710b820fcc62c08d04710d14bf20a19e2f",
+      "output_hashes": "PASS",
+      "pdf_sha256": "41bedc525957f50b130de163d7743db769c1c01a730be88249b4556aa53fbd0d",
+      "input_matches_current_run": {
+        "reviewer96_run.json": true,
+        "run_spec.json": true,
+        "run_result.json": true,
+        "state/reviewer96_m2_20261127T102446Z_d257056b5c.json": true,
+        "artifacts/container_execution/named_f2a276eb60964de692a9591089307c95/replay_input/solver_context.json": true,
+        "artifacts/approved_formulation/reviewer96_m2_20261127T102446Z_d257056b5c_semantic_report.json": true,
+        "artifacts/approved_formulation/reviewer96_m2_20261127T102446Z_d257056b5c_structural_report.json": true,
+        "artifacts/approved_formulation/reviewer96_m2_20261127T102446Z_d257056b5c_verification_metrics.json": true,
+        "artifacts/codegen/code_repair_2_candidate_codegen_manifest.json": true,
+        "artifacts/codegen/code_repair_2_candidate_generated_solver.py": true,
+        "artifacts/codegen/code_repair_2_candidate_repair_record.json": true,
+        "artifacts/codegen/code_repair_2_candidate_variable_constraint_map.json": true,
+        "artifacts/codegen/code_repair_2_materialized_generated_solver.py": true,
+        "artifacts/codegen/code_repair_2_materialized_variable_constraint_map.json": true,
+        "artifacts/codegen/code_repair_2_post_validation.json": true,
+        "artifacts/codegen/code_repair_2_post_validation_payload.json": true,
+        "artifacts/codegen/code_validation_report_payload.json": true,
+        "artifacts/codegen/codegen_manifest.json": true,
+        "artifacts/codegen/execution_solution_validation_report.json": true,
+        "artifacts/codegen/generated_solver.py": true,
+        "artifacts/codegen/llm_proposal_codegen_manifest.json": true,
+        "artifacts/codegen/llm_proposal_fidelity_validation.json": true,
+        "artifacts/codegen/llm_proposal_generated_solver.py": true,
+        "artifacts/codegen/llm_proposal_semantic_ir_validation.json": true,
+        "artifacts/codegen/llm_proposal_static_validation.json": true,
+        "artifacts/codegen/llm_proposal_variable_constraint_map.json": true,
+        "artifacts/codegen/variable_constraint_map.json": true,
+        "artifacts/container_execution/named_f2a276eb60964de692a9591089307c95/replay_input/generated_solver.py": true,
+        "artifacts/container_execution/named_f2a276eb60964de692a9591089307c95/source_input/generated_solver.py": true,
+        "artifacts/container_execution/named_f2a276eb60964de692a9591089307c95/trusted_bridge/capacity_boundary.py": false,
+        "artifacts/container_execution/named_f2a276eb60964de692a9591089307c95/trusted_bridge/container_handoff_worker.py": false,
+        "artifacts/container_execution/named_f2a276eb60964de692a9591089307c95/trusted_bridge/linear_handoff.py": false,
+        "artifacts/container_execution/named_f2a276eb60964de692a9591089307c95/trusted_bridge/worker_exception.py": false,
+        "artifacts/initial_verification/metrics.json": true,
+        "artifacts/initial_verification/semantic_report.json": true,
+        "artifacts/initial_verification/structural_report.json": true,
+        "artifacts/stage_snapshots/007_verify_semantics.json": true,
+        "artifacts/stage_snapshots/010_verify_semantics.json": true,
+        "artifacts/stage_snapshots/013_verify_semantics.json": true,
+        "questionnaire_records/6002aed52c634248aff9762afd36715e.json": true
+      },
+      "run_status": "PASS"
+    },
+    {
+      "run_id": "reviewer96_m2_20261127T201340Z_94bd072592",
+      "manifest_sha256": "bbdf96fa078b5710fd42ce74fc02bf8e3a2e6afb7bb3543dc18d873dcb39fd0d",
+      "output_hashes": "PASS",
+      "pdf_sha256": "0ba5adb93007e18228d722c0cd6ff59b842cbdb9a5509b0d046f6621f614765d",
+      "input_matches_current_run": {
+        "reviewer96_run.json": true,
+        "run_spec.json": true,
+        "run_result.json": true,
+        "state/reviewer96_m2_20261127T201340Z_94bd072592.json": true,
+        "artifacts/container_execution/named_d10810c39f6d41f6908af2312f10fe83/replay_input/solver_context.json": true,
+        "artifacts/approved_formulation/reviewer96_m2_20261127T201340Z_94bd072592_semantic_report.json": true,
+        "artifacts/approved_formulation/reviewer96_m2_20261127T201340Z_94bd072592_structural_report.json": true,
+        "artifacts/approved_formulation/reviewer96_m2_20261127T201340Z_94bd072592_verification_metrics.json": true,
+        "artifacts/codegen/code_repair_1_candidate_codegen_manifest.json": true,
+        "artifacts/codegen/code_repair_1_candidate_generated_solver.py": true,
+        "artifacts/codegen/code_repair_1_candidate_repair_record.json": true,
+        "artifacts/codegen/code_repair_1_candidate_variable_constraint_map.json": true,
+        "artifacts/codegen/code_repair_1_materialized_generated_solver.py": true,
+        "artifacts/codegen/code_repair_1_materialized_variable_constraint_map.json": true,
+        "artifacts/codegen/code_repair_1_post_validation.json": true,
+        "artifacts/codegen/code_repair_1_post_validation_payload.json": true,
+        "artifacts/codegen/code_validation_report_payload.json": true,
+        "artifacts/codegen/codegen_manifest.json": true,
+        "artifacts/codegen/execution_solution_validation_report.json": true,
+        "artifacts/codegen/generated_solver.py": true,
+        "artifacts/codegen/llm_proposal_codegen_manifest.json": true,
+        "artifacts/codegen/llm_proposal_fidelity_validation.json": true,
+        "artifacts/codegen/llm_proposal_generated_solver.py": true,
+        "artifacts/codegen/llm_proposal_semantic_ir_validation.json": true,
+        "artifacts/codegen/llm_proposal_static_validation.json": true,
+        "artifacts/codegen/llm_proposal_variable_constraint_map.json": true,
+        "artifacts/codegen/variable_constraint_map.json": true,
+        "artifacts/container_execution/named_d10810c39f6d41f6908af2312f10fe83/replay_input/generated_solver.py": true,
+        "artifacts/container_execution/named_d10810c39f6d41f6908af2312f10fe83/source_input/generated_solver.py": true,
+        "artifacts/container_execution/named_d10810c39f6d41f6908af2312f10fe83/trusted_bridge/capacity_boundary.py": false,
+        "artifacts/container_execution/named_d10810c39f6d41f6908af2312f10fe83/trusted_bridge/container_handoff_worker.py": false,
+        "artifacts/container_execution/named_d10810c39f6d41f6908af2312f10fe83/trusted_bridge/linear_handoff.py": false,
+        "artifacts/container_execution/named_d10810c39f6d41f6908af2312f10fe83/trusted_bridge/worker_exception.py": false,
+        "artifacts/initial_verification/metrics.json": true,
+        "artifacts/initial_verification/semantic_report.json": true,
+        "artifacts/initial_verification/structural_report.json": true,
+        "artifacts/stage_snapshots/007_verify_semantics.json": true,
+        "artifacts/stage_snapshots/010_verify_semantics.json": true,
+        "artifacts/stage_snapshots/013_verify_semantics.json": true,
+        "questionnaire_records/2102319fc1dc4826a507fc3f3144bfe7.json": true
+      },
+      "run_status": "PASS"
+    },
+    {
+      "run_id": "reviewer96_m2_20261128T104622Z_a15cea46fc",
+      "manifest_sha256": "aedd251f1f46b0c29f6ece501ab6ee73ee1af434b69e0bf1a2d8b2a085a7c4d7",
+      "output_hashes": "PASS",
+      "pdf_sha256": "b191a9d058dbf69599050007e0e5e967bf0663a0aa3ce87428ad5798cd46f435",
+      "input_matches_current_run": {
+        "reviewer96_run.json": true,
+        "run_spec.json": true,
+        "run_result.json": true,
+        "state/reviewer96_m2_20261128T104622Z_a15cea46fc.json": true,
+        "artifacts/container_execution/named_471b8f09104e469896ccd6fc1429998a/replay_input/solver_context.json": true,
+        "artifacts/approved_formulation/reviewer96_m2_20261128T104622Z_a15cea46fc_semantic_report.json": true,
+        "artifacts/approved_formulation/reviewer96_m2_20261128T104622Z_a15cea46fc_structural_report.json": true,
+        "artifacts/approved_formulation/reviewer96_m2_20261128T104622Z_a15cea46fc_verification_metrics.json": true,
+        "artifacts/codegen/code_repair_1_candidate_codegen_manifest.json": true,
+        "artifacts/codegen/code_repair_1_candidate_generated_solver.py": true,
+        "artifacts/codegen/code_repair_1_candidate_repair_record.json": true,
+        "artifacts/codegen/code_repair_1_candidate_variable_constraint_map.json": true,
+        "artifacts/codegen/code_repair_1_materialized_generated_solver.py": true,
+        "artifacts/codegen/code_repair_1_materialized_variable_constraint_map.json": true,
+        "artifacts/codegen/code_repair_1_post_validation.json": true,
+        "artifacts/codegen/code_repair_1_post_validation_payload.json": true,
+        "artifacts/codegen/code_validation_report_payload.json": true,
+        "artifacts/codegen/codegen_manifest.json": true,
+        "artifacts/codegen/execution_solution_validation_report.json": true,
+        "artifacts/codegen/generated_solver.py": true,
+        "artifacts/codegen/llm_proposal_codegen_manifest.json": true,
+        "artifacts/codegen/llm_proposal_fidelity_validation.json": true,
+        "artifacts/codegen/llm_proposal_generated_solver.py": true,
+        "artifacts/codegen/llm_proposal_semantic_ir_validation.json": true,
+        "artifacts/codegen/llm_proposal_static_validation.json": true,
+        "artifacts/codegen/llm_proposal_variable_constraint_map.json": true,
+        "artifacts/codegen/variable_constraint_map.json": true,
+        "artifacts/container_execution/named_471b8f09104e469896ccd6fc1429998a/replay_input/generated_solver.py": true,
+        "artifacts/container_execution/named_471b8f09104e469896ccd6fc1429998a/source_input/generated_solver.py": true,
+        "artifacts/container_execution/named_471b8f09104e469896ccd6fc1429998a/trusted_bridge/capacity_boundary.py": false,
+        "artifacts/container_execution/named_471b8f09104e469896ccd6fc1429998a/trusted_bridge/container_handoff_worker.py": false,
+        "artifacts/container_execution/named_471b8f09104e469896ccd6fc1429998a/trusted_bridge/linear_handoff.py": false,
+        "artifacts/container_execution/named_471b8f09104e469896ccd6fc1429998a/trusted_bridge/worker_exception.py": false,
+        "artifacts/initial_verification/metrics.json": true,
+        "artifacts/initial_verification/semantic_report.json": true,
+        "artifacts/initial_verification/structural_report.json": true,
+        "artifacts/stage_snapshots/007_verify_semantics.json": true,
+        "artifacts/stage_snapshots/010_verify_semantics.json": true,
+        "artifacts/stage_snapshots/013_verify_semantics.json": true,
+        "artifacts/stage_snapshots/016_verify_semantics.json": true,
+        "questionnaire_records/a3d90062cfba4817b28398c0a7fc472c.json": true,
+        "questionnaire_records/f9387ca66291474c85246cb648281559.json": true
+      },
+      "run_status": "PASS"
+    },
+    {
+      "run_id": "reviewer96_m2_20261128T124229Z_ca5e16d6aa",
+      "manifest_sha256": "93dd5ecc0a877598da51bd44f49f52ecd1c0a2475d74790ea2ea818b33b314e5",
+      "output_hashes": "PASS",
+      "pdf_sha256": "135f3a9dfca2eeb3114c1954892ee8a3644488334cd9f8c2299265c03a208728",
+      "input_matches_current_run": {
+        "reviewer96_run.json": true,
+        "run_spec.json": true,
+        "run_result.json": true,
+        "state/reviewer96_m2_20261128T124229Z_ca5e16d6aa.json": true,
+        "artifacts/container_execution/named_5ceb6dee60194e2f930791fd48ad73c5/replay_input/solver_context.json": true,
+        "artifacts/approved_formulation/reviewer96_m2_20261128T124229Z_ca5e16d6aa_semantic_report.json": true,
+        "artifacts/approved_formulation/reviewer96_m2_20261128T124229Z_ca5e16d6aa_structural_report.json": true,
+        "artifacts/approved_formulation/reviewer96_m2_20261128T124229Z_ca5e16d6aa_verification_metrics.json": true,
+        "artifacts/codegen/code_repair_1_candidate_codegen_manifest.json": true,
+        "artifacts/codegen/code_repair_1_candidate_generated_solver.py": true,
+        "artifacts/codegen/code_repair_1_candidate_repair_record.json": true,
+        "artifacts/codegen/code_repair_1_candidate_variable_constraint_map.json": true,
+        "artifacts/codegen/code_repair_1_materialized_generated_solver.py": true,
+        "artifacts/codegen/code_repair_1_materialized_variable_constraint_map.json": true,
+        "artifacts/codegen/code_repair_1_post_validation.json": true,
+        "artifacts/codegen/code_repair_1_post_validation_payload.json": true,
+        "artifacts/codegen/code_validation_report_payload.json": true,
+        "artifacts/codegen/codegen_manifest.json": true,
+        "artifacts/codegen/execution_solution_validation_report.json": true,
+        "artifacts/codegen/generated_solver.py": true,
+        "artifacts/codegen/llm_proposal_codegen_manifest.json": true,
+        "artifacts/codegen/llm_proposal_fidelity_validation.json": true,
+        "artifacts/codegen/llm_proposal_generated_solver.py": true,
+        "artifacts/codegen/llm_proposal_semantic_ir_validation.json": true,
+        "artifacts/codegen/llm_proposal_static_validation.json": true,
+        "artifacts/codegen/llm_proposal_variable_constraint_map.json": true,
+        "artifacts/codegen/variable_constraint_map.json": true,
+        "artifacts/container_execution/named_5ceb6dee60194e2f930791fd48ad73c5/replay_input/generated_solver.py": true,
+        "artifacts/container_execution/named_5ceb6dee60194e2f930791fd48ad73c5/source_input/generated_solver.py": true,
+        "artifacts/container_execution/named_5ceb6dee60194e2f930791fd48ad73c5/trusted_bridge/capacity_boundary.py": false,
+        "artifacts/container_execution/named_5ceb6dee60194e2f930791fd48ad73c5/trusted_bridge/container_handoff_worker.py": false,
+        "artifacts/container_execution/named_5ceb6dee60194e2f930791fd48ad73c5/trusted_bridge/linear_handoff.py": false,
+        "artifacts/container_execution/named_5ceb6dee60194e2f930791fd48ad73c5/trusted_bridge/worker_exception.py": false,
+        "artifacts/initial_verification/metrics.json": true,
+        "artifacts/initial_verification/semantic_report.json": true,
+        "artifacts/initial_verification/structural_report.json": true,
+        "artifacts/stage_snapshots/007_verify_semantics.json": true,
+        "artifacts/stage_snapshots/010_verify_semantics.json": true,
+        "questionnaire_records/37c7d70914b744ef944f00928f2d3a8f.json": true
+      },
+      "run_status": "PASS"
+    }
+  ],
+  "provider_calls": 0,
+  "solver_runs": 0,
+  "historical_results_modified": false,
+  "qualification_reports_verified": 7,
+  "summary": {
+    "run_records": 16,
+    "validated_feasible": 14,
+    "review_bundles": 18,
+    "clarification_bundles": 2,
+    "saved_clarification_answers": 1,
+    "sealed_clarification_submissions": 0,
+    "final_report_bundles": 9
+  },
+  "status": "AUDITED_WITH_SUBMISSION_PROVENANCE_QUALIFICATION",
+  "limitations": [
+    "Two original clarification pause checkpoints and one terminal saved answer/receipt are verified; no run-local sealed clarification response or submission-binding receipt is included. The earlier structured clarification has no exported saved answer.",
+    "This completes inspection of the supplied archive; it does not establish missing exact submission identities. No response or receipt is reconstructed.",
+    "Final PIR controls, permissions and modelling fields agree with the saved terminal answer, and grounding/alignment, separate approval and successful saved-primal replay are verified for the terminal canary. This supports the observed workflow within the recorded evidence scope.",
+    "Full invocation archives/logs, qualified source trees and qualification handoff artifacts are not included. Source digests are checked but are not proof of every historical invocation.",
+    "Final report output bytes and core run/specification/result inputs verify; four trusted-bridge source inputs per report are not exported and therefore are not independently rehashed here.",
+    "Saved-primal replay is not a new solve, a proof of global optimality or a complete re-execution of historical acceptance gates. Live scope is the recorded Mac configuration only."
+  ]
+}

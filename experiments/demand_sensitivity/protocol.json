@@ -1,0 +1,29 @@
+{
+  "study": "M2 MH3 demand sensitivity",
+  "W": [
+    50,
+    75,
+    100,
+    125,
+    150
+  ],
+  "p": 3,
+  "T_a": 7,
+  "T_h": 11,
+  "scenario": "standard",
+  "access_policy": "strict",
+  "model": "gpt-5.6-terra",
+  "endpoint": "https://api.scalemax.pro/token/v1",
+  "reasoning_effort": "medium",
+  "formulation_repairs": 2,
+  "human_guided_repairs": 1,
+  "code_repairs": 3,
+  "solver": {
+    "TimeLimit": 600,
+    "MIPGap": 0.01,
+    "Threads": 4
+  },
+  "fleet_definition": "Sum of allocated inter-hub vehicle quantities, excluding access vehicles.",
+  "selected_source_export_sha256": "71219d5c8aa45fb75845cce6846650ff5b7330f0fbff5f59dea966de5ab2541d",
+  "status": "New selected sensitivity series, not restored historical Figure 8 measurements."
+}

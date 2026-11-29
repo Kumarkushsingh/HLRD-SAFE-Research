@@ -1,69 +1,88 @@
-# HLRD-SAFE Research
+# HLRD-SAFE
 
-A source-preserving research repository for the HLRD-SAFE study. The repository is being assembled in phases, beginning with an offline, reproducible Python package and a canonical evidence registry.
+Research software for *A Multi-Agent Framework for Verified Optimization Modeling of Intermodal Hub Location, Routing, and Route Dimensioning*.
 
-## Scientific systems
+HLRD-SAFE converts natural-language freight-planning requirements into grounded
+formulations, verified implementations and numerically validated solutions.
+The workflow combines deterministic verification, bounded repair, human approval
+and isolated model-building execution.
 
-The published systems must remain distinct. Historical implementations and protocols are not to be silently replaced by the newest implementation.
+| System | Validated feasible |
+|---|---:|
+| M0 — Standalone LLM | 0/54 |
+| M1 — LLM + Verification & Repair | 51/54 |
+| M2 — HLRD-SAFE | 54/54 |
 
-| Evidence view | Recorded validated-feasible outcomes | Treatment |
-|---|---:|---|
-| M0 — Standalone LLM | 0/54 | Historical baseline; no verification or repair |
-| M1 — Original | 48/54 | Original historical campaign |
-| M1 — S4 reconciled | 51/54 | Original M1 plus three separately preserved corrective executions |
-| M2 — HLRD-SAFE | 54/54 | Completed campaign; provenance distinguishes 30 carried results from 24 later completions |
+These are the recorded campaign outcomes across 18 parameter profiles and three
+scenarios. Fresh runs receive separate identities. M2 has additional acceptance
+gates, so this comparison does not isolate human review alone.
 
-These are audit-reported outcomes. The underlying case-level records and their provenance must be imported from the audited source archives before the repository can be treated as a complete evidence release.
+## Start Here
 
-## Scientific preservation rules
+| Goal | Guide |
+|---|---|
+| Reproduce paper tables and figures | [Paper reproduction map](docs/PAPER_REPRODUCTION.md) and [paper outputs](experiments/system_results/README.md) |
+| Set up and run M0, M1 or M2 | [Reviewer guide](docs/REVIEWER_GUIDE.md) |
+| Inspect or export a saved case | [Case inspection and export](docs/CASE_EXPORT.md) |
+| Understand the data and experiment settings | [Data and experimental protocol](docs/DATA_AND_PROTOCOL.md) |
 
-- Preserve original prompts, profiles, datasets, model settings, budgets, source identities and execution records.
-- Keep M1 original and M1 S4-reconciled result views separate.
-- Preserve M2 carried-result and later-completion provenance.
-- Keep historical code as immutable archived bytes; do not rewrite it merely to fit the new package.
-- Do not let M2 verification or repair policies leak into M0 or M1.
-- Distinguish historical reproduction, offline replay, corrective continuation and fresh live experiments.
-- Do not interpret operational acceptance as independent proof of mathematical validity.
-- Do not attribute every M1–M2 difference solely to HITL: M2 also has additional acceptance gates.
+### Offline Reproduction
 
-## Phase 0 audit qualifications
+From the repository root, with Python 3.10 or newer:
 
-The Phase 0 audit records three outstanding qualifications:
-
-1. Two generated packaging metadata files differ from the recorded 5.42.95 source freeze; executable-source entries match.
-2. The retained M2 checkpoint predates completion of case 54; final artifacts were verified separately.
-3. Full historical M2 controller-source linkage and cross-platform live qualification remain incomplete.
-
-These qualifications must remain visible in documentation and release notes.
-
-## Phase 1 scope
-
-The first deliverable is an installable Python package that can inspect the published evidence, verify integrity, and regenerate publication tables/figures offline. It must not require an LLM provider, Docker, or Gurobi merely to regenerate already-published results.
-
-No fresh experiment is required for offline reproduction.
-
-## Repository status
-
-This repository is the new research repository. The pre-existing HLRD-SAFE repository is intentionally kept separate and is not modified by this project.
-
-The audited source archives and evidence bundle have not yet been imported into this repository. Until that import and its checksum checks are complete, this repository is a bootstrap scaffold, not a complete reproduction release.
-
-## Planned layout
-
-```text
-src/hlrd_safe/       Python package and CLI
-configs/             Frozen published protocol metadata
-historical/          Immutable historical source archives (added after verified import)
-results/published/   Canonical case-level evidence and manifests
-reproducibility/     Offline regeneration entry points
-tests/               Package and evidence-integrity tests
-docs/                Scientific provenance and qualification notes
+```sh
+python reviewer.py offline
 ```
 
-## Development
+This regenerates summaries from retained records without a provider key, Docker
+or Gurobi. [Full evidence replay](docs/REPRODUCIBILITY.md) additionally needs the
+pinned evidence asset. The complete reviewer bundle includes it; source-only
+users can retrieve it with `python reviewer.py fetch-evidence`.
 
-The package targets Python 3.11 or newer. See `pyproject.toml` for installation and CLI entry points.
+### Fresh Execution
 
-## License
+With Python 3.12, Docker, provider access and a compatible host named-user Gurobi
+licence, start with:
 
-A license has not yet been selected. Until one is added, no license to reuse or redistribute this repository's contents should be inferred.
+```sh
+python reviewer.py setup --system M2
+```
+
+Follow the [reviewer guide](docs/REVIEWER_GUIDE.md) for one case, clarification,
+human review, revision, resume and final reports. Setup performs backend/licence
+checks; live runs require an explicit `--live`. Historical results are preserved.
+
+## Experiments
+
+- [System results and paper tables](experiments/system_results/README.md)
+- [Paired formulation ablation](experiments/paired_ablation/README.md)
+- [Verifier benchmark and Equation Firewall](experiments/assurance/README.md)
+- [Demand sensitivity analysis](experiments/demand_sensitivity/README.md)
+
+See the [experiment index](experiments/README.md) for each study's inputs,
+commands and outputs, and the [figure index](figures/README.md) for publication
+artwork and plotting sources.
+
+## Support and Reproducibility
+
+Live examples are qualified on the documented Mac/Docker/host-licence setup.
+Windows and Linux have offline CI coverage; live execution there remains
+unqualified. Saved-solution replay verifies retained evidence and feasibility;
+it does not rerun historical generation or establish a new global-optimality proof.
+
+[Coverage and limitations](docs/PAPER_REPRODUCTION.md#reproduction-coverage-and-limitations),
+[provenance](docs/provenance/README.md) and [submission status](docs/STATUS.md)
+describe the exact scope. The approved submission release is [v0.1.0](https://github.com/Kumarkushsingh/HLRD-SAFE-Research/releases/tag/v0.1.0); its release manifest identifies the exact commit and verified bundles.
+
+## Citation and Access
+
+Software: **HLRD-SAFE Research**, Kumar Kush Singh, version **0.1.0**.
+Use [CITATION.cff](CITATION.cff) for citation metadata. The paper is a manuscript
+in preparation by Kumar Kush Singh and Rony Mitra; no DOI is assigned.
+
+The [MIT licence](LICENSE) covers author-owned software. Research evidence is
+publicly accessible for inspection and reproduction under the
+[separate evidence terms](docs/EVIDENCE_RIGHTS.md); applicable third-party
+permissions remain in force.
+
+[Documentation index](docs/README.md) · [Development](docs/DEVELOPMENT.md)

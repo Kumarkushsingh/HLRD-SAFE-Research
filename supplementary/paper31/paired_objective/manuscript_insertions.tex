@@ -1,0 +1,92 @@
+% Section 5.3, immediately after the paragraph defining absolute
+% reference-objective deviation in Eq. (36).
+We also compared M1 and M2 on the shared eligible cases. A pair was
+included when both systems produced validated feasible solutions
+for the same profile and scenario, with the same nonzero frozen
+reference incumbent and matched benchmark manifest. We computed
+both absolute deviations from that common incumbent and report the
+within-pair difference as M2 minus M1 in percentage points. The
+system-level summaries retain all eligible cases for each system.
+M0 produced no validated feasible solution, so its objective
+deviation is N/A.
+
+% Section 5.2, after the sentence describing the 1% solver setting.
+For each validated candidate we report the incumbent, best
+bound and achieved relative MIP gap from the saved native solver
+result. For a minimisation model, Gurobi's relative MIP gap is the
+absolute difference between its incumbent and best bound divided
+by the absolute incumbent. In the candidate runs, the relative
+MIP-gap tolerance was 1\%. The reported \texttt{OPTIMAL} status
+is subject to the solver's configured tolerances and can therefore
+accompany a nonzero achieved gap. Reference certification is
+recorded separately. The achieved MIP gap measures the solver's
+incumbent-to-bound gap, while Eq.~(36) measures deviation from
+the frozen reference incumbent.
+
+% Section 6.1, after the existing objective-deviation paragraph for
+% Figure 6. Keep that paragraph and its system-specific denominators.
+The matched objective comparison covered 51 of the 54 planned
+profile--scenario pairs. On the shared standard cases, both systems
+had a mean absolute reference-objective deviation of 0.0198\%
+(sample SD 0.0678\%). Mean deviations rounded to 0.0000\% for both
+systems under hub failure and route blockage. Across all 51
+shared cases, the largest absolute within-pair difference in
+deviation was \(6.10\times10^{-7}\) percentage points. The shared
+cases therefore showed no meaningful difference in objective deviation
+at the reported precision. The lower standard mean for M2 in the
+system-level summary reflects the inclusion of MH8 Standard,
+which supplied an eligible result only for M2.
+
+\begin{table}[t]
+\centering
+\caption{Paired absolute reference-objective deviations on shared M1 and M2 cases.}
+\label{tab:paired_objective_deviation}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Scenario & Pairs & M1 mean (\%) & M2 mean (\%) & M2 minus M1 (pp) \\
+\midrule
+Standard & 17/18 & 0.0198 & 0.0198 & 0.0000 \\
+Hub failure & 16/18 & 0.0000 & 0.0000 & 0.0000 \\
+Route blockage & 18/18 & 0.0000 & 0.0000 & 0.0000 \\
+\midrule
+All scenarios & 51/54 & 0.0066 & 0.0066 & 0.0000 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{0.95\linewidth}
+\footnotesize
+\textit{Note.} Each pair uses the same registered reference
+incumbent. Differences are computed from unrounded observations
+and displayed in percentage points (pp). The denominator is the
+number of planned profile--scenario pairs in each row.
+\end{minipage}
+\end{table}
+
+% Supplement or reference-certification limitation. Use this note
+% alongside the individual incumbent, bound and achieved-gap fields.
+The reference registry records a certification pass for all 54
+references. Seven route-blockage entries have an archived bound
+that is inconsistent with the registered incumbent and zero gap.
+We retain the registered incumbents as the common comparators
+for the descriptive paired analysis and flag those entries in
+the supplementary evidence. Excluding these entries leaves 44
+pairs, including 11 route-blockage pairs, and gives the same
+conclusion at the reported precision. The M2 incumbent for
+MH8 Standard was also 0.00110 objective units below the
+registered reference bound. That case is outside the paired
+sample and remains in the system-level absolute-deviation summary.
+
+% Section 6.7: use with the separate matched HiGHS builder table.
+The matched HiGHS comparison tests agreement between the
+deterministic builder and archived generated builders on two
+fixed grounded standard profiles. Recorder construction and
+HiGHS solve times describe those two builds. Request
+interpretation, grounding, generation, review and maintenance
+effort are outside the timing scope. For a supported parameter
+change, the deterministic builder consumes revised grounded
+inputs using the same model template. HLRD-SAFE processes the
+revised request through grounding, formulation verification,
+approval and implementation checks. The evaluated contribution
+is verified generation within the specified compact HLRD model
+family. The worked MH9 Route Blockage example traces that
+workflow from the grounded request to the archived validated plan.

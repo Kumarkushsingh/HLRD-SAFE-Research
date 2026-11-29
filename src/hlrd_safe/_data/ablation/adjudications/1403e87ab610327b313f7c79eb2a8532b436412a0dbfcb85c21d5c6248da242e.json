@@ -1,0 +1,23 @@
+{
+  "payload": {
+    "formulation_sha256": "1403e87ab610327b313f7c79eb2a8532b436412a0dbfcb85c21d5c6248da242e",
+    "status": "REPRESENTATION_UNRESOLVED",
+    "assessor": "KUMAR KUSH SINGH",
+    "independent_of_A3_reviewer": false,
+    "rationale": "The access-route consistency row repeats rho serves i as an outer condition although rho is bound only within the summation. Its intended mathematical meaning is recognizable, but the saved outer condition has unresolved scope and cannot be silently removed during assessment. Other core relationships agree with the intended model when read with their expressions and descriptions; incomplete index declarations and ij notation are also noted as representation defects. Controls are p=4, W=100, T_a=8 and T_h=10. The undirected blocked link 5-6 is absent from all 132 access and 268 hub routes. No checked service-time violations were found. Solver feasibility was not evaluated.",
+    "checklist": {
+      "objective": "PASS",
+      "domains": "PASS",
+      "hub_count": "PASS",
+      "assignment": "PASS",
+      "access_incidence": "UNRESOLVED",
+      "origin_balance": "PASS",
+      "destination_balance": "PASS",
+      "hub_pair_allocation": "PASS",
+      "route_activation": "PASS",
+      "arc_capacity": "PASS",
+      "scenario": "PASS"
+    }
+  },
+  "sha256": "f1a7eaaf878f34f5cdca882f391f2c26569ecc64589478c5981a973f99fba75d"
+}

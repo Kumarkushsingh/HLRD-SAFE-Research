@@ -1,0 +1,4 @@
+# Development-only dependencies for retained-engine checker replays.
+# Pydantic matches the live setup; no solver or provider SDK is needed.
+pydantic==2.13.5
+pytest

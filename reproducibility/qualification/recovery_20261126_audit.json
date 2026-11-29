@@ -1,0 +1,200 @@
+{
+  "status": "PASS",
+  "scope": "Live controlled interruption recovery with replacement-qualification continuation on the reported Mac/Docker/named-host-licence setup; not a universal failure/platform qualification.",
+  "run_id": "reviewer96_m2_20261126T181400Z_ff7aa24016",
+  "archive_sha256": "a21485e9a5f0738921224d4553bed6aa65b7e82870069fecee266eccabf962a2",
+  "inventory_files": 291,
+  "run_records": 8,
+  "compiled_dossier_bundles": 8,
+  "archive_integrity_and_inventory": "PASS",
+  "previous_export_files_unchanged": true,
+  "original_run_identity_sha256": "907bb1ee3460b06b5bc3fad9d779d845772ba12d0249592c9313879af131e6eb",
+  "run_spec_sha256": "8096b7a4f489891508798cef66a13dc6cb025db008503ba0450263d6183ce866",
+  "original_qualification_sha256": "c7d90e0f5480cbaa9442fcc077b76de5043a610bd57b49a3fe4d1807e6e841df",
+  "replacement_qualification_sha256": "5ccc226724affad2b465b1eb75eb81e28335cf8e5f184a0f6e8b81bb2abe4059",
+  "replacement_internal_qualification_sha256": "1a5a4be708d4dde6cbadf5cf50aaeec158acadea110c61fa1311e1c9647ed523",
+  "active_binding_sha256": "ee8343ceec5084279d150f86debf7d0af5c23fd15e431b3d6cc59e006058e7fc",
+  "binding_sequence": 1,
+  "qualification_chain_integrity": "PASS",
+  "recovery_classification": "interrupted_m2_invocation",
+  "state_edited_recorded": false,
+  "preserved_checkpoint_sha256": "7f77b28fb7ac3602102bc14533b401d1637150d7516da9d9c5af3642d80a41d5",
+  "supplemental_recovery_receipt_sha256": "08897ecd56f937ae6976d89ed336e9ca7aab7167c3eabb99dcaab30097b4997c",
+  "supplemental_snapshot_inventory_sha256": "c73a818178ca1bc322c008e9877d97281549ef130c1c316ccf5659967a5a3ef2",
+  "snapshot_purpose": "engine_invocation",
+  "snapshot_inventory_files": 13,
+  "original_identity_spec_log_and_checkpoint_inventory_bindings": "PASS",
+  "interrupted_log_sha256": "9fbf9654d8a30198c27f2d782c0ad241b08d2b8023ecca288e62f0382ac677a6",
+  "original_source_plan_budgets_preserved": true,
+  "repair_budget": {
+    "formulation_repairs": 2,
+    "hitl_repairs": 1,
+    "code_repairs": 3,
+    "code_repair_attempts": 3,
+    "provider_transport_retries": 1
+  },
+  "repair_counts_before": {
+    "formulation_repairs": 0,
+    "human_guided_repairs": 0,
+    "code_repairs": 0
+  },
+  "repair_counts_final": {
+    "formulation_repairs": 1,
+    "human_guided_repairs": 0,
+    "code_repairs": 3
+  },
+  "review_manifest_sha256": "21682dbb290ebceb7146b414f5d021390c80787a9cc5758ce9b37f72f31418b2",
+  "reviewed_state_sha256": "35b7b5629a6b39ba95de719c96ee7ef78fb8e9bfbde2cc397699cc59333847f1",
+  "approved_formulation_sha256": "1f5e868276405130d7ca4bb95fa35fe51a8bcee12beab81386b3d04af2efb69f",
+  "saved_decision_sha256": "344294a38e7c0741c723a8d3d40faa5f65ff553147ebf228866a9795232f172e",
+  "saved_approval_matches_final_state": "PASS",
+  "execution_uses_replacement_qualification": "PASS",
+  "execution_worker_image_id": "sha256:4185ecb7c77748f35e4be4f167fa1cd4f8d2299f73b62007b68f8f8de47f1c11",
+  "accepted_code_sha256": "f67047d48d525c724f8e172307c5c041e97f1ee22745a20520a31e5359be84b9",
+  "accepted_code_and_map_bindings": "PASS",
+  "recorded_status": "PASS",
+  "recorded_solver_status": "OPTIMAL",
+  "validated_feasible": true,
+  "validator_sha256": "49aec47c7aa94970af467a5f02c03a094526406678de2f16ec9d5be045f5501c",
+  "solver_context_sha256": "f0f36e9ea0bf36199240e03bc680bf53991ef2b2e86f0c211efa9cffcf2ba7ca",
+  "saved_solution_digest": "657c378a4ccfee604c2e8ca06e77c86549feb5ad3702a2296403e78e54cc601a",
+  "numerical_replay": {
+    "validator": "compact_hlrd_post_solve_residual_validator",
+    "status": "PASS",
+    "solver_status": "OPTIMAL",
+    "tolerance": 1e-05,
+    "checks": {
+      "node_assignment": {
+        "status": "PASS",
+        "max_residual": 0.0,
+        "violation_count": 0,
+        "violations": [],
+        "details": {
+          "assigned_nodes": 10
+        }
+      },
+      "hub_activation": {
+        "status": "PASS",
+        "max_residual": 0.0,
+        "violation_count": 0,
+        "violations": [],
+        "details": {}
+      },
+      "hub_selection": {
+        "status": "PASS",
+        "max_residual": 0.0,
+        "violation_count": 0,
+        "violations": [],
+        "details": {}
+      },
+      "candidate_hub_eligibility": {
+        "status": "PASS",
+        "max_residual": 0.0,
+        "violation_count": 0,
+        "violations": [],
+        "details": {
+          "candidate_hub_count": 10
+        }
+      },
+      "access_route_consistency": {
+        "status": "PASS",
+        "max_residual": 0.0,
+        "violation_count": 0,
+        "violations": [],
+        "details": {
+          "selected_access_routes": 6
+        }
+      },
+      "flow_entry": {
+        "status": "PASS",
+        "max_residual": 2.220446049250313e-16,
+        "violation_count": 0,
+        "violations": [],
+        "details": {
+          "demand_pairs": 90
+        }
+      },
+      "flow_exit": {
+        "status": "PASS",
+        "max_residual": 2.220446049250313e-16,
+        "violation_count": 0,
+        "violations": [],
+        "details": {
+          "demand_pairs": 90
+        }
+      },
+      "hub_route_flow_assignment": {
+        "status": "PASS",
+        "max_residual": 3.552713678800501e-15,
+        "violation_count": 0,
+        "violations": [],
+        "details": {}
+      },
+      "arc_wise_route_capacity": {
+        "status": "PASS",
+        "max_residual": 0.0,
+        "violation_count": 0,
+        "violations": [],
+        "details": {
+          "arcs_checked": 488
+        }
+      },
+      "failed_hub_exclusion": {
+        "status": "PASS",
+        "max_residual": 0.0,
+        "violation_count": 0,
+        "violations": [],
+        "details": {
+          "failed_hubs": []
+        }
+      },
+      "blocked_arc_exclusion": {
+        "status": "PASS",
+        "max_residual": 0.0,
+        "violation_count": 0,
+        "violations": [],
+        "details": {
+          "blocked_arcs": []
+        }
+      },
+      "vehicle_compatibility": {
+        "status": "PASS",
+        "max_residual": 0.0,
+        "violation_count": 0,
+        "violations": [],
+        "details": {
+          "positive_vehicle_assignments": 6
+        }
+      },
+      "hub_route_realizability": {
+        "status": "PASS",
+        "max_residual": 0.0,
+        "violation_count": 0,
+        "violations": [],
+        "details": {
+          "positive_vehicle_assignments": 6
+        }
+      }
+    },
+    "failed_checks": [],
+    "aggregate": {
+      "total_constraint_families": 13,
+      "failed_constraint_families": 0,
+      "total_violations": 0,
+      "max_residual": 3.552713678800501e-15,
+      "constraint_violation_rate_percent": 0.0
+    },
+    "summary": "All recomputed Compact HLRD residual checks passed."
+  },
+  "provider_calls_during_audit": 0,
+  "solver_runs_during_audit": 0,
+  "included_in_published_results": false,
+  "limitations": [
+    "Interrupted streaming-request token usage is not independently reconstructed by this export; unknown usage must not be treated as zero.",
+    "The supplied snapshot inventory is the engine-invocation snapshot after qualification promotion, not the full pre-promotion snapshot directory referenced by the recovery receipt. Matching original file/log/checkpoint bindings are verified; not every snapshot file is supplied.",
+    "Recovery receipt records state_edited=false; full pre-recovery state bytes are not supplied for independent field-by-field comparison.",
+    "This audit replays saved numerical residuals without optimizing or executing generated code; it does not independently certify global optimality.",
+    "Only controlled interrupted-invocation recovery is qualified here, not every provider failure, licence-expiry branch or platform.",
+    "Automatic PDF viewer launch was not confirmed by the user; the dossier compiled and the user used manual viewer commands before approval."
+  ]
+}

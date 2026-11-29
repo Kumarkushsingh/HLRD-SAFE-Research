@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "scope": "Preserved supplementary analyses; replaying summaries does not rerun generation or optimization.",
+  "sources": [
+    {
+      "archive": "HLRD_SAFE_Paired_Objective_Quality_Audit.zip",
+      "sha256": "ba6d06706157a52f99f5a7460ce5c82cc45d72b69371be9d020f0476458bf4f0",
+      "bytes": 28914,
+      "group": "paired_objective"
+    },
+    {
+      "archive": "HLRD_SAFE_Route_Blockage_Audit.zip",
+      "sha256": "95ae112e890e2e6c534df175100bf59957aa1c34337c8ae4b4f03ebbabf8637b",
+      "bytes": 20213,
+      "group": "route_blockage"
+    },
+    {
+      "archive": "HLRD_SAFE_Route_Blockage_Audit(1).zip",
+      "sha256": "d2a7c7ef1f90f8e78e7b3394b783d38196acbbee3263eb18a58156d180f92293",
+      "bytes": 17247,
+      "group": "route_blockage_previous"
+    },
+    {
+      "archive": "HLRD_SAFE_HITL_and_Deterministic_Comparison.zip",
+      "sha256": "3e6dcfb5e3286cd4da82cee6efef6bb3bf68a29b5833c908a1eb2a5c648288f0",
+      "bytes": 14231,
+      "group": "matched_builders"
+    }
+  ],
+  "files": [
+    {
+      "path": "supplementary/paper31/paired_objective/README.md",
+      "source_archive": "HLRD_SAFE_Paired_Objective_Quality_Audit.zip",
+      "source_member": "README.md",
+      "sha256": "1f6e61822688bcd7bf0fd28253dde91a381ac2e6a26206634188cb63011fbd19",
+      "bytes": 4075
+    },
+    {
+      "path": "supplementary/paper31/paired_objective/manuscript_insertions.tex",
+      "source_archive": "HLRD_SAFE_Paired_Objective_Quality_Audit.zip",
+      "source_member": "manuscript_insertions.tex",
+      "sha256": "909b0a97e513c7500c6a5a3603cc8434eb4cdc87ab83bc6ffc32c8e8fedb18e5",
+      "bytes": 4726
+    },
+    {
+      "path": "supplementary/paper31/paired_objective/matched_pairs_51.csv",
+      "source_archive": "HLRD_SAFE_Paired_Objective_Quality_Audit.zip",
+      "source_member": "matched_pairs_51.csv",
+      "sha256": "a0bfd17baf30865d0f7443395aff7af2043b27f3b4c5c403e8b469b55adf83b5",
+      "bytes": 16624
+    },
+    {
+      "path": "supplementary/paper31/paired_objective/objective_quality_162_cells.csv",
+      "source_archive": "HLRD_SAFE_Paired_Objective_Quality_Audit.zip",
+      "source_member": "objective_quality_162_cells.csv",
+      "sha256": "e478ec9e340c4011b6b08186871d6ee46ec302a87a18e56b5dc93ef486e236ea",
+      "bytes": 67536
+    },
+    {
+      "path": "supplementary/paper31/paired_objective/paired_summary.csv",
+      "source_archive": "HLRD_SAFE_Paired_Objective_Quality_Audit.zip",
+      "source_member": "paired_summary.csv",
+      "sha256": "b03721441a091a10c410e5b53df709e5368924e5469a97ee854b1afe0c134586",
+      "bytes": 1511
+    },
+    {
+      "path": "supplementary/paper31/paired_objective/reference_bound_gap_flags.csv",
+      "source_archive": "HLRD_SAFE_Paired_Objective_Quality_Audit.zip",
+      "source_member": "reference_bound_gap_flags.csv",
+      "sha256": "157670271fa20c658d17c233cb7e95b6c9c4092b81494454c651084ec2dda722",
+      "bytes": 4241
+    },
+    {
+      "path": "supplementary/paper31/route_blockage/ROUTE_BLOCKAGE_AUDIT.md",
+      "source_archive": "HLRD_SAFE_Route_Blockage_Audit.zip",
+      "source_member": "ROUTE_BLOCKAGE_AUDIT.md",
+      "sha256": "c126f658819d081a73acd40a045a7b5f1aa58f1bfaae1fdd52e73d2391bdd3fc",
+      "bytes": 10977
+    },
+    {
+      "path": "supplementary/paper31/route_blockage/archived_selection_route_flows.csv",
+      "source_archive": "HLRD_SAFE_Route_Blockage_Audit.zip",
+      "source_member": "archived_selection_route_flows.csv",
+      "sha256": "a946c0cac891e6b482ace3c7e35a64890e57fc23d46141ca511684528b2639f8",
+      "bytes": 4040
+    },
+    {
+      "path": "supplementary/paper31/route_blockage/campaign_blockage_records.csv",
+      "source_archive": "HLRD_SAFE_Route_Blockage_Audit.zip",
+      "source_member": "campaign_blockage_records.csv",
+      "sha256": "4cddde7c3191622f695865cb0a15ba08aa0ef59df0cfeda32ef99fd937f29678",
+      "bytes": 18948
+    },
+    {
+      "path": "supplementary/paper31/route_blockage/link_scores.csv",
+      "source_archive": "HLRD_SAFE_Route_Blockage_Audit.zip",
+      "source_member": "link_scores.csv",
+      "sha256": "9627aee46ba3a71e411e6a8b2afe3ea1e9f81c1db69941b0f6836edc273bb33d",
+      "bytes": 20412
+    },
+    {
+      "path": "supplementary/paper31/route_blockage/profiles.csv",
+      "source_archive": "HLRD_SAFE_Route_Blockage_Audit.zip",
+      "source_member": "profiles.csv",
+      "sha256": "c922080692b076ee2b7be821e2d3a7463b18e882456b0568dfc96d80054967dd",
+      "bytes": 6572
+    },
+    {
+      "path": "supplementary/paper31/route_blockage/raw_baseline_artifact_locator.csv",
+      "source_archive": "HLRD_SAFE_Route_Blockage_Audit.zip",
+      "source_member": "raw_baseline_artifact_locator.csv",
+      "sha256": "b7a0d65bd6419847e2fb0e7ef0f679dc28f2373aa74247666c966698d4e72bb8",
+      "bytes": 5567
+    },
+    {
+      "path": "supplementary/paper31/route_blockage_previous/README.md",
+      "source_archive": "HLRD_SAFE_Route_Blockage_Audit(1).zip",
+      "source_member": "README.md",
+      "sha256": "349e25dcdee5653fbb88bf3c519871cd84346feb99e5237f72695caace887ea4",
+      "bytes": 8073
+    },
+    {
+      "path": "supplementary/paper31/route_blockage_previous/arc_scores.csv",
+      "source_archive": "HLRD_SAFE_Route_Blockage_Audit(1).zip",
+      "source_member": "arc_scores.csv",
+      "sha256": "560f3a33e4df7ae6c9872d6ab55f3d092dd052f0f03bf9f18c2473e1ad7154b9",
+      "bytes": 12672
+    },
+    {
+      "path": "supplementary/paper31/route_blockage_previous/campaign_bindings.csv",
+      "source_archive": "HLRD_SAFE_Route_Blockage_Audit(1).zip",
+      "source_member": "campaign_bindings.csv",
+      "sha256": "94457e98203a85e58a0fa78010af1384ec1bc465d8a84d980f354327047c761f",
+      "bytes": 7818
+    },
+    {
+      "path": "supplementary/paper31/route_blockage_previous/profiles.csv",
+      "source_archive": "HLRD_SAFE_Route_Blockage_Audit(1).zip",
+      "source_member": "profiles.csv",
+      "sha256": "94618b7470f37436e2b5131b322e92c8b03d3de05aa3e93393a58fcd2cd1eac0",
+      "bytes": 7452
+    },
+    {
+      "path": "supplementary/paper31/route_blockage_previous/reference_artifact_inventory.csv",
+      "source_archive": "HLRD_SAFE_Route_Blockage_Audit(1).zip",
+      "source_member": "reference_artifact_inventory.csv",
+      "sha256": "5dc3269274fb4ff68e58ce061ee3dc7aae00150c04a70d8081d8fe5dd97a51f6",
+      "bytes": 6053
+    },
+    {
+      "path": "supplementary/paper31/route_blockage_previous/route_flow_aggregates.csv",
+      "source_archive": "HLRD_SAFE_Route_Blockage_Audit(1).zip",
+      "source_member": "route_flow_aggregates.csv",
+      "sha256": "785fcaef223714c544935bfe06f102fef151fc42d16252aeb33b910d8207e466",
+      "bytes": 4491
+    },
+    {
+      "path": "supplementary/paper31/matched_builders/README.md",
+      "source_archive": "HLRD_SAFE_HITL_and_Deterministic_Comparison.zip",
+      "source_member": "README.md",
+      "sha256": "861d23f2a9da0cd8a944cb2c9c5d9fc792655682242f0695228bbd23b95f9ea7",
+      "bytes": 3798
+    },
+    {
+      "path": "supplementary/paper31/matched_builders/manuscript_insertions.tex",
+      "source_archive": "HLRD_SAFE_HITL_and_Deterministic_Comparison.zip",
+      "source_member": "manuscript_insertions.tex",
+      "sha256": "140e13ed72d9001ee9e7879efe183668099593ebc5c52f38d1657bbe76854b32",
+      "bytes": 8218
+    },
+    {
+      "path": "supplementary/paper31/matched_builders/paired_gate_audit.csv",
+      "source_archive": "HLRD_SAFE_HITL_and_Deterministic_Comparison.zip",
+      "source_member": "paired_gate_audit.csv",
+      "sha256": "046458ad1e2bfcd4250f101026a29d119991d315694fd051c563d40b8b7d4d22",
+      "bytes": 10923
+    },
+    {
+      "path": "supplementary/paper31/matched_builders/comparator.py",
+      "source_archive": "HLRD_SAFE_HITL_and_Deterministic_Comparison.zip",
+      "source_member": "comparator.py",
+      "sha256": "4bfe300c6201018376b712d878b8f562e6103e84e3073655073e0d0bf2213fb8",
+      "bytes": 10363
+    },
+    {
+      "path": "supplementary/paper31/matched_builders/comparator_MH9.json",
+      "source_archive": "HLRD_SAFE_HITL_and_Deterministic_Comparison.zip",
+      "source_member": "comparator_MH9.json",
+      "sha256": "7afd0a188d126c953a63dc1147b587d85af60d4042b82b2ea9631cac2be92e0a",
+      "bytes": 6215
+    },
+    {
+      "path": "supplementary/paper31/matched_builders/comparator_MH11.json",
+      "source_archive": "HLRD_SAFE_HITL_and_Deterministic_Comparison.zip",
+      "source_member": "comparator_MH11.json",
+      "sha256": "66591c4c0a559277add098775aafe57fde3ce8025734b80f1c424becf9a82f0a",
+      "bytes": 6412
+    },
+    {
+      "path": "supplementary/paper31/matched_builders/rep1_m2_0025_mh9_standard_rep01_plan.json",
+      "source_archive": "HLRD_SAFE_HITL_and_Deterministic_Comparison.zip",
+      "source_member": "rep1_m2_0025_mh9_standard_rep01_plan.json",
+      "sha256": "4aa0860f6f67cf7df865d4efb75697a5b774f729694fe9f2ed0f4b663b201156",
+      "bytes": 2789
+    },
+    {
+      "path": "supplementary/paper31/matched_builders/rep1_m2_0031_mh11_standard_rep01_plan.json",
+      "source_archive": "HLRD_SAFE_HITL_and_Deterministic_Comparison.zip",
+      "source_member": "rep1_m2_0031_mh11_standard_rep01_plan.json",
+      "sha256": "e0df256d2eda0ab16429b47d88e496f2f1de1e565c8b10c81994f5c34ba2247a",
+      "bytes": 2924
+    }
+  ]
+}

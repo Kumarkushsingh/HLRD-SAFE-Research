@@ -1,0 +1,6 @@
+Branch,Intervention,Evaluations,Mathematically valid n,Mathematically valid percent,Invalid n,Representation unresolved n,Operationally accepted n,Operationally accepted percent
+A0,"Raw generation; no acceptance gate",27,21,77.8,3,3,27,100.0
+A1,"Verification without repair",27,21,77.8,3,3,0,0.0
+A2,"Verification with up to two automatic repairs",27,27,100.0,0,0,24,88.9
+A2plus,"Terminal A2 candidate with up to one additional automatic repair",27,27,100.0,0,0,25,92.6
+A3,"Human review of terminal A2 history with at most one guided revision",27,27,100.0,0,0,27,100.0
