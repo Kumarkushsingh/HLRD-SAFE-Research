@@ -1,9 +1,10 @@
 # Framework Architecture
 
-HLRD-SAFE separates request interpretation, formulation assurance, implementation
-assurance and numerical validation. M0, M1 and M2 retain distinct policies and
-historically identifiable source. The common reviewer interface does not replace
-their recorded engines or backdate newer checks into historical campaigns.
+HLRD-SAFE turns a freight-planning request and network data into a mathematical
+formulation and solver code. In M2, deterministic checks and candidate-specific
+human approval govern which formulation goes forward. The workflow executes
+verified code in a controlled environment and independently validates the
+numerical solution before reporting the result.
 
 | Stage | Responsibility |
 |---|---|
@@ -22,8 +23,10 @@ Changed or revised formulations require fresh verification and review.
 
 The installed package under `src/hlrd_safe/` provides offline reproduction.
 `reviewer.py` delegates fresh execution and human interactions to the reviewer
-adapter. Historical source, result records and content-addressed evidence retain
-their own identities; [provenance](provenance/README.md) explains those boundaries.
+adapter. M0, M1 and M2 retain distinct policies and recorded engines. Historical
+source, result records and content-addressed evidence retain their identities
+under the policies in force when each campaign ran. See
+[provenance](provenance/README.md) for the bindings.
 
 The submission package does not require a hosted website or authenticated
 laboratory. Such platform work is outside its current execution qualification.

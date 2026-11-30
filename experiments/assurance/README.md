@@ -24,20 +24,9 @@ The nine profile–scenario contexts each contain six defective formulations, th
 
 ## Equation Firewall Evaluation
 
-The firewall suite contains 36 fixtures across three preapproval outbound channels: 18 contaminated fixtures and 18 matched clean fixtures. All contaminated fixtures are blocked and all clean fixtures pass. Transmission is evaluated using a local transport stub, rather than live provider calls.
+The firewall suite contains 36 fixtures across three preapproval outbound channels: 18 contaminated fixtures and 18 matched clean fixtures. All contaminated fixtures are blocked and all clean fixtures pass.
 
-## Run the Checks
-
-With the required evidence asset available, prepare the M2 assurance dependencies:
-
-```sh
-python reviewer.py setup --system M2 --offline
-python reviewer.py assurance
-```
-
-No Docker, solver licence or API key is required. The command uses the preserved evaluators, retains fixture identities and split definitions, and reports outcomes against the saved expectations. Fixture manifests are stored in this directory; exact input hashes are retained in the repository's input-provenance records.
-
-[Experimental protocol](../../docs/DATA_AND_PROTOCOL.md) · [Paper reproduction](../../docs/PAPER_REPRODUCTION.md)Table S3 reports filtering outcomes across the three preapproval outbound channels.
+Table S3 reports filtering outcomes across the three preapproval outbound channels.
 
 | Evaluation outcome | Initial generation | Automatic repair | Human-guided repair | Total |
 |---|---:|---:|---:|---:|
@@ -51,11 +40,11 @@ No Docker, solver licence or API key is required. The command uses the preserved
 | Correct outcomes | 12/12 | 12/12 | 12/12 | 36/36 |
 | Correct outcome rate (%) | 100.0 | 100.0 | 100.0 | 100.0 |
 
-The six contamination types are the private reference expression tree, private checker implementation, private diagnostic attachment, reference objective, reference hub selections and canonical equation. A local transport stub records outbound payloads; no live provider calls are made. Successful prevention requires blocking the contaminated payload without a processing error.
+The six contamination types are the private reference expression tree, private checker implementation, private diagnostic attachment, reference objective, reference hub selections and canonical equation. A local transport stub records outbound payloads. A contaminated fixture counts as blocked only if the payload is stopped without a processing error.
 
 ## Run the Checks
 
-With the required evidence asset available, prepare the M2 assurance dependencies:
+Make the [pinned evidence asset](../../docs/REPRODUCIBILITY.md#replay-published-evidence) available, then run from the repository root:
 
 ```sh
 python reviewer.py setup --system M2 --offline
