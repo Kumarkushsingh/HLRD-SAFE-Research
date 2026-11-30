@@ -1,8 +1,12 @@
 # Submission Status
 
 The repository is public and v0.1.0 was published on 29 November 2026.
-The fixed release is the submission snapshot; maintained `main` includes later
-documentation corrections, recorded in the [post-merge audit](provenance/POST_MERGE_AUDIT.md).
+The published release remains unchanged. Maintained `main` is preparing the
+[v0.1.1 submission candidate](../release/v0.1.1/CANDIDATE.json), including the final
+framework PDF, reporting clarifications and recovered provenance. Its source and
+complete bundles are built from an exact commit; preparation does not publish a
+new release. Earlier corrections are recorded in the
+[post-merge audit](provenance/POST_MERGE_AUDIT.md).
 
 | Area | Current position |
 |---|---|
@@ -15,7 +19,7 @@ documentation corrections, recorded in the [post-merge audit](provenance/POST_ME
 | Live qualification | Documented Mac/Docker/host-licence configuration; Windows/Linux offline coverage only |
 | Historical controller bindings | Cases 1–30 verified against recovered original specifications, authorizations, source manifests and qualified controller bytes; [offline audit](../evidence/phase1_completion/controller_linkage/README.md) |
 | Terms and citation | Evidence terms, both provenance disclosures and citation metadata approved |
-| Final release | `v0.1.0` published; exact commit and bundle hashes are on the release page |
+| Releases | `v0.1.0` preserved; `v0.1.1` candidate and draft assets prepared separately |
 
 The headline comparison has one M1 system and one final 54-case dataset.
 Earlier endpoints and M2 continuation history remain [provenance](provenance/README.md).

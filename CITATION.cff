@@ -5,9 +5,8 @@ type: software
 authors:
   - family-names: Singh
     given-names: Kumar Kush
-version: 0.1.0
+version: 0.1.1
 repository-code: "https://github.com/Kumarkushsingh/HLRD-SAFE-Research"
-url: "https://github.com/Kumarkushsingh/HLRD-SAFE-Research/releases/tag/v0.1.0"
+url: "https://github.com/Kumarkushsingh/HLRD-SAFE-Research"
 license: MIT
 abstract: "HLRD-SAFE research software and reproducibility package for verified intermodal freight optimisation modelling."
-date-released: 2026-11-29

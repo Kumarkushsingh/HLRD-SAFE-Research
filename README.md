@@ -83,7 +83,7 @@ describe the exact scope. The approved submission release is [v0.1.0](https://gi
 
 ## Citation and Access
 
-Software: **HLRD-SAFE Research**, Kumar Kush Singh, version **0.1.0**.
+Software: **HLRD-SAFE Research**, Kumar Kush Singh, maintained version **0.1.1** (submission release in preparation).
 Use [CITATION.cff](CITATION.cff) for citation metadata. The paper is a manuscript
 in preparation by Kumar Kush Singh and Rony Mitra; no DOI is assigned.
 

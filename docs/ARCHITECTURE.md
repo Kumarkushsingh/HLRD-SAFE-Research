@@ -6,6 +6,10 @@ human approval govern which formulation goes forward. The workflow executes
 verified code in a controlled environment and independently validates the
 numerical solution before reporting the result.
 
+The author-supplied [framework figure](../figures/figure4_framework.pdf) provides
+the four-phase overview used in the manuscript. Its [manifest](../figures/framework_manifest.json)
+records the exact uploaded PDF; the detailed responsibilities follow below.
+
 | Stage | Responsibility |
 |---|---|
 | Request and context | Extract the problem intent, request clarification when needed, ground network data and align the request with supported controls |

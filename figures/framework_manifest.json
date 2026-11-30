@@ -1,0 +1,11 @@
+{
+  "figure": 4,
+  "asset": "figures/figure4_framework.pdf",
+  "source_filename": "TRE_final_vector.pdf",
+  "sha256": "a0c390f81aa411c753e907266f4ad217cb91b050c0ecba3e8ed0ee6d23178819",
+  "size_bytes": 76651,
+  "source": "Author-supplied final artwork; retained byte-for-byte.",
+  "format": "One-page vector PDF; no embedded raster images.",
+  "role": "Conceptual M2 workflow overview. The methodology specifies detailed gates, repair budgets and failure handling.",
+  "regeneration": "Editable artwork source not supplied; no plotting command is claimed to regenerate this PDF."
+}

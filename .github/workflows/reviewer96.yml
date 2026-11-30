@@ -98,6 +98,7 @@ jobs:
     needs: [portable, renderer]
     outputs:
       release_eligible: ${{ steps.release-target.outputs.release_eligible }}
+      maintenance_eligible: ${{ steps.maintenance-target.outputs.release_eligible }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -184,6 +185,46 @@ jobs:
           name: reviewer96-candidate-r8-bundles
           path: candidate-bundles/
           retention-days: 30
+
+      - name: Preserve an existing maintenance tag on later commits
+        id: maintenance-target
+        run: python scripts/check_release_target.py --tag v0.1.1
+      - name: Build the maintained submission candidate
+        if: steps.maintenance-target.outputs.release_eligible == 'true'
+        run: python scripts/build_maintenance_release.py --output maintenance-candidate
+      - name: Verify maintained candidate checksum sidecars independently
+        if: steps.maintenance-target.outputs.release_eligible == 'true'
+        working-directory: maintenance-candidate
+        run: sha256sum -c *.zip.sha256 RELEASE_MANIFEST.json.sha256
+      - uses: actions/upload-artifact@v4
+        if: steps.maintenance-target.outputs.release_eligible == 'true'
+        with:
+          name: submission-v0.1.1-candidate
+          path: maintenance-candidate/
+          retention-days: 30
+
+  prepare-maintenance-release:
+    needs: bundles
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.bundles.outputs.maintenance_eligible == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: submission-v0.1.1-candidate
+          path: maintenance-bundles
+      - name: Save verified maintenance bundles as a draft only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/prepare_maintenance_release.py
 
   publish-release:
     needs: bundles

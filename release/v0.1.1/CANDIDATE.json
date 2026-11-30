@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "version": "0.1.1",
+  "tag": "v0.1.1",
+  "status": "PREPARED",
+  "reviewed_base_commit": "569f59b8ea6b87b5a7afb11f07b588715404354f",
+  "preparation_authorized": true,
+  "tagging_authorized": false,
+  "publication_authorized": false,
+  "authorization": {
+    "date": "2026-11-30",
+    "basis": "Author replied “Yeah update” to adding the supplied framework PDF, marking the old prerelease historical, and preparing v0.1.1 source/complete bundles with checksums.",
+    "scope": "Prepare and verify the updated submission candidate and save a draft; preserve v0.1.0. This record does not invent approval to publish the new release."
+  },
+  "preserved_release": "v0.1.0",
+  "scientific_scope": "No engine, historical result, approval or evidence changes. Table 8 and all Table S8 values remain unchanged.",
+  "framework_asset": "figures/figure4_framework.pdf",
+  "framework_sha256": "a0c390f81aa411c753e907266f4ad217cb91b050c0ecba3e8ed0ee6d23178819",
+  "notes": "release/v0.1.1/RELEASE_NOTES.md"
+}

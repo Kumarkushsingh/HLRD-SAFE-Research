@@ -121,6 +121,36 @@ def apply_documentation_revisions(rows, revisions):
     return [expected[r['path']] for r in rows]
 
 
+def apply_maintenance_metadata(rows, revisions, candidate):
+    """Bind version-only release metadata without rewriting the original approval."""
+    if not revisions:
+        return rows
+    if (candidate.get('preparation_authorized') is not True
+            or candidate.get('status') != 'PREPARED'
+            or not re.fullmatch(r'\d+\.\d+\.\d+', candidate.get('version', ''))
+            or candidate.get('tag') != 'v' + candidate['version']):
+        raise ValueError('MAINTENANCE_PREPARATION_NOT_AUTHORIZED')
+    expected = {r['path']: r for r in rows}
+    for revision in revisions:
+        path = revision['path']
+        if (path not in {'CITATION.cff', 'pyproject.toml'} or path not in expected
+                or revision.get('reason') != 'AUTHOR_REQUESTED_MAINTENANCE_METADATA'
+                or revision.get('version') != candidate['version']
+                or not revision.get('authorization_basis')
+                or not re.fullmatch('[0-9a-f]{40}', revision.get('changed_in_commit', ''))):
+            raise ValueError('UNAUTHORIZED_MAINTENANCE_METADATA')
+        if revision.get('previous') != expected[path]:
+            raise ValueError('MAINTENANCE_METADATA_BINDING_MISMATCH')
+        replacement = revision['replacement']
+        if (replacement.get('path') != path or not isinstance(replacement.get('size_bytes'), int)
+                or replacement['size_bytes'] < 0
+                or not re.fullmatch('[0-9a-f]{64}', replacement.get('sha256', ''))
+                or not re.fullmatch('[0-9a-f]{40}', replacement.get('git_blob_sha', ''))):
+            raise ValueError('INVALID_MAINTENANCE_METADATA_IDENTITY')
+        expected[path] = replacement
+    return [expected[r['path']] for r in rows]
+
+
 def apply_source_relocations(rows, relocations):
     """Relocate explicitly authorized M1 exports without changing their bytes."""
     expected = {r['path']: r for r in rows}
@@ -182,6 +212,10 @@ def verify(root, require_final=False):
         rows = apply_author_metadata(rows, updates, author_decisions)
     revisions = m.get('documentation_revisions', [])
     rows = apply_documentation_revisions(rows, revisions)
+    metadata = m.get('maintenance_metadata_revisions', [])
+    if metadata:
+        candidate = json.loads(relative(root, m['maintenance_candidate']).read_text())
+        rows = apply_maintenance_metadata(rows, metadata, candidate)
     relocations = m.get('source_relocations', [])
     rows = apply_source_relocations(rows, relocations)
     for move in relocations:
