@@ -2,10 +2,15 @@
 
 Research software for *A Multi-Agent Framework for Verified Optimization Modeling of Intermodal Hub Location, Routing, and Route Dimensioning*.
 
-HLRD-SAFE converts natural-language freight-planning requirements into grounded
-formulations, verified implementations and numerically validated solutions.
-The workflow combines deterministic verification, bounded repair, human approval
-and isolated model-building execution.
+HLRD-SAFE is a multi-agent framework for intermodal hub location, routing and
+route dimensioning. It uses natural-language freight-planning requirements and
+network data to generate mathematical formulations and solver code. The workflow
+combines deterministic verification, bounded repair, human approval and
+independent numerical solution validation. Validated plans report selected hubs,
+routes, inter-hub vehicle allocations and transportation costs.
+
+The repository provides the implementation, experimental results and reproduction
+tools for standard operation, hub failure and route blockage.
 
 | System | Validated feasible |
 |---|---:|
@@ -49,8 +54,8 @@ python reviewer.py setup --system M2
 ```
 
 Follow the [reviewer guide](docs/REVIEWER_GUIDE.md) for one case, clarification,
-human review, revision, resume and final reports. Setup performs backend/licence
-checks; live runs require an explicit `--live`. Historical results are preserved.
+human review, revision, resume and final reports. Setup checks the backend and
+licence. Live runs require an explicit `--live`.
 
 ## Experiments
 

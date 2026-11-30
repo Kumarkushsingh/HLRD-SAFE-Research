@@ -19,7 +19,10 @@ python -m pip install .
 hlrd-safe replay-evidence --repository .
 ```
 
-The complete bundle includes this asset. The repository is public. Run `python reviewer.py fetch-evidence` to retrieve and verify the asset, or use the complete reviewer bundle. Expected size and checksum are recorded in `artifacts/asset.json`. Saved-model replay verifies retained rows, bounds, integrality, objectives and evidence bindings; it does not optimize again or prove global optimality.
+The complete bundle includes the asset. From a source-only checkout, run
+`python reviewer.py fetch-evidence` to retrieve and verify it. See the
+[reproduction guide](REPRODUCIBILITY.md#replay-published-evidence) for the scope
+of saved-model replay.
 
 ## Set Up an Experiment
 
@@ -41,7 +44,10 @@ source requires fresh setup; existing runs keep their original engine binding.
 python reviewer.py run --system M2 --profile MH1 --scenario standard --model gpt-5.6-terra --endpoint https://api.scalemax.pro/token/v1 --live
 ```
 
-The licence path and API key are entered privately and are not saved. Provider/model settings, profile, scenario and budgets are recorded with the run. Explicit overrides identify a new configuration. Fresh stochastic outputs may differ from historical outcomes. Each run receives a separate identity and does not change published totals. Use `--system M0` or `--system M1` after setup for that system.
+Enter the licence path and API key when prompted. The launcher records the
+provider and model settings, profile, scenario and budgets without saving those
+credentials. Each fresh run receives a separate identity and may produce a
+different outcome. Use `--system M0` or `--system M1` after setting up that system.
 
 For a demand sweep, see [Demand Sensitivity Analysis](../experiments/demand_sensitivity/README.md).
 
@@ -123,7 +129,9 @@ python reviewer.py setup --system M2 --offline
 python reviewer.py assurance
 ```
 
-The benchmark has 90 fixtures with a 30/60 development/held-out split. The firewall suite has 36 fixtures. These checks use local saved fixtures, not external provider transmission. See [Verification and Firewall Evaluation](../experiments/assurance/README.md).
+The command evaluates local fixtures against saved expectations. See
+[Verification and Firewall Evaluation](../experiments/assurance/README.md)
+for fixture counts, splits and results.
 
 ## Recover an Interrupted Run
 

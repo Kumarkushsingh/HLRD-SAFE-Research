@@ -1,7 +1,7 @@
 # Case-level evidence export
 
-Phase 1 provides a reviewer-facing way to inspect and carry one published case
-without extracting the complete historical archive.
+Inspect and export the evidence for one published experiment. The export
+contains the selected case and its evidence in a single ZIP.
 
 ## Inspect one case
 
