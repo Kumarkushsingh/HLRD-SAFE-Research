@@ -2,9 +2,13 @@
 
 Approved by the author on 29 November 2026. These statements describe the retained historical evidence; they are not totals or provenance claims for every subsequent live qualification or supporting study.
 
-## Measured usage
+## Paired-ablation measured usage
+
+This qualification concerns the separate paired formulation ablation using the archived 5.42.95 sum-domain corrective source, not the main 54-case M2 campaign's token totals. The study manifest records that source path and its file hashes.
 
 Measured terminal usage is 1,280,027 tokens across 101 requests and 102 provider attempts. One failed streamed attempt has no measured usage in the preserved records; complete measured usage remains unknown. The 1,567,617 accounted tokens are operational reservations, not measured billing or a proven billing upper bound.
+
+The affected logical call is `abl1_mh17_route_blockage_draw01`, operation `human_1`, call `0001`. Its delivery receipt records a failed response-stream attempt classified as `provider_model_temporarily_unavailable`, followed by a successful retry. The successful terminal response records 16,550 tokens; usage for the failed attempt is unavailable. Naming 5.42.95 identifies the study's source; it does not establish that a later corrective release recovered the missing measurement. See the [receipt audit](../evidence/phase1_completion/usage_audit.json) and [paired-ablation audit](ABLATION_AUDIT.md#usage-limitation).
 
 ## Historical controller linkage
 
