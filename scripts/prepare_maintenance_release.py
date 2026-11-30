@@ -5,6 +5,8 @@ import os
 from pathlib import Path
 import subprocess
 import tempfile
+from urllib.parse import quote
+from urllib.request import Request, urlopen
 from build_maintenance_release import CONFIG, validate_candidate
 from build_submission_release import verify_bundle
 
@@ -23,6 +25,21 @@ def find_release(repo, tag):
 
 def can_retarget_empty_draft(release, ancestor):
     return release.get('draft') is True and not release.get('assets') and ancestor
+
+
+def upload_asset(repo, release, path):
+    if release.get('draft') is not True:
+        raise ValueError('UPLOAD_REQUIRES_DRAFT')
+    endpoint=f'https://uploads.github.com/repos/{repo}/releases/{release["id"]}/assets'
+    url=endpoint+'?name='+quote(path.name,safe='')
+    request=Request(url,data=path.read_bytes(),method='POST',headers={
+        'Authorization':'Bearer '+os.environ['GH_TOKEN'],
+        'Content-Type':'application/octet-stream',
+        'Accept':'application/vnd.github+json',
+        'X-GitHub-Api-Version':'2022-11-28',
+    })
+    with urlopen(request,timeout=300) as response:
+        return json.load(response)
 
 
 def main():
@@ -75,7 +92,7 @@ def main():
             if assets[path.name].get('digest')!=digest or assets[path.name]['size']!=path.stat().st_size:
                 raise ValueError('EXISTING_DRAFT_ASSET_DIFFERS:'+path.name)
         else:
-            command('gh','release','upload',tag,str(path),'--repo',repo)
+            upload_asset(repo,release,path)
     release=json.loads(command('gh','api',f'repos/{repo}/releases/{release["id"]}'))
     assets={a['name']:a for a in release['assets']}
     for path in folder.iterdir():

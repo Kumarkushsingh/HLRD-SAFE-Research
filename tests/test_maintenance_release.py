@@ -5,6 +5,8 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
+import io
 import unittest
 from unittest.mock import patch
 
@@ -23,6 +25,19 @@ class MaintenanceReleaseTests(unittest.TestCase):
             self.assertEqual(draft.find_release('owner/repo','v0.1.1'),record)
             self.assertIn('repos/owner/repo/releases?per_page=100',call.call_args.args)
             self.assertNotIn('releases/tags',str(call.call_args))
+
+    def test_upload_addresses_draft_by_id_and_sends_exact_bytes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/'source file.zip';path.write_bytes(b'ZIP bytes')
+            with patch.dict(os.environ,GH_TOKEN='test-token'), patch.object(draft,'urlopen') as call:
+                call.return_value.__enter__.return_value=io.BytesIO(b'{"id":1}')
+                self.assertEqual(draft.upload_asset('owner/repo',{'id':123,'draft':True},path),{'id':1})
+                request=call.call_args.args[0]
+                self.assertEqual(request.full_url,'https://uploads.github.com/repos/owner/repo/releases/123/assets?name=source%20file.zip')
+                self.assertEqual(request.data,b'ZIP bytes')
+                self.assertEqual(request.method,'POST')
+            with self.assertRaisesRegex(ValueError,'UPLOAD_REQUIRES_DRAFT'):
+                draft.upload_asset('owner/repo',{'id':123,'draft':False},path)
 
     def test_only_an_empty_ancestor_draft_can_be_retargeted(self):
         record={'draft':True,'assets':[]}
