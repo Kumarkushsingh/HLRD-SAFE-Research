@@ -733,6 +733,78 @@
         "sha256": "d2d0febce18d735309baac53c03965db9412e315f653dbb1b8ddf17b3abdd667",
         "git_blob_sha": "611520d5e44b17d50ebec9a9765a484eef5cf1c4"
       }
+    },
+    {
+      "path": "README.md",
+      "reason": "REVIEWER_ENTRY_POINTS_AND_QUALIFICATION_SCOPE",
+      "changed_in_commit": "a19fd06b79ca485dd6896b6defd07afacd8f040e",
+      "authorization_basis": "Author requested the editorial cleanup following the 19-repository comparison.",
+      "previous": {
+        "path": "README.md",
+        "size_bytes": 3926,
+        "sha256": "f45d03e0b79d62fc519eb13a83ec36ed8d9b314007c2d7490ed5b44dbda71d42",
+        "git_blob_sha": "db3307e271a17d22e015c56ff3df7cc3de25b155"
+      },
+      "replacement": {
+        "path": "README.md",
+        "size_bytes": 4215,
+        "sha256": "91d7be3c1ffb51dbbd96f0e04c9b025af475ffc79c1dc11e627994e3c322c0bd",
+        "git_blob_sha": "e0b299452c0c56c7289f10378b8153681fb580bc"
+      }
+    },
+    {
+      "path": "docs/REPRODUCIBILITY.md",
+      "reason": "REVIEWER_ENTRY_POINTS_AND_QUALIFICATION_SCOPE",
+      "changed_in_commit": "a19fd06b79ca485dd6896b6defd07afacd8f040e",
+      "authorization_basis": "Author requested the editorial cleanup following the 19-repository comparison.",
+      "previous": {
+        "path": "docs/REPRODUCIBILITY.md",
+        "size_bytes": 4176,
+        "sha256": "fdbdd864eb13f1b1ee5a36256122726c537e6e787c8c2a50abb8ac01b6ea73e3",
+        "git_blob_sha": "9670e5dff2e17e18c08a190dcf3bed7defc04d58"
+      },
+      "replacement": {
+        "path": "docs/REPRODUCIBILITY.md",
+        "size_bytes": 3339,
+        "sha256": "8809f8cd86a9c5812650c21827c4bb53110cf243b66bd8df58a7c55711844606",
+        "git_blob_sha": "2777c4ac36e02317cd50f06437ef8bd5b7794f74"
+      }
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "reason": "REVIEWER_ENTRY_POINTS_AND_QUALIFICATION_SCOPE",
+      "changed_in_commit": "a19fd06b79ca485dd6896b6defd07afacd8f040e",
+      "authorization_basis": "Author requested the editorial cleanup following the 19-repository comparison.",
+      "previous": {
+        "path": "docs/ARCHITECTURE.md",
+        "size_bytes": 1906,
+        "sha256": "7a7c728ae49b08dc541e2fb4753ac99fe73c578e7879f00902e2dd66bdb9b9da",
+        "git_blob_sha": "31e321549e5579e9cf6794f8993d94e337fb099f"
+      },
+      "replacement": {
+        "path": "docs/ARCHITECTURE.md",
+        "size_bytes": 2050,
+        "sha256": "83f87f52da1fe43f0a5a38196db3c45ac4a5a28dd46e90bf486b7cd9c2d4a5ae",
+        "git_blob_sha": "587bae898e29eaf436c3bc8a1907fd803df48c01"
+      }
+    },
+    {
+      "path": "docs/CASE_EXPORT.md",
+      "reason": "REVIEWER_ENTRY_POINTS_AND_QUALIFICATION_SCOPE",
+      "changed_in_commit": "a19fd06b79ca485dd6896b6defd07afacd8f040e",
+      "authorization_basis": "Author requested the editorial cleanup following the 19-repository comparison.",
+      "previous": {
+        "path": "docs/CASE_EXPORT.md",
+        "size_bytes": 1894,
+        "sha256": "3ad9b8924d9bfae405b3382a754baebc2b2cb405e953d6019296002ba60778fd",
+        "git_blob_sha": "0f450935650fc6f0467b0308c456864207eafc17"
+      },
+      "replacement": {
+        "path": "docs/CASE_EXPORT.md",
+        "size_bytes": 1897,
+        "sha256": "0ecd06983591dbce835f01c5f67ace2c77b4b886715607f483256e49ad8350c7",
+        "git_blob_sha": "5d623fb1a54bb684d2b486ba20f91f0e54b8b386"
+      }
     }
   ],
   "source_relocations": [
