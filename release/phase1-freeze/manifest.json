@@ -805,6 +805,24 @@
         "sha256": "0ecd06983591dbce835f01c5f67ace2c77b4b886715607f483256e49ad8350c7",
         "git_blob_sha": "5d623fb1a54bb684d2b486ba20f91f0e54b8b386"
       }
+    },
+    {
+      "path": "README.md",
+      "reason": "REVIEWER_ENTRY_POINTS_AND_QUALIFICATION_SCOPE",
+      "changed_in_commit": "712a7a6495ba5031dd5da596f3227b40ca3e23c6",
+      "authorization_basis": "Author requested GitHub reporting and evidence-link updates following manuscript review, retaining Table 8 and all Table S8 values.",
+      "previous": {
+        "path": "README.md",
+        "size_bytes": 4215,
+        "sha256": "91d7be3c1ffb51dbbd96f0e04c9b025af475ffc79c1dc11e627994e3c322c0bd",
+        "git_blob_sha": "e0b299452c0c56c7289f10378b8153681fb580bc"
+      },
+      "replacement": {
+        "path": "README.md",
+        "size_bytes": 4362,
+        "sha256": "294d9b7b3887249db96bb88bfc7dfc9c3ac7d9ac03bc1fa419998d5dde7b38f1",
+        "git_blob_sha": "39a2c1ac12c14e687656549042f56b2d8ffafaab"
+      }
     }
   ],
   "source_relocations": [
