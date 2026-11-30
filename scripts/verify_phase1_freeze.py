@@ -214,7 +214,7 @@ def verify(root, require_final=False):
     rows = apply_documentation_revisions(rows, revisions)
     metadata = m.get('maintenance_metadata_revisions', [])
     if metadata:
-        candidate = json.loads(relative(root, m['maintenance_candidate']).read_text())
+        candidate = json.loads(relative(root, m['maintenance_candidate']).read_text(encoding='utf-8'))
         rows = apply_maintenance_metadata(rows, metadata, candidate)
     relocations = m.get('source_relocations', [])
     rows = apply_source_relocations(rows, relocations)

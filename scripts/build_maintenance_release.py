@@ -45,11 +45,11 @@ def validate_scope(changed):
 
 def build(root, output):
     root, output = Path(root).resolve(), Path(output).resolve()
-    config = json.loads((root / CONFIG).read_text())
+    config = json.loads((root / CONFIG).read_text(encoding='utf-8'))
     validate_candidate(config)
     version, tag = config['version'], config['tag']
-    if (f'version = "{version}"' not in (root/'pyproject.toml').read_text()
-            or f'version: {version}\n' not in (root/'CITATION.cff').read_text()):
+    if (f'version = "{version}"' not in (root/'pyproject.toml').read_text(encoding='utf-8')
+            or f'version: {version}\n' not in (root/'CITATION.cff').read_text(encoding='utf-8')):
         raise ValueError('CANDIDATE_VERSION_METADATA_MISMATCH')
     changed = git(root, 'diff', '--name-only', config['reviewed_base_commit'], 'HEAD').decode().splitlines()
     validate_scope(changed)
@@ -59,7 +59,7 @@ def build(root, output):
     if git(root, 'diff', '--name-only', 'HEAD').strip():
         raise ValueError('DIRTY_MAINTENANCE_CHECKOUT')
     evidence = root/'artifacts/published-evidence.zip'
-    asset = json.loads((root/'artifacts/asset.json').read_text())
+    asset = json.loads((root/'artifacts/asset.json').read_text(encoding='utf-8'))
     raw = evidence.read_bytes()
     if len(raw) != asset['size_bytes'] or sha(raw) != asset['sha256']:
         raise ValueError('EVIDENCE_ASSET_CHANGED')

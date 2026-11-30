@@ -16,10 +16,10 @@ def command(*args):
 def main():
     if os.environ.get('GITHUB_REF')!='refs/heads/main' or os.environ.get('GITHUB_EVENT_NAME')!='push':
         raise ValueError('DRAFT_ONLY_FROM_MAIN_PUSH')
-    root=Path.cwd();config=json.loads((root/CONFIG).read_text());validate_candidate(config)
+    root=Path.cwd();config=json.loads((root/CONFIG).read_text(encoding='utf-8'));validate_candidate(config)
     repo=os.environ['GITHUB_REPOSITORY'];tag=config['tag']
     commit=command('git','rev-parse','HEAD').strip();folder=root/'maintenance-bundles'
-    manifest=json.loads((folder/'RELEASE_MANIFEST.json').read_text())
+    manifest=json.loads((folder/'RELEASE_MANIFEST.json').read_text(encoding='utf-8'))
     if manifest['source_commit']!=commit or manifest['release_tag']!=tag:
         raise ValueError('DRAFT_BUNDLES_COMMIT_MISMATCH')
     for row in manifest['files']:
@@ -39,7 +39,7 @@ def main():
     else:
         if '404' not in existing.stderr:
             raise ValueError('RELEASE_LOOKUP_FAILED')
-        notes=(root/config['notes']).read_text()+'\n\n## Exact candidate\n\nCommit: `'+commit+'`.\n\n'
+        notes=(root/config['notes']).read_text(encoding='utf-8')+'\n\n## Exact candidate\n\nCommit: `'+commit+'`.\n\n'
         notes+='| Asset | SHA-256 |\n|---|---|\n'
         notes+=''.join('| '+r['name']+' | `'+r['sha256']+'` |\n' for r in manifest['files'])
         notes+='\nThe attached RELEASE_MANIFEST.json identifies every source file and the unchanged evidence archive.\n'

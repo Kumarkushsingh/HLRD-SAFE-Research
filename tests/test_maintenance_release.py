@@ -1,7 +1,9 @@
 """Maintenance releases preserve scientific sources and require bounded metadata changes."""
 import importlib.util
 import json
+import os
 from pathlib import Path
+import subprocess
 import sys
 import unittest
 
@@ -13,8 +15,14 @@ import verify_phase1_freeze as freeze
 
 
 class MaintenanceReleaseTests(unittest.TestCase):
+    def test_freeze_metadata_loads_under_a_non_utf8_locale(self):
+        env=dict(os.environ,LC_ALL='C',LANG='C',PYTHONCOERCECLOCALE='0')
+        result=subprocess.run([sys.executable,'-X','utf8=0',str(ROOT/'scripts/verify_phase1_freeze.py'),
+                               '--repository',str(ROOT)],env=env,capture_output=True)
+        self.assertEqual(result.returncode,0,result.stderr.decode('utf-8',errors='replace'))
+
     def test_candidate_never_implies_publication_permission(self):
-        config=json.loads((ROOT/builder.CONFIG).read_text())
+        config=json.loads((ROOT/builder.CONFIG).read_text(encoding='utf-8'))
         builder.validate_candidate(config)
         for key,value in [('preparation_authorized',False),('publication_authorized',True),('tagging_authorized',True),('tag','v0.2.0')]:
             altered=dict(config);altered[key]=value
@@ -27,7 +35,7 @@ class MaintenanceReleaseTests(unittest.TestCase):
                 builder.validate_scope(['README.md',path])
 
     def test_metadata_revision_cannot_authorize_an_engine(self):
-        config=json.loads((ROOT/builder.CONFIG).read_text())
+        config=json.loads((ROOT/builder.CONFIG).read_text(encoding='utf-8'))
         row={'path':'src/engine.py'}
         with self.assertRaisesRegex(ValueError,'UNAUTHORIZED_MAINTENANCE_METADATA'):
             freeze.apply_maintenance_metadata([row],[{'path':row['path']}],config)

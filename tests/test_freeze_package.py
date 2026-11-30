@@ -129,7 +129,7 @@ class EvidenceRightsAndCitationTests(unittest.TestCase):
         self.assertIn('title: "HLRD-SAFE Research"', cff)
         # The original approval is preserved; maintenance metadata has its own binding.
         candidate = ROOT/'release/v0.1.1/CANDIDATE.json'
-        version = json.loads(candidate.read_text())['version'] if candidate.exists() else '0.1.0'
+        version = json.loads(candidate.read_text(encoding='utf-8'))['version'] if candidate.exists() else '0.1.0'
         self.assertIn('version: '+version, cff)
         self.assertIn('version = "'+version+'"', project)
         self.assertEqual(details['paper_status'], 'Manuscript in preparation')
