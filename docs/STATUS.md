@@ -1,7 +1,8 @@
 # Submission Status
 
-The repository is public. The author approved the final freeze, merge and
-publication of v0.1.0 on 29 November 2026.
+The repository is public and v0.1.0 was published on 29 November 2026.
+The fixed release is the submission snapshot; maintained `main` includes later
+documentation corrections, recorded in the [post-merge audit](provenance/POST_MERGE_AUDIT.md).
 
 | Area | Current position |
 |---|---|
@@ -13,7 +14,7 @@ publication of v0.1.0 on 29 November 2026.
 | Reviewer workflow | Setup, clarification, review, revision, recovery and final reports implemented |
 | Live qualification | Documented Mac/Docker/host-licence configuration; Windows/Linux offline coverage only |
 | Terms and citation | Evidence terms, both provenance disclosures and citation metadata approved |
-| Final release | `v0.1.0` authorized; exact commit and bundle hashes are on the release page |
+| Final release | `v0.1.0` published; exact commit and bundle hashes are on the release page |
 
 The headline comparison has one M1 system and one final 54-case dataset.
 Earlier endpoints and M2 continuation history remain [provenance](provenance/README.md).
@@ -24,7 +25,7 @@ ablation solver feasibility.
 ## Release Verification
 
 The [v0.1.0 release](https://github.com/Kumarkushsingh/HLRD-SAFE-Research/releases/tag/v0.1.0)
-is published only after merged-commit CI and source/complete bundle verification.
+was published after merged-commit CI and source/complete bundle verification.
 Its detached manifest records the exact commit and checksums. The
 [release checklist](../release/phase1-freeze/RELEASE_CHECKLIST.md) and
 [decision register](../release/phase1-freeze/author_decisions.json) record scope

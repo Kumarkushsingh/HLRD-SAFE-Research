@@ -167,7 +167,8 @@ class DocumentationRevisionTests(unittest.TestCase):
         for path in ('docs/PHASE_1_STATUS.md', 'docs/QUALIFICATIONS.md',
                      'docs/SUBMISSION_FREEZE_READINESS.md', 'docs/SYSTEMS_AND_PROVENANCE.md',
                      'docs/phase-0-audit-qualifications.md', 'docs/CASE_EXPORT.md',
-                     'configs/protocols/published/README.md', 'results/published/README.md'):
+                     'configs/protocols/published/README.md', 'results/published/README.md',
+                     'reproducibility/README.md'):
             revision = self.revision()
             revision.update(path=path, previous=self.row(b'previous', path),
                             replacement=self.row(b'current', path))

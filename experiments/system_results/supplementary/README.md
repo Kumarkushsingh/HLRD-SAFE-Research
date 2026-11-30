@@ -2,15 +2,9 @@
 
 [Tables S4–S7](TABLES.md) report formulation outcomes, repair progression, recorded resources and solver results from the published M0 and final M1 datasets. [Tables S8–S10](M2_TABLES.md) report M2 formulation/HITL progression, code validation and final solver outcomes.
 
-| Table | Contents | CSV data | LaTeX |
-|---|---|---|---|
-| S4 | M0 formulation outcomes and computational cost | [Table](tableS4.csv), [full precision](tableS4_full_precision.csv) | [TeX](tableS4.tex) |
-| S5 | M1 formulation verification and repair progression | [Table](tableS5.csv), [full precision](tableS5_full_precision.csv) | [TeX](tableS5.tex) |
-| S6 | M1 code-generation and repair progression | [CSV](tableS6.csv) | [TeX](tableS6.tex) |
-| S7 | M1 solver outcomes and final validation | [Table](tableS7.csv), [full precision](tableS7_full_precision.csv) | [TeX](tableS7.tex) |
-| S8 | M2 formulation verification and HITL progression | [CSV](tableS8.csv) | [TeX](tableS8.tex) |
-| S9 | M2 code-generation and repair progression | [CSV](tableS9.csv) | [TeX](tableS9.tex) |
-| S10 | M2 solver outcomes and computational cost | [Table](tableS10.csv), [full precision](tableS10_full_precision.csv) | [TeX](tableS10.tex) |
+Use the single [paper-table download index](../README.md#table-index) for
+CSV, full-precision data, LaTeX and previews. This page records supplementary
+export commands, verification scope and interpretation.
 
 From the repository root:
 

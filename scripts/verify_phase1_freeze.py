@@ -102,7 +102,7 @@ def apply_documentation_revisions(rows, revisions):
                          'docs/PUBLICATION_STATUS.md', 'docs/REPRODUCIBILITY.md',
                          'docs/phase-0-audit-qualifications.md', 'docs/CASE_EXPORT.md',
                          'configs/protocols/published/README.md',
-                         'results/published/README.md'} or path not in expected
+                         'results/published/README.md', 'reproducibility/README.md'} or path not in expected
                 or revision.get('reason') != 'REVIEWER_ENTRY_POINTS_AND_QUALIFICATION_SCOPE'):
             raise ValueError('UNAUTHORIZED_DOCUMENTATION_REVISION')
         if (not re.fullmatch('[0-9a-f]{40}', revision.get('changed_in_commit', ''))
