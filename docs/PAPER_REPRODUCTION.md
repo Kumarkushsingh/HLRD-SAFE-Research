@@ -88,6 +88,20 @@ W=150 replacement has a fresh approval and consistent extracted subtotals. The
 preceding attempt stays outside the main series in provenance. Published campaign
 results and historical acceptance policies are unchanged.
 
+## Candidate and Reference Solver Records
+
+The [machine-readable native evidence](../supplementary/paper31/paired_objective/objective_quality_162_cells.csv)
+contains all 162 reported cells, including 105 accepted solutions (51 M1 and
+54 M2). It provides unrounded candidate incumbents, best bounds, achieved gaps,
+reference labels and native-result hashes. The [exception table](../supplementary/paper31/paired_objective/reference_bound_gap_flags.csv)
+retains unresolved reference-certificate arithmetic. These records complement
+the compact S7/S10 tables; native gap is not reference-incumbent deviation.
+
+S8 reports final recorded assessments of retained candidate stages, not every
+intermediate checker observation. Its values and all Table 8 values remain
+unchanged. The [fixture-provenance notes](../experiments/assurance/README.md#fixture-provenance)
+explain the preserved verifier split, labels and review record.
+
 ## Main Tables
 
 | Paper item and exact caption | Evidence inputs | Existing command/output | Reproduction coverage |

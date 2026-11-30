@@ -26,4 +26,8 @@ Measured numerical results in Tables S4–S10 display two decimal places, includ
 python scripts/reproduce_m2_summaries.py --output outputs/m2-supplementary
 ```
 
-The M2 exporter checks all 54 published records, reconstructs required atomic-check counts, verifies saved human approvals and code-validation counts, binds accepted code to execution records, and replays saved native solutions. Each displayed stage uses its final recorded verification outcome. S9 repair counts describe the final accepted path; cumulative history remains in the audit. Final FCVR is 0.00% and all 54 solutions are validated feasible. It writes CSV, LaTeX, Markdown and an [audit record](M2_AUDIT.json), using the same pinned evidence asset. No provider calls, solver runs or generated-code execution are made. Use a new output directory. Detailed source bindings are recorded in the [M2 verification notes](M2_PROVENANCE.md).
+The M2 exporter checks all 54 published records, reconstructs required atomic-check counts, verifies saved human approvals and code-validation counts, binds accepted code to execution records, and replays saved native solutions. Each displayed stage uses its final recorded verification outcome for the
+retained candidate, rather than listing every chronological checker observation.
+Table S8 therefore keeps MH11 Standard at 0.00% after HITL repair and 0.00% final
+FCVR. Earlier observations remain in the audit and are not counted as additional
+formulation repairs. S9 repair counts describe the final accepted path; cumulative history remains in the audit. Final FCVR is 0.00% and all 54 solutions are validated feasible. It writes CSV, LaTeX, Markdown and an [audit record](M2_AUDIT.json), using the same pinned evidence asset. No provider calls, solver runs or generated-code execution are made. Use a new output directory. Detailed source bindings are recorded in the [M2 verification notes](M2_PROVENANCE.md).

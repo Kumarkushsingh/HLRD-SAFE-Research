@@ -23,6 +23,38 @@ These coordinates were checked in the retained MH9 Route Blockage grounded conte
 
 `W` is target total ordered-OD demand, physically interpreted as tonnes. The baseline OD matrix is proportionally scaled to W while preserving shares. Runtime schema may call the unit `native_demand_units`; this does not make W a vehicle capacity or route workload. `T_a` and `T_h` are access and inter-hub travel-time limits in hours. `p` is the exact number of selected hubs. Costs are recorded model cost units; no currency conversion is applied.
 
+### Input Records and Route Accounting
+
+The packaged [OD matrix](../release/5.42.96/runtime_inputs/data/raw/mh_10/demand_mh_10.csv)
+has 90 ordered pairs and an unscaled total of 271.18491. The retained
+`manual_baseline/HLRD_paper_aligned/network/demand.py` scales each entry as
+`w_ij = W * d_ij / sum(d)`. Its SHA-256 is
+`b27c40b1f936134579ee34926d25d860b755b7d28fc1923c2cfa60bd68c0b599`; the CSV matches the earlier archived input.
+
+Vehicle parameters come from the retained
+`manual_baseline/HLRD_paper_aligned/config/vehicles.py`, SHA-256
+`0edffafd83cdda4b08f07ecd6a9032a15e931a321c8912609aca401b8a6f35fc`.
+This is the manual-baseline configuration restored with the backend, not the
+empty placeholder `configs/vehicles/vehicles.yaml`. The original file is indexed
+in the M2 source group of the [evidence catalog](../evidence/manifests/catalog.json);
+see the [source map](../historical/SOURCE_MAP.md) for its execution pathway.
+
+| Vehicle | Capacity (tonnes) | Speed (km/h) | Fixed model cost | Model cost/km | Roles |
+|---|---:|---:|---:|---:|---|
+| Van | 1.5 | 40 | 150 | 0.80 | Access |
+| Truck | 7.0 | 50 | 400 | 0.70 | Access, inter-hub |
+| Trailer | 15.0 | 60 | 1200 | 0.65 | Access, inter-hub |
+| Freight train | 40.0 | 75 | 2200 | 0.12 | Inter-hub |
+
+The access-route constructors use `max(outbound, inbound)` as the capacity
+envelope for collection followed by distribution. Distance is summed along the
+listed directed path once; travel time is distance/speed plus 0.75 h per path
+leg, and cost is fixed plus distance-dependent cost. Relaxed access multiplies
+cost by the required vehicle count. The constructors do not double distance or
+explicitly schedule a complete collection–delivery round trip. These are static
+instance inputs; no daily or annual planning period is specified in these files.
+Retaining their exact values does not itself establish empirical calibration.
+
 ## Experimental Profiles
 
 Profiles combine W in {100,125,150}, p in {3,4}, and time-limit pairs {(8,10),(7,11),(6,12)}. The table below follows the paper's profile order; frozen plan/control records remain authoritative.
@@ -77,6 +109,17 @@ The frozen case specifications and manifests identify the failed hub, blocked co
 
 Budgets are maxima, not an instruction to consume all attempts. Transport retries continue the same logical attempt and do not add scientific repetitions. Keep recorded transport budgets separate from scientific repair counts. M2 applies additional acceptance gates beyond M1; the system comparison does not isolate HITL alone or equalize computation.
 
+M0 made one unrepaired formulation attempt per cell under the common public
+contract. All 54 candidates stopped at formulation admission, before code
+generation or solver execution. Its 0/54 validated-feasible yield does not measure
+solver infeasibility or establish that every rejected formulation is mathematically
+invalid. The baseline adapter recorded semantic and structural diagnostics for
+complete candidates, including the three with semantic failures; both checks had
+to pass for progression.
+
+The analysis reports one final outcome per planned cell. Earlier or superseded
+executions remain in provenance and are not extra statistical repetitions.
+
 The public M1 dataset is `results/published/M1/M1.jsonl`, 54 records with 51 successes. It includes the three separately preserved corrective executions for MH12 Standard, MH16 Route Blockage and MH18 Standard. Earlier endpoints remain under `historical/M1/`; they are not a second headline system. Preserve actual run/source IDs and correction lineage.
 
 Published M2 has 54 successes: 30 carried-forward results and 24 subsequent completions. Each case retains its recorded execution release. Historical engine identities are described in `historical/SOURCE_MAP.md`; source groups are indexed by `evidence/manifests/catalog.json`. The current reviewer interface restores versioned prospective M1/M2 recognition overlays. Fresh reviewer qualification is separate from historical campaign evidence.
@@ -105,12 +148,24 @@ The current isolated reviewer pathway is qualified on the documented Mac/Docker/
 
 For paired M1/M2 analysis, require the same profile/scenario, eligible validated outcomes, same nonzero reference incumbent and byte-identical grounded inputs. There are 51 shared eligible pairs in the paper. Flagged reference-bound inconsistencies and Appendix A.1 sensitivity exclusions remain recorded alongside the frozen reference objectives. Numerical validation is PASS/FAIL; SCVR is not a separate headline metric.
 
-Resource summaries distinguish workflow runtime, native solver runtime, reviewer time when recorded, provider requests/retries and token fields. Unknown or interrupted usage remains missing, not zero. Document rounding only at presentation time.
+Resource summaries distinguish workflow runtime, native solver runtime and
+provider requests/retries. M2 runtime sums active command segments across pauses,
+excluding time between human-review commands and explicitly measured
+licence-capacity waits. It includes command orchestration and container overhead.
+Active reviewer time is not recorded and must not be set to zero. Native solver
+`Runtime` is a separate, overlapping clock; these measurements are not an additive
+latency decomposition. Unknown or interrupted usage remains missing, not zero.
+
+The [native solver evidence table](../supplementary/paper31/paired_objective/objective_quality_162_cells.csv)
+provides candidate incumbent, best bound, achieved MIP gap, reference certification
+fields and result hashes. Its accepted rows cover 51 M1 and 54 M2 cases. Native
+incumbent-to-bound gap is distinct from deviation against a frozen reference
+incumbent; reference-certificate exceptions remain flagged in that table.
 
 ## Supporting Experiments
 
 - **Paired formulation ablation:** 27 paired sets, 135 dependent branch rows, 58 distinct completed author assessments. A0/A1 initial verdicts: 21 valid, 3 invalid, 3 representation-unresolved. A2/A2+/A3 terminal formulations: all 27 assessed valid. Acceptance: 24/27, 25/27, 27/27 respectively. A3 had 24 approval-only reviews and 3 representation-only revisions. Author review/adjudication is not independent; solver feasibility was not evaluated. Current package support is evidence reproduction, not fresh study execution.
-- **Verifier:** 90 offline fixtures; development MH1=30, designated held-out MH2/MH17=60. Agreement with fixture labels is not universal mathematical validity.
+- **Verifier:** 90 offline fixtures; development MH1=30, designated evaluation MH2/MH17=60. [Fixture lineage and recorded review](../experiments/assurance/README.md#fixture-provenance) establish preserved identities and labels; the split is not proof that fixtures were unseen throughout checker development. Agreement with fixture labels is not universal mathematical validity.
 - **Firewall:** 36 offline fixtures over three preapproval channels; 18 contaminated and 18 matched clean. Transmission is assessed with a transport stub.
 - **Sensitivity:** separate MH3 demand-variation study, not additional main-campaign cases.
 - **Matched builders:** separate deterministic/generated matrix comparison and 20 measured HiGHS trials; not a rerun of the historical Gurobi campaign.

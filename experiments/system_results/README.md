@@ -26,6 +26,23 @@ together, not maintained as independent experiments. Display rounding does not
 change full-precision calculations. Review-dossier TeX is separate retained
 evidence and is not covered by this table-format convention.
 
+## Native Solver Evidence
+
+The [full-precision solver evidence CSV](../../supplementary/paper31/paired_objective/objective_quality_162_cells.csv)
+links the 162 reported cells to candidate/reference incumbents, candidate best
+bounds and achieved gaps, reference-certification fields and native-result hashes.
+The accepted rows comprise 51 M1 and 54 M2 cases. These are the native-evidence
+fields supporting Tables S7 and S10; the compact publication tables omit some of
+these columns.
+
+The [reference audit](../../supplementary/paper31/paired_objective/reference_bound_gap_flags.csv)
+retains exceptions to archived reference bounds/gaps. Feasible-incumbent
+comparison and optimality certification are separate claims. M0 stopped at
+formulation admission in all 54 cases, so its downstream outcomes are unreached,
+not measured solver failures. See [runtime accounting](../../docs/DATA_AND_PROTOCOL.md#evaluation-measures)
+for the distinction between workflow command time, human waiting and native
+solver time.
+
 ## Reproduce
 
 With the pinned evidence asset present, run from the repository root using new

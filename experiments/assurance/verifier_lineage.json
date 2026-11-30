@@ -1,0 +1,55 @@
+{
+  "benchmark_lineage_identification": "5.42.47 (as named in preserved offline_lineage_5_42_47 records)",
+  "manifest_sha256": "eeb7d0530d4c1a3b85a334f1763c324516d130a7bdf13fb9d204603ad013d89c",
+  "cases": 90,
+  "splits": {
+    "development": 30,
+    "held_out": 60
+  },
+  "labels": {
+    "defective": 54,
+    "equivalent": 27,
+    "control": 9
+  },
+  "review_dataset_sha256": "2003353a29d94f7ab6ff201d79db8c0b7fd52a1dd47e75f1595386dd5e3b5aa9",
+  "review_prepared_date": "2026-11-08",
+  "all_90_candidate_hashes_and_reference_labels_match_review_dataset": true,
+  "review_evidence_status": "REVIEW_REPORTED; AUTHENTICATED_SOURCE_NOT_ATTACHED",
+  "byte_identical_preserved_manifest_copies": [
+    {
+      "path": "HLRD-SAFE-5.42.74-i4-arc-domain-feedback-corrective-release/release_verification/5_42_61/offline_lineage_5_42_47/verifier_manifest.json",
+      "sha256": "eeb7d0530d4c1a3b85a334f1763c324516d130a7bdf13fb9d204603ad013d89c"
+    },
+    {
+      "path": "HLRD-SAFE-5.42.74-i4-arc-domain-feedback-corrective-release/release_verification/5_42_63/offline_lineage_5_42_47/verifier_manifest.json",
+      "sha256": "eeb7d0530d4c1a3b85a334f1763c324516d130a7bdf13fb9d204603ad013d89c"
+    },
+    {
+      "path": "HLRD-SAFE-5.42.74-i4-arc-domain-feedback-corrective-release/release_verification/5_42_63/offline_support_package_clean/verifier_manifest.json",
+      "sha256": "eeb7d0530d4c1a3b85a334f1763c324516d130a7bdf13fb9d204603ad013d89c"
+    },
+    {
+      "path": "HLRD-SAFE-5.42.74-i4-arc-domain-feedback-corrective-release/release_verification/5_42_64/offline_lineage_5_42_47/verifier_manifest.json",
+      "sha256": "eeb7d0530d4c1a3b85a334f1763c324516d130a7bdf13fb9d204603ad013d89c"
+    },
+    {
+      "path": "HLRD-SAFE-5.42.74-i4-arc-domain-feedback-corrective-release/release_verification/5_42_64/offline_support_package_clean/verifier_manifest.json",
+      "sha256": "eeb7d0530d4c1a3b85a334f1763c324516d130a7bdf13fb9d204603ad013d89c"
+    },
+    {
+      "path": "HLRD-SAFE-5.42.74-i4-arc-domain-feedback-corrective-release/release_verification/5_42_62/offline_lineage_5_42_47/verifier_manifest.json",
+      "sha256": "eeb7d0530d4c1a3b85a334f1763c324516d130a7bdf13fb9d204603ad013d89c"
+    },
+    {
+      "path": "HLRD-SAFE-5.42.74-i4-arc-domain-feedback-corrective-release/release_verification/5_42_62/offline_support_package_clean/verifier_manifest.json",
+      "sha256": "eeb7d0530d4c1a3b85a334f1763c324516d130a7bdf13fb9d204603ad013d89c"
+    }
+  ],
+  "claim_supported": "Fixed fixture identities, split and labels were preserved through recorded later updates.",
+  "claim_not_established": "Fixtures were never inspected during any checker development, or labels were prospectively locked before every checker change.",
+  "review_record": "verifier_review.json",
+  "source_archive": {
+    "name": "HLRD-SAFE-5.42.74-i4-arc-domain-feedback-corrective-release(3).zip",
+    "sha256": "dc5b8330df179524d8075325766b747b3f4551cb48d03f867fe1e3187403581c"
+  }
+}

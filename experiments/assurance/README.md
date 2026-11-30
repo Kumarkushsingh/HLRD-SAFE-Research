@@ -4,9 +4,9 @@ These offline studies evaluate mathematical-formulation checks and preapproval o
 
 ## Mathematical Verifier Benchmark
 
-Table S2 reports the development and designated held-out results.
+Table S2 reports the development and designated evaluation results.
 
-| Evaluation outcome | Development (MH1) | Held-out (MH2, MH17) | Total |
+| Evaluation outcome | Development (MH1) | Designated evaluation (MH2, MH17) | Total |
 |---|---:|---:|---:|
 | Defective formulations | 18 | 36 | 54 |
 | Defective formulations rejected | 18 | 36 | 54 |
@@ -21,6 +21,26 @@ Table S2 reports the development and designated held-out results.
 | Classification agreement (%) | 100.0 | 100.0 | 100.0 |
 
 The nine profile–scenario contexts each contain six defective formulations, three valid alternatives and one valid control. Agreement is measured against the benchmark reference labels; it is not a universal mathematical-validity guarantee.
+
+### Fixture Provenance
+
+The [lineage record](verifier_lineage.json) identifies the benchmark preserved as
+5.42.47 and its exact manifest SHA-256:
+`eeb7d0530d4c1a3b85a334f1763c324516d130a7bdf13fb9d204603ad013d89c`.
+Seven retained copies in the later 5.42.61–64 qualification lineage and the
+current decompressed [fixture manifest](verifier_manifest.json.gz) are
+byte-identical. The [separate review record](verifier_review.json), prepared on
+8 November 2026, cites that manifest; all 90 candidate hashes and expected labels
+match. It records an AI-assisted reference-relative structural comparison and
+researcher-reported professor review, not a newly authenticated independent
+review decision.
+
+These records establish fixed fixture identities, labels and split assignments
+through the recorded later updates. They do not establish that the evaluation
+fixtures were unseen throughout earlier checker development. Agreement on these
+constructed fixtures also does not guarantee acceptance of every fresh LLM
+representation; generated candidates can fail the representation or rendering
+contract even when the underlying relation is mathematically valid.
 
 ## Equation Firewall Evaluation
 

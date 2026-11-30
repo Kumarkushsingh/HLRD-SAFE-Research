@@ -19,7 +19,9 @@ tools for standard operation, hub failure and route blockage.
 | M2 — HLRD-SAFE | 54/54 |
 
 These are the recorded campaign outcomes across 18 parameter profiles and three
-scenarios. Fresh runs receive separate identities. M2 has additional acceptance
+scenarios. All M0 candidates stopped at formulation admission; none reached code
+generation or solving, so 0/54 is not a measurement of solver infeasibility.
+Fresh runs receive separate identities. M2 has additional acceptance
 gates, so this comparison does not isolate human review alone.
 
 ## Start Here

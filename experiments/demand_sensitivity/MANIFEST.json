@@ -6,7 +6,16 @@
     "selection.json": "839654e85fc0337d0363a4867fd1cc46f3f917748aa213b8011f5c8207bc3ed0",
     "protocol.json": "96c0f0dab6bf1f2ee49bb43facc0508f1633dc294534848eb0bcb6fba979e8cf",
     "archived_residual_validator.py": "49aec47c7aa94970af467a5f02c03a094526406678de2f16ec9d5be045f5501c",
-    "figures/figure8.pdf": "cfe9e94fb914307b17c328b1e9cb7fcb3d572b6ca1361864bed231e9ecca347e"
+    "figures/figure8.pdf": "cea9d3c11c6def63610285507061f82b981846898f9b993c3e8aaf1e02d21575"
   },
-  "source_archive_sha256": "71219d5c8aa45fb75845cce6846650ff5b7330f0fbff5f59dea966de5ab2541d"
+  "source_archive_sha256": "71219d5c8aa45fb75845cce6846650ff5b7330f0fbff5f59dea966de5ab2541d",
+  "presentation_revisions": [
+    {
+      "asset": "figures/figure8.pdf",
+      "previous_commit": "c74fcea0598bccd280d8b3ea92ca4e55c25e4986",
+      "previous_sha256": "cfe9e94fb914307b17c328b1e9cb7fcb3d572b6ca1361864bed231e9ecca347e",
+      "replacement_sha256": "cea9d3c11c6def63610285507061f82b981846898f9b993c3e8aaf1e02d21575",
+      "reason": "Clarify demand in tonnes and transportation cost in model cost units; underlying results and selected evidence unchanged."
+    }
+  ]
 }
