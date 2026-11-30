@@ -823,6 +823,42 @@
         "sha256": "294d9b7b3887249db96bb88bfc7dfc9c3ac7d9ac03bc1fa419998d5dde7b38f1",
         "git_blob_sha": "39a2c1ac12c14e687656549042f56b2d8ffafaab"
       }
+    },
+    {
+      "path": "README.md",
+      "reason": "REVIEWER_ENTRY_POINTS_AND_QUALIFICATION_SCOPE",
+      "changed_in_commit": "c22daf531f2da923c135e565d04ab5a6afe48ff4",
+      "authorization_basis": "Author requested the final framework PDF, navigation links and updated submission candidate metadata; published v0.1.0 remains unchanged.",
+      "previous": {
+        "path": "README.md",
+        "size_bytes": 4362,
+        "sha256": "294d9b7b3887249db96bb88bfc7dfc9c3ac7d9ac03bc1fa419998d5dde7b38f1",
+        "git_blob_sha": "39a2c1ac12c14e687656549042f56b2d8ffafaab"
+      },
+      "replacement": {
+        "path": "README.md",
+        "size_bytes": 4409,
+        "sha256": "71fac45a74fc19579b60019d9ca4e16f0f02070f3d5a4c688784bec7a0b32d8c",
+        "git_blob_sha": "7f1846851ec77b5fbd9bd736f72c5c3dd12c8efa"
+      }
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "reason": "REVIEWER_ENTRY_POINTS_AND_QUALIFICATION_SCOPE",
+      "changed_in_commit": "c22daf531f2da923c135e565d04ab5a6afe48ff4",
+      "authorization_basis": "Author requested the final framework PDF, navigation links and updated submission candidate metadata; published v0.1.0 remains unchanged.",
+      "previous": {
+        "path": "docs/ARCHITECTURE.md",
+        "size_bytes": 2050,
+        "sha256": "83f87f52da1fe43f0a5a38196db3c45ac4a5a28dd46e90bf486b7cd9c2d4a5ae",
+        "git_blob_sha": "587bae898e29eaf436c3bc8a1907fd803df48c01"
+      },
+      "replacement": {
+        "path": "docs/ARCHITECTURE.md",
+        "size_bytes": 2308,
+        "sha256": "655b7f7a942463713624454b2ad65c4e0712993b9bb70487345cb5608248d14a",
+        "git_blob_sha": "78f77c935b5f3e9eb46fecdd99d818197d15d4a6"
+      }
     }
   ],
   "source_relocations": [
@@ -900,5 +936,46 @@
     "scope": "Reader documentation and CI routing only; published release tag and assets unchanged.",
     "audit_record": "docs/provenance/POST_MERGE_AUDIT.md",
     "navigation_correction_commit": "c20b18cd54421ab42814c02aabf6074755da14fb"
-  }
+  },
+  "maintenance_candidate": "release/v0.1.1/CANDIDATE.json",
+  "maintenance_metadata_revisions": [
+    {
+      "path": "pyproject.toml",
+      "reason": "AUTHOR_REQUESTED_MAINTENANCE_METADATA",
+      "version": "0.1.1",
+      "changed_in_commit": "c22daf531f2da923c135e565d04ab5a6afe48ff4",
+      "authorization_basis": "Author authorized preparation of the updated v0.1.1 submission candidate. Original software authorship/licence approvals and v0.1.0 release authorization remain preserved.",
+      "previous": {
+        "path": "pyproject.toml",
+        "size_bytes": 562,
+        "sha256": "1edb530821530443057668ccc58e9aa71d83d25e246a92384bc01e07e1dec513",
+        "git_blob_sha": "80506fb48d3a208d88ac24e787097369162a7e26"
+      },
+      "replacement": {
+        "path": "pyproject.toml",
+        "size_bytes": 562,
+        "sha256": "ba841f8d8257aa00da789f1c8dab1b1979aadacf21fff925d72dc3ae7fc7f276",
+        "git_blob_sha": "856b28afac92882c728a8e15078ce05ab519a621"
+      }
+    },
+    {
+      "path": "CITATION.cff",
+      "reason": "AUTHOR_REQUESTED_MAINTENANCE_METADATA",
+      "version": "0.1.1",
+      "changed_in_commit": "c22daf531f2da923c135e565d04ab5a6afe48ff4",
+      "authorization_basis": "Author authorized preparation of the updated v0.1.1 submission candidate. Original software authorship/licence approvals and v0.1.0 release authorization remain preserved.",
+      "previous": {
+        "path": "CITATION.cff",
+        "size_bytes": 517,
+        "sha256": "2e15caad02f476d298e0b3d7eaf409debf4c3e314cd55597d986fef64d017b9c",
+        "git_blob_sha": "c93ccea6b085c302761b84fd0ce2a6fea620cdb9"
+      },
+      "replacement": {
+        "path": "CITATION.cff",
+        "size_bytes": 471,
+        "sha256": "a787c9cc1b34888daf645afd502b8fda3bd763021185e73544dd71118886df53",
+        "git_blob_sha": "bb1ec8ceabdfc1d167eb15a0d2e27500dd812d08"
+      }
+    }
+  ]
 }
