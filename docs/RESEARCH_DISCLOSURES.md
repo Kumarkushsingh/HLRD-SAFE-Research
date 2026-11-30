@@ -12,7 +12,9 @@ The affected logical call is `abl1_mh17_route_blockage_draw01`, operation `human
 
 ## Historical controller linkage
 
-The exact controller-source linkage remains incomplete for M2 campaign cases 1–30: MH1–MH10 under Standard, Hub Failure and Route Blockage scenarios. Their case identities, recorded outcomes and retained evidence remain available in the [canonical M2 dataset](../results/published/M2/M2.jsonl). Current replay and source-compatibility checks do not establish the exact historical controller bytes used for those cases.
+Original source bindings have now been recovered and verified for M2 campaign cases 1–30: MH1–MH10 under Standard, Hub Failure and Route Blockage scenarios. Each original case specification is linked to its authorized plan, source manifest, source qualification and exact recorded controller bytes. The [case-level controller audit](../evidence/phase1_completion/controller_linkage/README.md) supplies the retained objects and an offline verification command.
+
+This supersedes the earlier unresolved finding for those cases. The earlier [controller audit snapshot](../evidence/phase1_completion/controller_audit.json) remains unchanged; the new audit verifies recovered records rather than inferring source identity from current compatibility. It does not constitute independent runtime attestation or alter any published outcome.
 
 Approval permits reporting these qualifications. It does not supply missing measurements, establish missing execution identities or change the published campaign outcomes.
 

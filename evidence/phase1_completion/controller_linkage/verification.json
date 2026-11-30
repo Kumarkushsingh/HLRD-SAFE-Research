@@ -1,0 +1,404 @@
+{
+  "status": "HISTORICAL_CONTROLLER_RECORD_BINDINGS_VERIFIED",
+  "cases_verified": 30,
+  "objects_verified": 75,
+  "main_runner_manifest_bindings": 30,
+  "all_three_controllers_in_manifest": 10,
+  "additional_campaign_controller_bindings_via_authorized_qualification": 20,
+  "archive_sha256": "9a722fee111baba7351b855aab9a39d68a17fcbd14c0bfa32a6eff0f0eaa5c3c",
+  "cases": [
+    {
+      "run_id": "rep1_m2_0001_mh1_standard_rep01",
+      "case_number": 1,
+      "status": "VERIFIED",
+      "source_manifest_sha256": "a3929ca38068329283300ce4357abdb0ce10ee6aeae00ca05fd34c8b3dc6431d",
+      "authorization_sha256": "821d5880c1282cbbf9ffad947a8b77fdbd9b9b33a6a5dcb8ffaf75f48bafc84d",
+      "qualification_sha256": "9ec6ca2d1562041b67a50976b509b6bb88e3b859ceee7afbee0a62d35ed34512",
+      "controller_sha256": {
+        "src/hlrd_safe/experiments/three_configuration_runner.py": "91be4954ad23298b721914be66eaabcd0e2dcb956b02fd1e90571c7576c8c761",
+        "release_tools_5_42_74/run_corrective_campaign.py": "b91f3c5d822e70087e72eda9e4b9da8bfd4936edffb4e21aa0b01d9e0e2ab6fe",
+        "release_tools_5_42_74/campaign_checkpoint.py": "7e6e03d0adea1979a62c1c2da93bc1e6e2bdb840ea6873984e18c2a6d73ef720"
+      }
+    },
+    {
+      "run_id": "rep1_m2_0002_mh1_hub_failure_rep01",
+      "case_number": 2,
+      "status": "VERIFIED",
+      "source_manifest_sha256": "a3929ca38068329283300ce4357abdb0ce10ee6aeae00ca05fd34c8b3dc6431d",
+      "authorization_sha256": "821d5880c1282cbbf9ffad947a8b77fdbd9b9b33a6a5dcb8ffaf75f48bafc84d",
+      "qualification_sha256": "9ec6ca2d1562041b67a50976b509b6bb88e3b859ceee7afbee0a62d35ed34512",
+      "controller_sha256": {
+        "src/hlrd_safe/experiments/three_configuration_runner.py": "91be4954ad23298b721914be66eaabcd0e2dcb956b02fd1e90571c7576c8c761",
+        "release_tools_5_42_74/run_corrective_campaign.py": "b91f3c5d822e70087e72eda9e4b9da8bfd4936edffb4e21aa0b01d9e0e2ab6fe",
+        "release_tools_5_42_74/campaign_checkpoint.py": "7e6e03d0adea1979a62c1c2da93bc1e6e2bdb840ea6873984e18c2a6d73ef720"
+      }
+    },
+    {
+      "run_id": "rep1_m2_0003_mh1_route_blockage_rep01",
+      "case_number": 3,
+      "status": "VERIFIED",
+      "source_manifest_sha256": "a3929ca38068329283300ce4357abdb0ce10ee6aeae00ca05fd34c8b3dc6431d",
+      "authorization_sha256": "821d5880c1282cbbf9ffad947a8b77fdbd9b9b33a6a5dcb8ffaf75f48bafc84d",
+      "qualification_sha256": "9ec6ca2d1562041b67a50976b509b6bb88e3b859ceee7afbee0a62d35ed34512",
+      "controller_sha256": {
+        "src/hlrd_safe/experiments/three_configuration_runner.py": "91be4954ad23298b721914be66eaabcd0e2dcb956b02fd1e90571c7576c8c761",
+        "release_tools_5_42_74/run_corrective_campaign.py": "b91f3c5d822e70087e72eda9e4b9da8bfd4936edffb4e21aa0b01d9e0e2ab6fe",
+        "release_tools_5_42_74/campaign_checkpoint.py": "7e6e03d0adea1979a62c1c2da93bc1e6e2bdb840ea6873984e18c2a6d73ef720"
+      }
+    },
+    {
+      "run_id": "rep1_m2_0004_mh2_standard_rep01",
+      "case_number": 4,
+      "status": "VERIFIED",
+      "source_manifest_sha256": "a3929ca38068329283300ce4357abdb0ce10ee6aeae00ca05fd34c8b3dc6431d",
+      "authorization_sha256": "821d5880c1282cbbf9ffad947a8b77fdbd9b9b33a6a5dcb8ffaf75f48bafc84d",
+      "qualification_sha256": "9ec6ca2d1562041b67a50976b509b6bb88e3b859ceee7afbee0a62d35ed34512",
+      "controller_sha256": {
+        "src/hlrd_safe/experiments/three_configuration_runner.py": "91be4954ad23298b721914be66eaabcd0e2dcb956b02fd1e90571c7576c8c761",
+        "release_tools_5_42_74/run_corrective_campaign.py": "b91f3c5d822e70087e72eda9e4b9da8bfd4936edffb4e21aa0b01d9e0e2ab6fe",
+        "release_tools_5_42_74/campaign_checkpoint.py": "7e6e03d0adea1979a62c1c2da93bc1e6e2bdb840ea6873984e18c2a6d73ef720"
+      }
+    },
+    {
+      "run_id": "rep1_m2_0005_mh2_hub_failure_rep01",
+      "case_number": 5,
+      "status": "VERIFIED",
+      "source_manifest_sha256": "a3929ca38068329283300ce4357abdb0ce10ee6aeae00ca05fd34c8b3dc6431d",
+      "authorization_sha256": "821d5880c1282cbbf9ffad947a8b77fdbd9b9b33a6a5dcb8ffaf75f48bafc84d",
+      "qualification_sha256": "9ec6ca2d1562041b67a50976b509b6bb88e3b859ceee7afbee0a62d35ed34512",
+      "controller_sha256": {
+        "src/hlrd_safe/experiments/three_configuration_runner.py": "91be4954ad23298b721914be66eaabcd0e2dcb956b02fd1e90571c7576c8c761",
+        "release_tools_5_42_74/run_corrective_campaign.py": "b91f3c5d822e70087e72eda9e4b9da8bfd4936edffb4e21aa0b01d9e0e2ab6fe",
+        "release_tools_5_42_74/campaign_checkpoint.py": "7e6e03d0adea1979a62c1c2da93bc1e6e2bdb840ea6873984e18c2a6d73ef720"
+      }
+    },
+    {
+      "run_id": "rep1_m2_0006_mh2_route_blockage_rep01",
+      "case_number": 6,
+      "status": "VERIFIED",
+      "source_manifest_sha256": "a3929ca38068329283300ce4357abdb0ce10ee6aeae00ca05fd34c8b3dc6431d",
+      "authorization_sha256": "821d5880c1282cbbf9ffad947a8b77fdbd9b9b33a6a5dcb8ffaf75f48bafc84d",
+      "qualification_sha256": "9ec6ca2d1562041b67a50976b509b6bb88e3b859ceee7afbee0a62d35ed34512",
+      "controller_sha256": {
+        "src/hlrd_safe/experiments/three_configuration_runner.py": "91be4954ad23298b721914be66eaabcd0e2dcb956b02fd1e90571c7576c8c761",
+        "release_tools_5_42_74/run_corrective_campaign.py": "b91f3c5d822e70087e72eda9e4b9da8bfd4936edffb4e21aa0b01d9e0e2ab6fe",
+        "release_tools_5_42_74/campaign_checkpoint.py": "7e6e03d0adea1979a62c1c2da93bc1e6e2bdb840ea6873984e18c2a6d73ef720"
+      }
+    },
+    {
+      "run_id": "rep1_m2_0007_mh3_standard_rep01",
+      "case_number": 7,
+      "status": "VERIFIED",
+      "source_manifest_sha256": "a3929ca38068329283300ce4357abdb0ce10ee6aeae00ca05fd34c8b3dc6431d",
+      "authorization_sha256": "821d5880c1282cbbf9ffad947a8b77fdbd9b9b33a6a5dcb8ffaf75f48bafc84d",
+      "qualification_sha256": "9ec6ca2d1562041b67a50976b509b6bb88e3b859ceee7afbee0a62d35ed34512",
+      "controller_sha256": {
+        "src/hlrd_safe/experiments/three_configuration_runner.py": "91be4954ad23298b721914be66eaabcd0e2dcb956b02fd1e90571c7576c8c761",
+        "release_tools_5_42_74/run_corrective_campaign.py": "b91f3c5d822e70087e72eda9e4b9da8bfd4936edffb4e21aa0b01d9e0e2ab6fe",
+        "release_tools_5_42_74/campaign_checkpoint.py": "7e6e03d0adea1979a62c1c2da93bc1e6e2bdb840ea6873984e18c2a6d73ef720"
+      }
+    },
+    {
+      "run_id": "rep1_m2_0008_mh3_hub_failure_rep01",
+      "case_number": 8,
+      "status": "VERIFIED",
+      "source_manifest_sha256": "a3929ca38068329283300ce4357abdb0ce10ee6aeae00ca05fd34c8b3dc6431d",
+      "authorization_sha256": "821d5880c1282cbbf9ffad947a8b77fdbd9b9b33a6a5dcb8ffaf75f48bafc84d",
+      "qualification_sha256": "9ec6ca2d1562041b67a50976b509b6bb88e3b859ceee7afbee0a62d35ed34512",
+      "controller_sha256": {
+        "src/hlrd_safe/experiments/three_configuration_runner.py": "91be4954ad23298b721914be66eaabcd0e2dcb956b02fd1e90571c7576c8c761",
+        "release_tools_5_42_74/run_corrective_campaign.py": "b91f3c5d822e70087e72eda9e4b9da8bfd4936edffb4e21aa0b01d9e0e2ab6fe",
+        "release_tools_5_42_74/campaign_checkpoint.py": "7e6e03d0adea1979a62c1c2da93bc1e6e2bdb840ea6873984e18c2a6d73ef720"
+      }
+    },
+    {
+      "run_id": "rep1_m2_0009_mh3_route_blockage_rep01",
+      "case_number": 9,
+      "status": "VERIFIED",
+      "source_manifest_sha256": "a3929ca38068329283300ce4357abdb0ce10ee6aeae00ca05fd34c8b3dc6431d",
+      "authorization_sha256": "821d5880c1282cbbf9ffad947a8b77fdbd9b9b33a6a5dcb8ffaf75f48bafc84d",
+      "qualification_sha256": "9ec6ca2d1562041b67a50976b509b6bb88e3b859ceee7afbee0a62d35ed34512",
+      "controller_sha256": {
+        "src/hlrd_safe/experiments/three_configuration_runner.py": "91be4954ad23298b721914be66eaabcd0e2dcb956b02fd1e90571c7576c8c761",
+        "release_tools_5_42_74/run_corrective_campaign.py": "b91f3c5d822e70087e72eda9e4b9da8bfd4936edffb4e21aa0b01d9e0e2ab6fe",
+        "release_tools_5_42_74/campaign_checkpoint.py": "7e6e03d0adea1979a62c1c2da93bc1e6e2bdb840ea6873984e18c2a6d73ef720"
+      }
+    },
+    {
+      "run_id": "rep1_m2_0010_mh4_standard_rep01",
+      "case_number": 10,
+      "status": "VERIFIED",
+      "source_manifest_sha256": "a3929ca38068329283300ce4357abdb0ce10ee6aeae00ca05fd34c8b3dc6431d",
+      "authorization_sha256": "821d5880c1282cbbf9ffad947a8b77fdbd9b9b33a6a5dcb8ffaf75f48bafc84d",
+      "qualification_sha256": "9ec6ca2d1562041b67a50976b509b6bb88e3b859ceee7afbee0a62d35ed34512",
+      "controller_sha256": {
+        "src/hlrd_safe/experiments/three_configuration_runner.py": "91be4954ad23298b721914be66eaabcd0e2dcb956b02fd1e90571c7576c8c761",
+        "release_tools_5_42_74/run_corrective_campaign.py": "b91f3c5d822e70087e72eda9e4b9da8bfd4936edffb4e21aa0b01d9e0e2ab6fe",
+        "release_tools_5_42_74/campaign_checkpoint.py": "7e6e03d0adea1979a62c1c2da93bc1e6e2bdb840ea6873984e18c2a6d73ef720"
+      }
+    },
+    {
+      "run_id": "rep1_m2_0011_mh4_hub_failure_rep01",
+      "case_number": 11,
+      "status": "VERIFIED",
+      "source_manifest_sha256": "a3929ca38068329283300ce4357abdb0ce10ee6aeae00ca05fd34c8b3dc6431d",
+      "authorization_sha256": "821d5880c1282cbbf9ffad947a8b77fdbd9b9b33a6a5dcb8ffaf75f48bafc84d",
+      "qualification_sha256": "9ec6ca2d1562041b67a50976b509b6bb88e3b859ceee7afbee0a62d35ed34512",
+      "controller_sha256": {
+        "src/hlrd_safe/experiments/three_configuration_runner.py": "91be4954ad23298b721914be66eaabcd0e2dcb956b02fd1e90571c7576c8c761",
+        "release_tools_5_42_74/run_corrective_campaign.py": "b91f3c5d822e70087e72eda9e4b9da8bfd4936edffb4e21aa0b01d9e0e2ab6fe",
+        "release_tools_5_42_74/campaign_checkpoint.py": "7e6e03d0adea1979a62c1c2da93bc1e6e2bdb840ea6873984e18c2a6d73ef720"
+      }
+    },
+    {
+      "run_id": "rep1_m2_0012_mh4_route_blockage_rep01",
+      "case_number": 12,
+      "status": "VERIFIED",
+      "source_manifest_sha256": "a3929ca38068329283300ce4357abdb0ce10ee6aeae00ca05fd34c8b3dc6431d",
+      "authorization_sha256": "821d5880c1282cbbf9ffad947a8b77fdbd9b9b33a6a5dcb8ffaf75f48bafc84d",
+      "qualification_sha256": "9ec6ca2d1562041b67a50976b509b6bb88e3b859ceee7afbee0a62d35ed34512",
+      "controller_sha256": {
+        "src/hlrd_safe/experiments/three_configuration_runner.py": "91be4954ad23298b721914be66eaabcd0e2dcb956b02fd1e90571c7576c8c761",
+        "release_tools_5_42_74/run_corrective_campaign.py": "b91f3c5d822e70087e72eda9e4b9da8bfd4936edffb4e21aa0b01d9e0e2ab6fe",
+        "release_tools_5_42_74/campaign_checkpoint.py": "7e6e03d0adea1979a62c1c2da93bc1e6e2bdb840ea6873984e18c2a6d73ef720"
+      }
+    },
+    {
+      "run_id": "rep1_m2_0013_mh5_standard_rep01",
+      "case_number": 13,
+      "status": "VERIFIED",
+      "source_manifest_sha256": "a3929ca38068329283300ce4357abdb0ce10ee6aeae00ca05fd34c8b3dc6431d",
+      "authorization_sha256": "821d5880c1282cbbf9ffad947a8b77fdbd9b9b33a6a5dcb8ffaf75f48bafc84d",
+      "qualification_sha256": "9ec6ca2d1562041b67a50976b509b6bb88e3b859ceee7afbee0a62d35ed34512",
+      "controller_sha256": {
+        "src/hlrd_safe/experiments/three_configuration_runner.py": "91be4954ad23298b721914be66eaabcd0e2dcb956b02fd1e90571c7576c8c761",
+        "release_tools_5_42_74/run_corrective_campaign.py": "b91f3c5d822e70087e72eda9e4b9da8bfd4936edffb4e21aa0b01d9e0e2ab6fe",
+        "release_tools_5_42_74/campaign_checkpoint.py": "7e6e03d0adea1979a62c1c2da93bc1e6e2bdb840ea6873984e18c2a6d73ef720"
+      }
+    },
+    {
+      "run_id": "rep1_m2_0014_mh5_hub_failure_rep01",
+      "case_number": 14,
+      "status": "VERIFIED",
+      "source_manifest_sha256": "a9b390ac97d46553aee8b6456acfaefa62df8e375c783457e86af61e18aea447",
+      "authorization_sha256": "b7ba6351ccd22e3cf53762969932c184670648c28d5ab614723b3d63a1156b8c",
+      "qualification_sha256": "5185d23501138a94e2ea859ede346b6e5e2cf12f20db11c6a50db6793e300892",
+      "controller_sha256": {
+        "src/hlrd_safe/experiments/three_configuration_runner.py": "91be4954ad23298b721914be66eaabcd0e2dcb956b02fd1e90571c7576c8c761",
+        "release_tools_5_42_74/run_corrective_campaign.py": "b91f3c5d822e70087e72eda9e4b9da8bfd4936edffb4e21aa0b01d9e0e2ab6fe",
+        "release_tools_5_42_74/campaign_checkpoint.py": "7e6e03d0adea1979a62c1c2da93bc1e6e2bdb840ea6873984e18c2a6d73ef720"
+      }
+    },
+    {
+      "run_id": "rep1_m2_0015_mh5_route_blockage_rep01",
+      "case_number": 15,
+      "status": "VERIFIED",
+      "source_manifest_sha256": "a9b390ac97d46553aee8b6456acfaefa62df8e375c783457e86af61e18aea447",
+      "authorization_sha256": "b7ba6351ccd22e3cf53762969932c184670648c28d5ab614723b3d63a1156b8c",
+      "qualification_sha256": "5185d23501138a94e2ea859ede346b6e5e2cf12f20db11c6a50db6793e300892",
+      "controller_sha256": {
+        "src/hlrd_safe/experiments/three_configuration_runner.py": "91be4954ad23298b721914be66eaabcd0e2dcb956b02fd1e90571c7576c8c761",
+        "release_tools_5_42_74/run_corrective_campaign.py": "b91f3c5d822e70087e72eda9e4b9da8bfd4936edffb4e21aa0b01d9e0e2ab6fe",
+        "release_tools_5_42_74/campaign_checkpoint.py": "7e6e03d0adea1979a62c1c2da93bc1e6e2bdb840ea6873984e18c2a6d73ef720"
+      }
+    },
+    {
+      "run_id": "rep1_m2_0016_mh6_standard_rep01",
+      "case_number": 16,
+      "status": "VERIFIED",
+      "source_manifest_sha256": "86441c8ce281eb5f3602a2c87204892f43a3a4a35ba68f0bc21fdbbde201085f",
+      "authorization_sha256": "41e035fe3507606b90883d34812ed6e3205799af9ca9ae2147d3769154d4b06a",
+      "qualification_sha256": "9a345021e21914303503175f3b922ac31eb39338be16893d540c2222cc84ad33",
+      "controller_sha256": {
+        "src/hlrd_safe/experiments/three_configuration_runner.py": "e807ea3672836836b050631fc53976de6b6044db7358162ad7efe431d1e392a7",
+        "release_tools_5_42_74/run_corrective_campaign.py": "b91f3c5d822e70087e72eda9e4b9da8bfd4936edffb4e21aa0b01d9e0e2ab6fe",
+        "release_tools_5_42_74/campaign_checkpoint.py": "7e6e03d0adea1979a62c1c2da93bc1e6e2bdb840ea6873984e18c2a6d73ef720"
+      }
+    },
+    {
+      "run_id": "rep1_m2_0017_mh6_hub_failure_rep01",
+      "case_number": 17,
+      "status": "VERIFIED",
+      "source_manifest_sha256": "86441c8ce281eb5f3602a2c87204892f43a3a4a35ba68f0bc21fdbbde201085f",
+      "authorization_sha256": "41e035fe3507606b90883d34812ed6e3205799af9ca9ae2147d3769154d4b06a",
+      "qualification_sha256": "9a345021e21914303503175f3b922ac31eb39338be16893d540c2222cc84ad33",
+      "controller_sha256": {
+        "src/hlrd_safe/experiments/three_configuration_runner.py": "e807ea3672836836b050631fc53976de6b6044db7358162ad7efe431d1e392a7",
+        "release_tools_5_42_74/run_corrective_campaign.py": "b91f3c5d822e70087e72eda9e4b9da8bfd4936edffb4e21aa0b01d9e0e2ab6fe",
+        "release_tools_5_42_74/campaign_checkpoint.py": "7e6e03d0adea1979a62c1c2da93bc1e6e2bdb840ea6873984e18c2a6d73ef720"
+      }
+    },
+    {
+      "run_id": "rep1_m2_0018_mh6_route_blockage_rep01",
+      "case_number": 18,
+      "status": "VERIFIED",
+      "source_manifest_sha256": "86441c8ce281eb5f3602a2c87204892f43a3a4a35ba68f0bc21fdbbde201085f",
+      "authorization_sha256": "41e035fe3507606b90883d34812ed6e3205799af9ca9ae2147d3769154d4b06a",
+      "qualification_sha256": "9a345021e21914303503175f3b922ac31eb39338be16893d540c2222cc84ad33",
+      "controller_sha256": {
+        "src/hlrd_safe/experiments/three_configuration_runner.py": "e807ea3672836836b050631fc53976de6b6044db7358162ad7efe431d1e392a7",
+        "release_tools_5_42_74/run_corrective_campaign.py": "b91f3c5d822e70087e72eda9e4b9da8bfd4936edffb4e21aa0b01d9e0e2ab6fe",
+        "release_tools_5_42_74/campaign_checkpoint.py": "7e6e03d0adea1979a62c1c2da93bc1e6e2bdb840ea6873984e18c2a6d73ef720"
+      }
+    },
+    {
+      "run_id": "rep1_m2_0019_mh7_standard_rep01",
+      "case_number": 19,
+      "status": "VERIFIED",
+      "source_manifest_sha256": "86441c8ce281eb5f3602a2c87204892f43a3a4a35ba68f0bc21fdbbde201085f",
+      "authorization_sha256": "41e035fe3507606b90883d34812ed6e3205799af9ca9ae2147d3769154d4b06a",
+      "qualification_sha256": "9a345021e21914303503175f3b922ac31eb39338be16893d540c2222cc84ad33",
+      "controller_sha256": {
+        "src/hlrd_safe/experiments/three_configuration_runner.py": "e807ea3672836836b050631fc53976de6b6044db7358162ad7efe431d1e392a7",
+        "release_tools_5_42_74/run_corrective_campaign.py": "b91f3c5d822e70087e72eda9e4b9da8bfd4936edffb4e21aa0b01d9e0e2ab6fe",
+        "release_tools_5_42_74/campaign_checkpoint.py": "7e6e03d0adea1979a62c1c2da93bc1e6e2bdb840ea6873984e18c2a6d73ef720"
+      }
+    },
+    {
+      "run_id": "rep1_m2_0020_mh7_hub_failure_rep01",
+      "case_number": 20,
+      "status": "VERIFIED",
+      "source_manifest_sha256": "86441c8ce281eb5f3602a2c87204892f43a3a4a35ba68f0bc21fdbbde201085f",
+      "authorization_sha256": "41e035fe3507606b90883d34812ed6e3205799af9ca9ae2147d3769154d4b06a",
+      "qualification_sha256": "9a345021e21914303503175f3b922ac31eb39338be16893d540c2222cc84ad33",
+      "controller_sha256": {
+        "src/hlrd_safe/experiments/three_configuration_runner.py": "e807ea3672836836b050631fc53976de6b6044db7358162ad7efe431d1e392a7",
+        "release_tools_5_42_74/run_corrective_campaign.py": "b91f3c5d822e70087e72eda9e4b9da8bfd4936edffb4e21aa0b01d9e0e2ab6fe",
+        "release_tools_5_42_74/campaign_checkpoint.py": "7e6e03d0adea1979a62c1c2da93bc1e6e2bdb840ea6873984e18c2a6d73ef720"
+      }
+    },
+    {
+      "run_id": "rep1_m2_0021_mh7_route_blockage_rep01",
+      "case_number": 21,
+      "status": "VERIFIED",
+      "source_manifest_sha256": "2043fa58a21a38877d04a9182f049cc5fc8acd195205f030ee9f029f693a029d",
+      "authorization_sha256": "e2bc7654fa73fc7cdb895ccfde940b6960b527539c9591dc00f8c2de86ac2982",
+      "qualification_sha256": "ab74863f2e4e295b82ccc811cc86a647272907dc12662f67afe9ce7eb7b29eca",
+      "controller_sha256": {
+        "src/hlrd_safe/experiments/three_configuration_runner.py": "c2dd75855110b4204e9c83002ecce88c3977b5fb6533bdbf5843fdfe08e76fb0",
+        "release_tools_5_42_74/run_corrective_campaign.py": "1f8e8e1c0ca7808b42d5440fc806a5e468fa78ad105d10b453d8278c74ccf52a",
+        "release_tools_5_42_74/campaign_checkpoint.py": "7da08f912fc071f42fc517ae5a45162ec0c63ee14ab3ead5bcc3e2a4d9ac4ffb"
+      }
+    },
+    {
+      "run_id": "rep1_m2_0022_mh8_standard_rep01",
+      "case_number": 22,
+      "status": "VERIFIED",
+      "source_manifest_sha256": "8cbd84afacf449805b273deb0ab3bcc4674f5e943b041c1ee7dcac4d8d70e404",
+      "authorization_sha256": "cfa6b820e0a460123d1d85301514a1db1db30a6be45d321c36af96718b0bd5ad",
+      "qualification_sha256": "d400f06d20d0d18633a2820ce12eed7e6f3fb3f7ed3bceab0e042311995999ca",
+      "controller_sha256": {
+        "src/hlrd_safe/experiments/three_configuration_runner.py": "c2dd75855110b4204e9c83002ecce88c3977b5fb6533bdbf5843fdfe08e76fb0",
+        "release_tools_5_42_74/run_corrective_campaign.py": "1f8e8e1c0ca7808b42d5440fc806a5e468fa78ad105d10b453d8278c74ccf52a",
+        "release_tools_5_42_74/campaign_checkpoint.py": "e48fbed6f070eb5993016045fedf0dca22ace7d652c4bb04b16bbade6381c3fc"
+      }
+    },
+    {
+      "run_id": "rep1_m2_0023_mh8_hub_failure_rep01",
+      "case_number": 23,
+      "status": "VERIFIED",
+      "source_manifest_sha256": "8cbd84afacf449805b273deb0ab3bcc4674f5e943b041c1ee7dcac4d8d70e404",
+      "authorization_sha256": "cfa6b820e0a460123d1d85301514a1db1db30a6be45d321c36af96718b0bd5ad",
+      "qualification_sha256": "d400f06d20d0d18633a2820ce12eed7e6f3fb3f7ed3bceab0e042311995999ca",
+      "controller_sha256": {
+        "src/hlrd_safe/experiments/three_configuration_runner.py": "c2dd75855110b4204e9c83002ecce88c3977b5fb6533bdbf5843fdfe08e76fb0",
+        "release_tools_5_42_74/run_corrective_campaign.py": "1f8e8e1c0ca7808b42d5440fc806a5e468fa78ad105d10b453d8278c74ccf52a",
+        "release_tools_5_42_74/campaign_checkpoint.py": "e48fbed6f070eb5993016045fedf0dca22ace7d652c4bb04b16bbade6381c3fc"
+      }
+    },
+    {
+      "run_id": "rep1_m2_0024_mh8_route_blockage_rep01",
+      "case_number": 24,
+      "status": "VERIFIED",
+      "source_manifest_sha256": "8cbd84afacf449805b273deb0ab3bcc4674f5e943b041c1ee7dcac4d8d70e404",
+      "authorization_sha256": "cfa6b820e0a460123d1d85301514a1db1db30a6be45d321c36af96718b0bd5ad",
+      "qualification_sha256": "d400f06d20d0d18633a2820ce12eed7e6f3fb3f7ed3bceab0e042311995999ca",
+      "controller_sha256": {
+        "src/hlrd_safe/experiments/three_configuration_runner.py": "c2dd75855110b4204e9c83002ecce88c3977b5fb6533bdbf5843fdfe08e76fb0",
+        "release_tools_5_42_74/run_corrective_campaign.py": "1f8e8e1c0ca7808b42d5440fc806a5e468fa78ad105d10b453d8278c74ccf52a",
+        "release_tools_5_42_74/campaign_checkpoint.py": "e48fbed6f070eb5993016045fedf0dca22ace7d652c4bb04b16bbade6381c3fc"
+      }
+    },
+    {
+      "run_id": "rep1_m2_0025_mh9_standard_rep01",
+      "case_number": 25,
+      "status": "VERIFIED",
+      "source_manifest_sha256": "8cbd84afacf449805b273deb0ab3bcc4674f5e943b041c1ee7dcac4d8d70e404",
+      "authorization_sha256": "cfa6b820e0a460123d1d85301514a1db1db30a6be45d321c36af96718b0bd5ad",
+      "qualification_sha256": "d400f06d20d0d18633a2820ce12eed7e6f3fb3f7ed3bceab0e042311995999ca",
+      "controller_sha256": {
+        "src/hlrd_safe/experiments/three_configuration_runner.py": "c2dd75855110b4204e9c83002ecce88c3977b5fb6533bdbf5843fdfe08e76fb0",
+        "release_tools_5_42_74/run_corrective_campaign.py": "1f8e8e1c0ca7808b42d5440fc806a5e468fa78ad105d10b453d8278c74ccf52a",
+        "release_tools_5_42_74/campaign_checkpoint.py": "e48fbed6f070eb5993016045fedf0dca22ace7d652c4bb04b16bbade6381c3fc"
+      }
+    },
+    {
+      "run_id": "rep1_m2_0026_mh9_hub_failure_rep01",
+      "case_number": 26,
+      "status": "VERIFIED",
+      "source_manifest_sha256": "77dea0c4ae3969c379491dc1588eac68549c342b59ef5df63a686574ad4d4f10",
+      "authorization_sha256": "ad45e049cb5b4da4efda82dce5a6142834bb948327c371cfca1d19a7c0dde9bd",
+      "qualification_sha256": "3d1e818c26ec2d387ee398906dee2ed07446ea3bfc262f166fd53dba49b2959b",
+      "controller_sha256": {
+        "src/hlrd_safe/experiments/three_configuration_runner.py": "a8274a6a080541ea23de86754b618c5ded47145ed9fcb7577b796a689da9e6db",
+        "release_tools_5_42_74/run_corrective_campaign.py": "1f8e8e1c0ca7808b42d5440fc806a5e468fa78ad105d10b453d8278c74ccf52a",
+        "release_tools_5_42_74/campaign_checkpoint.py": "26355b739de819698c2d222ea5ad82de1579ba2b42bf8d35bbbb4f8a9c8ad3f9"
+      }
+    },
+    {
+      "run_id": "rep1_m2_0027_mh9_route_blockage_rep01",
+      "case_number": 27,
+      "status": "VERIFIED",
+      "source_manifest_sha256": "5b8b77cc70cf1f061616ddcd4a429724fe0e01c117848c3969073b69775da1d9",
+      "authorization_sha256": "41a9e93585adde0526f67b726a85b8c087bb57b3941dd1753e20be4215ae90d1",
+      "qualification_sha256": "8542edcc4b1943d2fec6ed01858d5358d203c93265af713facdca6cf6a59ddc4",
+      "controller_sha256": {
+        "src/hlrd_safe/experiments/three_configuration_runner.py": "a8274a6a080541ea23de86754b618c5ded47145ed9fcb7577b796a689da9e6db",
+        "release_tools_5_42_74/run_corrective_campaign.py": "1f8e8e1c0ca7808b42d5440fc806a5e468fa78ad105d10b453d8278c74ccf52a",
+        "release_tools_5_42_74/campaign_checkpoint.py": "bdcb350c42d0ca88b8204ff6aff7d7e7fd68e75c366c0fd92a4eca9226c0195f"
+      }
+    },
+    {
+      "run_id": "rep1_m2_0028_mh10_standard_rep01",
+      "case_number": 28,
+      "status": "VERIFIED",
+      "source_manifest_sha256": "5b8b77cc70cf1f061616ddcd4a429724fe0e01c117848c3969073b69775da1d9",
+      "authorization_sha256": "41a9e93585adde0526f67b726a85b8c087bb57b3941dd1753e20be4215ae90d1",
+      "qualification_sha256": "8542edcc4b1943d2fec6ed01858d5358d203c93265af713facdca6cf6a59ddc4",
+      "controller_sha256": {
+        "src/hlrd_safe/experiments/three_configuration_runner.py": "a8274a6a080541ea23de86754b618c5ded47145ed9fcb7577b796a689da9e6db",
+        "release_tools_5_42_74/run_corrective_campaign.py": "1f8e8e1c0ca7808b42d5440fc806a5e468fa78ad105d10b453d8278c74ccf52a",
+        "release_tools_5_42_74/campaign_checkpoint.py": "bdcb350c42d0ca88b8204ff6aff7d7e7fd68e75c366c0fd92a4eca9226c0195f"
+      }
+    },
+    {
+      "run_id": "rep1_m2_0029_mh10_hub_failure_rep01",
+      "case_number": 29,
+      "status": "VERIFIED",
+      "source_manifest_sha256": "d453e1f5b8118f65daaeb1305f71b6a3e0cac3d3510309f6d28ec64f5011c46c",
+      "authorization_sha256": "5299ea3f3544bcca0d08fb881441228aca784aa9aacb1931be6e45ea3706607b",
+      "qualification_sha256": "2e15688c09a3916506b678ffbec6bd40247168301d6f5e85f37c996e7f5c6ff7",
+      "controller_sha256": {
+        "src/hlrd_safe/experiments/three_configuration_runner.py": "c0f9e1d77a6f45091f0461ab8bde904767a71e2f700bbd6fd626fe97e5764220",
+        "release_tools_5_42_74/run_corrective_campaign.py": "1f8e8e1c0ca7808b42d5440fc806a5e468fa78ad105d10b453d8278c74ccf52a",
+        "release_tools_5_42_74/campaign_checkpoint.py": "875d7635b26679193e9261d7c5fe652d814c64abb3b82e66fb4fb7260b23aea9"
+      }
+    },
+    {
+      "run_id": "rep1_m2_0030_mh10_route_blockage_rep01",
+      "case_number": 30,
+      "status": "VERIFIED",
+      "source_manifest_sha256": "d453e1f5b8118f65daaeb1305f71b6a3e0cac3d3510309f6d28ec64f5011c46c",
+      "authorization_sha256": "5299ea3f3544bcca0d08fb881441228aca784aa9aacb1931be6e45ea3706607b",
+      "qualification_sha256": "2e15688c09a3916506b678ffbec6bd40247168301d6f5e85f37c996e7f5c6ff7",
+      "controller_sha256": {
+        "src/hlrd_safe/experiments/three_configuration_runner.py": "c0f9e1d77a6f45091f0461ab8bde904767a71e2f700bbd6fd626fe97e5764220",
+        "release_tools_5_42_74/run_corrective_campaign.py": "1f8e8e1c0ca7808b42d5440fc806a5e468fa78ad105d10b453d8278c74ccf52a",
+        "release_tools_5_42_74/campaign_checkpoint.py": "875d7635b26679193e9261d7c5fe652d814c64abb3b82e66fb4fb7260b23aea9"
+      }
+    }
+  ],
+  "scope": "Retained-record source bindings; not independent runtime attestation or a new experiment.",
+  "provider_calls": 0,
+  "solver_runs": 0
+}

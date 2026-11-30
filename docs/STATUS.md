@@ -13,6 +13,7 @@ documentation corrections, recorded in the [post-merge audit](provenance/POST_ME
 | Demand sensitivity | Five-point supporting study and one canonical vector Figure 8 |
 | Reviewer workflow | Setup, clarification, review, revision, recovery and final reports implemented |
 | Live qualification | Documented Mac/Docker/host-licence configuration; Windows/Linux offline coverage only |
+| Historical controller bindings | Cases 1–30 verified against recovered original specifications, authorizations, source manifests and qualified controller bytes; [offline audit](../evidence/phase1_completion/controller_linkage/README.md) |
 | Terms and citation | Evidence terms, both provenance disclosures and citation metadata approved |
 | Final release | `v0.1.0` published; exact commit and bundle hashes are on the release page |
 
@@ -33,6 +34,6 @@ and authorization. CI status must be read for the actual commit.
 
 The [paper reproduction map](PAPER_REPRODUCTION.md#reproduction-coverage-and-limitations)
 retains output-specific limitations. The [provenance index](provenance/README.md)
-links the approved incomplete-usage and historical-controller disclosures,
+links the approved usage disclosure and the recovered case-level controller bindings,
 reference qualifications and live-support scope. These are not missing campaign
 outcomes and do not require historical reruns.
