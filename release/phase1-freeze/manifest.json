@@ -697,6 +697,42 @@
         "sha256": "f89b5ff1ed84ec2f08ac18c7c6ce010a0f416883d8177187bdf2572bb719c44c",
         "git_blob_sha": "3364b9a4bdc72a47b831d3893e1258712c3c4728"
       }
+    },
+    {
+      "path": "docs/PUBLICATION_STATUS.md",
+      "reason": "REVIEWER_ENTRY_POINTS_AND_QUALIFICATION_SCOPE",
+      "changed_in_commit": "c20b18cd54421ab42814c02aabf6074755da14fb",
+      "authorization_basis": "Author requested the remaining documentation navigation and repetition cleanup after the 19-repository comparison; retain working paths and published evidence.",
+      "previous": {
+        "path": "docs/PUBLICATION_STATUS.md",
+        "size_bytes": 642,
+        "sha256": "30e32c804d7c2fef5922b5a1dbfac539b742f842f959ead1176831bafddc4d8c",
+        "git_blob_sha": "cecaddbfab2ee2f6e0c154638e63331cba94f189"
+      },
+      "replacement": {
+        "path": "docs/PUBLICATION_STATUS.md",
+        "size_bytes": 428,
+        "sha256": "782516fa0d020cb5660a8ee633c64732e4c09a35dfe13a6068018ac684a0da2d",
+        "git_blob_sha": "8ffbb49192631c4503820c77906f093062ee5c52"
+      }
+    },
+    {
+      "path": "reproducibility/README.md",
+      "reason": "REVIEWER_ENTRY_POINTS_AND_QUALIFICATION_SCOPE",
+      "changed_in_commit": "c20b18cd54421ab42814c02aabf6074755da14fb",
+      "authorization_basis": "Author requested the remaining documentation navigation and repetition cleanup after the 19-repository comparison; retain working paths and published evidence.",
+      "previous": {
+        "path": "reproducibility/README.md",
+        "size_bytes": 255,
+        "sha256": "acdcb486340b9cd0b316d6294288c46e6984eb55995aba01f3a9833d37a6786f",
+        "git_blob_sha": "c1cca1388f1337138a3139a0815c35465a26c8c5"
+      },
+      "replacement": {
+        "path": "reproducibility/README.md",
+        "size_bytes": 1439,
+        "sha256": "d2d0febce18d735309baac53c03965db9412e315f653dbb1b8ddf17b3abdd667",
+        "git_blob_sha": "611520d5e44b17d50ebec9a9765a484eef5cf1c4"
+      }
     }
   ],
   "source_relocations": [
@@ -772,6 +808,7 @@
     "published_release_commit": "c975a30cdab0ba87a07b34ee3b8967dbc88976d9",
     "correction_commit": "2ae12d2a9868272c9a214330e24528a5ecf16d89",
     "scope": "Reader documentation and CI routing only; published release tag and assets unchanged.",
-    "audit_record": "docs/provenance/POST_MERGE_AUDIT.md"
+    "audit_record": "docs/provenance/POST_MERGE_AUDIT.md",
+    "navigation_correction_commit": "c20b18cd54421ab42814c02aabf6074755da14fb"
   }
 }
