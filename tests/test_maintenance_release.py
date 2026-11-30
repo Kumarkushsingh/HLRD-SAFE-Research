@@ -6,15 +6,31 @@ from pathlib import Path
 import subprocess
 import sys
 import unittest
+from unittest.mock import patch
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 import build_maintenance_release as builder
 import check_release_target as target
 import verify_phase1_freeze as freeze
+import prepare_maintenance_release as draft
 
 
 class MaintenanceReleaseTests(unittest.TestCase):
+    def test_unpublished_draft_is_resolved_without_a_tag_endpoint(self):
+        record={'id':123,'tag_name':'v0.1.1','draft':True,'assets':[]}
+        with patch.object(draft,'command',return_value=json.dumps([[record]])) as call:
+            self.assertEqual(draft.find_release('owner/repo','v0.1.1'),record)
+            self.assertIn('repos/owner/repo/releases?per_page=100',call.call_args.args)
+            self.assertNotIn('releases/tags',str(call.call_args))
+
+    def test_only_an_empty_ancestor_draft_can_be_retargeted(self):
+        record={'draft':True,'assets':[]}
+        self.assertTrue(draft.can_retarget_empty_draft(record,True))
+        self.assertFalse(draft.can_retarget_empty_draft(record,False))
+        self.assertFalse(draft.can_retarget_empty_draft(dict(record,assets=[{'id':1}]),True))
+        self.assertFalse(draft.can_retarget_empty_draft(dict(record,draft=False),True))
+
     def test_freeze_metadata_loads_under_a_non_utf8_locale(self):
         env=dict(os.environ,LC_ALL='C',LANG='C',PYTHONCOERCECLOCALE='0')
         result=subprocess.run([sys.executable,'-X','utf8=0',str(ROOT/'scripts/verify_phase1_freeze.py'),

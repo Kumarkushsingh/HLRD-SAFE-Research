@@ -13,6 +13,18 @@ def command(*args):
     return subprocess.run(list(args),check=True,capture_output=True,text=True).stdout
 
 
+def find_release(repo, tag):
+    # Drafts without a published Git tag are available in this authenticated list.
+    pages=json.loads(command('gh','api','--paginate','--slurp',f'repos/{repo}/releases?per_page=100'))
+    matches=[r for page in pages for r in page if r['tag_name']==tag]
+    if len(matches)>1:raise ValueError('DUPLICATE_RELEASE_TAG')
+    return matches[0] if matches else None
+
+
+def can_retarget_empty_draft(release, ancestor):
+    return release.get('draft') is True and not release.get('assets') and ancestor
+
+
 def main():
     if os.environ.get('GITHUB_REF')!='refs/heads/main' or os.environ.get('GITHUB_EVENT_NAME')!='push':
         raise ValueError('DRAFT_ONLY_FROM_MAIN_PUSH')
@@ -28,26 +40,33 @@ def main():
             raise ValueError('DRAFT_BUNDLE_BYTES_DIFFER')
         verify_bundle(path,manifest,'Complete' in path.name)
     # No tag is created here. The draft stores its intended commit for later review.
-    existing=subprocess.run(['gh','api',f'repos/{repo}/releases/tags/{tag}'],capture_output=True,text=True)
-    if existing.returncode==0:
-        release=json.loads(existing.stdout)
+    notes=(root/config['notes']).read_text(encoding='utf-8')+'\n\n## Exact candidate\n\nCommit: `'+commit+'`.\n\n'
+    notes+='| Asset | SHA-256 |\n|---|---|\n'
+    notes+=''.join('| '+r['name']+' | `'+r['sha256']+'` |\n' for r in manifest['files'])
+    notes+='\nThe attached RELEASE_MANIFEST.json identifies every source file and the unchanged evidence archive.\n'
+    release=find_release(repo,tag)
+    if release:
         if not release['draft']:
             print(json.dumps(dict(status='PUBLISHED_RELEASE_PRESERVED',release_tag=tag)))
             return
         if release['target_commitish']!=commit:
-            raise ValueError('EXISTING_RELEASE_NOT_THIS_DRAFT')
+            ancestor=subprocess.run(['git','merge-base','--is-ancestor',release['target_commitish'],commit],
+                                    capture_output=True).returncode==0
+            if not can_retarget_empty_draft(release,ancestor):
+                raise ValueError('EXISTING_RELEASE_NOT_THIS_DRAFT')
+            # Recover an interrupted preparation only while the draft has no assets.
+            with tempfile.TemporaryDirectory() as tmp:
+                path=Path(tmp)/'draft.json'
+                path.write_text(json.dumps(dict(target_commitish=commit,body=notes,draft=True)),encoding='utf-8')
+                release=json.loads(command('gh','api','--method','PATCH',f'repos/{repo}/releases/{release["id"]}',
+                                           '--input',str(path)))
     else:
-        if '404' not in existing.stderr:
-            raise ValueError('RELEASE_LOOKUP_FAILED')
-        notes=(root/config['notes']).read_text(encoding='utf-8')+'\n\n## Exact candidate\n\nCommit: `'+commit+'`.\n\n'
-        notes+='| Asset | SHA-256 |\n|---|---|\n'
-        notes+=''.join('| '+r['name']+' | `'+r['sha256']+'` |\n' for r in manifest['files'])
-        notes+='\nThe attached RELEASE_MANIFEST.json identifies every source file and the unchanged evidence archive.\n'
         with tempfile.TemporaryDirectory() as tmp:
-            path=Path(tmp)/'notes.md';path.write_text(notes)
+            path=Path(tmp)/'notes.md';path.write_text(notes,encoding='utf-8')
             command('gh','release','create',tag,'--repo',repo,'--draft','--target',commit,
                     '--title','HLRD-SAFE '+tag+' — submission candidate','--notes-file',str(path))
-        release=json.loads(command('gh','api',f'repos/{repo}/releases/tags/{tag}'))
+        release=find_release(repo,tag)
+        if not release:raise ValueError('CREATED_DRAFT_NOT_FOUND')
     assets={a['name']:a for a in release['assets']}
     for path in sorted(folder.iterdir()):
         if not path.is_file():continue
@@ -57,7 +76,7 @@ def main():
                 raise ValueError('EXISTING_DRAFT_ASSET_DIFFERS:'+path.name)
         else:
             command('gh','release','upload',tag,str(path),'--repo',repo)
-    release=json.loads(command('gh','api',f'repos/{repo}/releases/tags/{tag}'))
+    release=json.loads(command('gh','api',f'repos/{repo}/releases/{release["id"]}'))
     assets={a['name']:a for a in release['assets']}
     for path in folder.iterdir():
         if path.is_file() and (assets[path.name].get('digest')!='sha256:'+hashlib.sha256(path.read_bytes()).hexdigest()
