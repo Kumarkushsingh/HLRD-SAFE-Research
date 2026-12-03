@@ -11,7 +11,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 from reviewer96 import launcher as l
-from reviewer96.engine_overlay import apply, REVISION, M2_RENDER_REVISION
+from reviewer96.engine_overlay import apply, REVISION, M2_ARC_SCOPE_REVISION, M2_RENDER_REVISION
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = ROOT / 'tests/fixtures/reviewer96_arc_scope/captured_constraint.json'
@@ -22,6 +22,7 @@ class RunEngineBindingTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as t, patch.object(l, 'WORK', Path(t)):
             self.assertEqual(l.engine('M2').name, 'M2_' + M2_RENDER_REVISION)
             for ident, expected in [({'system': 'M2'}, REVISION),
+                                    ({'system': 'M2', 'engine_revision': M2_ARC_SCOPE_REVISION}, M2_ARC_SCOPE_REVISION),
                                     ({'system': 'M2', 'engine_revision': M2_RENDER_REVISION}, M2_RENDER_REVISION)]:
                 with l.bound_engine(ident):
                     self.assertEqual(l.engine('M2').name, 'M2_' + expected)
@@ -59,7 +60,8 @@ class ArcScopeAliasTests(unittest.TestCase):
         c = catalog(ROOT)
         with zipfile.ZipFile(ROOT / 'artifacts/published-evidence.zip') as z:
             for row in c['groups']['M2_source']['files']:
-                if row['path'].startswith('src/') and row['path'].endswith('.py'):
+                if (row['path'].startswith('src/') and row['path'].endswith('.py')
+                        or row['path'] == 'scripts/run_three_configuration_case.py'):
                     raw = z.read('objects/' + row['sha256'])
                     assert hashlib.sha256(raw).hexdigest() == row['sha256']
                     p = cls.engine / row['path']; p.parent.mkdir(parents=True, exist_ok=True); p.write_bytes(raw)
@@ -137,6 +139,40 @@ else:
   before=copy.deepcopy(cc);out=normalize(v,formulation_package=q);rr=next(c for c in out['constraints'] if c['id']==cc['id'])
   assert rr['indices']==before['indices'] and rr['conditions']==before['conditions'],kind
   assert render(out).status=='FAIL',kind
+# Reproduce the domain-rendering failure category with a synthetic wording
+# variant. The actual failed live candidate text was not supplied.
+domain_form=copy.deepcopy(state['formulation'])
+domain=next(c for c in domain_form['constraints'] if c['family']=='variable_domains')
+domain.update(expression='Variable domains are specified in the variable declarations.',
+              expression_ast={'type':'raw','text':'Variable domains are specified in the variable declarations.'},
+              uses_variables=[])
+from hlrd_safe.formulation.domain_declaration_proof import prove_domain_reference
+domain_before=copy.deepcopy(domain_form)
+normalized=normalize(domain_form,formulation_package=p)
+assert domain_form==domain_before
+assert normalized['variables']==domain_before['variables']
+assert normalized['domains']==domain_before['domains']
+assert normalized['objective']==domain_before['objective']
+assert prove_domain_reference(domain,domain_form)['status']==('FAIL' if sys.argv[3]=='before' else 'PASS')
+rendered=render(normalized)
+if sys.argv[3]=='before':
+ assert any(e['type']=='invalid_variable_domain_declaration' for e in rendered.errors),rendered.errors
+else:
+ assert rendered.status=='PASS',rendered.errors
+ assert next(c for c in normalized['constraints'] if c['family']=='variable_domains')['expression_ast']['text']=='Domains are declared in the variables and domains metadata.'
+ for kind in ['additional_bound','wrong_domain','mismatched_indices','uses_partial_variables']:
+  v=copy.deepcopy(domain_form); c=next(c for c in v['constraints'] if c['family']=='variable_domains')
+  if kind=='additional_bound':
+   c['expression_ast']['text']+=' Except x must be zero.'
+  elif kind=='wrong_domain':
+   v['domains'][0]['domain']='integer_nonnegative'
+  elif kind=='mismatched_indices':
+   v['domains'][0]['indices'].append('unexpected_index')
+  elif kind=='uses_partial_variables':
+   c['uses_variables']=['x']
+  assert prove_domain_reference(c,v)['status']=='FAIL',kind
+  assert any(e['type']=='invalid_variable_domain_declaration'
+             for e in render(normalize(v,formulation_package=p)).errors),kind
 compatibility=[]
 for saved in json.loads(Path(sys.argv[4]).read_text()):
  form=saved['formulation']; before=copy.deepcopy(form)
