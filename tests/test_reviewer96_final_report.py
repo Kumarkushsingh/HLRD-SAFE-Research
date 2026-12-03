@@ -65,6 +65,22 @@ class FinalReportTests(unittest.TestCase):
         self.assertEqual(d['code_candidates'][0]['role'], 'EXECUTED_ACCEPTED_CANDIDATE')
         self.assertTrue((Path(r['output_dir']) / 'assignments.csv').is_file())
 
+    def test_report_sorts_mixed_numeric_and_text_node_ids(self):
+        context_path = self.run / 'artifacts/container_execution/attempt/replay_input/solver_context.json'
+        self.ctx['N'] = ['West', 10, 2, 1, 'East']
+        self.ctx['route_members']['rho'] = ['East', 'West', 10, 2, 1]
+        context_path.write_text(json.dumps(self.ctx))
+        before = {path: path.read_bytes() for path in self.run.rglob('*') if path.is_file()}
+        with patch.object(l, 'WORK', self.work), patch.object(f, 'compile_pdf', return_value={'status': 'UNAVAILABLE'}):
+            report = f.generate(self.run)
+        output = Path(report['output_dir'])
+        data = l.read(output / 'FINAL_RUN_REPORT.json')
+        self.assertEqual([(row['node'], row['hub']) for row in data['decisions']['assignments']],
+                         [('1', '1'), ('2', '1'), ('10', '1'), ('East', '1'), ('West', '1')])
+        self.assertEqual(report['cost_reconciliation'], 'PASS')
+        self.assertTrue((output / 'assignments.csv').is_file())
+        self.assertTrue(all(path.read_bytes() == raw for path, raw in before.items()))
+
     def test_failed_run_report_no_invented_solution(self):
         result = l.read(self.run / 'run_result.json'); result['status'] = 'FAIL'
         (self.run / 'run_result.json').write_text(__import__('json').dumps(result))
