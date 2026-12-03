@@ -169,7 +169,8 @@ def compute_decisions(solution, context, nodes):
     known = {'truck', 'trailer', 'freight_train', 'rail', 'train'}
     buckets['other'] = sum(v for k, v in totals.items() if k not in known) if inter_complete else None
     assignments = []
-    for node, candidates in sorted(choices.items(), key=lambda x: (int(x[0]) if x[0].isdigit() else x[0])):
+    for node in sorted(choices, key=lambda value: (not value.isdecimal(), int(value) if value.isdecimal() else 0, value)):
+        candidates = choices[node]
         hub = next(iter(candidates)) if len(candidates) == 1 else None
         assignments.append({'node': node, 'city': label(node), 'hub': hub, 'hub_city': label(hub) if hub else None,
                             'status': 'DERIVED_FROM_SELECTED_ROUTES' if hub in hubs else 'UNRESOLVED', 'candidate_hubs': sorted(candidates)})
