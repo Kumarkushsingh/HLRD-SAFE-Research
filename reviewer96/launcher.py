@@ -61,10 +61,10 @@ _BOUND_ENGINE_REVISION = ContextVar('reviewer_engine_revision', default=None)
 @contextmanager
 def bound_engine(ident):
     """Keep old runs on their original engine; never silently change a qualification."""
-    from .engine_overlay import REVISION, M2_RENDER_REVISION
+    from .engine_overlay import REVISION, M2_ARC_SCOPE_REVISION, M2_RENDER_REVISION
     system = ident['system']
     recorded = ident.get('engine_revision', REVISION if system in ('M1', 'M2') else 'archived')
-    allowed = {REVISION, M2_RENDER_REVISION} if system == 'M2' else {REVISION} if system == 'M1' else {'archived'}
+    allowed = {REVISION, M2_ARC_SCOPE_REVISION, M2_RENDER_REVISION} if system == 'M2' else {REVISION} if system == 'M1' else {'archived'}
     if recorded not in allowed:
         raise ValueError('Unknown run engine revision; no fallback')
     token = _BOUND_ENGINE_REVISION.set((system, recorded))
@@ -74,12 +74,16 @@ def bound_engine(ident):
         _BOUND_ENGINE_REVISION.reset(token)
 
 
-def engine(system):
-    # New M2 runs use the corrected source; old runs retain their qualified source.
+def engine_revision(system):
+    if system not in ('M1', 'M2'):
+        return 'archived'
     from .engine_overlay import revision
     active = _BOUND_ENGINE_REVISION.get()
-    selected = active[1] if active and active[0] == system else revision(system)
-    name = system + '_' + selected if system in ('M1', 'M2') else system
+    return active[1] if active and active[0] == system else revision(system)
+
+
+def engine(system):
+    name = system + '_' + engine_revision(system) if system in ('M1', 'M2') else system
     return WORK / 'engines' / name
 
 def child_env(system):
@@ -160,8 +164,11 @@ def restore(system):
         file.write_bytes(text.replace(old, new).encode())
         overlays.append({'path': rel, 'original_sha256': hashlib.sha256(original).hexdigest(),
                          'working_sha256': sha(file), 'reason': 'Windows lacks getuid/getgid; use worker UID/GID 10001 there. POSIX behavior unchanged.'})
-    from .engine_overlay import apply as apply_checker_overlay, revision as checker_revision
-    checker_overlays, added = apply_checker_overlay(p, system)
+    from .engine_overlay import apply as apply_checker_overlay, REVISION, M2_RENDER_REVISION
+    selected = engine_revision(system)
+    checker_overlays, added = apply_checker_overlay(
+        p, system, include_arc_scope_alias=selected != REVISION,
+        include_domain_reference=selected == M2_RENDER_REVISION)
     overlays.extend(checker_overlays)
     files = [{'path': rel, 'sha256': sha(p / rel)} for rel in added]
     for f in source_rows(system): files.append({'path': f['path'], 'sha256': sha(p / f['path'])})
@@ -169,7 +176,7 @@ def restore(system):
         if f['path'].startswith('data/'): files.append({'path': f['path'], 'sha256': f['sha256']})
     record = {'version': '5.42.96', 'system': system, 'source_group': SYSTEMS[system][0],
               'overlays': overlays, 'files': files, 'historical_evidence_modified': False,
-              'checker_revision': checker_revision(system) if system in ('M1','M2') else 'archived'}
+              'checker_revision': selected}
     write_new(p / 'reviewer96_identity.json', record)
     return record
 
