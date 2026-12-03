@@ -153,7 +153,7 @@ class RouteArcCopyTests(unittest.TestCase):
                     self.assertEqual(result.returncode,0,result.stderr)
                     return __import__('json').loads(result.stdout)
                 self.assertEqual(replay()['status'],'FAIL')
-                records,added=apply(root,system)
+                records,added=apply(root,system,include_arc_scope_alias=False)
                 self.assertTrue(records);self.assertEqual(len(added),1)
                 report=replay();self.assertEqual(report['status'],'PASS')
                 self.assertEqual(report['route_arc_copy_proof_version'],'grounded_route_arc_dict_copy_54296_v1')

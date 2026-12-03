@@ -3,7 +3,8 @@ import hashlib
 from pathlib import Path
 
 REVISION = 'route_copy_v1'
-M2_RENDER_REVISION = 'route_copy_arc_scope_v2'
+M2_ARC_SCOPE_REVISION = 'route_copy_arc_scope_v2'
+M2_RENDER_REVISION = 'route_copy_arc_scope_domain_v3'
 
 
 def revision(system):
@@ -11,13 +12,13 @@ def revision(system):
 PROOF_PATH = 'src/hlrd_safe/coding/route_arc_copy_proof.py'
 
 
-def apply(root, system, *, include_arc_scope_alias=True):
+def apply(root, system, *, include_arc_scope_alias=True, include_domain_reference=True):
     if system not in ('M1', 'M2'):
         return [], []
     root = Path(root)
     records = []
 
-    def replace(rel, before, after):
+    def replace(rel, before, after, *, reason=None):
         path = root / rel
         old = path.read_bytes()
         text = old.decode()
@@ -27,7 +28,7 @@ def apply(root, system, *, include_arc_scope_alias=True):
         path.write_bytes(new)
         records.append({'path': rel, 'original_sha256': hashlib.sha256(old).hexdigest(),
                         'working_sha256': hashlib.sha256(new).hexdigest(),
-                        'reason': 'Prospective bounded read-only route-arc dict-copy recognition, ' + REVISION})
+                        'reason': reason or 'Prospective bounded read-only route-arc dict-copy recognition, ' + REVISION})
 
     replace('src/hlrd_safe/coding/codegen_validator.py',
             '    reports = [_scenario_scope_grounding(tree, scope) for scope in scopes]',
@@ -66,7 +67,53 @@ def apply(root, system, *, include_arc_scope_alias=True):
         for record in records:
             if record['path'] == rel:
                 record['reason'] = ('Prospective exact A(pi) condition-alias recognition; '
-                                    'all mathematical proof gates retained, ' + M2_RENDER_REVISION)
+                                    'all mathematical proof gates retained, ' + M2_ARC_SCOPE_REVISION)
+
+    if system == 'M2' and include_arc_scope_alias and include_domain_reference:
+        reason = ('Prospective variable-domain reference recognition and rendering repair guidance, '
+                  + M2_RENDER_REVISION)
+        rel = 'src/hlrd_safe/formulation/domain_declaration_proof.py'
+        replace(rel,
+                'VERSION = "hlrd_safe_domain_reference_proof_54281_v1"',
+                'VERSION = "hlrd_safe_domain_reference_proof_v2_variable_declarations"',
+                reason=reason)
+        replace(rel,
+                '_TARGET = rf"(?:{_TARGET}|variables\\s*/\\s*domains\\s+metadata)"',
+                '_TARGET = rf"(?:{_TARGET}|variables\\s*/\\s*domains\\s+metadata|variable\\s+declarations?)"',
+                reason=reason)
+        rel = 'scripts/run_three_configuration_case.py'
+        replace(rel,
+                '                repair_dossier_text = (',
+                '                domain_declaration_blocked = any(\n'
+                '                    isinstance(item, dict) and item.get("type") == "invalid_variable_domain_declaration"\n'
+                '                    for item in human_result.errors\n'
+                '                )\n'
+                '                domain_guidance = (\n'
+                '                    "For the flagged variable-domain declaration, verify the structured variables "\n'
+                '                    "and domains against the public contract. If they already agree, use the raw "\n'
+                '                    "declaration: Domains are declared in the variables and domains metadata. "\n'
+                '                    "Preserve the domains, index order, and all mathematical relations."\n'
+                '                    if domain_declaration_blocked else ""\n'
+                '                )\n'
+                '                domain_guidance_paragraph = domain_guidance + "\\n\\n" if domain_guidance else ""\n'
+                '                repair_dossier_text = (',
+                reason=reason)
+        replace(rel,
+                '                    f"{error_lines}\\n\\n"',
+                '                    f"{error_lines}\\n\\n"\n'
+                '                    f"{domain_guidance_paragraph}"',
+                reason=reason)
+        replace(rel,
+                '                                "explicit approved domain."',
+                '                                "explicit approved domain." if not domain_declaration_blocked else\n'
+                '                                "The deterministic renderer rejected the variable-domain declaration. "\n'
+                '                                "See the dossier for all flagged items."',
+                reason=reason)
+        replace(rel,
+                '                                "public domain without changing the relation."',
+                '                                "public domain without changing the relation." if not domain_declaration_blocked else\n'
+                '                                domain_guidance + " Address other flagged items as listed in the dossier."',
+                reason=reason)
 
     proof = Path(__file__).parent / 'overlays/route_arc_copy_proof.py'
     target = root / PROOF_PATH

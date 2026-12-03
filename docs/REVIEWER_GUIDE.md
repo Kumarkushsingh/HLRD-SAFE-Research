@@ -38,6 +38,17 @@ For the narrowly scoped capacity-domain recognition correction and existing-run
 compatibility, see [Arc-Capacity Rendering](ARC_CAPACITY_RENDERING.md). New M2
 source requires fresh setup; existing runs keep their original engine binding.
 
+The prospective M2 rendering overlay also recognises a plain reference to the
+variable declarations when their domains and index order match the public
+contract. It canonicalises this reference to the metadata declaration used in
+the archived MH12 Hub Failure formulation. For an invalid variable-domain
+declaration, the review dossier now identifies that item and explains the
+representation-only correction for an otherwise valid declaration. Other
+renderer checks and the human repair budget still apply.
+
+Fresh M2 runs use a new engine identity and require the setup command above.
+Saved runs retain their recorded engine and qualification.
+
 ## Run One Case
 
 ```sh
