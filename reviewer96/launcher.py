@@ -61,10 +61,10 @@ _BOUND_ENGINE_REVISION = ContextVar('reviewer_engine_revision', default=None)
 @contextmanager
 def bound_engine(ident):
     """Keep old runs on their original engine; never silently change a qualification."""
-    from .engine_overlay import REVISION, M2_ARC_SCOPE_REVISION, M2_RENDER_REVISION
+    from .engine_overlay import REVISION, M2_ARC_SCOPE_REVISION, M2_RENDER_REVISION, M2_REPAIR_REVISION
     system = ident['system']
     recorded = ident.get('engine_revision', REVISION if system in ('M1', 'M2') else 'archived')
-    allowed = {REVISION, M2_ARC_SCOPE_REVISION, M2_RENDER_REVISION} if system == 'M2' else {REVISION} if system == 'M1' else {'archived'}
+    allowed = {REVISION, M2_ARC_SCOPE_REVISION, M2_RENDER_REVISION, M2_REPAIR_REVISION} if system == 'M2' else {REVISION} if system == 'M1' else {'archived'}
     if recorded not in allowed:
         raise ValueError('Unknown run engine revision; no fallback')
     token = _BOUND_ENGINE_REVISION.set((system, recorded))
@@ -164,11 +164,12 @@ def restore(system):
         file.write_bytes(text.replace(old, new).encode())
         overlays.append({'path': rel, 'original_sha256': hashlib.sha256(original).hexdigest(),
                          'working_sha256': sha(file), 'reason': 'Windows lacks getuid/getgid; use worker UID/GID 10001 there. POSIX behavior unchanged.'})
-    from .engine_overlay import apply as apply_checker_overlay, REVISION, M2_RENDER_REVISION
+    from .engine_overlay import apply as apply_checker_overlay, REVISION, M2_RENDER_REVISION, M2_REPAIR_REVISION
     selected = engine_revision(system)
     checker_overlays, added = apply_checker_overlay(
         p, system, include_arc_scope_alias=selected != REVISION,
-        include_domain_reference=selected == M2_RENDER_REVISION)
+        include_domain_reference=selected in {M2_RENDER_REVISION, M2_REPAIR_REVISION},
+        include_settings_repair=selected == M2_REPAIR_REVISION)
     overlays.extend(checker_overlays)
     files = [{'path': rel, 'sha256': sha(p / rel)} for rel in added]
     for f in source_rows(system): files.append({'path': f['path'], 'sha256': sha(p / f['path'])})

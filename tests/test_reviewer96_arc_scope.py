@@ -11,7 +11,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 from reviewer96 import launcher as l
-from reviewer96.engine_overlay import apply, REVISION, M2_ARC_SCOPE_REVISION, M2_RENDER_REVISION
+from reviewer96.engine_overlay import apply, REVISION, M2_ARC_SCOPE_REVISION, M2_RENDER_REVISION, M2_REPAIR_REVISION
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = ROOT / 'tests/fixtures/reviewer96_arc_scope/captured_constraint.json'
@@ -20,14 +20,15 @@ FIXTURE = ROOT / 'tests/fixtures/reviewer96_arc_scope/captured_constraint.json'
 class RunEngineBindingTests(unittest.TestCase):
     def test_existing_runs_keep_old_engine_and_context_is_restored(self):
         with tempfile.TemporaryDirectory() as t, patch.object(l, 'WORK', Path(t)):
-            self.assertEqual(l.engine('M2').name, 'M2_' + M2_RENDER_REVISION)
+            self.assertEqual(l.engine('M2').name, 'M2_' + M2_REPAIR_REVISION)
             for ident, expected in [({'system': 'M2'}, REVISION),
                                     ({'system': 'M2', 'engine_revision': M2_ARC_SCOPE_REVISION}, M2_ARC_SCOPE_REVISION),
-                                    ({'system': 'M2', 'engine_revision': M2_RENDER_REVISION}, M2_RENDER_REVISION)]:
+                                    ({'system': 'M2', 'engine_revision': M2_RENDER_REVISION}, M2_RENDER_REVISION),
+                                    ({'system': 'M2', 'engine_revision': M2_REPAIR_REVISION}, M2_REPAIR_REVISION)]:
                 with l.bound_engine(ident):
                     self.assertEqual(l.engine('M2').name, 'M2_' + expected)
                     self.assertEqual(l.engine('M1').name, 'M1_' + REVISION)
-                self.assertEqual(l.engine('M2').name, 'M2_' + M2_RENDER_REVISION)
+                self.assertEqual(l.engine('M2').name, 'M2_' + M2_REPAIR_REVISION)
             with self.assertRaisesRegex(ValueError, 'Unknown run engine'):
                 with l.bound_engine({'system': 'M2', 'engine_revision': '../../other'}):
                     self.fail('Unknown source cannot fall back')
@@ -45,7 +46,7 @@ class RunEngineBindingTests(unittest.TestCase):
                     self.assertEqual(getattr(module, method)(args), 'M2_' + REVISION)
             with patch.object(clarification, '_preflight', side_effect=lambda *a: l.engine('M2').name):
                 self.assertEqual(clarification.preflight(Path('run'), Path('response')), 'M2_' + REVISION)
-        self.assertEqual(l.engine('M2').name, 'M2_' + M2_RENDER_REVISION)
+        self.assertEqual(l.engine('M2').name, 'M2_' + M2_REPAIR_REVISION)
 
 
 class ArcScopeAliasTests(unittest.TestCase):
@@ -208,3 +209,41 @@ print(json.dumps({'phase':sys.argv[3],'status':'PASS','provider_calls':0,'solver
         self.assertEqual(after['retained_formulations'], before['retained_formulations'])
         self.assertTrue(all(r['status'] == 'PASS' for r in after['retained_formulations']))
         self.assertNotEqual((self.engine / 'src/hlrd_safe/formulation/representation_normalizer.py').read_bytes(), self.before_source)
+
+
+    def test_settings_guidance_is_injected_only_for_the_recorded_blocker(self):
+        # Use the archived prompt builder through the same overlay as fresh M2 runs.
+        with tempfile.TemporaryDirectory() as t:
+            engine = Path(t) / 'engine'
+            from hlrd_safe.evidence import materialize
+            materialize(ROOT, 'M2_source', engine)
+            apply(engine, 'M2', include_settings_repair=True)
+            code = """
+import json
+from hlrd_safe.coding.code_repair_agent import CodeRepairRequest, build_code_repair_user_prompt
+
+name = 'executable_capacity_orientation_fidelity'
+proof = {'evidence': {'reason': 'data normalization depends on unbound execution settings'}}
+report = {
+    'failed_checks': ['fidelity:' + name],
+    'subreports': {'formulation_fidelity': {'checks': {
+        name: {'status': 'FAIL', 'evidence': {'capacity_proofs': {'REQ_ARC_CAPACITY': proof}}},
+    }}},
+}
+request = CodeRepairRequest({}, 'fixture', 'candidate', {}, {},
+                            {'code_validation_report': report},
+                            {'classification': 'implementation_mapping_error'}, [])
+payload = json.loads(build_code_repair_user_prompt(request))
+guidance = payload['capacity_settings_repair']
+assert 'immediately after Model(...)' in guidance
+assert 'Preserve merge precedence' in guidance
+assert 'passing sparse-map' in guidance
+assert payload['mandatory_failed_checks'] == ['fidelity:' + name]
+assert payload['current_artifacts']['generated_solver_py'] == 'candidate'
+proof['evidence']['reason'] = 'capacity operands or executable coverage not proved'
+assert 'capacity_settings_repair' not in json.loads(build_code_repair_user_prompt(request))
+"""
+            env = dict(os.environ, PYTHONPATH=str(engine / 'src'))
+            result = subprocess.run([sys.executable, '-c', code], cwd=engine,
+                                    env=env, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
