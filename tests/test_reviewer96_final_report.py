@@ -66,12 +66,27 @@ class FinalReportTests(unittest.TestCase):
         self.assertTrue((Path(r['output_dir']) / 'assignments.csv').is_file())
 
     def test_failed_run_report_no_invented_solution(self):
-        result = l.read(self.run / 'run_result.json'); result['status'] = 'FAIL'
+        result = l.read(self.run / 'run_result.json')
+        result.update(status='FAIL', validated_feasible=False, solver_executed=False,
+                      code_validation_status='FAIL', failure_classification='invalid_code',
+                      accepted_codegen_source='none')
         (self.run / 'run_result.json').write_text(__import__('json').dumps(result))
         state = self.run / 'state' / (self.run.name + '.json'); state.write_text('{}')
         with patch.object(l, 'WORK', self.work), patch.object(f, 'compile_pdf', side_effect=OSError('no Docker')): r = f.generate(self.run)
         self.assertEqual(r['run_status'], 'FAIL'); self.assertEqual(r['compilation']['status'], 'UNAVAILABLE')
-        self.assertIsNone(l.read(Path(r['output_dir']) / 'FINAL_RUN_REPORT.json')['decisions'])
+        output = Path(r['output_dir'])
+        report = l.read(output / 'FINAL_RUN_REPORT.json')
+        self.assertIsNone(report['decisions'])
+        self.assertEqual(report['code_candidates'][0]['sha256'], result['generated_solver_sha256'])
+        self.assertEqual(report['code_candidates'][0]['role'], 'RETAINED_CANDIDATE_OR_HELPER')
+        self.assertNotIn('Final accepted code', (output / 'attempt_summary.csv').read_text())
+
+    def test_validated_code_can_be_accepted_before_execution(self):
+        result = {'code_validation_status': 'PASS', 'generated_solver_sha256': 'accepted',
+                  'solver_executed': False}
+        rows = f.attempt_summary(result, {}, [], [])
+        self.assertEqual(rows[-1]['code_sha256'], 'accepted')
+        self.assertEqual(rows[-1]['outcome'], 'Accepted; execution not recorded')
 
     def test_reader_detects_changed_input(self):
         _, reader = f.collect(self.run); (self.run / 'run_result.json').write_text('{}')

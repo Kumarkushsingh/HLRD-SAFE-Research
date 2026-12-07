@@ -195,11 +195,19 @@ def failed_ids(record):
     return sorted(found)
 
 
+def accepted_code_hash(result):
+    validation = result.get('code_validation_status')
+    # Older results can record execution without a separate validation status.
+    if validation == 'PASS' or (validation is None and result.get('solver_executed') is True):
+        return result.get('generated_solver_sha256')
+    return None
+
+
 def attempt_summary(result, history, reports, codes):
     """Recorded actions/outcomes, not inferred code changes or new validation."""
     rows = []
     available = {c['sha256'] for c in codes}
-    final_hash = result.get('generated_solver_sha256')
+    final_hash = accepted_code_hash(result)
     formulation_repairs = history.get('formulation') or []
     initial_form = [r for r in reports if 'initial' in Path(r['path']).name.lower() and any(k in r['path'] for k in ('semantic', 'structural'))]
     if result.get('initial_semantic_status') is not None or result.get('initial_structural_status') is not None:
@@ -371,7 +379,7 @@ def collect(run):
                 break
     decisions = compute_decisions(solution, context, nodes) if solution else None
     codes, reports = [], []
-    accepted = result.get('generated_solver_sha256')
+    accepted = accepted_code_hash(result)
     for path in sorted((reader.run / 'artifacts').rglob('*')):
         if not path.is_file(): continue
         if path.is_symlink(): raise ValueError('Linked artifact in report input')
