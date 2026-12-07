@@ -5,14 +5,15 @@ from pathlib import Path
 REVISION = 'route_copy_v1'
 M2_ARC_SCOPE_REVISION = 'route_copy_arc_scope_v2'
 M2_RENDER_REVISION = 'route_copy_arc_scope_domain_v3'
+M2_REPAIR_REVISION = 'route_copy_arc_scope_domain_repair_v4'
 
 
 def revision(system):
-    return M2_RENDER_REVISION if system == 'M2' else REVISION
+    return M2_REPAIR_REVISION if system == 'M2' else REVISION
 PROOF_PATH = 'src/hlrd_safe/coding/route_arc_copy_proof.py'
 
 
-def apply(root, system, *, include_arc_scope_alias=True, include_domain_reference=True):
+def apply(root, system, *, include_arc_scope_alias=True, include_domain_reference=True, include_settings_repair=False):
     if system not in ('M1', 'M2'):
         return [], []
     root = Path(root)
@@ -114,6 +115,23 @@ def apply(root, system, *, include_arc_scope_alias=True, include_domain_referenc
                 '                                "public domain without changing the relation." if not domain_declaration_blocked else\n'
                 '                                domain_guidance + " Address other flagged items as listed in the dossier."',
                 reason=reason)
+
+    if system == 'M2' and include_settings_repair:
+        replace('src/hlrd_safe/coding/code_repair_agent.py',
+                '    payload = {\n'
+                '        "required_formulation_id_contract": {',
+                '    settings_guidance = _capacity_settings_repair(diagnostics)\n'
+                '    payload = {\n'
+                '        **({"capacity_settings_repair": settings_guidance} if settings_guidance else {}),\n'
+                '        "required_formulation_id_contract": {',
+                reason='Targeted M2 repair guidance for a pre-model solver settings dependency, '
+                       + M2_REPAIR_REVISION)
+        path = Path(__file__).parent / 'overlays' / 'capacity_settings_repair.py'
+        anchor = 'def build_code_repair_user_prompt(request: CodeRepairRequest) -> str:'
+        replace('src/hlrd_safe/coding/code_repair_agent.py', anchor,
+                path.read_text(encoding='utf-8').rstrip() + '\n\n\n' + anchor,
+                reason='Diagnose the settings merge from the recorded capacity proof failure, '
+                       + M2_REPAIR_REVISION)
 
     proof = Path(__file__).parent / 'overlays/route_arc_copy_proof.py'
     target = root / PROOF_PATH
