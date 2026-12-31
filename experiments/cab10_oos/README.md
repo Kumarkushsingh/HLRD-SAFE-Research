@@ -165,10 +165,9 @@ Never approve a formulation merely to complete a campaign. No automatic human
 approval, silent retry, or duplicate cell: an existing cell blocks a new run.
 A genuine infrastructure interruption should be inspected from its saved state.
 
-Only after the nine smoke cells have been assessed should one run the
-remaining 153 cells, via the same commands over CAB1–CAB18 and all three
-systems/scenarios. There is no automatic unattended campaign or fabricated
-result. Relaxed-normal is a reference and disruption denominator, not an extra
+The original single-case command remains available. The new sequential campaign
+runner in Section 7 supports arm-by-arm execution after a pilot cell per arm;
+it pauses for review and technical incidents. No fabricated result is permitted. Relaxed-normal is a reference and disruption denominator, not an extra
 LLM evaluation (18 profiles × 3 systems × 3 scenarios = 162).
 
 ## 5. Scope of verification
@@ -275,3 +274,89 @@ python3.12 -m unittest discover -s experiments/cab10_oos -p 'test_cab_recovery.p
 These new recovery files do not modify the three original CAB integration
 scripts or invalidate their existing native preflight report. Live recovery of
 real provider/backend errors still needs Mac qualification and pilot validation.
+
+## 7. Sequential 54-case campaign runner (one configuration at a time)
+
+The CAB-only campaign tool runs **one selected arm**, never the other arms.
+Qualify M0, complete its 54 scientific outcomes, then separately qualify M1,
+complete its 54, then separately qualify M2 and complete its 54. The campaign
+tool enforces arm order and calls the existing audited single-case launcher
+for each new cell; it never changes qualification, agents, verifier, repair
+budget, solver or human review. It uses scenario-major order: 18 standard,
+18 hub failure, 18 route blockage. The status command and printed progress
+are local, and do not call a provider.
+
+First, qualify M0 (skip only if successfully qualified already):
+
+```bash
+python3.12 experiments/cab10_oos/cab_reviewer.py setup --system M0
+```
+
+Then start the M0 campaign:
+
+```bash
+python3.12 experiments/cab10_oos/cab_campaign.py run \
+  --stage ~/cab10_oos_stage --system M0 \
+  --model gpt-5.6-terra --endpoint https://api.scalemax.pro/token/v1 \
+  --auto-restart-infrastructure --live
+```
+
+This command may start up to 54 new paid experimental workflows plus
+permitted infrastructure restarts; `--max-new 1` limits it to the first new cell
+for an initial live pilot. Actual provider requests per workflow vary.
+The tool prompts once per invocation for the host licence path and provider
+key, if not already in the process environment. Secrets are not saved.
+The optional `--auto-restart-infrastructure` flag authorizes the previously
+documented bounded restart (two maximum per cell) only for evidenced
+first-request transport exhaustion within the current campaign invocation.
+Other technical errors, open incidents, unknown outcomes and human review
+pauses stop progression. No auto-approval or best-of-retry selection.
+
+The command without target acceptance runs standard/hub scenarios and stops
+before route blockage. Review the existing preflight exposure-sensitivity
+report; if you explicitly retain the original frozen blockage targets, rerun
+the same command with `--accept-frozen-exposure-targets` added. Using that flag
+from the beginning authorizes all 54 cases (subject to research/recovery gates).
+
+After any pause, read the run path and use the existing CAB status, review,
+decide, clarify, feedback, resume, recover or incident/restart commands as
+appropriate. Then repeat the same arm campaign command. Finalized cells are
+skipped, without regenerating candidates. Do not run independent single-case
+or recovery commands concurrently with an active campaign. An exit code 2
+indicates that the arm is not finished (including deliberate pilot limits and
+human-review pauses); it is not a scientific failure.
+
+Read local progress and the consolidated CSV:
+
+```bash
+python3.12 experiments/cab10_oos/cab_campaign.py status \
+  --stage ~/cab10_oos_stage --system M0
+```
+
+Files: `outputs/cab10_reviewer/campaigns/M0/progress.json` and
+`results.csv`. Each planned cell includes its latest run ID, attempt count,
+native execution status and outcome, reference incumbent/bound, observed
+metrics and absolute reference-incumbent deviation for validated solutions.
+Pending/ambiguous executions remain unfinalized; never treat them as
+methodological failures. Report actual denominator and separately reconcile
+technical costs, unresolved incidents and recovery evidence before publication.
+These CSVs summarize the *latest* final candidate; they are not all-attempt
+provider cost ledgers and should not be committed to GitHub.
+
+Only after all 54 M0 cells are finalized, run `setup --system M1`, then
+the same campaign command with `--system M1`. Only after all 54 M1 cells are
+finalized, separately qualify M2 and run `--system M2`. The campaign does not
+launch the next configuration automatically. M2 stops whenever a mandatory
+human approval/guidance/clarification is needed; continue through the native
+CAB review commands and then reissue the campaign command.
+
+Offline tests:
+
+```bash
+python3.12 -m unittest discover -s experiments/cab10_oos -p 'test_cab_campaign.py' -v
+```
+
+No existing preparation, worker or reviewer integration files were modified;
+an existing native preflight is still valid. Live campaign operation remains
+to be validated on the Mac. The newly proposed campaign ordering and
+conservative completion filter are prospective CAB policies.
