@@ -182,3 +182,96 @@ runtime and reference-incumbent deviation after real completion; distinguish
 the achieved solver MIP gap from deviation from a reference incumbent.
 
 **Do not use historical `reviewer.py run --profile MH...` for CAB.**
+
+## 6. Experimental interruptions and implementation incidents
+
+The archived clients already perform bounded provider-transport retries; those
+are left unchanged. The original reviewer also has M2-only checkpoint recovery
+for typed provider trouble, supported container-export licence expiry and
+supported interrupted invocations. It snapshots evidence before continuation,
+preserves repair budgets, and refuses terminal scientific failures or human
+approval boundaries.
+
+Inspect an interrupted run using the CAB-only recovery tool (no provider call):
+
+```bash
+python3.12 experiments/cab10_oos/cab_recovery.py inspect --run-dir "$RUN"
+```
+
+For a supported **M2 checkpoint**, continue using the existing command:
+
+```bash
+python3.12 experiments/cab10_oos/cab_reviewer.py recover --run-dir "$RUN" --live
+```
+
+If a renewed backend qualification is needed, first qualify the same system
+normally, then use the original `recover --use-current-qualification` option.
+Do not restart an M2 checkpoint or bypass a human review or guidance pause.
+
+For any arm interrupted **before the native invocation starts**, or M0/M1
+where the first provider request exhausts its native transport retries and
+there is affirmative evidence that no completed model response or downstream
+scientific work exists, a fresh infrastructure replacement is now supported:
+
+```bash
+python3.12 experiments/cab10_oos/cab_recovery.py restart \
+  --run-dir "$RUN" --reason "Provider transport timeout; no completed response" \
+  --confirm-stopped --live
+```
+
+Use `--confirm-stopped` only after confirming the previous process is no longer
+running. For a rectified licence/backend issue before invocation, use
+`--use-current-qualification` after requalifying the same system. The command
+checks the same CAB preflight, inputs, engine, model, provider, temperature,
+scenario and repair budgets. It preserves the entire original attempt, creates
+an immutable lineage receipt with a file-hash inventory, and executes a new
+unique run ID using the original native entry point. A maximum of **two** fresh
+infrastructure restarts per cell is permitted, in addition to the archived
+client's built-in retry budget. Only the most recent linked attempt can be
+restarted. This is a prospective CAB policy choice, not the historical paper
+retry count. Native checkpoint continuations retain their original semantics.
+
+The restart intentionally refuses completed runs, malformed model output,
+measured verifier failures, consumed repair budgets, previous successful LLM
+calls, ambiguous post-invocation errors and any checkpoint. A later baseline
+transport interruption cannot safely be resumed by the original baseline engine;
+do not regenerate successful earlier reasoning steps silently. Record it as an
+unresolved incident and determine a separately frozen recovery protocol if
+needed. An empty *model* completion is not automatically a transport failure:
+the native retry metadata must prove delivery failure.
+
+Record a suspected verifier or other implementation defect separately:
+
+```bash
+python3.12 experiments/cab10_oos/cab_recovery.py incident \
+  --run-dir "$RUN" --kind suspected_verifier_defect \
+  --note "Describe the disputed valid expression and failed check ID" \
+  --evidence run_result.json
+```
+
+The incident is stored locally as `OPEN_NOT_EXCLUDED` in
+`outputs/cab10_reviewer/incidents/`; no outcome or verifier is modified. A
+confirmed defect must be independently demonstrated, corrected in a separately
+versioned experimental engine, regression tested, and all affected cells
+rerun under that frozen revision (including prior successes as applicable).
+The current exact-archive launcher intentionally will not accept edited engines.
+There is no generic verifier bypass or automatic scientific-failure replacement.
+
+For the manuscript, use one scientific outcome per scheduled cell; retain
+technical attempt receipts, count interruptions/exclusions and unresolved cases
+separately, and disclose the predeclared retry rule and any engine revisions.
+Never choose the best result among retries. A technical replacement has a new
+run directory; use that path for future status/review/report commands.
+Do not rerun/report/alter a retained predecessor after replacement; its evidence
+hashes are checked by subsequent restart actions. The native checkpoint recovery
+keeps the original run directory and snapshots invocation evidence.
+
+Offline tests (no API or solver calls):
+
+```bash
+python3.12 -m unittest discover -s experiments/cab10_oos -p 'test_cab_recovery.py' -v
+```
+
+These new recovery files do not modify the three original CAB integration
+scripts or invalidate their existing native preflight report. Live recovery of
+real provider/backend errors still needs Mac qualification and pilot validation.
