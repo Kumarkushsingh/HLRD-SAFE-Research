@@ -1,98 +1,184 @@
 # CAB-10 out-of-sample experiment (isolated branch)
 
-**Status: offline data/specification staging; not yet qualified for live execution.**
+**Status: native offline audit passed; Mac/Docker/licence/provider live qualification pending.**
 This is an additive integration layer. Do not merge it into the paper reproduction
-branch. The original MH sources, archived engine groups, prompts, releases,
-results, approval gates, verifiers, code generators, and solver settings are unchanged.
+branch. No existing MH source, archived engine, prompt template, verifier,
+repair agent, code generator, solver, release, result or approval gate has been
+edited. All CAB outputs are local.
 
-## Local inputs and staging
+## Exact source policy
 
-Use the user's existing `HLRD_CAB10_unified` folder containing the 10-city
+The CAB entry point restores the published `M0_source`, `M1_original_source`,
+and `M2_source` source groups into `outputs/cab10_reviewer/engines/*_exact_archive`.
+Each restored file is checked against the immutable archive manifest. The
+CAB launcher selects these **byte-exact archived engines**, not the prospective
+M1/M2 checker overlays normally added by the v0.1.1 reviewer interface.
+The original reviewer setup, named-host licence qualification, Docker isolation,
+human review, clarification, continuation and native case execution are reused.
+Historic published cases include corrective and continuation releases; this new
+campaign uses one frozen archived engine group per arm, as documented above, not
+a mix of historical per-case versions.
+
+The archived manual adapter has one hard-coded dataset label (`mh_10`).
+A CAB-only process wrapper checks both input paths and hashes, delegates route
+construction to the unchanged adapter, and binds the returned label to
+`cab_10` **before** the unchanged native grounding certificate is built. No
+numeric value, route, vehicle, checker, mathematical formulation or solver policy
+is changed by this wrapper.
+
+## 1. Prepare local inputs
+
+Clone this branch in a new folder, or download this branch as a ZIP. Copy
+`artifacts/published-evidence.zip` from the extracted v0.1.1 complete release
+into the new copy's `artifacts/` directory. The original asset is SHA-256
+verified. Alternatively use the original reviewer fetch-evidence command.
+
+Use the existing local `HLRD_CAB10_unified` folder containing the 10-city
 input CSVs, selection hashes, 72 saved reference solves, run manifest and frozen
-disruption manifest. No new dataset selection or reference solve occurs here.
-Keep the CAB files, reference outcomes and staged outputs outside version control.
-Do not publish them inadvertently.
+disruption manifest. Do not upload them, API keys, licences or staged results
+to GitHub. No new dataset selection or reference solve occurs here.
 
-From the root of this branch, on the Mac:
-
-```bash
-python3 experiments/cab10_oos/prepare.py \
-  --cab ../HLRD_CAB10_unified \
-  --output ../cab10_oos_staged
-```
-
-This verifies input hashes, the entire recorded reference source manifest, case
-controls, 72 reference-qualified outcomes, the frozen failed-hub/blocked-link
-targets, and 162 unique paired experiment cells. It copies the selected inputs,
-writes a separate private reference registry, schedule and status.
-It never overwrites an existing output directory, invokes a provider, or runs
-Gurobi. The reference setting is the existing 3,600 s run (recorded gap tolerance
-1%). Candidate settings remain 600 s, 1% gap, four threads, OutputFlag 1.
-A reference's `OPTIMAL` status is relative to its configured tolerance;
-do not call a nonzero-gap incumbent a proved exact optimum.
-
-The schedule includes 18 profiles × standard / hub failure / route blockage ×
-M0 / M1 / M2, one repetition. Relaxed-normal is a reference and disruption
-denominator, not an extra LLM evaluation. The frozen target procedure uses the
-most assigned hub and directed route exposure followed by bidirectional closure.
-CAB1 uses the same directed exposure rule as CAB2–18; the earlier MH1 historical
-exception used canonical undirected exposure. Do not change or reselect targets
-after seeing LLM results.
-
-## Archived template adaptation
-
-The existing `reviewer.py fetch-evidence` command restores the archived
-`published-evidence.zip` asset with its expected SHA-256. Alternatively extract
-the complete v0.1.1 release archive and use its evidence file. Do not modify
-the archived evidence or run a historical campaign.
-
-Once the verified asset is present, prepare a *new* output directory:
+From the root of the branch on the Mac, with Python 3.12:
 
 ```bash
-python3 experiments/cab10_oos/prepare.py \
+python3.12 experiments/cab10_oos/prepare.py \
   --cab ../HLRD_CAB10_unified \
-  --output ../cab10_oos_draft \
+  --output ../cab10_oos_stage \
   --with-templates
 ```
 
-This reads the actual M0, M1 and M2 archived experiment plans through the
-existing evidence verification function, validates the original per-system
-configuration, solver and repair budgets, and adapts only the profile, data
-paths, prompt dataset/target text, scenario payload and instance-specific
-metadata. It refuses unknown schema/prompt/policy variants rather than guessing.
-The original common formulation and control contracts, model/temperature/provider
-settings and repair settings are retained. References and historical execution
-authorizations are not supplied to the model or carried forward. Private reference
-registry data are separate from the drafts. The drafts intentionally use an invalid
-live evidence mode and are explicitly not authorized for execution.
+This verifies source hashes, the complete recorded reference source manifest,
+case controls, 72 reference-qualified saved outcomes, frozen disruption targets,
+162 paired cells and all 162 real archived templates. It writes a separate
+private reference registry, schedule, input copies and non-executable draft
+specs. It never overwrites an existing output directory, calls a provider or
+runs Gurobi. Historical approvals, qualification and reference bindings are
+not reused. The draft evidence mode deliberately prevents accidental live use.
 
-Regression test using the committed historical M2 controller-linkage evidence:
+## 2. Native offline preflight
+
+If the Python environment already has the native import dependencies, this is
+entirely offline. Otherwise run `cab_reviewer.py setup --system M0 --offline`
+first; the existing reviewer installer creates an isolated Python 3.12 venv
+and installs the release's locked dependencies (no paid provider call).
 
 ```bash
-python3 experiments/cab10_oos/test_prepare.py \
+python3.12 experiments/cab10_oos/cab_reviewer.py preflight \
   --cab ../HLRD_CAB10_unified \
-  --controller-zip evidence/phase1_completion/controller_linkage/controller_linkage_evidence.zip
+  --stage ../cab10_oos_stage
 ```
 
-## Remaining qualification before first paid call
+The preflight uses independent processes for the reference code and each
+archived engine. For 54 cells per system it checks native shared-contract
+identity, CAB-labelled grounding certificate, scaled demand, full access/hub
+route signatures (path, capacity, cost, time, vehicle compatibility), solver-ready
+context, benchmark manifest, reference objective coefficients, reference primal
+validation, and the native private disruption-oracle loader. All three arms must
+agree on each benchmark manifest. The report `native_preflight.json` binds
+inputs, script hashes, exact engine byte identities and all audited cases.
+If anything changes, prepare a fresh stage and preflight; never edit the report.
 
-1. Restore/inspect all three exact archived engines; validate every actual M0/M1/M2
-   template, all input path/manifest requirements and reference-oracle schema.
-2. Build native CAB grounding for all 54 cells using the unchanged engines;
-   verify identical controls, OD scaling, access policy, route pools, failed
-   hub removal, bidirectional closure and health of native solver context.
-   Compare with the locally saved CAB reference pools, not MH reference hashes.
-3. Bind CAB references using the native registry/oracle contract, without exposing
-   reference objectives/solutions to prompts. Validate native run-spec and
-   qualification identities; do not reuse MH authorizations or reference bindings.
-4. Qualify the Mac/Docker/named-host-license backend and execute fresh
-   standard/hub failure/route blockage smoke tests for each system. Retain real
-   M2 human approval/revision and all existing acceptance gates. No fallback to
-   modified verifier or deterministic code generation.
-5. Only then authorize the full campaign, keep outputs separate, and compare
-   validated-feasible yield, repairs, runtime and reference-incumbent deviation
-   with the published MH study. Report any bound uncertainty independently.
+### Reference formulation difference (important)
 
-**Do not use the historical `reviewer.py run --profile MH...` command for CAB.**
-It resolves a Maharashtra plan, not the staged CAB dataset. This branch is not
-yet a live launch path; no CAB M0/M1/M2 result has been generated.
+The standalone exact IPHLRD reference uses **sum(f) >= sum(y)** in equation (8),
+whereas the HLRD-SAFE post-solve residual validator requires equality. The
+saved primal flows can therefore include surplus. The integration retains the original reference
+and constructs a separate, deterministic equality witness by decreasing only
+surplus nonnegative route flow per hub pair. This does not increase any
+arc load, change OD allocations, access choices, hubs, vehicles or objective.
+The original native validator must accept the witness and independent objective
+recomputation must agree. Any other violation or flow shortfall fails closed.
+Raw and witness hashes, original validation status and amount reduced are
+recorded separately. This does not re-solve or claim a new exact optimality proof.
+
+The relaxed-normal exposure diagnostic also checks *one* deterministic
+surplus-trim witness. The local report lists any changed links. A change identifies sensitivity
+to the reported reference-flow allocation, not a unique corrected link. The
+original experimental targets are preserved, not silently reselected. Before
+route-blockage live execution, the operator must explicitly accept retaining
+the original frozen exposure targets. If a different target policy is chosen,
+regenerate the reference disruption solves and freeze the new protocol before
+any paid comparison. This is particularly important for manuscript claims.
+
+The reference setting is the recorded 3,600 s run (1% gap tolerance).
+Candidate settings remain TimeLimit=600 s, MIPGap=0.01, Threads=4, OutputFlag=1;
+repair budgets remain M0 0/0/0, M1 2/0/3, M2 2/1/3.
+A recorded reference `OPTIMAL` status is relative to configured tolerances;
+do not treat a nonzero-gap incumbent as a proven exact optimum.
+
+## 3. Mac-only live backend setup
+
+With Docker Desktop running and a compatible named-user Gurobi host licence,
+qualify each system using the original reviewer setup, now isolated under
+`outputs/cab10_reviewer/`:
+
+```bash
+for system in M0 M1 M2; do
+  python3.12 experiments/cab10_oos/cab_reviewer.py setup --system "$system" || break
+done
+```
+
+The existing launcher builds and qualifies its isolated worker and asks for
+the local licence. Never commit credentials or licence files. Setup and
+preflight are not live framework experiments. If source, backend or licence
+checks fail, stop rather than weakening any gate. The exact archived source
+policy is deliberately limited to the Mac/POSIX workflow; no Windows live
+qualification is claimed.
+
+## 4. Fresh single-cell smoke tests, then campaign
+
+Use the frozen model and provider. This is a fresh out-of-sample run, not a
+replay or a historical MH run. Explicit `--live` is required; the native
+reviewer performs its own backend and licence checks before requesting a key.
+
+```bash
+python3.12 experiments/cab10_oos/cab_reviewer.py run \
+  --stage ../cab10_oos_stage --system M2 --profile CAB1 --scenario standard \
+  --model gpt-5.6-terra --endpoint https://api.scalemax.pro/token/v1 --live
+```
+
+Repeat first for each arm and scenario, with `--system M0|M1|M2` and one of
+`standard`, `hub_failure`, `route_blockage`. For route blockage, only if the
+original exposure rule is accepted after reading the diagnostic, add
+`--accept-frozen-exposure-targets`. No automatic target or model substitution.
+The launch requires a passed native preflight for that exact stage, an unchanged
+archival engine and the current reviewer backend qualification. The native
+grounding/manifest and sanitized oracle are rechecked before the first paid call.
+No reference objective, reference solution or reference hub set goes into the
+model prompt.
+
+At every M2 human boundary, substitute the actual CAB run directory printed
+by the launcher:
+
+```bash
+python3.12 experiments/cab10_oos/cab_reviewer.py status --run-dir "$RUN"
+python3.12 experiments/cab10_oos/cab_reviewer.py review --run-dir "$RUN" --open
+python3.12 experiments/cab10_oos/cab_reviewer.py decide --run-dir "$RUN"
+python3.12 experiments/cab10_oos/cab_reviewer.py resume --run-dir "$RUN" --live
+```
+
+Clarification, guidance and infrastructure recovery use the original
+`clarify`, `feedback`, `recover` and `report` subcommands with the CAB
+entry point; use their `--help` and state-specific instructions. Native text
+may mention `reviewer.py`; **always use the CAB entry point instead**.
+Never approve a formulation merely to complete a campaign. No automatic human
+approval, silent retry, or duplicate cell: an existing cell blocks a new run.
+A genuine infrastructure interruption should be inspected from its saved state.
+
+Only after the nine smoke cells have been assessed should one run the
+remaining 153 cells, via the same commands over CAB1–CAB18 and all three
+systems/scenarios. There is no automatic unattended campaign or fabricated
+result. Relaxed-normal is a reference and disruption denominator, not an extra
+LLM evaluation (18 profiles × 3 systems × 3 scenarios = 162).
+
+## 5. Scope of verification
+
+The offline audit was run on the uploaded v0.1.1 complete archive and saved
+CAB package. No provider call or Gurobi solve was made. Mac live licence,
+Docker execution, generated model behavior and M2 human approval have not
+been demonstrated in this environment. New CAB run results are not historical
+paper results. Compare validated-feasible yield, repair counts, workflow
+runtime and reference-incumbent deviation after real completion; distinguish
+the achieved solver MIP gap from deviation from a reference incumbent.
+
+**Do not use historical `reviewer.py run --profile MH...` for CAB.**
