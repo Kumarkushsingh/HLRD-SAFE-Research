@@ -430,3 +430,69 @@ For the paper, disclose the provider-driven model substitution. The CAB
 M0/M1/M2 comparison is paired at GPT-6.1 Terra; the comparison with the
 historical MH GPT-5.6 Terra campaign changes both network and model, and
 does not identify a network-only effect.
+
+## 9. GPT-6.2 Sol: strict structured-output compatible campaign
+
+The GPT-6.1 Terra plain streaming probe passed but the CAB1 formulation
+request received a provider-side HTTP 400 rejecting `text.format/json_schema`
+before any response or scientific evaluation. Keep its original attempt
+in `outputs/cab10_reviewer/gpt61_terra/`. The earlier GPT-5.6 transport
+attempts also remain separate. The operator's independent GPT-6.2 Sol
+strict-schema streaming canary passed. No JSON schema enforcement is removed
+or replaced with prompt-only JSON.
+
+The new CAB-only `cab_gpt62.py` entry point uses the same immutable archived
+source templates, changing only the model identifier to `gpt-6.2-sol`
+and binding the new stage's data paths. It keeps the endpoint,
+medium reasoning effort, repair budgets, prompts, native structured API,
+solver, and reference data unchanged. It fingerprints its own source and the
+existing CAB campaign/recovery entry points. All new runs, engine restores,
+qualifications and reports are isolated under
+`outputs/cab10_reviewer/gpt62_sol/`.
+
+The existing `cab_gpt61.py` and original CAB launcher files are unchanged.
+Do not reuse their live run paths or stages for GPT-6.2 Sol.
+
+Optional repeated strict-schema probe (one paid diagnostic request only):
+
+```bash
+outputs/cab10_reviewer/venv/bin/python experiments/cab10_oos/cab_gpt62.py probe --live
+```
+
+If the strict-schema canary has already passed, proceed directly:
+
+```bash
+python3.12 experiments/cab10_oos/cab_gpt62.py prepare \
+  --cab ~/HLRD_CAB10_unified --output ~/cab10_oos_stage_gpt62
+python3.12 experiments/cab10_oos/cab_gpt62.py preflight \
+  --cab ~/HLRD_CAB10_unified --stage ~/cab10_oos_stage_gpt62
+python3.12 experiments/cab10_oos/cab_gpt62.py setup --system M0
+```
+
+Run the first M0 experimental cell before unattended continuation. This
+uses the actual archived schema and the full prompt, rather than only the
+small probe:
+
+```bash
+python3.12 experiments/cab10_oos/cab_gpt62.py campaign run \
+  --stage ~/cab10_oos_stage_gpt62 --system M0 \
+  --model gpt-6.2-sol --endpoint https://api.scalemax.pro/token/v1 \
+  --accept-frozen-exposure-targets --auto-restart-infrastructure --max-new 1 --live
+```
+
+If the first scientific outcome is finalized, repeat the same command
+without `--max-new 1` for the rest of M0. The first cell is skipped when
+finalized, not rerun. Exit code 2 with one finalized cell is the intentional
+pilot boundary; distinguish this from an unresolved error. Qualify M1 only
+after all M0 cells are finalized, and M2 only after M1. Use `cab_gpt62.py`
+for every campaign status, recovery, review and continuation command.
+The frozen exposure target choice and reporting rules are unchanged.
+
+The paper should state that the CAB evaluation uses GPT-6.2 Sol because
+the historical model was unavailable and GPT-6.1 Terra did not support the
+required API schema. This is a fixed within-CAB comparison across all three
+arms; the Maharashtra–CAB comparison is cross-network and cross-model.
+The prior transport and request-rejection attempts are technical
+interruptions, not scientific outcomes. The full live schema and pipeline
+still require the pilot; no new paid experiment was executed in preparing
+the integration.
