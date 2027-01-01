@@ -360,3 +360,73 @@ No existing preparation, worker or reviewer integration files were modified;
 an existing native preflight is still valid. Live campaign operation remains
 to be validated on the Mac. The newly proposed campaign ordering and
 conservative completion filter are prospective CAB policies.
+
+## 8. Separate GPT-6.1 Terra continuation (provider retired GPT-5.6 Terra)
+
+The previous GPT-5.6 CAB stage, attempts, and launcher remain unchanged.
+Use the additional `cab_gpt61.py` entry point to run a new paired 162-cell
+campaign with GPT-6.1 Terra. It adapts the same audited templates, changing
+only the model identifier and the new stage's input paths. The historical
+medium reasoning effort, endpoint, transport policy, prompts, controls,
+repair budgets, reference registry and exact archived engines are retained.
+The model/provider's transport support must be checked live; historical
+transport settings are carried forward as a conservative policy, not as
+evidence that GPT-6.1 itself was already qualified.
+
+All new runs, qualification records, engines, and reports live under
+`outputs/cab10_reviewer/gpt61_terra/`; there are no edits to the previous
+GPT-5.6 run folders. Do not use the old CAB entry points on the new stage.
+The new preflight fingerprints the wrapper and campaign/recovery modules,
+so the stages cannot be interchanged.
+
+First, test the model using the already installed original CAB venv (one paid
+diagnostic request, no experimental cases):
+
+```bash
+outputs/cab10_reviewer/venv/bin/python experiments/cab10_oos/cab_gpt61.py probe --live
+```
+
+Proceed only if it prints `PASS_PROVIDER_PROBE`. Then prepare a fresh stage,
+revalidate the unchanged reference records and qualify the first arm:
+
+```bash
+python3.12 experiments/cab10_oos/cab_gpt61.py prepare \
+  --cab ~/HLRD_CAB10_unified --output ~/cab10_oos_stage_gpt61
+python3.12 experiments/cab10_oos/cab_gpt61.py preflight \
+  --cab ~/HLRD_CAB10_unified --stage ~/cab10_oos_stage_gpt61
+python3.12 experiments/cab10_oos/cab_gpt61.py setup --system M0
+```
+
+After offline preflight and M0 qualification, run the selected arm:
+
+```bash
+python3.12 experiments/cab10_oos/cab_gpt61.py campaign run \
+  --stage ~/cab10_oos_stage_gpt61 --system M0 \
+  --model gpt-6.1-terra --endpoint https://api.scalemax.pro/token/v1 \
+  --accept-frozen-exposure-targets --auto-restart-infrastructure --live
+```
+
+As before, omit the target-acceptance flag if the original frozen route
+blockage targets have not been accepted; the campaign then pauses before
+the last 18 cells. Use `--max-new 1` for the first live smoke cell if desired.
+Use `cab_gpt61.py campaign status` with the same stage and system arguments.
+Once all 54 M0 cells are finalized, separately qualify M1 and run M1,
+then qualify/run M2. No automatic cross-arm execution.
+
+For any human or recovery pause, substitute the new entry point for any
+printed legacy `reviewer.py` or `cab_reviewer.py` command. Use
+`cab_gpt61.py recovery inspect|restart|incident` for the CAB recovery extension.
+Use `cab_gpt61.py review|decide|resume|recover|report` for native commands.
+These operate solely on the GPT-6.1-specific workspace. Never delete or
+reinterpret the three prior GPT-5.6 technical attempts.
+
+Run regression tests with:
+
+```bash
+python3.12 -m unittest discover -s experiments/cab10_oos -p 'test_cab_gpt61.py' -v
+```
+
+For the paper, disclose the provider-driven model substitution. The CAB
+M0/M1/M2 comparison is paired at GPT-6.1 Terra; the comparison with the
+historical MH GPT-5.6 Terra campaign changes both network and model, and
+does not identify a network-only effect.
