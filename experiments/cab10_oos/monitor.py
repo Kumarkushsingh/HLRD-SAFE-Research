@@ -2,7 +2,7 @@
 """Read-only CAB-10 monitor (M0, M1, M2). Python standard library only.
 
 No repository imports, network calls, solver calls, approvals, writes or campaign
-commands. Defaults to GPT-6.2 legacy M0 and scope-v5 M1/M2. Observed file state
+commands. Defaults to GPT-6.2 legacy M0 and scope-v6 M1/M2. Observed file state
 is not process liveness or an independent scientific certification.
 """
 import argparse
@@ -19,7 +19,7 @@ import time
 ROOT = Path.home() / "HLRD-SAFE-CAB10"
 SYSTEMS = ("M0","M1","M2")
 SCENARIOS = {"standard":"Standard", "hub_failure":"Hub Failure", "route_blockage":"Route Blockage"}
-CURRENT_WORKSPACE = "gpt62_sol_scope_v5"
+CURRENT_WORKSPACE = "gpt62_sol_scope_v6"
 LEGACY_M0 = "gpt62_sol"
 RUN_RE = re.compile(r"cab10_(m[012])_(cab(?:[1-9]|1[0-8]))_(standard|hub_failure|route_blockage)_(.+)",re.I)
 FINAL_OUTCOMES = {"accepted_solution","invalid_formulation","invalid_code","expected_strict_infeasible","solver_or_solution_failure"}
@@ -307,12 +307,12 @@ def snapshot(workspace, system):
             grouped.setdefault((match[2].upper(),match[3].lower()),[]).append(path)
     # Retained accepted cases are displayed using their original audited bytes.
     # Never infer retention from an old workspace merely having a PASS file.
-    receipt=read_json(workspace/"retention_v5.json") or {}
-    if system=="M1" and receipt.get("status")=="PASS_OFFLINE_18_OF_18" and receipt.get("target_workspace")==workspace.name:
+    receipt=read_json(workspace/"retention_v6.json") or read_json(workspace/"retention_v5.json") or {}
+    if system=="M1" and receipt.get("status") in ("PASS_OFFLINE_41_OF_41","PASS_OFFLINE_18_OF_18") and receipt.get("target_workspace")==workspace.name:
         for entry in receipt.get("runs",[]):
             key=(entry.get("profile"),entry.get("scenario"))
             source=entry.get("source_workspace"); rid=entry.get("run_id")
-            if source not in ("gpt62_sol_scope_v2","gpt62_sol_scope_v3") or not isinstance(rid,str) or not RUN_RE.fullmatch(rid) or key in grouped:
+            if source not in ("gpt62_sol_scope_v2","gpt62_sol_scope_v3","gpt62_sol_scope_v5") or not isinstance(rid,str) or not RUN_RE.fullmatch(rid) or key in grouped:
                 continue
             run=workspace.parent/source/"runs"/rid
             try:
@@ -372,7 +372,7 @@ def show(args):
         if not workspace.is_dir():print("   Workspace not created yet.")
         if summary and summary.get("finalized")!=f:print("   Saved campaign summary differs from observed run files:",summary.get("finalized"),"vs",f)
     print(f"TOTAL {overall[0]}/{54*len(selected)} | FEASIBLE {overall[1]} | failures/other {overall[2]} | unresolved {overall[3]}")
-    print("Protocol note: arm workspaces shown above; defaults preserve original M0 and revised scope-v5 M1/M2 separately.")
+    print("Protocol note: arm workspaces shown above; defaults preserve original M0 and revised scope-v6 M1/M2 separately.")
     for system,(workspace,summary,rows) in data.items():
         f,v,n,p=totals(rows)
         if args.system=="all" and f==54 and not args.all and not args.details:
